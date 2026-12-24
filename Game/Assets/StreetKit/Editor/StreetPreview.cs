@@ -15,8 +15,21 @@ namespace Panos.Editor
         readonly List<Mesh> meshes = new();
         readonly List<MeshCollider> ground = new();
         readonly List<GameObject> instances = new();
+        readonly Dictionary<MeshCollider, BuildingReplacement> replacementColliders = new();
         readonly Dictionary<(StreetLayout, int), GameObject> props = new();
+        struct PickTriangle { public Vector3 a,b,c; }
+        sealed class PickTile
+        {
+            public Bounds bounds;
+            public readonly List<PickTriangle> triangles=new();
+        }
+        readonly List<PickTile> buildingTiles=new();
+        MapFurnitureSelection furniture;
         GameObject root;
+        Dictionary<int,HashSet<int>> cuts;
+        int tileNumber;
+        public BuildingReplacement TemporaryCut;
+        public readonly Dictionary<MeshCollider,int> TileIds=new Dictionary<MeshCollider,int>();
         Material surface;
         Texture2D weights;
         UniversalRenderPipelineAsset previewPipeline;
@@ -78,8 +91,16 @@ namespace Panos.Editor
                 surface.SetVector("_Horizon",new Vector4(.7f,.82f,.92f,0));
                 surface.SetVector("_Weather",Vector4.zero);
                 surface.SetFloat("_PePreview",30);
+                cuts=BuildingReplacement.Cuts();tileNumber=0;
+                if(TemporaryCut) foreach(var cut in TemporaryCut.cuts)
+                {
+                    if(!cuts.TryGetValue(cut.tile,out var set))cuts[cut.tile]=set=new HashSet<int>();
+                    foreach(int i in cut.triangles)set.Add(i);
+                }
+                furniture = new MapFurnitureSelection(data);
                 Read("Rudnichny",0);
                 Read("RudnichnyEast",.5f);
+                furniture.Finish();
                 if (Count==0) throw new InvalidDataException("Нет секторов карты");
                 Physics.SyncTransforms();
             }
@@ -114,6 +135,30 @@ namespace Panos.Editor
                 var vertices=r.ReadBytes(nv*CityReader.Stride);
                 var indices=new int[ni];
                 Buffer.BlockCopy(r.ReadBytes(ni*4),0,indices,0,ni*4);
+                int id=tileNumber++;
+                cuts.TryGetValue(id,out var cut);
+                indices=BuildingReplacement.Filter(indices,cut);
+                if(indices.Length==0)continue;
+                var pickTile=new PickTile();
+                Vector3 Position(int i)=>new Vector3(BitConverter.ToSingle(vertices,i*24),
+                    BitConverter.ToSingle(vertices,i*24+4),BitConverter.ToSingle(vertices,i*24+8));
+                for(int j=0;j<indices.Length;j+=3)
+                {
+                    int colorOffset=indices[j]*CityReader.Stride+12;
+                    int type=vertices[colorOffset+3];
+                    if(type==7 || type==13 || type==14)
+                    {
+                        int rgb=(vertices[colorOffset]<<16)|(vertices[colorOffset+1]<<8)|vertices[colorOffset+2];
+                        if(furniture.AcceptsColor(rgb) &&
+                           furniture.Add(rgb,Position(indices[j]),Position(indices[j+1]),Position(indices[j+2])))continue;
+                    }
+                    if(type<6 || type>8)continue;
+                    var tri=new PickTriangle{a=Position(indices[j]),b=Position(indices[j+1]),c=Position(indices[j+2])};
+                    if(pickTile.triangles.Count==0)pickTile.bounds=new Bounds(tri.a,Vector3.zero);
+                    pickTile.bounds.Encapsulate(tri.a);pickTile.bounds.Encapsulate(tri.b);pickTile.bounds.Encapsulate(tri.c);
+                    pickTile.triangles.Add(tri);
+                }
+                if(pickTile.triangles.Count>0)buildingTiles.Add(pickTile);
                 var mesh=District.MakeMesh("Preview",vertices,indices);
                 meshes.Add(mesh);
                 Triangles+=ni/3;
@@ -126,19 +171,76 @@ namespace Panos.Editor
                 {
                     var collider=tile.AddComponent<MeshCollider>();
                     collider.sharedMesh=mesh;
-                    ground.Add(collider);
+                    ground.Add(collider);TileIds[collider]=id;
                 }
             }
         }
 
-        public bool Hit(Ray ray,out RaycastHit result)
+        public bool Hit(Ray ray,out RaycastHit result,bool upwardOnly=true)
         {
             result=default;
             float limit=2000;
             foreach(var c in ground)
                 if(c && c.Raycast(ray,out var h,limit))
                 { limit=h.distance; result=h; }
-            return result.collider && result.normal.y>.65f;
+            return result.collider && (!upwardOnly || result.normal.y>.65f);
+        }
+        internal static bool IntersectTriangle(Ray ray,Vector3 a,Vector3 b,Vector3 c,out float distance)
+        {
+            distance=0f;
+            var edge1=b-a;
+            var edge2=c-a;
+            var p=Vector3.Cross(ray.direction,edge2);
+            float determinant=Vector3.Dot(edge1,p);
+            if(Mathf.Abs(determinant)<1e-7f)return false;
+            float inverse=1f/determinant;
+            var offset=ray.origin-a;
+            float u=Vector3.Dot(offset,p)*inverse;
+            if(u<0 || u>1)return false;
+            var q=Vector3.Cross(offset,edge1);
+            float v=Vector3.Dot(ray.direction,q)*inverse;
+            if(v<0 || u+v>1)return false;
+            distance=Vector3.Dot(edge2,q)*inverse;
+            return distance>0;
+        }
+
+        public MapFurnitureSelection.Item PickFurniture(Ray ray,float limit)
+        {
+            var item=furniture?.Pick(ray,ref limit);
+            if(item==null)return null;
+            foreach(var collider in ground)
+                if(collider && collider.Raycast(ray,out _,limit-.1f))return null;
+            return item;
+        }
+
+        public bool PickBuilding(Ray ray,out Vector3 point,out BuildingReplacement replacement,out MeshCollider replacementCollider)
+        {
+            replacement=null;
+            replacementCollider=null;
+            point=default;float nearest=2000;
+            bool found=false;
+            foreach(var tile in buildingTiles)
+            {
+                if(!tile.bounds.IntersectRay(ray,out float entry) || entry>nearest)continue;
+                foreach(var tri in tile.triangles)
+                {
+                    if(IntersectTriangle(ray,tri.a,tri.b,tri.c,out float distance) && distance<nearest)
+                    {nearest=distance;found=true;}
+                }
+            }
+            foreach(var pair in replacementColliders)
+            {
+                if(!pair.Key || !pair.Key.Raycast(ray,out var hit,nearest))continue;
+                nearest=hit.distance;
+                replacement=pair.Value;
+                replacementCollider=pair.Key;
+                found=true;
+            }
+            if(!found)return false;
+            // Respect intervening terrain and other solid map geometry.
+            foreach(var collider in ground)
+                if(collider && collider.Raycast(ray,out var hit,nearest-.1f))return false;
+            point=ray.GetPoint(nearest);return true;
         }
 
         public void Refresh()
@@ -146,6 +248,16 @@ namespace Panos.Editor
             foreach(var obj in instances) if(obj) Object.DestroyImmediate(obj);
             instances.Clear();
             props.Clear();
+            replacementColliders.Clear();
+            foreach(var edit in Resources.LoadAll<BuildingReplacement>("BuildingEdits"))
+            {
+                if(!edit.model)continue;
+                var obj=Object.Instantiate(edit.model,edit.origin,Quaternion.identity,root.transform);
+                Hide(obj);
+                foreach(var renderer in obj.GetComponentsInChildren<Renderer>())renderer.sharedMaterial=surface;
+                foreach(var collider in obj.GetComponentsInChildren<MeshCollider>())replacementColliders.Add(collider,edit);
+                instances.Add(obj);
+            }
             foreach(var layout in Resources.LoadAll<StreetLayout>("StreetLayouts"))
                 for(int i=0;i<layout.items.Count;i++)
                     if(layout.items[i].prefab)
@@ -154,22 +266,28 @@ namespace Panos.Editor
                         instances.Add(obj);
                         props[(layout,i)]=obj;
                     }
+            Physics.SyncTransforms();
         }
 
         public int Pick(StreetLayout owner, Ray ray)
         {
-            int selected=-1;
-            float nearest=float.PositiveInfinity;
+            return PickProp(ray, float.PositiveInfinity, owner).index;
+        }
+
+        public (StreetLayout owner, int index) PickProp(Ray ray, float nearest, StreetLayout owner=null)
+        {
+            (StreetLayout owner, int index) selected=(null,-1);
             foreach(var pair in props)
             {
-                if(pair.Key.Item1!=owner || !pair.Value) continue;
+                if((owner && pair.Key.Item1!=owner) || !pair.Value) continue;
                 foreach(var renderer in pair.Value.GetComponentsInChildren<Renderer>())
                     if(renderer.bounds.IntersectRay(ray,out float distance) && distance<nearest)
-                    { nearest=distance; selected=pair.Key.Item2; }
+                    { nearest=distance; selected=pair.Key; }
             }
+            if(selected.index<0)return selected;
             // Do not select through a building or other map surface.
             foreach(var collider in ground)
-                if(collider && collider.Raycast(ray,out var hit,nearest)) return -1;
+                if(collider && collider.Raycast(ray,out _,nearest)) return (null,-1);
             return selected;
         }
 
@@ -184,6 +302,12 @@ namespace Panos.Editor
                 else bounds.Encapsulate(renderer.bounds);
             }
             return !first;
+        }
+        public IEnumerable<MeshFilter> SelectionMeshes(StreetLayout owner,int index)
+        {
+            if(props.TryGetValue((owner,index),out var obj) && obj)
+                foreach(var filter in obj.GetComponentsInChildren<MeshFilter>())
+                    if(filter.sharedMesh)yield return filter;
         }
 
         public void UpdateItem(StreetLayout owner,int index)
@@ -226,7 +350,9 @@ namespace Panos.Editor
             foreach(var mesh in meshes) if(mesh) Object.DestroyImmediate(mesh);
             if(surface) Object.DestroyImmediate(surface);
             if(weights) Object.DestroyImmediate(weights);
-            meshes.Clear();ground.Clear();instances.Clear();props.Clear();Triangles=0;
+            TileIds.Clear();
+            furniture=null;
+            meshes.Clear();ground.Clear();instances.Clear();props.Clear();buildingTiles.Clear();replacementColliders.Clear();Triangles=0;
         }
     }
 }

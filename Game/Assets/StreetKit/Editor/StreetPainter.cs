@@ -14,6 +14,21 @@ namespace Panos.Editor
         GameObject[] palette=Array.Empty<GameObject>();
         string search="";
         int selected=-1, editGroup=-1;
+        bool buildingMode=true;
+        bool hasBuildingSelection;
+        bool contextProp;
+        BuildingReplacement contextBuilding;
+        Bounds buildingBounds;
+        Mesh selectionMesh;
+        Vector3 buildingAnchor;
+        readonly System.Collections.Generic.List<Vector3> roofPoints=new System.Collections.Generic.List<Vector3>();
+        string buildingError;
+        BuildingReplacement building;
+        [SerializeField] string propFolder;
+        [SerializeField] StreetLayout propLayout;
+        [SerializeField] GameObject propOriginal;
+        [SerializeField] int propIndex=-1;
+        string BuildingFolder(BuildingReplacement b)=>Path.GetFullPath("../work/Blender/"+b.name);
         bool rotate;
         bool HasSelection => layer && selected>=0 && selected<layer.items.Count;
         readonly StreetPreview preview=new();
@@ -35,6 +50,9 @@ namespace Panos.Editor
             var window=GetWindow<StreetPainter>("Расстановка");
             window.minSize=new Vector2(280,380);
             window.mapOnly=false;
+            window.buildingMode=false;
+            window.hasBuildingSelection=false;
+            window.contextProp=false;
             window.titleContent=new GUIContent("Расстановка");
             if(Ready && !window.preview.Active) window.Jump();
         }
@@ -44,6 +62,7 @@ namespace Panos.Editor
             var window=GetWindow<StreetPainter>("Предпросмотр карты");
             window.minSize=new Vector2(280,240);
             window.mapOnly=true;
+            window.buildingMode=true;
             window.placing=false;
             window.preview.SetGhost(null);
             window.titleContent=new GUIContent("Предпросмотр карты");
@@ -62,6 +81,8 @@ namespace Panos.Editor
         }
         void OnDisable()
         {
+            ClearHighlight();
+            preview.TemporaryCut=null;
             SceneView.duringSceneGui-=Draw;
             Undo.undoRedoPerformed-=Restored;
             EditorApplication.playModeStateChanged-=Mode;
@@ -70,7 +91,7 @@ namespace Panos.Editor
         }
         void Mode(PlayModeStateChange change){ Stop(); }
         void Watch(){ if(preview.Active && !Ready) Stop(); }
-        void Stop(){ FinishEdit();selected=-1;placing=false;preview.Dispose();SceneView.RepaintAll();Repaint(); }
+        void Stop(){ FinishEdit();selected=-1;placing=false;hasBuildingSelection=false;ClearHighlight();preview.Dispose();SceneView.RepaintAll();Repaint(); }
 
         void Jump()
         {
@@ -85,7 +106,7 @@ namespace Panos.Editor
             try
             {
                 layer=AssetDatabase.LoadAssetAtPath<StreetLayout>(LayerPath);
-                palette=AssetDatabase.FindAssets("t:Prefab",new[]{Kit.TrimEnd('/')})
+                palette=AssetDatabase.FindAssets("t:Prefab",new[]{Kit.TrimEnd('/'),"Assets/StreetKit/Buildings"})
                     .Select(g=>AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g)))
                     .Where(p=>p).OrderBy(p=>p.name).ToArray();
                 if(!preview.Active)
@@ -111,11 +132,38 @@ namespace Panos.Editor
 
         void SelectModel(GameObject value)
         {
+            ClearHighlight();
+            buildingMode=false;hasBuildingSelection=false;contextProp=false;contextBuilding=null;roofPoints.Clear();
             FinishEdit();selected=-1;
             model=value;
             placing=model!=null;
             preview.SetGhost(model);
             SceneView.RepaintAll();
+        }
+        readonly BuildingOutline buildingOutline = new();
+        readonly System.Collections.Generic.List<BuildingOutline> propOutlines = new();
+        MapFurnitureSelection.Item selectedFurniture;
+        StreetLayout outlinedLayer;
+        int outlinedIndex;
+        GameObject outlinedSceneObject;
+        void ClearHighlight()
+        {
+            if(selectionMesh)DestroyImmediate(selectionMesh);
+            selectionMesh=null;
+            selectedFurniture=null;
+            outlinedLayer=null;
+            outlinedSceneObject=null;
+            propOutlines.Clear();
+        }
+        void DrawObjectOutlines(System.Collections.Generic.IEnumerable<MeshFilter> filters,Camera camera)
+        {
+            int index=0;
+            foreach(var filter in filters)
+            {
+                if(!filter.sharedMesh)continue;
+                if(index==propOutlines.Count)propOutlines.Add(new BuildingOutline());
+                propOutlines[index++].Draw(filter.sharedMesh,filter.transform.localToWorldMatrix,camera);
+            }
         }
 
         void OnGUI()
@@ -145,6 +193,52 @@ namespace Panos.Editor
                     MoveCamera(new Vector3((e[0]+e[2])*.5f,0,(e[1]+e[3])*.5f),0,
                         Mathf.Max(e[2]-e[0],e[3]-e[1])*.6f,65);
                 }
+                GUILayout.Space(6);
+                GUILayout.Label("Выбор объектов карты",EditorStyles.boldLabel);
+                bool selecting=GUILayout.Toggle(buildingMode,"Выбирать объекты щелчком",GUI.skin.button);
+                if(selecting!=buildingMode){buildingMode=selecting;roofPoints.Clear();hasBuildingSelection=false;ClearHighlight();}
+                if(buildingMode)
+                {
+                    EditorGUILayout.HelpBox("Щёлкни по объекту в Scene. Shift + щелчок добавляет часть здания.",MessageType.Info);
+                    GUILayout.Label(selectedFurniture!=null?selectedFurniture.Name:
+                        outlinedSceneObject?outlinedSceneObject.name:
+                        outlinedLayer && outlinedIndex<outlinedLayer.items.Count && outlinedLayer.items[outlinedIndex].prefab?
+                        outlinedLayer.items[outlinedIndex].prefab.name:
+                        hasBuildingSelection?"Здание выбрано":contextProp && HasSelection?layer.items[selected].prefab.name:"Объект не выбран");
+                    using(new EditorGUI.DisabledScope(roofPoints.Count==0))
+                        if(GUILayout.Button("Создать модель здания")) CreateBuildingSelection();
+                    if(GUILayout.Button("Очистить выбор")){roofPoints.Clear();hasBuildingSelection=false;ClearHighlight();}
+                }
+                if(building)
+                {
+                    GUILayout.Label(building.name);
+                    if(building.model && File.Exists(Path.Combine(BuildingFolder(building),"source.json")) &&
+                       GUILayout.Button("Показать место правки"))
+                    {
+                        var edit=building;
+                        EditorApplication.delayCall+=()=>{if(this && edit) ShowBuildingEdit(edit);};
+                    }
+                    try
+                    {
+                        if(GUILayout.Button("Открыть в Blender"))
+                        {
+                            OpenBuildingInBlender();
+                        }
+                        if(GUILayout.Button("Импортировать изменения"))
+                        {
+                            ImportBuilding();
+                        }
+                        if(GUILayout.Button("Восстановить оригинал"))
+                        {
+                            building.model=null;EditorUtility.SetDirty(building);AssetDatabase.SaveAssets();
+                            preview.TemporaryCut=null;ReloadPreview();
+                        }
+                    }
+                    catch(Exception ex){buildingError=ex.Message;Debug.LogException(ex);}
+                }
+                foreach(var edit in Resources.LoadAll<BuildingReplacement>("BuildingEdits"))
+                    if(GUILayout.Button("Здание · "+edit.name)) building=edit;
+                if(buildingError!=null) EditorGUILayout.HelpBox(buildingError,MessageType.Warning);
                 if(mapOnly)
                 {
                     if(GUILayout.Button("Перейти к расстановке объектов"))
@@ -211,6 +305,33 @@ namespace Panos.Editor
             }
             if(GUILayout.Button("Удалить")) DeleteSelected();
             EditorGUILayout.EndHorizontal();
+            try
+            {
+                if(GUILayout.Button("Открыть объект в Blender") && item.prefab)
+                {
+                    OpenPropInBlender(item);
+                }
+                if(propFolder!=null && propLayout==layer && propIndex==selected && item.prefab==propOriginal)
+                {
+                    if(GUILayout.Button("Импортировать изменённый объект"))
+                        ImportProp(item);
+                }
+            }
+            catch(Exception ex){buildingError=ex.Message;Debug.LogException(ex);Repaint();}
+        }
+        void OpenPropInBlender(StreetLayout.Item item)
+        {
+            string folder=Path.GetFullPath("../work/Blender/Prop_"+Guid.NewGuid().ToString("N"));
+            BuildingBridge.ExportProp(item.prefab,folder);
+            BuildingBridge.Blender(folder,false);
+            propFolder=folder;propLayout=layer;propIndex=selected;propOriginal=item.prefab;
+        }
+        void ImportProp(StreetLayout.Item item)
+        {
+            string path=AssetDatabase.GenerateUniqueAssetPath("Assets/StreetKit/Buildings/"+propOriginal.name+".asset");
+            item.prefab=BuildingBridge.Import(propFolder,Path.ChangeExtension(path,null),true);
+            Replace(layer,selected,item);AssetDatabase.SaveAssetIfDirty(layer);
+            propFolder=null;contextProp=false;preview.Refresh();SceneView.RepaintAll();
         }
 
         internal static void Replace(StreetLayout data,int index,StreetLayout.Item item)
@@ -295,9 +416,248 @@ namespace Panos.Editor
             if(layer) AssetDatabase.SaveAssetIfDirty(layer);
             preview.Refresh();Repaint();SceneView.RepaintAll();
         }
+        void CreateBuildingSelection()
+        {
+            try
+            {
+                string buildingControl="Building_"+Guid.NewGuid().ToString("N");
+                string folder=Path.GetFullPath("../work/Blender/"+buildingControl);
+                var data=BuildingBridge.Extract(roofPoints,folder);data.name=buildingControl;
+                AssetDatabase.CreateAsset(data,"Assets/Resources/BuildingEdits/"+buildingControl+".asset");
+                building=data;buildingMode=false;roofPoints.Clear();hasBuildingSelection=false;buildingError=null;
+            }
+            catch(Exception ex){buildingError=ex.Message;Debug.LogException(ex);}
+            Repaint();
+        }
+        void ShowBuildingEdit(BuildingReplacement edit)
+        {
+            try
+            {
+                string folder=BuildingFolder(edit);
+                var source=JsonUtility.FromJson<BuildingBridge.Flat>(File.ReadAllText(Path.Combine(folder,"source.json")));
+                var mesh=edit.model.GetComponent<MeshFilter>().sharedMesh;
+                var vertices=mesh.vertices;
+                var indices=mesh.triangles;
+                Vector3Int Key(Vector3 v)=>Vector3Int.RoundToInt(v*100f);
+                var imported=new System.Collections.Generic.HashSet<Vector3Int>();
+                for(int i=0;i<indices.Length;i+=3)
+                    imported.Add(Key((vertices[indices[i]]+vertices[indices[i+1]]+vertices[indices[i+2]])/3f));
+
+                var bounds=new Bounds();
+                var outward=Vector3.zero;
+                int removed=0;
+                for(int i=0;i<source.indices.Count;i+=3)
+                {
+                    var a=source.vertices[source.indices[i]];
+                    var b=source.vertices[source.indices[i+1]];
+                    var c=source.vertices[source.indices[i+2]];
+                    var center=(a+b+c)/3f;
+                    if(imported.Contains(Key(center)))continue;
+                    if(removed++==0)bounds=new Bounds(center,Vector3.zero);
+                    else bounds.Encapsulate(center);
+                    var normal=Vector3.Cross(b-a,c-a);
+                    normal.y=0f;
+                    if(normal.sqrMagnitude>outward.sqrMagnitude)outward=normal;
+                }
+                if(!preview.Active)Jump();
+                buildingError=null;
+                if(removed==0)
+                    MoveCamera(edit.origin,0f);
+                else
+                {
+                    float angle=Mathf.Atan2(-outward.x,-outward.z)*Mathf.Rad2Deg;
+                    MoveCamera(edit.origin+bounds.center,angle,Mathf.Max(6f,bounds.size.magnitude),20f);
+                }
+            }
+            catch(Exception ex){buildingError=ex.Message;}
+            Repaint();
+        }
+        void OpenBuildingInBlender()
+        {
+            try
+            {
+                BuildingBridge.Blender(BuildingFolder(building),false);
+                if(!building.model){preview.TemporaryCut=building;ReloadPreview();}
+            }
+            catch(Exception ex){buildingError=ex.Message;Debug.LogException(ex);Repaint();}
+        }
+        void ReloadPreview()
+        {
+            preview.Dispose();
+            try {preview.Load(district);preview.Refresh();preview.LightSceneViews();}
+            catch(Exception ex){buildingError=ex.Message;Debug.LogException(ex);}
+            SceneView.RepaintAll();Repaint();
+        }
+        void ImportBuilding()
+        {
+            try
+            {
+                string path=AssetDatabase.GenerateUniqueAssetPath("Assets/StreetKit/Buildings/"+building.name+".asset");
+                if(building.model)throw new InvalidOperationException("Для повторного импорта сначала восстанови оригинал.");
+                building.model=BuildingBridge.Import(BuildingFolder(building),Path.ChangeExtension(path,null));
+                EditorUtility.SetDirty(building);AssetDatabase.SaveAssets();
+                preview.TemporaryCut=null;hasBuildingSelection=false;contextBuilding=null;ClearHighlight();ReloadPreview();
+                palette=palette.Concat(new[]{building.model}).Where(p=>p).ToArray();
+            }
+            catch(Exception ex){buildingError=ex.Message;Debug.LogException(ex);Repaint();}
+        }
         void Draw(SceneView view)
         {
-            if(!Ready || mapOnly || !preview.Active)return;
+            if(!Ready || !preview.Active)return;
+            if(Event.current.type==EventType.Repaint && HasSelection && !placing && (!buildingMode || contextProp))
+                DrawObjectOutlines(preview.SelectionMeshes(layer,selected),view.camera);
+            if(buildingMode)
+            {
+                var buildingEvent=Event.current;
+                if(selectedFurniture!=null && buildingEvent.type==EventType.Repaint)
+                    buildingOutline.Draw(selectionMesh,Matrix4x4.identity,view.camera,twoSided:true);
+                if(buildingEvent.type==EventType.Repaint)
+                {
+                    if(outlinedLayer)DrawObjectOutlines(preview.SelectionMeshes(outlinedLayer,outlinedIndex),view.camera);
+                    if(outlinedSceneObject)DrawObjectOutlines(outlinedSceneObject.GetComponentsInChildren<MeshFilter>(),view.camera);
+                }
+                if(contextProp && HasSelection)
+                {
+                    var screen=HandleUtility.WorldToGUIPoint(buildingAnchor);
+                    var rect=new Rect(Mathf.Clamp(screen.x+14,4,Mathf.Max(4,view.position.width-224)),
+                        Mathf.Clamp(screen.y-48,24,Mathf.Max(24,view.position.height-140)),220,132);
+                    Handles.BeginGUI();GUILayout.BeginArea(rect,GUI.skin.window);
+                    GUILayout.Label(layer.items[selected].prefab.name,EditorStyles.boldLabel);
+                    try
+                    {
+                        if(GUILayout.Button("Открыть в Blender"))OpenPropInBlender(layer.items[selected]);
+                        else if(propFolder!=null && propLayout==layer && propIndex==selected &&
+                            propOriginal==layer.items[selected].prefab && GUILayout.Button("Импортировать изменения"))
+                            ImportProp(layer.items[selected]);
+                    }
+                    catch(Exception ex){buildingError=ex.Message;Debug.LogException(ex);Repaint();}
+                    if(GUILayout.Button("Редактировать объект"))
+                    {
+                        contextProp=false;buildingMode=false;mapOnly=false;
+                        titleContent=new GUIContent("Расстановка");Repaint();
+                    }
+                    GUILayout.EndArea();Handles.EndGUI();
+                }
+                if(hasBuildingSelection)
+                {
+                    if(buildingEvent.type==EventType.Repaint)
+                    {
+                        if(contextBuilding && contextBuilding.model &&
+                           contextBuilding.model.TryGetComponent<MeshFilter>(out var filter))
+                            buildingOutline.Draw(filter.sharedMesh,Matrix4x4.Translate(contextBuilding.origin),view.camera,twoSided:true);
+                        else if(selectionMesh)
+                            buildingOutline.Draw(selectionMesh,Matrix4x4.Translate(buildingBounds.center),view.camera,twoSided:true);
+                    }
+                    var screen=HandleUtility.WorldToGUIPoint(buildingAnchor);
+                    var rect=new Rect(Mathf.Clamp(screen.x+14,4,Mathf.Max(4,view.position.width-224)),
+                        Mathf.Clamp(screen.y-48,24,Mathf.Max(24,view.position.height-140)),220,132);
+                    Handles.BeginGUI();
+                    GUILayout.BeginArea(rect,GUI.skin.window);
+                    GUILayout.Label("Выбранное здание",EditorStyles.boldLabel);
+                    if(GUILayout.Button("Открыть в Blender"))
+                    {
+                        if(!contextBuilding)
+                        {
+                            var previous=building;CreateBuildingSelection();
+                            if(building && building!=previous)contextBuilding=building;
+                        }
+                        if(contextBuilding)
+                        {
+                            building=contextBuilding;OpenBuildingInBlender();
+                            buildingMode=true;hasBuildingSelection=true;
+                        }
+                    }
+                    if(contextBuilding && !contextBuilding.model && GUILayout.Button("Импортировать изменения"))
+                    {building=contextBuilding;ImportBuilding();buildingMode=true;}
+                    if(GUILayout.Button("Снять выделение"))
+                    {hasBuildingSelection=false;contextBuilding=null;roofPoints.Clear();ClearHighlight();Repaint();SceneView.RepaintAll();}
+                    GUILayout.EndArea();
+                    Handles.EndGUI();
+                }
+                if(buildingEvent.alt)return;
+                int control=GUIUtility.GetControlID(FocusType.Passive);
+                if(buildingEvent.type==EventType.Layout) HandleUtility.AddDefaultControl(control);
+                if(buildingEvent.type==EventType.MouseDown && buildingEvent.button==0)
+                {
+                    var ray=HandleUtility.GUIPointToWorldRay(buildingEvent.mousePosition);
+                    bool hitBuilding=preview.PickBuilding(ray,out var buildingPoint,out var replacement,out _);
+                    float limit=hitBuilding?Vector3.Distance(ray.origin,buildingPoint):2000f;
+                    var prop=preview.PickProp(ray,limit);
+                    if(prop.owner && preview.Bounds(prop.owner,prop.index,out var propBounds))
+                    {
+                        ClearHighlight();
+                        contextProp=prop.owner==layer;
+                        if(contextProp)selected=prop.index;
+                        else {outlinedLayer=prop.owner;outlinedIndex=prop.index;}
+                        hasBuildingSelection=false;contextBuilding=null;
+                        roofPoints.Clear();buildingAnchor=propBounds.center;buildingEvent.Use();Repaint();return;
+                    }
+                    contextProp=false;
+                    var furniture=preview.PickFurniture(ray,limit);
+                    if(furniture!=null)
+                    {
+                        ClearHighlight();
+                        selectedFurniture=furniture;
+                        selectionMesh=furniture.CreateSelectionMesh();
+                        hasBuildingSelection=false;
+                        contextBuilding=null;
+                        roofPoints.Clear();
+                        buildingError=null;
+                        buildingEvent.Use();
+                        Repaint();
+                        view.Repaint();
+                        return;
+                    }
+                    if(hitBuilding)
+                    {
+                        if(replacement)
+                        {
+                            ClearHighlight();
+                            roofPoints.Clear();
+                            building=contextBuilding=replacement;
+                            buildingAnchor=buildingPoint;
+                            hasBuildingSelection=true;
+                            buildingError=null;
+                            buildingEvent.Use();
+                            Repaint();
+                            SceneView.RepaintAll();
+                            return;
+                        }
+                        contextBuilding=null;
+                        if(!buildingEvent.shift)roofPoints.Clear();
+                        roofPoints.Add(buildingPoint);
+                        try
+                        {
+                            ClearHighlight();
+                            var selection=BuildingBridge.Extract(roofPoints,null);
+                            selectionMesh=BuildingBridge.SelectionMesh;
+                            buildingBounds=BuildingBridge.SelectionBounds;
+                            DestroyImmediate(selection);
+                            buildingAnchor=buildingPoint;hasBuildingSelection=true;buildingError=null;
+                        }
+                        catch(Exception ex){roofPoints.Clear();hasBuildingSelection=false;buildingError=ex.Message;}
+                    }
+                    else if(!buildingEvent.shift)
+                    {
+                        roofPoints.Clear();
+                        hasBuildingSelection=false;
+                        ClearHighlight();
+                        var sceneObject=HandleUtility.PickGameObject(buildingEvent.mousePosition,true);
+                        if(sceneObject && (sceneObject.hideFlags & HideFlags.DontSaveInEditor)==0)
+                            outlinedSceneObject=sceneObject;
+                    }
+                    buildingEvent.Use();
+                    Repaint();
+                }
+                if(buildingEvent.type==EventType.Repaint)
+                    foreach(var p in roofPoints)
+                    {
+                        Handles.color=Color.yellow;
+                        Handles.SphereHandleCap(0,p,Quaternion.identity,HandleUtility.GetHandleSize(p)*.06f,EventType.Repaint);
+                    }
+                return;
+            }
+            if(mapOnly)return;
             // Scene navigation owns its input, including keyboard events during RMB flight.
             if(Event.current.alt || Tools.viewToolActive || Event.current.button==1 || Event.current.button==2 ||
                Event.current.type==EventType.ScrollWheel)

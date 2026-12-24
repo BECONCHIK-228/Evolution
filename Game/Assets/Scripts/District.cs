@@ -11,12 +11,20 @@ namespace Panos
         public DistrictData Load()
         {
             surface = new Material(Resources.Load<Shader>("Summer"));
+            var cuts=BuildingReplacement.Cuts();
+            int tile=0;
             foreach (var name in new[] {"Rudnichny","RudnichnyEast"})
             {
                 var data = Resources.Load<TextAsset>(name);
-                CityReader.Read(data.bytes, AddTile);
+                CityReader.Read(data.bytes,(x,z,solid,v,t)=>
+                {
+                    cuts.TryGetValue(tile++,out var cut);
+                    var filtered=BuildingReplacement.Filter(t,cut);
+                    if(filtered.Length>0) AddTile(x,z,solid,v,filtered);
+                });
                 Resources.UnloadAsset(data);
             }
+            BuildingReplacement.SpawnAll(transform);
             var district=JsonUtility.FromJson<DistrictData>(Resources.Load<TextAsset>("District").text);
             gameObject.AddComponent<Grove>().Initialize(surface,district);
             Physics.SyncTransforms();
