@@ -18,6 +18,12 @@ namespace Panos.Editor
         readonly Dictionary<(int, int), Edge> edges = new();
         readonly Vector3[] segment = new Vector3[2];
 
+        internal void Invalidate()
+        {
+            mesh=null;
+            edges.Clear();
+        }
+
         void SetMesh(Mesh selected)
         {
             mesh = selected;

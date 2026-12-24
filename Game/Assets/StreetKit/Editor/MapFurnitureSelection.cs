@@ -34,6 +34,7 @@ namespace Panos.Editor
             internal HashSet<int> palette;
             internal Bounds bounds;
             internal readonly List<Vector3> triangles = new();
+            internal readonly List<(int tile, int index)> source = new();
 
             public Mesh CreateSelectionMesh()
             {
@@ -101,7 +102,7 @@ namespace Panos.Editor
 
         public bool AcceptsColor(int rgb) => colors.Contains(rgb);
 
-        public bool Add(int rgb, Vector3 a, Vector3 b, Vector3 c)
+        public bool Add(int rgb, Vector3 a, Vector3 b, Vector3 c, int tile, int index)
         {
             if (rgb == Rail || rgb == RailPost)
             {
@@ -113,7 +114,7 @@ namespace Panos.Editor
                     rails.Add(key, rail);
                     items.Add(rail);
                 }
-                AddTriangle(rail, a, b, c);
+                AddTriangle(rail, a, b, c, tile, index);
                 return true;
             }
             var center = (a + b + c) / 3f;
@@ -131,11 +132,11 @@ namespace Panos.Editor
                 distance = planar;
             }
             if (nearest == null) return false;
-            AddTriangle(nearest, a, b, c);
+            AddTriangle(nearest, a, b, c, tile, index);
             return true;
         }
 
-        static void AddTriangle(Item item, Vector3 a, Vector3 b, Vector3 c)
+        static void AddTriangle(Item item, Vector3 a, Vector3 b, Vector3 c, int tile, int index)
         {
             if (item.triangles.Count == 0) item.bounds = new Bounds(a, Vector3.zero);
             item.bounds.Encapsulate(a);
@@ -144,6 +145,7 @@ namespace Panos.Editor
             item.triangles.Add(a);
             item.triangles.Add(b);
             item.triangles.Add(c);
+            item.source.Add((tile,index));
         }
 
         public void Finish()

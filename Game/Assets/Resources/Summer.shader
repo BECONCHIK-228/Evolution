@@ -1,5 +1,9 @@
 Shader "Panos/Summer"
 {
+ Properties
+ {
+    [HideInInspector] _PePreview ("Editor preview distance", Float) = 0
+ }
  SubShader
  {
     Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" }

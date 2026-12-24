@@ -16,6 +16,7 @@ namespace Panos.Editor
         readonly List<MeshCollider> ground = new();
         readonly List<GameObject> instances = new();
         readonly Dictionary<MeshCollider, BuildingReplacement> replacementColliders = new();
+        readonly Dictionary<BuildingReplacement, GameObject> replacements = new();
         readonly Dictionary<(StreetLayout, int), GameObject> props = new();
         struct PickTriangle { public Vector3 a,b,c; }
         sealed class PickTile
@@ -28,9 +29,9 @@ namespace Panos.Editor
         GameObject root;
         Dictionary<int,HashSet<int>> cuts;
         int tileNumber;
-        public BuildingReplacement TemporaryCut;
         public readonly Dictionary<MeshCollider,int> TileIds=new Dictionary<MeshCollider,int>();
         Material surface;
+        MaterialPropertyBlock surfaceProperties;
         Texture2D weights;
         UniversalRenderPipelineAsset previewPipeline;
         RenderPipelineAsset previousPipeline;
@@ -75,7 +76,8 @@ namespace Panos.Editor
                 sun.shadowStrength=1;
                 Hide(sunlight);
                 surface = new Material(Resources.Load<Shader>("Summer")) { hideFlags = HideFlags.HideAndDontSave };
-                void Texture(string key, string name) => surface.SetTexture("_Pe"+key, Resources.Load<Texture2D>(name));
+                surfaceProperties = new MaterialPropertyBlock();
+                void Texture(string key, string name) => surfaceProperties.SetTexture("_Pe"+key, Resources.Load<Texture2D>(name));
                 Texture("Wall","concrete_wall_004"); Texture("Road","worn_asphalt");
                 Texture("Grass","grass_path_2"); Texture("Path","pavement_02");
                 Texture("Sand","sand_01"); Texture("Cliff","rock_boulder_cracked");
@@ -85,18 +87,13 @@ namespace Panos.Editor
                     { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
                 weights.SetPixelData(File.ReadAllBytes("Assets/Resources/GroundWeights.bytes"),0);
                 weights.Apply(true,true);
-                surface.SetTexture("_PeGround",weights);
-                surface.SetVector("_PeBounds",new Vector4(e[0],e[1],1/(e[2]-e[0]),1/(e[3]-e[1])));
-                surface.SetVector("_SunDir",-sun.transform.forward);
-                surface.SetVector("_Horizon",new Vector4(.7f,.82f,.92f,0));
-                surface.SetVector("_Weather",Vector4.zero);
-                surface.SetFloat("_PePreview",30);
+                surfaceProperties.SetTexture("_PeGround",weights);
+                surfaceProperties.SetVector("_PeBounds",new Vector4(e[0],e[1],1/(e[2]-e[0]),1/(e[3]-e[1])));
+                surfaceProperties.SetVector("_SunDir",-sun.transform.forward);
+                surfaceProperties.SetVector("_Horizon",new Vector4(.7f,.82f,.92f,0));
+                surfaceProperties.SetVector("_Weather",Vector4.zero);
+                surfaceProperties.SetFloat("_PePreview",30);
                 cuts=BuildingReplacement.Cuts();tileNumber=0;
-                if(TemporaryCut) foreach(var cut in TemporaryCut.cuts)
-                {
-                    if(!cuts.TryGetValue(cut.tile,out var set))cuts[cut.tile]=set=new HashSet<int>();
-                    foreach(int i in cut.triangles)set.Add(i);
-                }
                 furniture = new MapFurnitureSelection(data);
                 Read("Rudnichny",0);
                 Read("RudnichnyEast",.5f);
@@ -137,20 +134,21 @@ namespace Panos.Editor
                 Buffer.BlockCopy(r.ReadBytes(ni*4),0,indices,0,ni*4);
                 int id=tileNumber++;
                 cuts.TryGetValue(id,out var cut);
-                indices=BuildingReplacement.Filter(indices,cut);
-                if(indices.Length==0)continue;
+                var visibleIndices=BuildingReplacement.Filter(indices,cut);
+                if(visibleIndices.Length==0)continue;
                 var pickTile=new PickTile();
                 Vector3 Position(int i)=>new Vector3(BitConverter.ToSingle(vertices,i*24),
                     BitConverter.ToSingle(vertices,i*24+4),BitConverter.ToSingle(vertices,i*24+8));
                 for(int j=0;j<indices.Length;j+=3)
                 {
+                    if(cut!=null && cut.Contains(j/3))continue;
                     int colorOffset=indices[j]*CityReader.Stride+12;
                     int type=vertices[colorOffset+3];
                     if(type==7 || type==13 || type==14)
                     {
                         int rgb=(vertices[colorOffset]<<16)|(vertices[colorOffset+1]<<8)|vertices[colorOffset+2];
                         if(furniture.AcceptsColor(rgb) &&
-                           furniture.Add(rgb,Position(indices[j]),Position(indices[j+1]),Position(indices[j+2])))continue;
+                           furniture.Add(rgb,Position(indices[j]),Position(indices[j+1]),Position(indices[j+2]),id,j/3))continue;
                     }
                     if(type<6 || type>8)continue;
                     var tri=new PickTriangle{a=Position(indices[j]),b=Position(indices[j+1]),c=Position(indices[j+2])};
@@ -159,14 +157,14 @@ namespace Panos.Editor
                     pickTile.triangles.Add(tri);
                 }
                 if(pickTile.triangles.Count>0)buildingTiles.Add(pickTile);
-                var mesh=District.MakeMesh("Preview",vertices,indices);
+                var mesh=District.MakeMesh("Preview",vertices,visibleIndices);
                 meshes.Add(mesh);
                 Triangles+=ni/3;
                 var tile=new GameObject("Preview "+x+", "+z);
                 tile.transform.SetParent(root.transform,false);
                 Hide(tile);
                 tile.AddComponent<MeshFilter>().sharedMesh=mesh;
-                tile.AddComponent<MeshRenderer>().sharedMaterial=surface;
+                SetPreviewSurface(tile.AddComponent<MeshRenderer>());
                 if(kind==1)
                 {
                     var collider=tile.AddComponent<MeshCollider>();
@@ -249,12 +247,14 @@ namespace Panos.Editor
             instances.Clear();
             props.Clear();
             replacementColliders.Clear();
+            replacements.Clear();
             foreach(var edit in Resources.LoadAll<BuildingReplacement>("BuildingEdits"))
             {
                 if(!edit.model)continue;
-                var obj=Object.Instantiate(edit.model,edit.origin,Quaternion.identity,root.transform);
+                var obj=Object.Instantiate(edit.model,edit.Position,Quaternion.identity,root.transform);
+                replacements.Add(edit,obj);
                 Hide(obj);
-                foreach(var renderer in obj.GetComponentsInChildren<Renderer>())renderer.sharedMaterial=surface;
+                foreach(var renderer in obj.GetComponentsInChildren<Renderer>())SetPreviewSurface(renderer);
                 foreach(var collider in obj.GetComponentsInChildren<MeshCollider>())replacementColliders.Add(collider,edit);
                 instances.Add(obj);
             }
@@ -267,6 +267,21 @@ namespace Panos.Editor
                         props[(layout,i)]=obj;
                     }
             Physics.SyncTransforms();
+        }
+
+        public void UpdateReplacementPosition(BuildingReplacement edit)
+        {
+            if(replacements.TryGetValue(edit,out var instance) && instance)
+            {
+                instance.transform.position=edit.Position;
+                Physics.SyncTransforms();
+            }
+        }
+
+        void SetPreviewSurface(Renderer renderer)
+        {
+            renderer.sharedMaterial=surface;
+            renderer.SetPropertyBlock(surfaceProperties);
         }
 
         public int Pick(StreetLayout owner, Ray ray)
@@ -350,9 +365,10 @@ namespace Panos.Editor
             foreach(var mesh in meshes) if(mesh) Object.DestroyImmediate(mesh);
             if(surface) Object.DestroyImmediate(surface);
             if(weights) Object.DestroyImmediate(weights);
+            surfaceProperties=null;
             TileIds.Clear();
             furniture=null;
-            meshes.Clear();ground.Clear();instances.Clear();props.Clear();buildingTiles.Clear();replacementColliders.Clear();Triangles=0;
+            meshes.Clear();ground.Clear();instances.Clear();props.Clear();buildingTiles.Clear();replacementColliders.Clear();replacements.Clear();Triangles=0;
         }
     }
 }

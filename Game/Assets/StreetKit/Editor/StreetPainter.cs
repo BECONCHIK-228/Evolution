@@ -82,7 +82,6 @@ namespace Panos.Editor
         void OnDisable()
         {
             ClearHighlight();
-            preview.TemporaryCut=null;
             SceneView.duringSceneGui-=Draw;
             Undo.undoRedoPerformed-=Restored;
             EditorApplication.playModeStateChanged-=Mode;
@@ -146,13 +145,17 @@ namespace Panos.Editor
         StreetLayout outlinedLayer;
         int outlinedIndex;
         GameObject outlinedSceneObject;
+        bool moveMapObject;
+        BuildingReplacement movedReplacement;
         void ClearHighlight()
         {
             if(selectionMesh)DestroyImmediate(selectionMesh);
             selectionMesh=null;
+            buildingOutline.Invalidate();
             selectedFurniture=null;
             outlinedLayer=null;
             outlinedSceneObject=null;
+            moveMapObject=false;
             propOutlines.Clear();
         }
         void DrawObjectOutlines(System.Collections.Generic.IEnumerable<MeshFilter> filters,Camera camera)
@@ -164,6 +167,69 @@ namespace Panos.Editor
                 if(index==propOutlines.Count)propOutlines.Add(new BuildingOutline());
                 propOutlines[index++].Draw(filter.sharedMesh,filter.transform.localToWorldMatrix,camera);
             }
+        }
+
+        bool TryGetOutlinedObject(out string title, out Bounds bounds)
+        {
+            if(selectedFurniture!=null)
+            {
+                title=selectedFurniture.Name;
+                bounds=selectedFurniture.bounds;
+                return true;
+            }
+            if(outlinedLayer && preview.Bounds(outlinedLayer,outlinedIndex,out bounds))
+            {
+                title=outlinedLayer.items[outlinedIndex].prefab.name;
+                return true;
+            }
+            if(outlinedSceneObject)
+            {
+                var renderers=outlinedSceneObject.GetComponentsInChildren<Renderer>();
+                if(renderers.Length>0)
+                {
+                    title=outlinedSceneObject.name;
+                    bounds=renderers[0].bounds;
+                    for(int i=1;i<renderers.Length;i++)bounds.Encapsulate(renderers[i].bounds);
+                    return true;
+                }
+            }
+            title=null;
+            bounds=default;
+            return false;
+        }
+
+        void DrawOutlinedObjectMenu(SceneView view, string title, Bounds bounds)
+        {
+            if(view.camera.WorldToViewportPoint(bounds.center).z<=0f)return;
+            const float width=224f;
+            bool editable=selectedFurniture!=null;
+            float height=editable?150f:100f;
+            var screen=HandleUtility.WorldToGUIPoint(bounds.center);
+            var rect=new Rect(
+                Mathf.Clamp(screen.x+14f,4f,Mathf.Max(4f,view.position.width-width-4f)),
+                Mathf.Clamp(screen.y-34f,24f,Mathf.Max(24f,view.position.height-height-24f)),width,height);
+            var evt=Event.current;
+            bool inside=rect.Contains(evt.mousePosition);
+            Handles.BeginGUI();
+            try
+            {
+                GUI.Box(rect,GUIContent.none,GUI.skin.window);
+                GUI.Label(new Rect(rect.x+8f,rect.y+18f,width-16f,20f),new GUIContent(title,title),EditorStyles.boldLabel);
+                if(GUI.Button(new Rect(rect.x+8f,rect.y+42f,width-16f,20f),"Приблизить объект"))
+                    view.Frame(bounds,false);
+                if(editable && GUI.Button(new Rect(rect.x+8f,rect.y+68f,width-16f,20f),"Открыть в Blender"))
+                    QueueMapAction(false);
+                if(editable && GUI.Button(new Rect(rect.x+8f,rect.y+94f,width-16f,20f),"Переместить (X, Y, Z)"))
+                    QueueMapAction(true);
+                if(GUI.Button(new Rect(rect.x+8f,rect.y+height-32f,width-16f,20f),"Снять выделение"))
+                {
+                    ClearHighlight();
+                    Repaint();
+                    view.Repaint();
+                }
+            }
+            finally { Handles.EndGUI(); }
+            if(inside && !evt.alt && evt.isMouse && evt.button==0)evt.Use();
         }
 
         void OnGUI()
@@ -224,20 +290,23 @@ namespace Panos.Editor
                         {
                             OpenBuildingInBlender();
                         }
-                        if(GUILayout.Button("Импортировать изменения"))
+                        if(GUILayout.Button("Применить из Blender"))
                         {
                             ImportBuilding();
                         }
                         if(GUILayout.Button("Восстановить оригинал"))
                         {
-                            building.model=null;EditorUtility.SetDirty(building);AssetDatabase.SaveAssets();
-                            preview.TemporaryCut=null;ReloadPreview();
+                            building.model=null;building.offset=Vector3.zero;
+                            hasBuildingSelection=false;contextBuilding=null;ClearHighlight();
+                            EditorUtility.SetDirty(building);AssetDatabase.SaveAssets();
+                            ReloadPreview();
                         }
                     }
                     catch(Exception ex){buildingError=ex.Message;Debug.LogException(ex);}
                 }
                 foreach(var edit in Resources.LoadAll<BuildingReplacement>("BuildingEdits"))
-                    if(GUILayout.Button("Здание · "+edit.name)) building=edit;
+                    if(GUILayout.Button(string.IsNullOrEmpty(edit.displayName)?"Здание · "+edit.name:edit.displayName))
+                        building=edit;
                 if(buildingError!=null) EditorGUILayout.HelpBox(buildingError,MessageType.Warning);
                 if(mapOnly)
                 {
@@ -313,7 +382,7 @@ namespace Panos.Editor
                 }
                 if(propFolder!=null && propLayout==layer && propIndex==selected && item.prefab==propOriginal)
                 {
-                    if(GUILayout.Button("Импортировать изменённый объект"))
+                    if(GUILayout.Button("Применить из Blender"))
                         ImportProp(item);
                 }
             }
@@ -321,6 +390,12 @@ namespace Panos.Editor
         }
         void OpenPropInBlender(StreetLayout.Item item)
         {
+            if(propFolder!=null && propLayout==layer && propIndex==selected && propOriginal==item.prefab &&
+               File.Exists(Path.Combine(propFolder,"Building.blend")))
+            {
+                BuildingBridge.Blender(propFolder,false);
+                return;
+            }
             string folder=Path.GetFullPath("../work/Blender/Prop_"+Guid.NewGuid().ToString("N"));
             BuildingBridge.ExportProp(item.prefab,folder);
             BuildingBridge.Blender(folder,false);
@@ -331,7 +406,8 @@ namespace Panos.Editor
             string path=AssetDatabase.GenerateUniqueAssetPath("Assets/StreetKit/Buildings/"+propOriginal.name+".asset");
             item.prefab=BuildingBridge.Import(propFolder,Path.ChangeExtension(path,null),true);
             Replace(layer,selected,item);AssetDatabase.SaveAssetIfDirty(layer);
-            propFolder=null;contextProp=false;preview.Refresh();SceneView.RepaintAll();
+            propOriginal=item.prefab;
+            preview.Refresh();Repaint();SceneView.RepaintAll();
         }
 
         internal static void Replace(StreetLayout data,int index,StreetLayout.Item item)
@@ -350,6 +426,11 @@ namespace Panos.Editor
         }
         void FinishEdit()
         {
+            if(movedReplacement)
+            {
+                AssetDatabase.SaveAssetIfDirty(movedReplacement);
+                movedReplacement=null;
+            }
             if(editGroup<0)return;
             Undo.CollapseUndoOperations(editGroup);editGroup=-1;
             if(layer) AssetDatabase.SaveAssetIfDirty(layer);
@@ -414,6 +495,7 @@ namespace Panos.Editor
             if(!preview.Active)return;
             editGroup=-1;selected=-1;
             if(layer) AssetDatabase.SaveAssetIfDirty(layer);
+            if(contextBuilding)AssetDatabase.SaveAssetIfDirty(contextBuilding);
             preview.Refresh();Repaint();SceneView.RepaintAll();
         }
         void CreateBuildingSelection()
@@ -462,11 +544,11 @@ namespace Panos.Editor
                 if(!preview.Active)Jump();
                 buildingError=null;
                 if(removed==0)
-                    MoveCamera(edit.origin,0f);
+                    MoveCamera(edit.Position,0f);
                 else
                 {
                     float angle=Mathf.Atan2(-outward.x,-outward.z)*Mathf.Rad2Deg;
-                    MoveCamera(edit.origin+bounds.center,angle,Mathf.Max(6f,bounds.size.magnitude),20f);
+                    MoveCamera(edit.Position+bounds.center,angle,Mathf.Max(6f,bounds.size.magnitude),20f);
                 }
             }
             catch(Exception ex){buildingError=ex.Message;}
@@ -476,11 +558,86 @@ namespace Panos.Editor
         {
             try
             {
-                BuildingBridge.Blender(BuildingFolder(building),false);
-                if(!building.model){preview.TemporaryCut=building;ReloadPreview();}
+                string folder=BuildingFolder(building);
+                if(building.model && !File.Exists(Path.Combine(folder,"Building.blend")) &&
+                   !File.Exists(Path.Combine(folder,"source.json")))
+                    BuildingBridge.ExportMapModel(building.model,folder);
+                BuildingBridge.Blender(folder,false);
             }
             catch(Exception ex){buildingError=ex.Message;Debug.LogException(ex);Repaint();}
         }
+        void QueueMapAction(bool move)
+        {
+            var requestedEdit=contextBuilding;
+            var requestedFurniture=selectedFurniture;
+            var requestedMesh=selectionMesh;
+            EditorApplication.delayCall+=()=>
+            {
+                if(!this || !Ready || !preview.Active || contextBuilding!=requestedEdit ||
+                   selectedFurniture!=requestedFurniture || selectionMesh!=requestedMesh)return;
+                try
+                {
+                    if(!contextBuilding)
+                    {
+                        var furniture=selectedFurniture;
+                        if(furniture!=null)
+                        {
+                            var source=furniture.source[0];
+                            building=Resources.LoadAll<BuildingReplacement>("BuildingEdits")
+                                .FirstOrDefault(edit=>!edit.model && edit.displayName==furniture.Name &&
+                                    File.Exists(Path.Combine(BuildingFolder(edit),"source.json")) &&
+                                    edit.cuts.Any(cut=>cut.tile==source.tile && cut.triangles.Contains(source.index)));
+                            if(!building)
+                            {
+                                string id="Object_"+Guid.NewGuid().ToString("N");
+                                var edit=BuildingBridge.ExtractFurniture(furniture,
+                                    Path.GetFullPath("../work/Blender/"+id));
+                                AssetDatabase.CreateAsset(edit,"Assets/Resources/BuildingEdits/"+id+".asset");
+                                building=edit;
+                            }
+                            buildingAnchor=furniture.bounds.center;
+                        }
+                        else
+                        {
+                            var previous=building;
+                            CreateBuildingSelection();
+                            if(!building || building==previous)return;
+                        }
+                        selectedFurniture=null;
+                        if(furniture!=null && selectionMesh)
+                        {
+                            buildingBounds=furniture.bounds;
+                            var vertices=selectionMesh.vertices;
+                            for(int i=0;i<vertices.Length;i++)vertices[i]-=buildingBounds.center;
+                            selectionMesh.vertices=vertices;
+                            selectionMesh.RecalculateBounds();
+                        }
+                        contextBuilding=building;
+                        buildingMode=true;
+                        hasBuildingSelection=true;
+                    }
+                    building=contextBuilding;
+                    if(move)
+                    {
+                        if(!building.model)
+                        {
+                            building.model=BuildingBridge.SaveModel(BuildingFolder(building),"source.json",
+                                NewModelPath(building));
+                            EditorUtility.SetDirty(building);
+                            AssetDatabase.SaveAssets();
+                            ReloadPreview();
+                        }
+                        moveMapObject=true;
+                    }
+                    else OpenBuildingInBlender();
+                    Repaint();SceneView.RepaintAll();
+                }
+                catch(Exception ex){buildingError=ex.Message;Debug.LogException(ex);Repaint();}
+            };
+        }
+
+        static string NewModelPath(BuildingReplacement edit)=>
+            Path.ChangeExtension(AssetDatabase.GenerateUniqueAssetPath("Assets/StreetKit/Buildings/"+edit.name+".asset"),null);
         void ReloadPreview()
         {
             preview.Dispose();
@@ -492,12 +649,16 @@ namespace Panos.Editor
         {
             try
             {
-                string path=AssetDatabase.GenerateUniqueAssetPath("Assets/StreetKit/Buildings/"+building.name+".asset");
-                if(building.model)throw new InvalidOperationException("Для повторного импорта сначала восстанови оригинал.");
-                building.model=BuildingBridge.Import(BuildingFolder(building),Path.ChangeExtension(path,null));
+                bool alreadyPlaced=building.model;
+                building.model=BuildingBridge.Import(BuildingFolder(building),NewModelPath(building),existing:building.model);
                 EditorUtility.SetDirty(building);AssetDatabase.SaveAssets();
-                preview.TemporaryCut=null;hasBuildingSelection=false;contextBuilding=null;ClearHighlight();ReloadPreview();
-                palette=palette.Concat(new[]{building.model}).Where(p=>p).ToArray();
+                buildingOutline.Invalidate();
+                hasBuildingSelection=true;contextBuilding=building;
+                buildingError=null;
+                if(alreadyPlaced)preview.Refresh();
+                else ReloadPreview();
+                palette=palette.Concat(new[]{building.model}).Where(p=>p).Distinct().ToArray();
+                Repaint();SceneView.RepaintAll();
             }
             catch(Exception ex){buildingError=ex.Message;Debug.LogException(ex);Repaint();}
         }
@@ -516,6 +677,8 @@ namespace Panos.Editor
                     if(outlinedLayer)DrawObjectOutlines(preview.SelectionMeshes(outlinedLayer,outlinedIndex),view.camera);
                     if(outlinedSceneObject)DrawObjectOutlines(outlinedSceneObject.GetComponentsInChildren<MeshFilter>(),view.camera);
                 }
+                if(TryGetOutlinedObject(out var objectTitle,out var objectBounds))
+                    DrawOutlinedObjectMenu(view,objectTitle,objectBounds);
                 if(contextProp && HasSelection)
                 {
                     var screen=HandleUtility.WorldToGUIPoint(buildingAnchor);
@@ -527,48 +690,68 @@ namespace Panos.Editor
                     {
                         if(GUILayout.Button("Открыть в Blender"))OpenPropInBlender(layer.items[selected]);
                         else if(propFolder!=null && propLayout==layer && propIndex==selected &&
-                            propOriginal==layer.items[selected].prefab && GUILayout.Button("Импортировать изменения"))
+                            propOriginal==layer.items[selected].prefab && GUILayout.Button("Применить из Blender"))
                             ImportProp(layer.items[selected]);
                     }
                     catch(Exception ex){buildingError=ex.Message;Debug.LogException(ex);Repaint();}
-                    if(GUILayout.Button("Редактировать объект"))
+                    if(GUILayout.Button("Переместить (X, Y, Z)"))
                     {
                         contextProp=false;buildingMode=false;mapOnly=false;
+                        rotate=false;
                         titleContent=new GUIContent("Расстановка");Repaint();
                     }
                     GUILayout.EndArea();Handles.EndGUI();
                 }
                 if(hasBuildingSelection)
                 {
+                    if(moveMapObject && contextBuilding && contextBuilding.model)
+                    {
+                        EditorGUI.BeginChangeCheck();
+                        var position=Handles.PositionHandle(contextBuilding.Position,Quaternion.identity);
+                        if(EditorGUI.EndChangeCheck())
+                        {
+                            Undo.RecordObject(contextBuilding,"Переместить объект карты");
+                            Vector3 delta=position-contextBuilding.Position;
+                            contextBuilding.offset=position-contextBuilding.origin;
+                            buildingAnchor+=delta;
+                            EditorUtility.SetDirty(contextBuilding);
+                            movedReplacement=contextBuilding;
+                            preview.UpdateReplacementPosition(contextBuilding);
+                            view.Repaint();
+                        }
+                        if(buildingEvent.rawType==EventType.MouseUp)FinishEdit();
+                    }
                     if(buildingEvent.type==EventType.Repaint)
                     {
                         if(contextBuilding && contextBuilding.model &&
                            contextBuilding.model.TryGetComponent<MeshFilter>(out var filter))
-                            buildingOutline.Draw(filter.sharedMesh,Matrix4x4.Translate(contextBuilding.origin),view.camera,twoSided:true);
+                            buildingOutline.Draw(filter.sharedMesh,Matrix4x4.Translate(contextBuilding.Position),view.camera,twoSided:true);
                         else if(selectionMesh)
                             buildingOutline.Draw(selectionMesh,Matrix4x4.Translate(buildingBounds.center),view.camera,twoSided:true);
                     }
                     var screen=HandleUtility.WorldToGUIPoint(buildingAnchor);
                     var rect=new Rect(Mathf.Clamp(screen.x+14,4,Mathf.Max(4,view.position.width-224)),
-                        Mathf.Clamp(screen.y-48,24,Mathf.Max(24,view.position.height-140)),220,132);
+                        Mathf.Clamp(screen.y-48,24,Mathf.Max(24,view.position.height-172)),220,160);
                     Handles.BeginGUI();
                     GUILayout.BeginArea(rect,GUI.skin.window);
-                    GUILayout.Label("Выбранное здание",EditorStyles.boldLabel);
-                    if(GUILayout.Button("Открыть в Blender"))
+                    string title=contextBuilding && !string.IsNullOrEmpty(contextBuilding.displayName)
+                        ?contextBuilding.displayName:"Выбранное здание";
+                    GUILayout.Label(title,EditorStyles.boldLabel);
+                    if(GUILayout.Button("Открыть в Blender"))QueueMapAction(false);
+                    if(contextBuilding && File.Exists(Path.Combine(BuildingFolder(contextBuilding),"Building.blend")) &&
+                       GUILayout.Button("Применить из Blender"))
                     {
-                        if(!contextBuilding)
+                        var edit=contextBuilding;
+                        EditorApplication.delayCall+=()=>
                         {
-                            var previous=building;CreateBuildingSelection();
-                            if(building && building!=previous)contextBuilding=building;
-                        }
-                        if(contextBuilding)
-                        {
-                            building=contextBuilding;OpenBuildingInBlender();
-                            buildingMode=true;hasBuildingSelection=true;
-                        }
+                            if(this && contextBuilding==edit && preview.Active){building=edit;ImportBuilding();}
+                        };
                     }
-                    if(contextBuilding && !contextBuilding.model && GUILayout.Button("Импортировать изменения"))
-                    {building=contextBuilding;ImportBuilding();buildingMode=true;}
+                    if(GUILayout.Button(moveMapObject?"Закончить перемещение":"Переместить (X, Y, Z)"))
+                    {
+                        if(moveMapObject){FinishEdit();moveMapObject=false;}
+                        else QueueMapAction(true);
+                    }
                     if(GUILayout.Button("Снять выделение"))
                     {hasBuildingSelection=false;contextBuilding=null;roofPoints.Clear();ClearHighlight();Repaint();SceneView.RepaintAll();}
                     GUILayout.EndArea();
@@ -577,7 +760,7 @@ namespace Panos.Editor
                 if(buildingEvent.alt)return;
                 int control=GUIUtility.GetControlID(FocusType.Passive);
                 if(buildingEvent.type==EventType.Layout) HandleUtility.AddDefaultControl(control);
-                if(buildingEvent.type==EventType.MouseDown && buildingEvent.button==0)
+                if(buildingEvent.type==EventType.MouseDown && buildingEvent.button==0 && GUIUtility.hotControl==0)
                 {
                     var ray=HandleUtility.GUIPointToWorldRay(buildingEvent.mousePosition);
                     bool hitBuilding=preview.PickBuilding(ray,out var buildingPoint,out var replacement,out _);
@@ -615,6 +798,7 @@ namespace Panos.Editor
                             ClearHighlight();
                             roofPoints.Clear();
                             building=contextBuilding=replacement;
+                            moveMapObject=true;
                             buildingAnchor=buildingPoint;
                             hasBuildingSelection=true;
                             buildingError=null;

@@ -177,14 +177,7 @@ namespace Panos.Editor
                 OverlapsFootprint(t)).ToList();
             if(selected.Count<4)throw new InvalidOperationException("Недостаточно геометрии здания.");
             var origin=new Vector3(footprint.Average(t=>t.Center.x),selected.Min(t=>Mathf.Min(t.a.y,Mathf.Min(t.b.y,t.c.y))),footprint.Average(t=>t.Center.z));
-            var flat=new Flat();var colors=new List<Color32>();
-            foreach(var t in selected)
-            {
-                int ci=colors.FindIndex(c=>c.Equals(t.color));if(ci<0){ci=colors.Count;colors.Add(t.color);}
-                foreach(var p in new[]{t.a,t.b,t.c}){flat.indices.Add(flat.vertices.Count);flat.vertices.Add(p-origin);}
-                flat.uv.Add(t.u);flat.uv.Add(t.v);flat.uv.Add(t.w);flat.materials.Add(ci);
-            }
-            foreach(var c in colors)flat.colors.AddRange(new[]{(int)c.r,(int)c.g,(int)c.b,(int)c.a});
+            var flat=Flatten(selected,origin);
             var bounds=new Bounds(selected[0].a,Vector3.zero);
             foreach(var t in selected){bounds.Encapsulate(t.a);bounds.Encapsulate(t.b);bounds.Encapsulate(t.c);}
             SelectionBounds=bounds;
@@ -203,6 +196,93 @@ namespace Panos.Editor
             var edit=ScriptableObject.CreateInstance<BuildingReplacement>();edit.origin=origin;
             foreach(var g in selected.GroupBy(t=>t.tile))edit.cuts.Add(new BuildingReplacement.TileCut{tile=g.Key,triangles=g.Select(t=>t.index).Distinct().ToArray()});
             return edit;
+        }
+
+        static Flat Flatten(IEnumerable<Tri> triangles,Vector3 origin)
+        {
+            var flat=new Flat();
+            var colors=new List<Color32>();
+            foreach(var triangle in triangles)
+            {
+                int material=colors.IndexOf(triangle.color);
+                if(material<0){material=colors.Count;colors.Add(triangle.color);}
+                foreach(var point in new[]{triangle.a,triangle.b,triangle.c})
+                {
+                    flat.indices.Add(flat.vertices.Count);
+                    flat.vertices.Add(point-origin);
+                }
+                flat.uv.Add(triangle.u);flat.uv.Add(triangle.v);flat.uv.Add(triangle.w);
+                flat.materials.Add(material);
+            }
+            foreach(var color in colors)flat.colors.AddRange(new[]{(int)color.r,(int)color.g,(int)color.b,(int)color.a});
+            return flat;
+        }
+
+        internal static BuildingReplacement ExtractFurniture(MapFurnitureSelection.Item item,string folder)
+        {
+            var groups=item.source.GroupBy(face=>face.tile)
+                .ToDictionary(group=>group.Key,group=>group.Select(face=>face.index).Distinct().ToArray());
+            var triangles=new List<Tri>();
+            int tile=0;
+            foreach(string resource in new[]{"Rudnichny","RudnichnyEast"})
+            using(var reader=new BinaryReader(File.OpenRead("Assets/Resources/"+resource+".bytes")))
+            {
+                reader.ReadBytes(8);
+                int count=reader.ReadInt32();
+                for(int n=0;n<count;n++,tile++)
+                {
+                    reader.ReadBytes(12);
+                    int vertexCount=reader.ReadInt32(),indexCount=reader.ReadInt32();
+                    if(!groups.TryGetValue(tile,out var wanted))
+                    {
+                        reader.BaseStream.Position+=(long)vertexCount*24+indexCount*4L;
+                        continue;
+                    }
+                    var vertices=reader.ReadBytes(vertexCount*24);
+                    var indices=reader.ReadBytes(indexCount*4);
+                    Vector3 Position(int i)=>new Vector3(BitConverter.ToSingle(vertices,i*24),
+                        BitConverter.ToSingle(vertices,i*24+4),BitConverter.ToSingle(vertices,i*24+8));
+                    Vector2 UV(int i)=>new Vector2(BitConverter.ToSingle(vertices,i*24+16),BitConverter.ToSingle(vertices,i*24+20));
+                    foreach(int face in wanted)
+                    {
+                        int a=BitConverter.ToInt32(indices,face*12),b=BitConverter.ToInt32(indices,face*12+4),
+                            c=BitConverter.ToInt32(indices,face*12+8),color=a*24+12;
+                        triangles.Add(new Tri { a=Position(a),b=Position(b),c=Position(c),u=UV(a),v=UV(b),w=UV(c),
+                            color=new Color32(vertices[color],vertices[color+1],vertices[color+2],vertices[color+3]) });
+                    }
+                }
+            }
+            if(triangles.Count==0)throw new InvalidDataException("У объекта нет граней в карте.");
+            var origin=new Vector3(item.bounds.center.x,item.bounds.min.y,item.bounds.center.z);
+            WriteSource(folder,Flatten(triangles,origin));
+            var edit=ScriptableObject.CreateInstance<BuildingReplacement>();
+            edit.origin=origin;
+            edit.displayName=item.Name;
+            foreach(var group in groups)edit.cuts.Add(new BuildingReplacement.TileCut{tile=group.Key,triangles=group.Value});
+            return edit;
+        }
+
+        internal static void ExportMapModel(GameObject prefab,string folder)
+        {
+            var mesh=prefab.GetComponent<MeshFilter>().sharedMesh;
+            var vertices=mesh.vertices;
+            var colors=mesh.colors32;
+            var uv=mesh.uv;
+            var indices=mesh.triangles;
+            var triangles=new List<Tri>();
+            for(int i=0;i<indices.Length;i+=3)
+            {
+                int a=indices[i],b=indices[i+1],c=indices[i+2];
+                triangles.Add(new Tri { a=vertices[a],b=vertices[b],c=vertices[c],
+                    u=uv[a],v=uv[b],w=uv[c],color=colors[a] });
+            }
+            WriteSource(folder,Flatten(triangles,Vector3.zero));
+        }
+
+        static void WriteSource(string folder,Flat flat)
+        {
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder,"source.json"),JsonUtility.ToJson(flat));
         }
         internal static string BlenderPath()
         {
@@ -265,12 +345,17 @@ namespace Panos.Editor
             foreach(var c in colors)flat.colors.AddRange(new[]{(int)c.r,(int)c.g,(int)c.b,(int)c.a});
             Directory.CreateDirectory(folder);File.WriteAllText(Path.Combine(folder,"source.json"),JsonUtility.ToJson(flat));
         }
-        internal static GameObject Import(string folder,string assetPath,bool prop=false)
+        internal static GameObject Import(string folder,string assetPath,bool prop=false,GameObject existing=null)
         {
             Blender(folder,true);
-            // Flat JSON is emitted by the bridge in Unity coordinates.
-            var flat=JsonUtility.FromJson<Flat>(File.ReadAllText(Path.Combine(folder,"result.json")));
-            if(flat.vertices.Count<3 || flat.indices.Count%3!=0 || flat.colors.Count%4!=0)throw new InvalidDataException("Пустая модель Blender.");
+            return SaveModel(folder,"result.json",assetPath,prop,existing);
+        }
+        internal static GameObject SaveModel(string folder,string sourceFile,string assetPath,bool prop=false,GameObject existing=null)
+        {
+            var flat=JsonUtility.FromJson<Flat>(File.ReadAllText(Path.Combine(folder,sourceFile)));
+            if(flat.vertices.Count<3 || flat.indices.Count<3 || flat.indices.Count%3!=0 ||
+               flat.materials.Count!=flat.indices.Count/3 || flat.colors.Count%4!=0)
+                throw new InvalidDataException("В модели нет подходящих граней.");
             var mesh=new Mesh{name="Building",indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
             mesh.SetVertices(flat.vertices);mesh.SetUVs(0,flat.uv);mesh.SetTriangles(flat.indices,0);
             var colors=new Color32[flat.vertices.Count];
@@ -281,6 +366,16 @@ namespace Panos.Editor
                 for(int j=0;j<3;j++)colors[flat.indices[i*3+j]]=c;
             }
             mesh.colors32=colors;mesh.RecalculateNormals();mesh.RecalculateBounds();
+            if(existing && !prop && existing.TryGetComponent<MeshFilter>(out var filter) && filter.sharedMesh)
+            {
+                var target=filter.sharedMesh;
+                mesh.name=Path.GetFileNameWithoutExtension(AssetDatabase.GetAssetPath(target));
+                EditorUtility.CopySerialized(mesh,target);
+                EditorUtility.SetDirty(target);
+                UnityEngine.Object.DestroyImmediate(mesh);
+                AssetDatabase.SaveAssetIfDirty(target);
+                return existing;
+            }
             if(AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(assetPath+".asset")) throw new IOException("Модель уже существует.");
             AssetDatabase.CreateAsset(mesh,assetPath+".asset");
             var go=new GameObject(Path.GetFileName(assetPath));go.AddComponent<MeshFilter>().sharedMesh=mesh;

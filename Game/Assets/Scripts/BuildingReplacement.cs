@@ -7,6 +7,9 @@ namespace Panos
     {
         [Serializable] public sealed class TileCut { public int tile; public int[] triangles; }
         public Vector3 origin;
+        public Vector3 offset;
+        public Vector3 Position => origin+offset;
+        public string displayName;
         public GameObject model;
         public List<TileCut> cuts=new List<TileCut>();
         public static Dictionary<int,HashSet<int>> Cuts()
@@ -31,7 +34,7 @@ namespace Panos
         public static void SpawnAll(Transform parent)
         {
             foreach(var edit in Resources.LoadAll<BuildingReplacement>("BuildingEdits"))
-                if(edit.model) Instantiate(edit.model,edit.origin,Quaternion.identity,parent);
+                if(edit.model) Instantiate(edit.model,edit.Position,Quaternion.identity,parent);
         }
     }
 }
