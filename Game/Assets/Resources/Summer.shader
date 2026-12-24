@@ -21,6 +21,7 @@ Shader "Panos/Summer"
         sampler2D _PeGround,_PeSand,_PeRock,_PeSoil,_PeClay,_PeCliff;
         float4 _PeBounds;
         float4 _Weather,_Horizon,_Pools[12];
+        float _PePreview; // Zero in Play; extend atmospheric visibility in the map editor.
         float _Breeze;
         float3 _SunDir;
         float grain(float2 p){float3 h=frac(float3(p.xyx)*.1031);h+=dot(h,h.yzx+33.33);return frac((h.x+h.y)*h.z);}
@@ -210,7 +211,8 @@ Shader "Panos/Summer"
             if(type==7 || type==8 || type==6)rgb*=.79+.29*sunlight;
             if(type==11) rgb*=.75+.23*rough;
             float shadow=MainLightRealtimeShadow(TransformWorldToShadowCoord(v.world+float3(0,.075,0)));
-            shadow=lerp(shadow,1,smoothstep(82,110,dist));
+            float2 shadowFade=_PePreview>0 ? float2(1700,2100) : float2(82,110);
+            shadow=lerp(shadow,1,smoothstep(shadowFade.x,shadowFade.y,dist));
             float shade=(1-shadow)*(1-night)*(1-_Weather.w*.76);
             rgb*=lerp(float3(1,1,1),float3(.52,.61,.73),shade);
             if(type==6)rgb*=.78+rough*.23;
@@ -231,7 +233,7 @@ Shader "Panos/Summer"
                 }
                 rgb+=float3(.84,.59,.27)*night*pool*(.48+.38*rain)*(1-smoothstep(75,130,dist));
             }
-            float haze=smoothstep(lerp(75.,4.,_Weather.z),lerp(780.-rain*320.,150.,_Weather.z),dist);
+            float haze=smoothstep(lerp(75.,4.,_Weather.z),lerp(780.-rain*320.,150.,_Weather.z),dist/max(1.,_PePreview));
             return half4(spaceColor(lerp(rgb,_Horizon.rgb,haze)),1);
         }
         ENDHLSL

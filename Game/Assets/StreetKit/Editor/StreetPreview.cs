@@ -3,21 +3,29 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEditor;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using Object = UnityEngine.Object;
 
 namespace Panos.Editor
 {
-    // Only the nine 300 m sectors around the current focus are decoded.
+    // Keep both halves loaded; changing navigation points moves only the Scene camera.
     internal sealed class StreetPreview : IDisposable
     {
         readonly List<Mesh> meshes = new();
         readonly List<MeshCollider> ground = new();
         readonly List<GameObject> instances = new();
+        readonly Dictionary<(StreetLayout, int), GameObject> props = new();
         GameObject root;
         Material surface;
         Texture2D weights;
+        UniversalRenderPipelineAsset previewPipeline;
+        RenderPipelineAsset previousPipeline;
+        readonly Dictionary<SceneView,bool> sceneLighting = new();
         public GameObject ghost;
         public int Count => ground.Count;
+        public int MeshCount => meshes.Count;
+        public int Triangles { get; private set; }
         public bool Active => root;
 
         static void Hide(GameObject go)
@@ -26,52 +34,90 @@ namespace Panos.Editor
                 t.gameObject.hideFlags = HideFlags.HideAndDontSave | HideFlags.NotEditable;
         }
 
-        public void Load(DistrictData data, Vector3 focus)
+        public void Load(DistrictData data)
         {
-            Dispose();
-            root = new GameObject("Street preview");
-            Hide(root);
-            surface = new Material(Resources.Load<Shader>("Summer")) { hideFlags = HideFlags.HideAndDontSave };
-            void Texture(string key, string name) => surface.SetTexture("_Pe"+key, Resources.Load<Texture2D>(name));
-            Texture("Wall","concrete_wall_004"); Texture("Road","worn_asphalt");
-            Texture("Grass","grass_path_2"); Texture("Path","pavement_02");
-            Texture("Sand","sand_01"); Texture("Cliff","rock_boulder_cracked");
-            Texture("Rock","rocky_terrain_02"); Texture("Clay","dry_ground_01"); Texture("Soil","brown_mud_03");
-            var e = data.extent;
-            weights = new Texture2D(2048,2048,TextureFormat.RGBA32,true,true)
-                { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
-            weights.SetPixelData(File.ReadAllBytes("Assets/Resources/GroundWeights.bytes"),0);
-            weights.Apply(true,true);
-            surface.SetTexture("_PeGround",weights);
-            surface.SetVector("_PeBounds",new Vector4(e[0],e[1],1/(e[2]-e[0]),1/(e[3]-e[1])));
-            surface.SetVector("_SunDir",new Vector3(.3f,.85f,.4f));
-            surface.SetVector("_Horizon",new Vector4(.7f,.82f,.92f,0));
-            surface.SetVector("_Weather",Vector4.zero);
-            int cx = Mathf.FloorToInt(focus.x/300), cz = Mathf.FloorToInt(focus.z/300);
-            if (cx <= 0) Read("Rudnichny",cx,cz);
-            if (cx >= -1) Read("RudnichnyEast",cx,cz);
-            if (Count==0) throw new InvalidDataException("Нет секторов в этой точке");
-            Physics.SyncTransforms();
+            if(Active) return;
+            try
+            {
+                root = new GameObject("Street preview");
+                Hide(root);
+                var source=GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+                if(!source) throw new InvalidOperationException("Предпросмотру нужен URP.");
+                previousPipeline=QualitySettings.renderPipeline;
+                previewPipeline=Object.Instantiate(source);
+                previewPipeline.name="Street preview lighting";
+                previewPipeline.hideFlags=HideFlags.HideAndDontSave;
+                previewPipeline.shadowDistance=2200;
+                previewPipeline.shadowCascadeCount=4;
+                previewPipeline.mainLightShadowmapResolution=4096;
+                QualitySettings.renderPipeline=previewPipeline;
+                var sunlight=new GameObject("Летнее солнце · предпросмотр");
+                sunlight.transform.SetParent(root.transform,false);
+                sunlight.transform.rotation=Quaternion.Euler(36,-49,0);
+                var sun=sunlight.AddComponent<Light>();
+                sun.type=LightType.Directional;
+                sun.color=new Color(1,.92f,.77f);
+                sun.intensity=1.35f;
+                sun.shadows=LightShadows.Soft;
+                sun.shadowStrength=1;
+                Hide(sunlight);
+                surface = new Material(Resources.Load<Shader>("Summer")) { hideFlags = HideFlags.HideAndDontSave };
+                void Texture(string key, string name) => surface.SetTexture("_Pe"+key, Resources.Load<Texture2D>(name));
+                Texture("Wall","concrete_wall_004"); Texture("Road","worn_asphalt");
+                Texture("Grass","grass_path_2"); Texture("Path","pavement_02");
+                Texture("Sand","sand_01"); Texture("Cliff","rock_boulder_cracked");
+                Texture("Rock","rocky_terrain_02"); Texture("Clay","dry_ground_01"); Texture("Soil","brown_mud_03");
+                var e = data.extent;
+                weights = new Texture2D(2048,2048,TextureFormat.RGBA32,true,true)
+                    { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
+                weights.SetPixelData(File.ReadAllBytes("Assets/Resources/GroundWeights.bytes"),0);
+                weights.Apply(true,true);
+                surface.SetTexture("_PeGround",weights);
+                surface.SetVector("_PeBounds",new Vector4(e[0],e[1],1/(e[2]-e[0]),1/(e[3]-e[1])));
+                surface.SetVector("_SunDir",-sun.transform.forward);
+                surface.SetVector("_Horizon",new Vector4(.7f,.82f,.92f,0));
+                surface.SetVector("_Weather",Vector4.zero);
+                surface.SetFloat("_PePreview",30);
+                Read("Rudnichny",0);
+                Read("RudnichnyEast",.5f);
+                if (Count==0) throw new InvalidDataException("Нет секторов карты");
+                Physics.SyncTransforms();
+            }
+            catch { Dispose();throw; }
+            finally { EditorUtility.ClearProgressBar(); }
         }
 
-        void Read(string file,int cx,int cz)
+        public void LightSceneViews()
+        {
+            foreach(SceneView view in SceneView.sceneViews)
+            {
+                if(!sceneLighting.ContainsKey(view)) sceneLighting[view]=view.sceneLighting;
+                view.sceneLighting=true;
+                view.Repaint();
+            }
+        }
+
+        void Read(string file,float progress)
         {
             using var r = new BinaryReader(File.OpenRead("Assets/Resources/"+file+".bytes"));
             if (new string(r.ReadChars(4))!="PE01" || r.ReadInt32()!=300) throw new InvalidDataException(file);
             int count=r.ReadInt32();
             for(int i=0;i<count;i++)
             {
+                if(i%32==0 && EditorUtility.DisplayCancelableProgressBar("Предпросмотр всей карты",
+                    file+" · "+i+" / "+count,progress+.5f*i/count))
+                    throw new OperationCanceledException("Загрузка карты отменена. Можно открыть её снова.");
                 int x=r.ReadInt32(), z=r.ReadInt32(), kind=r.ReadInt32(), nv=r.ReadInt32(), ni=r.ReadInt32();
                 long length=(long)nv*CityReader.Stride+ni*4L;
                 if(nv<3 || nv>2000000 || ni<3 || ni>10000000 || ni%3!=0 ||
                    length>r.BaseStream.Length-r.BaseStream.Position) throw new InvalidDataException(file);
-                if(Math.Abs(x-cx)>1 || Math.Abs(z-cz)>1){r.BaseStream.Position+=length;continue;}
                 var vertices=r.ReadBytes(nv*CityReader.Stride);
                 var indices=new int[ni];
                 Buffer.BlockCopy(r.ReadBytes(ni*4),0,indices,0,ni*4);
                 var mesh=District.MakeMesh("Preview",vertices,indices);
                 meshes.Add(mesh);
-                var tile=new GameObject("Preview tile");
+                Triangles+=ni/3;
+                var tile=new GameObject("Preview "+x+", "+z);
                 tile.transform.SetParent(root.transform,false);
                 Hide(tile);
                 tile.AddComponent<MeshFilter>().sharedMesh=mesh;
@@ -99,9 +145,54 @@ namespace Panos.Editor
         {
             foreach(var obj in instances) if(obj) Object.DestroyImmediate(obj);
             instances.Clear();
+            props.Clear();
             foreach(var layout in Resources.LoadAll<StreetLayout>("StreetLayouts"))
-                foreach(var item in layout.items)
-                    if(item.prefab) instances.Add(Show(item));
+                for(int i=0;i<layout.items.Count;i++)
+                    if(layout.items[i].prefab)
+                    {
+                        var obj=Show(layout.items[i]);
+                        instances.Add(obj);
+                        props[(layout,i)]=obj;
+                    }
+        }
+
+        public int Pick(StreetLayout owner, Ray ray)
+        {
+            int selected=-1;
+            float nearest=float.PositiveInfinity;
+            foreach(var pair in props)
+            {
+                if(pair.Key.Item1!=owner || !pair.Value) continue;
+                foreach(var renderer in pair.Value.GetComponentsInChildren<Renderer>())
+                    if(renderer.bounds.IntersectRay(ray,out float distance) && distance<nearest)
+                    { nearest=distance; selected=pair.Key.Item2; }
+            }
+            // Do not select through a building or other map surface.
+            foreach(var collider in ground)
+                if(collider && collider.Raycast(ray,out var hit,nearest)) return -1;
+            return selected;
+        }
+
+        public bool Bounds(StreetLayout owner,int index,out Bounds bounds)
+        {
+            bounds=default;
+            if(!props.TryGetValue((owner,index),out var obj) || !obj) return false;
+            bool first=true;
+            foreach(var renderer in obj.GetComponentsInChildren<Renderer>())
+            {
+                if(first){ bounds=renderer.bounds;first=false; }
+                else bounds.Encapsulate(renderer.bounds);
+            }
+            return !first;
+        }
+
+        public void UpdateItem(StreetLayout owner,int index)
+        {
+            if(props.TryGetValue((owner,index),out var obj) && obj)
+            {
+                var item=owner.items[index];
+                obj.transform.SetPositionAndRotation(item.position,Quaternion.Euler(0,item.yaw,0));
+            }
         }
 
         GameObject Show(StreetLayout.Item item)
@@ -122,11 +213,20 @@ namespace Panos.Editor
 
         public void Dispose()
         {
+            foreach(var pair in sceneLighting)
+                if(pair.Key) {pair.Key.sceneLighting=pair.Value;pair.Key.Repaint();}
+            sceneLighting.Clear();
+            if(previewPipeline)
+            {
+                if(QualitySettings.renderPipeline==previewPipeline) QualitySettings.renderPipeline=previousPipeline;
+                Object.DestroyImmediate(previewPipeline);
+                previewPipeline=null;previousPipeline=null;
+            }
             if(root) Object.DestroyImmediate(root);
             foreach(var mesh in meshes) if(mesh) Object.DestroyImmediate(mesh);
             if(surface) Object.DestroyImmediate(surface);
             if(weights) Object.DestroyImmediate(weights);
-            meshes.Clear();ground.Clear();instances.Clear();
+            meshes.Clear();ground.Clear();instances.Clear();props.Clear();Triangles=0;
         }
     }
 }
