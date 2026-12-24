@@ -41,7 +41,12 @@ namespace Panos.Editor
         [MenuItem("pAnos/Предпросмотр карты")]
         public static void OpenMap()
         {
+            OpenMap(false);
+        }
+        internal static void OpenMap(bool reload)
+        {
             var window=GetWindow<StreetPainter>("Предпросмотр карты");
+            if(reload) window.Stop();
             window.minSize=new Vector2(280,240);
             window.mapOnly=true;
             window.placing=false;

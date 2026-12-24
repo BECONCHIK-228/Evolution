@@ -5,6 +5,9 @@
 *.json text eol=lf
 *.ps1 text eol=crlf
 *.bytes binary
+/ProjectData/**/*.part binary
+*.blend binary
+*.fbx binary
 # The Unity serializer writes whitespace after empty YAML fields.
 *.asset whitespace=-blank-at-eol
 *.meta whitespace=-blank-at-eol
