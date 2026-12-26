@@ -4,6 +4,8 @@ from pathlib import Path
 import sys
 
 import bpy
+import bmesh
+from mathutils import Vector
 
 
 def material(name, color):
@@ -35,8 +37,8 @@ def create_house(folder):
     for entry in source["rings"]:
         ring = entry["vertices"]
         for a, b in zip(ring, ring[1:] + ring[:1]):
-            face([(a["x"], -a["y"], 0), (b["x"], -b["y"], 0),
-                  (b["x"], -b["y"], height), (a["x"], -a["y"], height)], 0)
+            face([(a["x"], -a["y"], 0), (a["x"], -a["y"], height),
+                  (b["x"], -b["y"], height), (b["x"], -b["y"], 0)], 0)
     roof = source["roof"]
     for start in range(0, len(roof), 3):
         triangle = [(p["x"], -p["y"], height) for p in roof[start:start + 3]]
@@ -60,6 +62,7 @@ def create_house(folder):
             uv.data[li].uv = (u * .2, v * .2)
 
     obj = bpy.data.objects.new("Дом", mesh)
+    obj["panos_outward_walls"] = True
     bpy.context.collection.objects.link(obj)
     bpy.context.view_layer.objects.active = obj
     obj.select_set(True)
@@ -72,6 +75,36 @@ def create_house(folder):
     bpy.ops.wm.save_as_mainfile(filepath=str(folder / "House.blend"))
 
 
+def repair_legacy_walls(obj, folder):
+    source_path = folder / "source.json"
+    if obj.name != "Дом" or obj.get("panos_outward_walls") or not source_path.exists():
+        return
+    source = json.loads(source_path.read_text())
+
+    def key(point):
+        return round(point[0], 4), round(point[1], 4)
+
+    directions = {}
+    for entry in source["rings"]:
+        ring = [(p["x"], -p["y"]) for p in entry["vertices"]]
+        for a, b in zip(ring, ring[1:] + ring[:1]):
+            directions[frozenset((key(a), key(b)))] = Vector((a[1] - b[1], b[0] - a[0], 0))
+    mesh = bmesh.new()
+    try:
+        mesh.from_mesh(obj.data)
+        mesh.normal_update()
+        for face in mesh.faces:
+            if len(face.verts) != 4:
+                continue
+            edge = frozenset(key(v.co) for v in face.verts)
+            outward = directions.get(edge)
+            if outward is not None and face.normal.dot(outward) < 0:
+                face.normal_flip()
+        mesh.to_mesh(obj.data)
+    finally:
+        mesh.free()
+
+
 def export_house(folder):
     active = bpy.context.view_layer.objects.active
     if active and active.mode != "OBJECT":
@@ -81,6 +114,7 @@ def export_house(folder):
         raise ValueError("Дом должен содержать хотя бы один видимый меш с гранями.")
     bpy.ops.object.select_all(action="DESELECT")
     for obj in meshes:
+        repair_legacy_walls(obj, folder)
         obj.select_set(True)
     bpy.ops.export_scene.fbx(filepath=str(folder / "House.fbx"), use_selection=True,
                              object_types={"MESH"}, axis_forward="-Z", axis_up="Y",

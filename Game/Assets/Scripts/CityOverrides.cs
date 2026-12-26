@@ -12,6 +12,7 @@ namespace Panos.City
         {
             public string id;
             public GameObject model;
+            public bool blenderModel;
             public Vector3 offset;
             public float rotationY;
             public float height;
@@ -23,6 +24,7 @@ namespace Panos.City
             public string id;
             public Vector2Int cell;
             public Vector3[] points;
+            public bool flatCoordinates;
             public float width;
         }
 

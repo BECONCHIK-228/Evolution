@@ -114,7 +114,7 @@ namespace Panos.CityEditor
                 camera.clearFlags = CameraClearFlags.SolidColor;
                 camera.backgroundColor = RenderSettings.fogColor;
                 camera.farClipPlane = 4500;
-                camera.transform.SetPositionAndRotation(new Vector3(200, 425, 1450), Quaternion.Euler(39, 12, 0));
+                camera.transform.SetPositionAndRotation(new Vector3(200, 160, 1450), Quaternion.Euler(39, 12, 0));
                 camera.gameObject.AddComponent<CityFlight>();
                 var world = new GameObject("Кемерово").AddComponent<CityWorld>();
                 world.Configure(camera, palette, edits, physics);
@@ -196,7 +196,8 @@ namespace Panos.CityEditor
             var world = UnityEngine.Object.FindFirstObjectByType<CityWorld>();
             world.ShowArea(new Vector3(600, 330, 850), 1);
             var chunk = world.LoadedChunks.First(c => c.Houses.Count > 10 && c.Roads.Count > 5);
-            var house = chunk.Houses.First(h => h.Height > 3 && h.Rings[0].Length >= 4);
+            var house = chunk.Houses.First(h => h.Height == CityChunk.DefaultHouseHeight &&
+                h.Rings[0].Length >= 4 && !world.Edits.buildings.Exists(e => e.id == h.Id));
             string id = house.Id;
             string temporaryId = "verify-" + Guid.NewGuid().ToString("N");
             string folder = Path.GetFullPath(Path.Combine(Application.dataPath, "../..", "work", "Blender", "House_" + temporaryId));
@@ -216,13 +217,17 @@ namespace Panos.CityEditor
                 if (prefab.GetComponentInChildren<MeshFilter>().sharedMesh.uv.Length == 0)
                     throw new InvalidDataException("Blender: потеряна UV-развёртка.");
                 house.Id = id;
-                building = new CityOverrides.Building { id = id, model = prefab, offset = new Vector3(1, .2f, -1) };
+                building = new CityOverrides.Building
+                {
+                    id = id, model = prefab, blenderModel = true, offset = new Vector3(1, .2f, -1), rotationY = 17
+                };
                 var authoredRoad = chunk.Roads[0];
                 var shifted = (Vector3[])authoredRoad.Points.Clone();
                 shifted[0] += Vector3.right * 2;
                 roadEdit = new CityOverrides.Road
                 {
-                    id = authoredRoad.Id, cell = chunk.Cell, width = authoredRoad.Width + 1, points = shifted
+                    id = authoredRoad.Id, cell = chunk.Cell, width = authoredRoad.Width + 1,
+                    points = shifted, flatCoordinates = true
                 };
                 paint = new CityOverrides.Surface { cell = chunk.Cell, center = new Vector2(40, 40),
                     size = new Vector2(12, 14), material = 2 };
@@ -232,15 +237,29 @@ namespace Panos.CityEditor
                 var cell = chunk.Cell;
                 world.Rebuild(cell);
                 chunk = world.LoadedChunk(cell);
-                if (!chunk.transform.Find($"Дом {id}"))
+                var placed = chunk.Houses.Find(h => h.Id == id).Model;
+                if (!placed)
                     throw new InvalidDataException("Обновлённая модель пропала при пересборке участка.");
+                var mesh = placed.GetComponentInChildren<MeshFilter>();
+                var positions = mesh.sharedMesh.vertices.Select(mesh.transform.TransformPoint).ToArray();
+                var heading = Quaternion.Euler(0, building.rotationY, 0);
+                foreach (var corner in house.Rings.SelectMany(r => r))
+                {
+                    foreach (float y in new[] { 0f, house.Height })
+                    {
+                        var expected = chunk.transform.position + house.Pivot + building.offset +
+                            heading * new Vector3(corner.x, y, corner.y);
+                        if (!positions.Any(p => (p - expected).sqrMagnitude < .0004f))
+                            throw new InvalidDataException($"Blender: не совпала вершина {expected}.");
+                    }
+                }
                 var road = chunk.Roads.Find(r => r.Id == authoredRoad.Id);
                 if (road == null || road.Points[0] != shifted[0] || road.Width != roadEdit.width)
                     throw new InvalidDataException("Правка дороги пропала при пересборке участка.");
                 var surface = chunk.transform.Find("Ручное покрытие");
                 if (!surface || !surface.GetComponent<MeshCollider>().sharedMaterial)
                     throw new InvalidDataException("Ручное покрытие или его физический материал не применились.");
-                Debug.Log($"KEMEROVO_EDITING_PASS: Blender {bounds.size}, UV, коллизия, покрытие и точка дороги.");
+                Debug.Log($"KEMEROVO_EDITING_PASS: Blender {bounds.size}, все вершины, UV, коллизия, покрытие и точка дороги.");
             }
             finally
             {

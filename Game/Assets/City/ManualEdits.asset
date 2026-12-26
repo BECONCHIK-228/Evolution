@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62ea313de451942638cb051bc3734057, type: 3}
   m_Name: ManualEdits
   m_EditorClassIdentifier: Assembly-CSharp::Panos.City.CityOverrides
-  buildings: []
+  buildings:
+  - id: 250540818432
+    model: {fileID: 919132149155446097, guid: 103d3cb388b3149ee854646a56d42390, type: 3}
+    blenderModel: 1
+    offset: {x: 0, y: 0, z: 0}
+    rotationY: 0
+    height: 0
   roads: []
   surfaces: []

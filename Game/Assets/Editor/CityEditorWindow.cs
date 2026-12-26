@@ -18,6 +18,8 @@ namespace Panos.CityEditor
         private Vector2Int cell;
         private string houseId, roadId;
         private int material;
+        private bool movingHouse;
+        private int moveUndoGroup;
         private int node = -1;
         private float radius = 14;
         private float roadWidth = 6;
@@ -37,6 +39,7 @@ namespace Panos.CityEditor
         {
             SceneView.duringSceneGui -= SceneGui;
             Undo.undoRedoPerformed -= Refresh;
+            FinishHouseMove();
             if (world && !EditorApplication.isPlayingOrWillChangePlaymode) world.Clear();
         }
 
@@ -62,12 +65,13 @@ namespace Panos.CityEditor
             {
                 var camera = Camera.main;
                 view.LookAtDirect(camera ? camera.transform.position + camera.transform.forward * 200 : new Vector3(600, 160, 850),
-                    Quaternion.Euler(34, 20, 0), 180);
+                    camera ? camera.transform.rotation : Quaternion.Euler(39, 12, 0), 130);
                 view.Repaint();
             }
             var next = (Mode)GUILayout.SelectionGrid((int)mode, Modes, 3);
             if (next != mode)
             {
+                FinishHouseMove();
                 mode = next;
                 firstCorner = lastDab = null;
                 node = -1;
@@ -105,7 +109,7 @@ namespace Panos.CityEditor
             var house = world.LoadedChunk(cell)?.Houses.Find(h => h.Id == houseId);
             if (house == null)
             {
-                GUILayout.Label("Щёлкни по крыше дома в Scene.");
+                GUILayout.Label("Щёлкни по стене или крыше в Scene.");
                 return;
             }
             GUILayout.Label($"Дом   {house.Id}", EditorStyles.boldLabel);
@@ -114,15 +118,19 @@ namespace Panos.CityEditor
             var model = (GameObject)EditorGUILayout.ObjectField("Модель", edit?.model, typeof(GameObject), false);
             var position = EditorGUILayout.Vector3Field("Смещение, м", edit?.offset ?? Vector3.zero);
             float rotation = EditorGUILayout.FloatField("Поворот, °", edit?.rotationY ?? 0);
-            float height = EditorGUILayout.FloatField("Высота базового дома, м", edit?.height > 0 ? edit.height : house.Height);
+            float height = house.Height;
+            using (new EditorGUI.DisabledScope(model))
+                height = EditorGUILayout.FloatField("Высота базового дома, м", height);
+            GUILayout.Label(model ? "Высоту модели можно изменить в Blender." : "Перетаскивай стрелки X, Y, Z в Scene.", EditorStyles.wordWrappedMiniLabel);
             if (EditorGUI.EndChangeCheck())
             {
                 Undo.RecordObject(world.Edits, "Правка дома");
                 edit ??= AddHouseEdit(house.Id);
+                if (edit.model != model) edit.blenderModel = false;
                 edit.model = model;
                 edit.offset = position;
                 edit.rotationY = rotation;
-                edit.height = Mathf.Max(1f, height);
+                if (!model && !Mathf.Approximately(height, house.Height)) edit.height = Mathf.Max(1f, height);
                 Save(cell);
             }
             using (new EditorGUILayout.HorizontalScope())
@@ -143,6 +151,7 @@ namespace Panos.CityEditor
                         Undo.RecordObject(world.Edits, "Импорт Blender");
                         var stored = world.Edits.buildings.Find(e => e.id == requested) ?? AddHouseEdit(requested);
                         stored.model = prefab;
+                        stored.blenderModel = true;
                         Save(requestedCell);
                     });
                 }
@@ -192,6 +201,7 @@ namespace Panos.CityEditor
                 world.Edits.roads.Add(edit);
             }
             edit.points = points;
+            edit.flatCoordinates = true;
             edit.width = width;
             Save(cell);
         }
@@ -209,6 +219,7 @@ namespace Panos.CityEditor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || !world || !view.camera) return;
             Event input = Event.current;
+            if (input.rawType == EventType.MouseUp) FinishHouseMove();
             if (input.type == EventType.Repaint)
             {
                 int previous = world.LoadedCount;
@@ -221,7 +232,7 @@ namespace Panos.CityEditor
             bool haveHit = Physics.Raycast(ray, out var hit, 5500);
             var chunk = haveHit ? hit.collider.GetComponentInParent<CityChunk>() : null;
             if (mode == Mode.Road) RoadHandles();
-            if (mode == Mode.House) HouseHandles();
+            if (mode == Mode.House) HouseHandles(view.camera);
             if (input.type == EventType.Layout) HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
 
             if (input.type == EventType.Repaint && chunk)
@@ -239,7 +250,7 @@ namespace Panos.CityEditor
             switch (mode)
             {
                 case Mode.House:
-                    PickHouse(chunk, hit.point);
+                    PickHouse(chunk, hit);
                     break;
                 case Mode.Road:
                     PickRoad(chunk, hit.point);
@@ -274,19 +285,34 @@ namespace Panos.CityEditor
             Repaint();
         }
 
-        private void PickHouse(CityChunk chunk, Vector3 point)
+        private void PickHouse(CityChunk chunk, RaycastHit hit)
         {
             cell = chunk.Cell;
             houseId = null;
-            var local = point - chunk.transform.position;
+            var modelHouse = chunk.Houses.Find(h => h.Model && hit.transform.IsChildOf(h.Model));
+            if (modelHouse != null)
+            {
+                houseId = modelHouse.Id;
+                return;
+            }
+
+            string mesh = hit.collider.name;
+            if (mesh != "Фасады" && mesh != "Крыши") return;
+            var local = hit.point - chunk.transform.position;
             float closest = float.PositiveInfinity;
             foreach (var house in chunk.Houses)
             {
+                if (house.Model) continue;
                 var edit = world.Edits.buildings.Find(e => e.id == house.Id);
-                var offset = edit?.offset ?? Vector3.zero;
-                var p = Quaternion.Euler(0, -(edit?.rotationY ?? 0), 0) * (local - house.Pivot - offset);
-                if (!house.Contains(new Vector2(p.x, p.z))) continue;
-                float scale = Mathf.Abs(p.y - (edit?.height > 0 ? edit.height : house.Height));
+                var p = Quaternion.Euler(0, -(edit?.rotationY ?? 0), 0) *
+                    (local - house.Pivot - (edit?.offset ?? Vector3.zero));
+                var point = new Vector2(p.x, p.z);
+                if (p.y < -.02f || p.y > house.Height + .02f) continue;
+                bool onWall = mesh == "Фасады" && house.Rings.Any(ring =>
+                    Enumerable.Range(0, ring.Length).Any(i =>
+                        HandleUtility.DistancePointToLineSegment(point, ring[i], ring[(i + 1) % ring.Length]) <= .03f));
+                if (!onWall && !house.Contains(point)) continue;
+                float scale = Mathf.Abs(p.y - house.Height);
                 if (scale >= closest) continue;
                 closest = scale;
                 houseId = house.Id;
@@ -338,19 +364,91 @@ namespace Panos.CityEditor
             }
         }
 
-        private void HouseHandles()
+        private void HouseHandles(Camera camera)
         {
             var chunk = world.LoadedChunk(cell);
             var house = chunk?.Houses.Find(h => h.Id == houseId);
-            if (house == null || house.Rings.Count == 0) return;
+            if (house == null) return;
             var edit = world.Edits.buildings.Find(e => e.id == house.Id);
             var origin = chunk.transform.position + house.Pivot + (edit?.offset ?? Vector3.zero);
             var spin = Quaternion.Euler(0, edit?.rotationY ?? 0, 0);
-            float height = edit?.height > 0 ? edit.height : house.Height;
-            var ring = house.Rings[0];
-            var outline = ring.Append(ring[0]).Select(p => origin + spin * new Vector3(p.x, height + .05f, p.y)).ToArray();
+            var handle = origin + Vector3.up * (house.Height * .5f);
+            if (house.Model)
+            {
+                var renderers = house.Model.GetComponentsInChildren<Renderer>();
+                if (renderers.Length > 0)
+                {
+                    if (Event.current.type == EventType.Repaint)
+                        Handles.DrawOutline(renderers, Color.yellow, 0f);
+                    var bounds = renderers[0].bounds;
+                    foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+                    handle = bounds.center;
+                }
+            }
+            else if (Event.current.type == EventType.Repaint)
+                DrawHouseContour(house, origin, spin, camera);
+
+            EditorGUI.BeginChangeCheck();
+            var moved = Handles.PositionHandle(handle, Quaternion.identity);
+            if (!EditorGUI.EndChangeCheck()) return;
+            if (!movingHouse)
+            {
+                Undo.IncrementCurrentGroup();
+                moveUndoGroup = Undo.GetCurrentGroup();
+                Undo.SetCurrentGroupName("Перемещение дома");
+                movingHouse = true;
+            }
+            Undo.RecordObject(world.Edits, "Перемещение дома");
+            edit ??= AddHouseEdit(house.Id);
+            edit.offset += moved - handle;
+            EditorUtility.SetDirty(world.Edits);
+            world.Rebuild(cell);
+            Repaint();
+            SceneView.RepaintAll();
+        }
+
+        private void FinishHouseMove()
+        {
+            if (!movingHouse) return;
+            movingHouse = false;
+            Undo.CollapseUndoOperations(moveUndoGroup);
+            if (world) AssetDatabase.SaveAssetIfDirty(world.Edits);
+        }
+
+        private static void DrawHouseContour(CityChunk.House house, Vector3 origin, Quaternion spin, Camera camera)
+        {
+            var savedColor = Handles.color;
+            var savedDepth = Handles.zTest;
             Handles.color = Color.yellow;
-            Handles.DrawAAPolyLine(4, outline);
+            Handles.zTest = UnityEngine.Rendering.CompareFunction.LessEqual;
+            try
+            {
+                bool Visible(Vector3 at, Vector3 normal) =>
+                    Vector3.Dot(normal, camera.orthographic ? -camera.transform.forward : camera.transform.position - at) > 0;
+                foreach (var ring in house.Rings)
+                {
+                    var lower = ring.Select(p => origin + spin * new Vector3(p.x, 0.015f, p.y)).ToArray();
+                    var up = Vector3.up * house.Height;
+                    bool roof = Visible(origin + up, Vector3.up);
+                    var faces = new bool[lower.Length];
+                    for (int i = 0; i < faces.Length; i++)
+                    {
+                        var a = lower[i];
+                        var b = lower[(i + 1) % lower.Length];
+                        faces[i] = Visible((a + b + up) * .5f, Vector3.Cross(Vector3.up, b - a));
+                        if (faces[i]) Handles.DrawAAPolyLine(3f, a, b);
+                        if (faces[i] != roof) Handles.DrawAAPolyLine(3f, a + up, b + up);
+                    }
+                    for (int i = 0; i < faces.Length; i++)
+                        if (faces[i] != faces[(i + faces.Length - 1) % faces.Length])
+                            Handles.DrawAAPolyLine(3f, lower[i], lower[i] + up);
+                }
+            }
+            finally
+            {
+                Handles.color = savedColor;
+                Handles.zTest = savedDepth;
+            }
         }
 
         private void AddRoad(Vector3 a, Vector3 b)
@@ -368,12 +466,12 @@ namespace Panos.CityEditor
                     ShowNotification(new GUIContent("Новый участок должен лежать внутри одного квадрата карты."));
                     return;
                 }
-                p.y = chunk.HeightAt(p.x, p.z);
+                p.y = CityChunk.GroundHeight;
                 points[i] = p;
             }
             roadId = "manual-" + Guid.NewGuid().ToString("N");
             Undo.RecordObject(world.Edits, "Новая дорога");
-            world.Edits.roads.Add(new CityOverrides.Road { cell = cell, id = roadId, width = roadWidth, points = points });
+            world.Edits.roads.Add(new CityOverrides.Road { cell = cell, id = roadId, width = roadWidth, points = points, flatCoordinates = true });
             mode = Mode.Road;
             Save(cell);
         }

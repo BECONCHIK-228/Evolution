@@ -7,6 +7,9 @@ namespace Panos.City
 {
     public sealed class CityChunk : MonoBehaviour
     {
+        public const float DefaultHouseHeight = 3.5f;
+        public const float GroundHeight = 0f;
+
         public sealed class House
         {
             public string Id;
@@ -14,6 +17,7 @@ namespace Panos.City
             public float Height;
             public readonly List<Vector2[]> Rings = new();
             public Vector2[] Roof;
+            public Transform Model;
 
             public bool Contains(Vector2 point)
             {
@@ -44,10 +48,6 @@ namespace Panos.City
         public List<House> Houses { get; } = new();
         public List<Road> Roads { get; } = new();
         private readonly List<Mesh> ownedMeshes = new();
-        private float[] heights;
-
-        private const int Steps = CityData.TerrainSteps;
-        private const float StepSize = (float)CityData.CellSize / Steps;
 
         private sealed class MeshBuffer
         {
@@ -79,21 +79,19 @@ namespace Panos.City
             PhysicsMaterial[] physics, CityOverrides edits, bool collision)
         {
             Cell = cell;
-            heights = new float[(Steps + 1) * (Steps + 1)];
-            for (int i = 0; i < heights.Length; i++) heights[i] = reader.ReadSingle();
-
+            // Keep the original elevations in the file; the editable city uses a common ground plane.
+            reader.BaseStream.Position += (CityData.TerrainSteps + 1) * (CityData.TerrainSteps + 1) * sizeof(float);
             var ground = new MeshBuffer();
-            for (int z = 0; z < Steps; z++)
-            for (int x = 0; x < Steps; x++)
-            {
-                Vector3 Point(int px, int pz) => new(px * StepSize, heights[pz * (Steps + 1) + px], pz * StepSize);
-                ground.Quad(Point(x, z), Point(x, z + 1), Point(x + 1, z + 1), Point(x + 1, z), true);
-            }
-            AddMesh("Рельеф", ground, materials[0], collision, physics[0], true);
+            float size = CityData.CellSize;
+            ground.Quad(new Vector3(0, GroundHeight, 0), new Vector3(0, GroundHeight, size),
+                new Vector3(size, GroundHeight, size), new Vector3(size, GroundHeight, 0), true);
+            AddMesh("Рельеф", ground, materials[0], collision, physics[0]);
 
             var water = new MeshBuffer();
             int waterTriangles = reader.ReadInt32();
-            for (int i = 0; i < waterTriangles; i++) water.Triangle(ReadPoint(reader), ReadPoint(reader), ReadPoint(reader), true);
+            for (int i = 0; i < waterTriangles; i++)
+                water.Triangle(OnPlane(ReadPoint(reader), .02f), OnPlane(ReadPoint(reader), .02f),
+                    OnPlane(ReadPoint(reader), .02f), true);
             AddMesh("Вода", water, materials[1], false);
 
             var streets = new MeshBuffer();
@@ -108,10 +106,10 @@ namespace Panos.City
             {
                 var road = new Road { Id = reader.ReadInt64().ToString(), Width = reader.ReadSingle(), Kind = reader.ReadByte() };
                 road.Points = new Vector3[reader.ReadUInt16()];
-                for (int p = 0; p < road.Points.Length; p++) road.Points[p] = ReadPoint(reader);
+                for (int p = 0; p < road.Points.Length; p++) road.Points[p] = OnPlane(ReadPoint(reader));
                 if (changedRoads.TryGetValue(road.Id, out var changed))
                 {
-                    if (changed.points is { Length: >= 2 }) road.Points = changed.points;
+                    if (changed.points is { Length: >= 2 }) road.Points = RoadPoints(changed);
                     if (changed.width > 0) road.Width = changed.width;
                 }
                 Roads.Add(road);
@@ -120,7 +118,7 @@ namespace Panos.City
             foreach (var changed in changedRoads.Values)
             {
                 if (!changed.id.StartsWith("manual-") || changed.points is not { Length: >= 2 }) continue;
-                var road = new Road { Id = changed.id, Width = changed.width, Kind = 2, Points = changed.points };
+                var road = new Road { Id = changed.id, Width = changed.width, Kind = 2, Points = RoadPoints(changed) };
                 Roads.Add(road);
                 RenderRoad(road, sidewalks, streets, lines);
             }
@@ -137,16 +135,26 @@ namespace Panos.City
             int houseCount = reader.ReadInt32();
             for (int i = 0; i < houseCount; i++)
             {
-                var house = new House { Id = reader.ReadInt64().ToString(), Pivot = ReadPoint(reader), Height = reader.ReadSingle() };
+                var house = new House { Id = reader.ReadInt64().ToString(), Pivot = OnPlane(ReadPoint(reader)) };
+                reader.ReadSingle(); // OSM height remains in the source for future use.
+                changedHouses.TryGetValue(house.Id, out var changed);
+                house.Height = changed?.height > 0 ? changed.height : DefaultHouseHeight;
                 int rings = reader.ReadUInt16();
                 for (int r = 0; r < rings; r++) house.Rings.Add(ReadRing(reader, reader.ReadUInt16()));
                 house.Roof = ReadRing(reader, reader.ReadUInt16() * 3);
                 Houses.Add(house);
-                if (changedHouses.TryGetValue(house.Id, out var changed) && changed.model)
+                var origin = house.Pivot + (changed?.offset ?? Vector3.zero);
+                var rotation = Quaternion.Euler(0, changed?.rotationY ?? 0, 0);
+                if (changed != null && changed.model)
                 {
-                    var model = Instantiate(changed.model, transform);
-                    model.transform.SetLocalPositionAndRotation(house.Pivot + changed.offset, Quaternion.Euler(0, changed.rotationY, 0));
-                    model.name = $"Дом {house.Id}";
+                    var placement = new GameObject($"Дом {house.Id}") { hideFlags = HideFlags.DontSave };
+                    house.Model = placement.transform;
+                    house.Model.SetParent(transform, false);
+                    house.Model.SetLocalPositionAndRotation(origin, rotation);
+                    // FBX exchanges handedness on X; retain the imported prefab's own up-axis rotation and scale.
+                    if (changed.blenderModel || changed.model.name == $"House_{house.Id}")
+                        house.Model.localScale = new Vector3(-1, 1, 1);
+                    var model = Instantiate(changed.model, house.Model, false);
                     foreach (var renderer in model.GetComponentsInChildren<MeshRenderer>())
                     {
                         var slots = renderer.sharedMaterials;
@@ -156,9 +164,7 @@ namespace Panos.City
                     }
                     continue;
                 }
-                float height = changed?.height > 0 ? changed.height : house.Height;
-                var origin = house.Pivot + (changed?.offset ?? Vector3.zero);
-                var rotation = Quaternion.Euler(0, changed?.rotationY ?? 0, 0);
+                float height = house.Height;
                 Vector3 At(Vector2 p, float y) => origin + rotation * new Vector3(p.x, y, p.y);
                 foreach (var ring in house.Rings)
                 {
@@ -203,7 +209,7 @@ namespace Panos.City
             }
             if (painted.Count == 0) return;
             var meshes = new[] { new MeshBuffer(), new MeshBuffer(), new MeshBuffer(), new MeshBuffer() };
-            Vector3 Point(int x, int z) => new(x * size, HeightAt(x * size, z * size) + .13f, z * size);
+            Vector3 Point(int x, int z) => new(x * size, GroundHeight + .13f, z * size);
             foreach (var (point, material) in painted)
             {
                 int x = point.x, z = point.y;
@@ -225,15 +231,18 @@ namespace Panos.City
             if (road.Kind >= 2) Strip(lines, road.Points, .055f, .09f);
         }
 
-        public float HeightAt(float x, float z)
+        private static Vector3 OnPlane(Vector3 position, float lift = 0)
         {
-            float gx = Mathf.Clamp(x / StepSize, 0, Steps);
-            float gz = Mathf.Clamp(z / StepSize, 0, Steps);
-            int i = Mathf.Min((int)gx, Steps - 1), j = Mathf.Min((int)gz, Steps - 1);
-            float a = heights[j * (Steps + 1) + i], b = heights[j * (Steps + 1) + i + 1];
-            float c = heights[(j + 1) * (Steps + 1) + i], d = heights[(j + 1) * (Steps + 1) + i + 1];
-            float u = gx - i, v = gz - j;
-            return v >= u ? a + (c - a) * v + (d - c) * u : a + (b - a) * u + (d - b) * v;
+            position.y = GroundHeight + lift;
+            return position;
+        }
+
+        private static Vector3[] RoadPoints(CityOverrides.Road edit)
+        {
+            if (edit.flatCoordinates) return edit.points;
+            var points = new Vector3[edit.points.Length];
+            for (int i = 0; i < points.Length; i++) points[i] = OnPlane(edit.points[i]);
+            return points;
         }
 
         private static void Strip(MeshBuffer mesh, Vector3[] points, float halfWidth, float lift)
@@ -261,7 +270,7 @@ namespace Panos.City
         }
 
         private void AddMesh(string label, MeshBuffer data, Material material, bool collision,
-            PhysicsMaterial physics = null, bool smoothGround = false)
+            PhysicsMaterial physics = null)
         {
             if (data.Vertices.Count == 0) return;
             var mesh = new Mesh { name = label, indexFormat = data.Vertices.Count > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
@@ -280,22 +289,7 @@ namespace Panos.City
                 }
             }
             mesh.SetUVs(0, uv);
-            if (smoothGround)
-            {
-                var normals = new List<Vector3>(data.Vertices.Count);
-                foreach (var vertex in data.Vertices)
-                {
-                    float x0 = Mathf.Max(0, vertex.x - StepSize);
-                    float x1 = Mathf.Min(CityData.CellSize, vertex.x + StepSize);
-                    float z0 = Mathf.Max(0, vertex.z - StepSize);
-                    float z1 = Mathf.Min(CityData.CellSize, vertex.z + StepSize);
-                    float dx = (HeightAt(x1, vertex.z) - HeightAt(x0, vertex.z)) / (x1 - x0);
-                    float dz = (HeightAt(vertex.x, z1) - HeightAt(vertex.x, z0)) / (z1 - z0);
-                    normals.Add(new Vector3(-dx, 1, -dz).normalized);
-                }
-                mesh.SetNormals(normals);
-            }
-            else mesh.RecalculateNormals();
+            mesh.RecalculateNormals();
             ownedMeshes.Add(mesh);
             var child = new GameObject(label) { hideFlags = HideFlags.DontSave };
             child.transform.SetParent(transform, false);
