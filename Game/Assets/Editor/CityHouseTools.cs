@@ -226,6 +226,7 @@ namespace Panos.CityEditor
                 GUILayout.Label("Контуры с внутренним двором редактируются в Blender.", EditorStyles.wordWrappedMiniLabel);
                 return;
             }
+            if (sizeHouse) return;
             outlineMode = GUILayout.Toggle(outlineMode, "Править углы дома", "Button");
             if (!outlineMode || corner < 0 || corner >= ring.Length)
                 return;

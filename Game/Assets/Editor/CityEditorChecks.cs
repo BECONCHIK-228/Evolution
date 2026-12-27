@@ -124,6 +124,8 @@ namespace Panos.CityEditor
                 var prefab = Resources.Load<GameObject>("Street/" + item.kind);
                 Require(prefab && prefab.GetComponentInChildren<MeshRenderer>() &&
                     prefab.GetComponentsInChildren<MeshRenderer>().All(r => r.sharedMaterials.All(m => m && m.enableInstancing)), item.kind);
+                var dimensions = ModelSize(prefab);
+                Require(dimensions.sqrMagnitude > 0 && float.IsFinite(dimensions.sqrMagnitude), "размер " + item.kind);
             }
 
             propKind = "Bench";
@@ -266,6 +268,42 @@ namespace Panos.CityEditor
                 Require(styled.Any(r => r.name == label), label);
             Require(world.IsSoil(styled.First(r => r.name == "Ручное покрытие").GetComponent<Collider>()), "тип грунта");
             Debug.Log("KEMEROVO_FINISH_PASS");
+            var prop = placed.Clone();
+            var size = PropSize(prop);
+            var target = new Vector3(3.75f, 7.5f, 2.25f);
+            prop.stretch = Vector3.Scale(Stretch(prop), SizeRatio(size, target));
+            prop.mirror = true;
+            prop.yaw += 90;
+            Require(Vector3.Distance(PropSize(prop), target) < .001f && PropSize(placed) == size, "размер копии по локальным осям");
+            keepShape = true;
+            Require(SizeRatio(Vector3.one, new Vector3(1, 2, 1)) == Vector3.one * 2, "сохранение пропорций");
+            keepShape = false;
+
+            var house = loaded.Houses.Single(h => h.Id == houseId);
+            var resized = new Vector3(32, 18, 12);
+            ResizeHouse(house, building, SizeRatio(HouseSize(house, building), resized));
+            world.Rebuild(Vector2Int.zero);
+            house = world.LoadedChunk(Vector2Int.zero).Houses.Single(h => h.Id == houseId);
+            Require(Vector3.Distance(HouseSize(house, building), resized) < .001f, "габариты дома");
+            Require(house.Roof.All(v => Mathf.Abs(v.x) <= 16.001f && Mathf.Abs(v.y) <= 6.001f), "крыша после масштабирования");
+
+            building.model = Resources.Load<GameObject>("Street/Bench");
+            building.blenderModel = true;
+            world.Rebuild(Vector2Int.zero);
+            house = world.LoadedChunk(Vector2Int.zero).Houses.Single(h => h.Id == houseId);
+            float Bottom() => house.Model.GetComponentsInChildren<Renderer>().Min(r => r.bounds.min.y);
+            var bottom = Bottom();
+            var ratios = SizeRatio(HouseSize(house, building), target);
+            ResizeHouse(house, building, ratios);
+            ApplyModelSize(house, ratios);
+            Require(Mathf.Abs(Bottom() - bottom) < .001f, "основание при растягивании");
+            var snapshot = SnapshotHouse(house);
+            Require(snapshot.modelScale == building.modelScale && snapshot.modelHeight == building.modelHeight, "копия модели");
+            world.Rebuild(Vector2Int.zero);
+            house = world.LoadedChunk(Vector2Int.zero).Houses.Single(h => h.Id == houseId);
+            Require(house.Model.localScale.x < 0 && Mathf.Abs(Bottom() - bottom) < .001f &&
+                Vector3.Distance(HouseSize(house, building), target) < .001f, "перезагрузка модели");
+            Debug.Log("KEMEROVO_DIMENSIONS_PASS");
             Debug.Log("KEMEROVO_TOOLS_PASS");
         }
     }

@@ -175,10 +175,20 @@ namespace Panos.CityEditor
                     EditorGUI.BeginChangeCheck();
                     var y = EditorGUILayout.DelayedFloatField("Подъём, м", p.elevation);
                     var angles = EditorGUILayout.Vector3Field("Наклон и поворот", new Vector3(p.tilt, p.yaw, p.roll));
-                    var size = EditorGUILayout.Vector3Field("Пропорции", p.stretch);
+                    var size = propTool == 2 ? Stretch(p) : EditorGUILayout.Vector3Field("Пропорции", Stretch(p));
                     var text = p.kind == "Board" ? EditorGUILayout.TextField("Текст", p.caption) : p.caption;
                     if (EditorGUI.EndChangeCheck())
-                        Modify(items, v => { v.position.y += y - v.elevation; v.elevation = y; v.tilt = angles.x; v.yaw = angles.y; v.roll = angles.z; v.stretch = Vector3.Max(size, Vector3.one * .01f); v.caption = text; });
+                        Modify(items, v =>
+                        {
+                            v.position.y += y - v.elevation;
+                            v.elevation = y;
+                            v.tilt = angles.x;
+                            v.yaw = angles.y;
+                            v.roll = angles.z;
+                            if (size != Stretch(v) && float.IsFinite(size.sqrMagnitude))
+                                v.stretch = Vector3.Max(size, Vector3.one * .0001f);
+                            v.caption = text;
+                        });
                 }
             }
             layerPanel = EditorGUILayout.Foldout(layerPanel, "Слои и проверка", true);

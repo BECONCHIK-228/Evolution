@@ -233,8 +233,10 @@ namespace Panos.City
                 house.Model.SetParent(transform, false);
                 house.Model.SetLocalPositionAndRotation(origin, rotation);
                 // FBX exchanges handedness on X; retain the imported prefab's own up-axis rotation and scale.
-                if (changed.blenderModel || changed.model.name == $"House_{house.Id}")
-                    house.Model.localScale = new Vector3(-1, 1, 1);
+                bool mirrored = changed.blenderModel || changed.model.name == $"House_{house.Id}";
+                var size = changed.modelScale;
+                if (size.x <= 0 || size.y <= 0) size = Vector2.one;
+                house.Model.localScale = new Vector3(mirrored ? -size.x : size.x, 1, size.y);
                 var model = Instantiate(changed.model, house.Model, false);
                 var renderers = model.GetComponentsInChildren<Renderer>();
                 if (renderers.Length > 0)

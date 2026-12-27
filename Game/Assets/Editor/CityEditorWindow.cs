@@ -186,15 +186,13 @@ namespace Panos.CityEditor
             var position = EditorGUILayout.Vector3Field("Смещение, м", edit?.offset ?? Vector3.zero);
             float rotation = EditorGUILayout.FloatField("Поворот, °", edit?.rotationY ?? 0);
             GUILayout.Label("Для плавного поворота тяни зелёное кольцо в Scene.", EditorStyles.wordWrappedMiniLabel);
-            GUI.SetNextControlName("HouseHeight");
-            float height = EditorGUILayout.DelayedFloatField("Высота дома, м", house.Height);
-            if (focusHeight && Event.current.type == EventType.Repaint)
-            {
-                EditorGUI.FocusTextInControl("HouseHeight");
-                focusHeight = false;
-            }
-            GUILayout.Label("Смещение Y поднимает весь дом. Высота меняет размер от основания до крыши.", EditorStyles.wordWrappedMiniLabel);
-            if (EditorGUI.EndChangeCheck() && TryHouseCell(edit, position, out var destination))
+            bool transformChanged = EditorGUI.EndChangeCheck();
+            sizeHouse = GUILayout.Toolbar(sizeHouse ? 1 : 0, new[] { "Сдвиг и поворот", "Размер" }) == 1;
+            if (sizeHouse) outlineMode = false;
+            if (GUI.changed) SceneView.RepaintAll();
+            var ratio = SizeFields(HouseSize(house, edit), true);
+            GUILayout.Label("Размеры по осям дома. Смещение Y поднимает весь дом.", EditorStyles.wordWrappedMiniLabel);
+            if ((transformChanged || ratio != Vector3.one) && TryHouseCell(edit, position, out var destination))
             {
                 var previous = cell;
                 Undo.RecordObject(world.Edits, "Правка дома");
@@ -202,16 +200,13 @@ namespace Panos.CityEditor
                 if (edit.model != model)
                 {
                     edit.blenderModel = false;
+                    edit.modelScale = Vector2.one;
                     edit.modelHeight = 0;
                 }
                 edit.model = model;
                 edit.offset = position;
                 edit.rotationY = rotation;
-                if (float.IsFinite(height) && !Mathf.Approximately(height, house.Height))
-                {
-                    if (model) edit.modelHeight = Mathf.Max(1f, height);
-                    else edit.height = Mathf.Max(1f, height);
-                }
+                if (ratio != Vector3.one) ResizeHouse(house, edit, ratio);
                 cell = destination;
                 Save(previous, cell);
             }
@@ -490,6 +485,7 @@ namespace Panos.CityEditor
             if (EditorApplication.isPlayingOrWillChangePlaymode || !world || !view.camera) return;
             Event input = Event.current;
             if (input.rawType == EventType.MouseUp) FinishHouseMove();
+            if (input.rawType == EventType.MouseDown || input.rawType == EventType.MouseUp) scaleGizmo = Vector3.one;
             if (input.type == EventType.Repaint)
             {
                 int previous = world.LoadedCount;
@@ -718,6 +714,7 @@ namespace Panos.CityEditor
                 roofFinish = edit?.roofFinish ?? default,
                 height = house.Model ? edit.height : house.Height,
                 modelHeight = edit?.modelHeight ?? 0,
+                modelScale = ModelScale(edit),
                 rotationY = edit?.rotationY ?? 0,
                 offset = Vector3.up * (edit?.offset.y ?? 0),
                 copy = new CityOverrides.HouseFootprint
@@ -778,6 +775,7 @@ namespace Panos.CityEditor
                 roofFinish = source.roofFinish,
                 height = source.height,
                 modelHeight = source.modelHeight,
+                modelScale = ModelScale(source),
                 rotationY = source.rotationY,
                 offset = source.offset,
                 copy = new CityOverrides.HouseFootprint
@@ -931,6 +929,33 @@ namespace Panos.CityEditor
             }
             else if (Event.current.type == EventType.Repaint)
                 DrawHouseContour(house, origin, spin, camera);
+
+            if (sizeHouse)
+            {
+                var ratio = DragSize(origin, spin);
+                if (ratio == Vector3.one) return;
+                BeginHouseDrag("Размер дома");
+                edit ??= AddHouseEdit(house.Id);
+                ResizeHouse(house, edit, ratio);
+                EditorUtility.SetDirty(world.Edits);
+                if (house.Model)
+                    ApplyModelSize(house, ratio);
+                else
+                {
+                    // More drag events can arrive before the queued mesh rebuild.
+                    house.Height *= ratio.y;
+                    if (edit.outline is { Length: > 0 })
+                    {
+                        house.Rings.Clear();
+                        foreach (var ring in edit.outline) house.Rings.Add(ring.vertices);
+                        house.Roof = edit.roof;
+                    }
+                    QueueHouseRebuild(cell);
+                }
+                Repaint();
+                SceneView.RepaintAll();
+                return;
+            }
 
             EditorGUI.BeginChangeCheck();
             var moved = Handles.PositionHandle(handle, Quaternion.identity);

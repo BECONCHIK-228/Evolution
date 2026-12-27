@@ -47,23 +47,8 @@ namespace Panos.CityEditor
             var filters = model.GetComponentsInChildren<MeshFilter>();
             var rotation = Quaternion.Euler(9, -18, 0);
             var view = Matrix4x4.Rotate(Quaternion.Inverse(rotation));
-            var bounds = new Bounds();
-            bool first = true;
-            foreach (var filter in filters)
-            {
-                if (!filter.sharedMesh) continue;
-                var meshBounds = filter.sharedMesh.bounds;
-                var matrix = view * filter.transform.localToWorldMatrix;
-                for (int i = 0; i < 8; i++)
-                {
-                    var sign = new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1);
-                    var point = matrix.MultiplyPoint3x4(meshBounds.center + Vector3.Scale(sign, meshBounds.extents));
-                    if (first) bounds = new Bounds(point, Vector3.zero);
-                    else bounds.Encapsulate(point);
-                    first = false;
-                }
-            }
-            if (first) return plantIcons[model] = null;
+            var bounds = MeshBounds(filters, view);
+            if (bounds.size == Vector3.zero) return plantIcons[model] = null;
 
             var studio = plantStudio ??= new PreviewRenderUtility();
             studio.BeginStaticPreview(new Rect(0, 0, 144, 144));

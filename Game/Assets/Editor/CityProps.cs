@@ -104,6 +104,7 @@ namespace Panos.CityEditor
                 }
                 using (new EditorGUI.DisabledScope(locked))
                 {
+                    if (propTool == 2) PropDimensions(selection);
                     if (selection.All(p => !p.kind.StartsWith("@") && !p.kind.StartsWith("image-")))
                     {
                         var first = selection[0];
@@ -335,6 +336,22 @@ namespace Panos.CityEditor
             if (items.Count == 0 || items.Any(p => p.locked))
                 return;
             var center = Center(items);
+            if (propTool == 2 && (items.Count == 1 || individualAxes))
+            {
+                var ratio = DragSize(center, items[0].Rotation);
+                if (ratio == Vector3.one) return;
+                BeginProps("Размер объектов");
+                foreach (var item in items)
+                {
+                    item.stretch = Vector3.Scale(Stretch(item), ratio);
+                    var chunk = world.LoadedChunk(world.CellAt(item.position));
+                    if (chunk && chunk.Props.TryGetValue(item.id, out var root))
+                        root.localScale = item.Size;
+                }
+                Repaint();
+                SceneView.RepaintAll();
+                return;
+            }
             var translation = Vector3.zero;
             float rotation = 0, factor = 1;
             EditorGUI.BeginChangeCheck();

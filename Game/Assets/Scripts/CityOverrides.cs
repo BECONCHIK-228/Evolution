@@ -20,6 +20,7 @@ namespace Panos.City
             public float rotationY;
             public float height;
             public float modelHeight;
+            public Vector2 modelScale = Vector2.one;
             public int floors;
             public int facade;
             public int[] wallColors;
