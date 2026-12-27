@@ -78,23 +78,76 @@ namespace Panos.CityEditor
 
         private List<Prop> SelectionProps() => world.Street.props.Where(p => selectedProps.Contains(p.id) && CanPick(p)).ToList();
 
+        private string PlacedId(Transform target)
+        {
+            if (!target || !world || !target.IsChildOf(world.transform)) return null;
+            var chunk = target.GetComponentInParent<CityChunk>();
+            return chunk ? chunk.Props.FirstOrDefault(pair => pair.Value && target.IsChildOf(pair.Value)).Key : null;
+        }
+
+        private void SelectPlaced(string id, bool toggle)
+        {
+            if (id == null) return;
+            var obj = world.Street.props.Find(p => p.id == id);
+            if (obj == null || !CanPick(obj)) return;
+            bool remove = toggle && selectedProps.Contains(id);
+            foreach (var p in world.Street.props)
+            {
+                if (p.id != id && (string.IsNullOrEmpty(obj.group) || obj.group != p.group)) continue;
+                if (remove) selectedProps.Remove(p.id);
+                else selectedProps.Add(p.id);
+            }
+            scroll = Vector2.zero;
+        }
+
+        private void AdoptUnitySelection()
+        {
+            if (mode != Mode.Objects || !world || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            var objects = Selection.objects.OfType<GameObject>().ToArray();
+            if (objects.Length == 0) return;
+            var ids = objects.Select(o => PlacedId(o.transform)).ToArray();
+            if (ids.Any(id => id == null)) return;
+            ResetPropTool();
+            selectedFixture = null;
+            selectedProps.Clear();
+            foreach (var id in ids) SelectPlaced(id, false);
+            // The city owns these temporary transforms. Only its handles persist edits.
+            // Unity can restore the old active object while dispatching selectionChanged.
+            EditorApplication.update += ReleaseSelection;
+            void ReleaseSelection()
+            {
+                EditorApplication.update -= ReleaseSelection;
+                if (this && mode == Mode.Objects && Selection.objects.SequenceEqual(objects))
+                    Selection.objects = Array.Empty<UnityEngine.Object>();
+            }
+            Repaint();
+            SceneView.RepaintAll();
+        }
+
+        private void DrawTransformToolbar()
+        {
+            int active = tool == 0 && propKind == null && !propPaste ? propTool : -1;
+            int next = GUILayout.Toolbar(active, new[] { "Сдвиг", "Поворот", "Размер" });
+            if (next < 0 || next == active) return;
+            ResetPropTool();
+            propTool = next;
+            scroll = Vector2.zero;
+            AdoptUnitySelection();
+            SceneView.RepaintAll();
+        }
+
         private void DrawProps()
         {
-            DrawFiles();
-            DrawWorkshop();
-            if (GUILayout.Button("Выделение и правка"))
-                ResetPropTool();
-            GUILayout.Label(propPaste ? "Щёлкни для вставки. Esc — отмена." :
-                propKind != null ? "Щёлкни на земле. Esc — к выделению." :
-                "Shift + клик — несколько объектов. Delete — удалить.", EditorStyles.wordWrappedMiniLabel);
             var selection = SelectionProps();
-            if (selection.Count == 1 && world.History != null)
-                DrawPast(selection[0]);
             if (selection.Count > 0 && propKind == null && !propPaste)
             {
                 GUILayout.Label($"Выбрано   {selection.Count}", EditorStyles.boldLabel);
                 bool locked = selection.Any(p => p.locked);
-                propTool = GUILayout.Toolbar(propTool, new[] { "Сдвиг", "Поворот", "Размер" });
+                if (propTool == 2 && tool == 0)
+                {
+                    if (locked) EditorGUILayout.HelpBox("Разблокируйте объект, чтобы изменить размер.", MessageType.Info);
+                    else PropDimensions(selection);
+                }
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     if (GUILayout.Button("Копировать"))
@@ -104,7 +157,6 @@ namespace Panos.CityEditor
                 }
                 using (new EditorGUI.DisabledScope(locked))
                 {
-                    if (propTool == 2) PropDimensions(selection);
                     if (selection.All(p => !p.kind.StartsWith("@") && !p.kind.StartsWith("image-")))
                     {
                         var first = selection[0];
@@ -139,6 +191,15 @@ namespace Panos.CityEditor
                     }
                 }
             }
+            if (tool == 0 && propTool == 2 && selection.Count == 0 && propKind == null && !propPaste)
+                GUILayout.Label("Щёлкни по предмету в Scene. Для дома выбери «Дом → Размер».", EditorStyles.wordWrappedMiniLabel);
+            if (selection.Count == 1 && world.History != null) DrawPast(selection[0]);
+            DrawFiles();
+            DrawWorkshop();
+            if (GUILayout.Button("Выделение и правка")) ResetPropTool();
+            GUILayout.Label(propPaste ? "Щёлкни для вставки. Esc — отмена." :
+                propKind != null ? "Щёлкни на земле. Esc — к выделению." :
+                "Shift + клик — несколько объектов. Delete — удалить.", EditorStyles.wordWrappedMiniLabel);
             if (propClipboard.Count > 0 && GUILayout.Button("Вставить на карту"))
             {
                 ResetPropTool();
@@ -183,7 +244,7 @@ namespace Panos.CityEditor
                     }
                     else ModelButton(item, content, rect);
                     if (Event.current.type != EventType.Repaint) continue;
-                    var preview = item.category == 3 ? PlantIcon(model) : AssetPreview.GetAssetPreview(model);
+                    var preview = CatalogIcon(model) ?? AssetPreview.GetAssetPreview(model);
                     if (!preview && AssetPreview.IsLoadingAssetPreview(model.GetInstanceID())) Repaint();
                     GUI.DrawTexture(new Rect(rect.x + 4, rect.y + 3, rect.width - 8, height - 24),
                         preview ? preview : AssetPreview.GetMiniThumbnail(model), ScaleMode.ScaleToFit);
@@ -649,6 +710,33 @@ namespace Panos.CityEditor
                     return;
                 }
             }
+            if (mode == Mode.Objects && propKind == null && !propPaste &&
+                e.type == EventType.MouseDown && e.button == 0 && GUIUtility.hotControl == 0)
+            {
+                // Pick the visible mesh first. Tree colliders cover only the trunk.
+                var picked = HandleUtility.PickGameObject(e.mousePosition, false);
+                var id = picked ? PlacedId(picked.transform) : null;
+                selectedFixture = null;
+                if (id == null && Physics.Raycast(ray, out var hit, 5500))
+                {
+                    id = PlacedId(hit.transform);
+                    var chunk = hit.transform.GetComponentInParent<CityChunk>();
+                    if (id == null && chunk)
+                    {
+                        var fixture = chunk.Fixtures.FirstOrDefault(pair => hit.transform.IsChildOf(pair.Key));
+                        selectedFixture = fixture.Key;
+                        fixtureKey = fixture.Value;
+                    }
+                }
+                if (!e.shift) selectedProps.Clear();
+                SelectPlaced(id, e.shift);
+                groupScale = 1;
+                groupYaw = 0;
+                e.Use();
+                view.Repaint();
+                Repaint();
+                return;
+            }
             var ground = GroundUnder(ray);
             if (!ground.HasValue)
                 return;
@@ -673,44 +761,6 @@ namespace Panos.CityEditor
             {
                 if (propPaste || propKind != null)
                     StampProps(point);
-                else
-                {
-                    selectedFixture = null;
-                    if (!e.shift)
-                        selectedProps.Clear();
-                    if (Physics.Raycast(ray, out var hit, 5500))
-                    {
-                        var chunk = hit.collider.GetComponentInParent<CityChunk>();
-                        if (chunk)
-                        {
-                            string id = chunk.Props.FirstOrDefault(pair => hit.transform.IsChildOf(pair.Value)).Key;
-                            if (id == null)
-                            {
-                                var fixture = chunk.Fixtures.FirstOrDefault(pair => hit.transform.IsChildOf(pair.Key));
-                                if (fixture.Key)
-                                {
-                                    selectedFixture = fixture.Key;
-                                    fixtureKey = fixture.Value;
-                                }
-                            }
-                            var obj = world.Street.props.Find(p => p.id == id);
-                            if (obj != null && CanPick(obj))
-                            {
-                                bool remove = selectedProps.Contains(id);
-                                foreach (var p in world.Street.props)
-                                    if (p.id == id || (!string.IsNullOrEmpty(obj.group) && obj.group == p.group))
-                                    {
-                                        if (remove)
-                                            selectedProps.Remove(p.id);
-                                        else
-                                            selectedProps.Add(p.id);
-                                    }
-                            }
-                        }
-                    }
-                    groupScale = 1;
-                    groupYaw = 0;
-                }
             }
             else
                 return;

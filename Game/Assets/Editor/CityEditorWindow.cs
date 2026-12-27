@@ -44,23 +44,24 @@ namespace Panos.CityEditor
         private void OnEnable()
         {
             UnityEditor.SceneManagement.EditorSceneManager.sceneSaving += BeforeSave;
-            EditorApplication.projectChanged += RefreshPlantIcons;
+            EditorApplication.projectChanged += RefreshCatalogIcons;
             EditorApplication.playModeStateChanged += BeforePlay;
             SceneView.beforeSceneGui += SceneClipboard;
             SceneView.duringSceneGui += SceneGui;
+            Selection.selectionChanged += AdoptUnitySelection;
             Undo.undoRedoPerformed += Refresh;
         }
 
         private void OnDisable()
         {
             RestoreAtmosphere();
-            if(modelEditor)DestroyImmediate(modelEditor);
             UnityEditor.SceneManagement.EditorSceneManager.sceneSaving -= BeforeSave;
-            EditorApplication.projectChanged -= RefreshPlantIcons;
-            ClearPlantIcons();
+            EditorApplication.projectChanged -= RefreshCatalogIcons;
+            ClearCatalogIcons();
             EditorApplication.playModeStateChanged -= BeforePlay;
             SceneView.beforeSceneGui -= SceneClipboard;
             SceneView.duringSceneGui -= SceneGui;
+            Selection.selectionChanged -= AdoptUnitySelection;
             Undo.undoRedoPerformed -= Refresh;
             FinishHouseMove();
             FinishProps();
@@ -114,6 +115,8 @@ namespace Panos.CityEditor
                 corner=-1;
                 RestoreAtmosphere();
                 mode = next;
+                scroll = Vector2.zero;
+                if (mode == Mode.Objects) AdoptUnitySelection();
                 rightClickView = null;
                 placingHouse = null;
                 sceneCursor = null;
@@ -123,6 +126,7 @@ namespace Panos.CityEditor
                 SceneView.RepaintAll();
             }
 
+            if (mode == Mode.Objects) DrawTransformToolbar();
             scroll = EditorGUILayout.BeginScrollView(scroll);
             GUILayout.Label($"Участки в Scene   {world.LoadedCount} / {world.AvailableCount}");
             switch (mode)

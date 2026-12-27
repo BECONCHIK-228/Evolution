@@ -21,7 +21,9 @@ namespace Panos.CityEditor
         private readonly List<Vector3> sketch = new();
         private readonly HashSet<string> invisible = new(), frozen = new();
         private bool onlyStars, layerPanel, replaceMode, preview, wallMount, avoid = true;
-        private Editor modelEditor;
+        private GameObject previewModel;
+        private Texture2D largeIcon;
+        private Vector2 previewAngles;
         private static readonly string[] ToolsList = { "Обычный", "Рамка", "Пипетка", "Кисть", "Кривая", "Провода", "Парковка", "Двор", "Линейка" };
         private static readonly string[] YardNames = { "Советский", "Современный", "Заросший", "Частный", "Школа", "Гаражи" };
         private static string Layer(Prop p) => !string.IsNullOrEmpty(p.layer) ? p.layer : CityChunk.Vegetation(p.kind) ? "Зелень" : "Предметы";
@@ -73,9 +75,37 @@ namespace Panos.CityEditor
             var model = world.Street.Resolve(propKind);
             if (!preview || !model)
                 return;
-            Editor.CreateCachedEditor(model, null, ref modelEditor);
-            if (modelEditor && modelEditor.HasPreviewGUI())
-                modelEditor.OnInteractivePreviewGUI(GUILayoutUtility.GetRect(100, 160, GUILayout.ExpandWidth(true)), GUIStyle.none);
+            var rect = GUILayoutUtility.GetRect(100, 160, GUILayout.ExpandWidth(true));
+            EditorGUIUtility.AddCursorRect(rect, MouseCursor.Pan);
+            var evt = Event.current;
+            int id = GUIUtility.GetControlID(FocusType.Passive);
+            if (previewModel != model)
+            {
+                previewModel = model;
+                previewAngles = new Vector2(12, 156);
+                if (largeIcon) DestroyImmediate(largeIcon);
+            }
+            if (evt.type == EventType.MouseDown && evt.button == 0 && rect.Contains(evt.mousePosition))
+            {
+                GUIUtility.hotControl = id;
+                evt.Use();
+            }
+            if (GUIUtility.hotControl == id && evt.type == EventType.MouseDrag)
+            {
+                previewAngles.y += evt.delta.x;
+                previewAngles.x = Mathf.Clamp(previewAngles.x - evt.delta.y, -89, 89);
+                if (largeIcon) DestroyImmediate(largeIcon);
+                evt.Use();
+                Repaint();
+            }
+            if (GUIUtility.hotControl == id && evt.type == EventType.MouseUp)
+            {
+                GUIUtility.hotControl = 0;
+                evt.Use();
+            }
+            if (evt.type != EventType.Repaint) return;
+            if (!largeIcon) largeIcon = RenderCatalogModel(model, Quaternion.Euler(previewAngles.x, previewAngles.y, 0), 320);
+            if (largeIcon) GUI.DrawTexture(rect, largeIcon, ScaleMode.ScaleToFit);
         }
 
         private void DrawWorkshop()

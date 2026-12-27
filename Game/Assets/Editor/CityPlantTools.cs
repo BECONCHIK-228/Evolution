@@ -12,46 +12,52 @@ namespace Panos.CityEditor
         private string singleKind = "Linden";
         private float plantYaw, plantScale = 1, plantLift;
 
-        private readonly Dictionary<GameObject, Texture2D> plantIcons = new();
-        private PreviewRenderUtility plantStudio;
+        private readonly Dictionary<GameObject, Texture2D> catalogIcons = new();
+        private PreviewRenderUtility catalogStudio;
         private readonly Dictionary<GameObject, Hash128> iconVersions = new();
 
         private static Hash128 IconVersion(GameObject model) =>
             AssetDatabase.GetAssetDependencyHash(AssetDatabase.GetAssetPath(model));
 
-        private void RefreshPlantIcons()
+        private void RefreshCatalogIcons()
         {
             // Saving a placement creates a history asset. Keep the icons unless their sources changed.
             if (iconVersions.Any(pair => !pair.Key || IconVersion(pair.Key) != pair.Value))
             {
-                ClearPlantIcons();
+                ClearCatalogIcons();
                 Repaint();
             }
         }
 
-        private void ClearPlantIcons()
+        private void ClearCatalogIcons()
         {
-            foreach (var icon in plantIcons.Values)
+            foreach (var icon in catalogIcons.Values)
                 if (icon) DestroyImmediate(icon);
-            plantIcons.Clear();
+            catalogIcons.Clear();
+            if (largeIcon) DestroyImmediate(largeIcon);
+            previewModel = null;
             iconVersions.Clear();
-            plantStudio?.Cleanup();
-            plantStudio = null;
+            catalogStudio?.Cleanup();
+            catalogStudio = null;
         }
 
         // FBX previews can ignore the root rotation. Use the same transforms as the Scene tool.
-        private Texture2D PlantIcon(GameObject model)
+        private Texture2D CatalogIcon(GameObject model)
         {
-            if (plantIcons.TryGetValue(model, out var cached)) return cached;
+            if (catalogIcons.TryGetValue(model, out var cached)) return cached;
             iconVersions[model] = IconVersion(model);
+            return catalogIcons[model] = RenderCatalogModel(model, Quaternion.Euler(12, 156, 0), 144);
+        }
+
+        private Texture2D RenderCatalogModel(GameObject model, Quaternion rotation, int resolution)
+        {
             var filters = model.GetComponentsInChildren<MeshFilter>();
-            var rotation = Quaternion.Euler(9, -18, 0);
             var view = Matrix4x4.Rotate(Quaternion.Inverse(rotation));
             var bounds = MeshBounds(filters, view);
-            if (bounds.size == Vector3.zero) return plantIcons[model] = null;
+            if (bounds.size == Vector3.zero) return null;
 
-            var studio = plantStudio ??= new PreviewRenderUtility();
-            studio.BeginStaticPreview(new Rect(0, 0, 144, 144));
+            var studio = catalogStudio ??= new PreviewRenderUtility();
+            studio.BeginStaticPreview(new Rect(0, 0, resolution, resolution));
             var camera = studio.camera;
             camera.orthographic = true;
             camera.orthographicSize = Mathf.Max(.01f, bounds.extents.x, bounds.extents.y) * 1.09f;
@@ -60,7 +66,7 @@ namespace Panos.CityEditor
             camera.farClipPlane = bounds.size.z + 2;
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(.32f, .34f, .36f);
-            studio.lights[0].transform.rotation = Quaternion.Euler(42, -35, 0);
+            studio.lights[0].transform.rotation = Quaternion.Euler(42, rotation.eulerAngles.y - 15, 0);
             studio.lights[0].intensity = 1.4f;
             studio.lights[1].intensity = .55f;
             foreach (var filter in filters)
@@ -73,7 +79,7 @@ namespace Panos.CityEditor
             studio.Render(true);
             var icon = studio.EndStaticPreview();
             icon.hideFlags = HideFlags.HideAndDontSave;
-            return plantIcons[model] = icon;
+            return icon;
         }
 
         private void SinglePlantPanel()
