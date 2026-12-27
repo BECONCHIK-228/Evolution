@@ -5,7 +5,7 @@ using UnityEngine.Rendering;
 
 namespace Panos.City
 {
-    public sealed class CityChunk : MonoBehaviour
+    public sealed partial class CityChunk : MonoBehaviour
     {
         public const float DefaultHouseHeight = 3.5f;
         public const float GroundHeight = 0f;
@@ -76,7 +76,7 @@ namespace Panos.City
         }
 
         internal void Build(Vector2Int cell, BinaryReader reader, Material[] materials,
-            PhysicsMaterial[] physics, CityOverrides edits, bool collision)
+            PhysicsMaterial[] physics, CityOverrides edits, bool collision, CityData data)
         {
             Cell = cell;
             // Keep the original elevations in the file; the editable city uses a common ground plane.
@@ -113,7 +113,8 @@ namespace Panos.City
                     if (changed.width > 0) road.Width = changed.width;
                 }
                 Roads.Add(road);
-                RenderRoad(road, sidewalks, streets, lines);
+                if (!TryDetailedRoad(road, edits, sidewalks, streets, lines))
+                    RenderRoad(road, sidewalks, streets, lines);
             }
             foreach (var changed in changedRoads.Values)
             {
@@ -125,6 +126,9 @@ namespace Panos.City
             AddMesh("Тротуары и дорожки", sidewalks, materials[2], collision, physics[2]);
             AddMesh("Дорожное полотно", streets, materials[3], collision, physics[2]);
             AddMesh("Разметка", lines, materials[4], false);
+            BuildRadugaDetails(edits, materials, physics, collision);
+            BuildLongShakhterov(data, edits, materials, physics, collision);
+            BuildRakitRoad(data, edits, materials, physics, collision);
 
             var walls = new MeshBuffer();
             var roofs = new MeshBuffer();
@@ -270,7 +274,7 @@ namespace Panos.City
         }
 
         private void AddMesh(string label, MeshBuffer data, Material material, bool collision,
-            PhysicsMaterial physics = null)
+            PhysicsMaterial physics = null, Color? tint = null, Transform parent = null)
         {
             if (data.Vertices.Count == 0) return;
             var mesh = new Mesh { name = label, indexFormat = data.Vertices.Count > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
@@ -292,11 +296,13 @@ namespace Panos.City
             mesh.RecalculateNormals();
             ownedMeshes.Add(mesh);
             var child = new GameObject(label) { hideFlags = HideFlags.DontSave };
-            child.transform.SetParent(transform, false);
+            child.transform.SetParent(parent ? parent : transform, false);
             child.AddComponent<MeshFilter>().sharedMesh = mesh;
             var renderer = child.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = material;
-            renderer.SetPropertyBlock(MaterialProperties(material));
+            var properties = MaterialProperties(material);
+            if (tint.HasValue) properties.SetColor("_BaseColor", tint.Value);
+            renderer.SetPropertyBlock(properties);
             if (collision)
             {
                 var collider = child.AddComponent<MeshCollider>();

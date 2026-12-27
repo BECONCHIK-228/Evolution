@@ -26,8 +26,51 @@ namespace Panos.CityEditor
         private Vector3? firstCorner;
         private Vector3? lastDab;
         private Vector2 scroll;
+        private bool showRaduga;
 
         internal static void Open() => GetWindow<CityEditorWindow>("Кемерово");
+
+        [MenuItem("pAnos/Кемерово/Переходы по карте/Радуга — детальная дорога")]
+        private static void FocusRaduga()
+        {
+            Open();
+            var city = FindFirstObjectByType<CityWorld>();
+            var view = SceneView.lastActiveSceneView;
+            if (city)
+            {
+                city.ShowArea(new Vector3(700, 0, 1450), 2);
+                city.Rebuild(new Vector2Int(0, 1));
+            }
+            if (view)
+            {
+                view.LookAtDirect(new Vector3(738, 0, 1517), Quaternion.Euler(27, 29, 0), 95);
+                view.Repaint();
+            }
+        }
+
+        [MenuItem("pAnos/Кемерово/Переходы по карте/Радуга — вид с дороги")]
+        private static void FocusRadugaStreet()
+        {
+            FocusRaduga();
+            var view = SceneView.lastActiveSceneView;
+            if (view)
+            {
+                view.LookAtDirect(new Vector3(690, 2.1f, 1421), Quaternion.Euler(1, 29, 0), 12);
+                view.Repaint();
+            }
+        }
+
+        [MenuItem("pAnos/Кемерово/Переходы по карте/Шахтёров — перекрёсток и шесть полос")]
+        private static void FocusShakhterov()
+        {
+            FocusRaduga();
+            var view = SceneView.lastActiveSceneView;
+            if (view)
+            {
+                view.LookAtDirect(new Vector3(848, 0, 1720), Quaternion.Euler(40, 29, 0), 115);
+                view.Repaint();
+            }
+        }
 
         private void OnEnable()
         {
@@ -67,6 +110,23 @@ namespace Panos.CityEditor
                 view.LookAtDirect(camera ? camera.transform.position + camera.transform.forward * 200 : new Vector3(600, 160, 850),
                     camera ? camera.transform.rotation : Quaternion.Euler(39, 12, 0), 130);
                 view.Repaint();
+            }
+            if (view && GUILayout.Button("Участок Шахтёров · Радуга")) FocusRaduga();
+            if (view && GUILayout.Button("Шахтёров · перекрёсток")) FocusShakhterov();
+            if (GUILayout.Button("Расстановка объектов")) CityRoadLibrary.Open();
+            showRaduga = EditorGUILayout.Foldout(showRaduga, "Детальный участок Радуги", true);
+            if (showRaduga && world.Edits)
+            {
+                var asset = new SerializedObject(world.Edits);
+                asset.Update();
+                EditorGUILayout.PropertyField(asset.FindProperty("raduga"), true);
+                if (asset.ApplyModifiedProperties())
+                {
+                    EditorUtility.SetDirty(world.Edits);
+                    AssetDatabase.SaveAssets();
+                    world.Rebuild(new Vector2Int(0, 1));
+                    SceneView.RepaintAll();
+                }
             }
             var next = (Mode)GUILayout.SelectionGrid((int)mode, Modes, 3);
             if (next != mode)

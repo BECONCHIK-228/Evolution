@@ -1,0 +1,325 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace Panos.City
+{
+    // Google Street View, July 2018: junction at 55.41141,86.12801,
+    // Rakitiyanskogo 29, 20, 15, 18, and Nartova junction at 55.41845,86.12434.
+    // Station coordinate remains the original Raduga projection, not arc length.
+    public sealed partial class CityChunk
+    {
+        private const string RakitNorth = "34903646208", RakitSouth = "365260446720";
+        private const string ForkEast = "191095838720", ForkLink = "191135047680";
+        private const float RakitSplit = 1780, RakitEnd = 2088, ForkEnd = 1568;
+        private const float RakitCrossSouth = 1504, RakitCrossNorth = 1555, Lineynaya = 1761;
+        private static bool RakitEnabled(CityOverrides e) => LongRoadEnabled(e) && e.raduga.rakitEnabled;
+
+        private bool TryRakitRoad(Road road, CityOverrides edits, MeshBuffer sidewalks, MeshBuffer streets, MeshBuffer lines)
+        {
+            if (!RakitEnabled(edits) || Cell != new Vector2Int(1,2) && Cell != new Vector2Int(1,3)) return false;
+            float limit;
+            if (road.Id == RadugaNorth || road.Id == RadugaSouthNext)
+            {
+                // Both original carriageways end at the fork; the new detailed layer takes over at longEnd.
+                limit = edits.raduga.extensionEnd;
+            }
+            else if (road.Id == RakitNorth || road.Id == RakitSouth) limit = RakitEnd;
+            else if (road.Id == ForkEast && edits.raduga.junctionDetails) limit = ForkEnd;
+            else if (road.Id == ForkLink && edits.raduga.junctionDetails) return true;
+            else return false;
+            var shift = CityData.Origin(Cell) - CityData.Origin(ReferenceCell);
+            var reference = road.Points.Select(v => v + shift).ToArray();
+            var piece = road.Id == RadugaNorth || road.Id == RadugaSouthNext
+                ? Slice(reference, -10000, limit) : Slice(reference, limit, 10000);
+            if (piece.Length >= 2)
+                RenderRoad(new Road { Id = road.Id, Kind = road.Kind, Width = road.Width,
+                    Points = piece.Select(v => v-shift).ToArray() }, sidewalks, streets, lines);
+            return true;
+        }
+
+        private Road RakitAxis(CityData data, CityOverrides edits, string former, string next)
+        {
+            var a = CorridorAxis(data, edits, former);
+            var b = CorridorAxis(data, edits, next);
+            var pts = a.Points.Concat(b.Points).OrderBy(Station).ToArray();
+            var list = new List<Vector3>();
+            foreach (var pt in pts)
+                if (list.Count == 0 || Station(pt)-Station(list[^1]) > .015f) list.Add(pt);
+            return new Road { Id = next, Width = a.Width, Kind = 2, Points = list.ToArray() };
+        }
+
+        private void BuildRakitRoad(CityData data, CityOverrides edits, Material[] m, PhysicsMaterial[] physics, bool collision)
+        {
+            if (!RakitEnabled(edits) || Cell != new Vector2Int(1,2) && Cell != new Vector2Int(1,3)) return;
+            var p = edits.raduga;
+            float a = Cell.y == 2 ? p.longEnd : RakitSplit, b = Cell.y == 2 ? RakitSplit : RakitEnd;
+            var north = RakitAxis(data, edits, RadugaNorth, RakitNorth);
+            var south = RakitAxis(data, edits, RadugaSouthNext, RakitSouth);
+            if (north.Points.Length < 2 || south.Points.Length < 2 || Station(north.Points[^1]) < b || Station(south.Points[^1]) < b)
+                throw new InvalidOperationException("Не хватает осей Ракитянского.");
+            var root = RadugaGroup(transform, $"Ракитянского · {a:0}–{b:0} м");
+            root.localPosition = CityData.Origin(ReferenceCell)-CityData.Origin(Cell);
+            var asphalt = new Color(.34f,.34f,.32f); var white = new Color(.84f,.83f,.75f);
+            var concrete = new Color(.55f,.53f,.48f); var steel = new Color(.52f,.55f,.56f);
+            var gravel = new Color(.44f,.42f,.37f); var dark = new Color(.26f,.26f,.24f);
+            bool Own(float s) => s >= a && s < b;
+            float Side(Road r) => r == north ? 1 : -1;
+            float Mix(float s) => Mathf.SmoothStep(0,1,Mathf.InverseLerp(1490,1565,s));
+            float Width(Road r, float s) => Mathf.Lerp(Mathf.Max(r.Width,3*p.threeLaneWidth),r.Width,Mix(s));
+            // Bus bays are only built at measured stop approaches; the paired tram platforms
+            // at Lineynaya are in the median, not fictitious curbside bus pockets.
+            Vector3 P(Road r,float s,float d,float h) => At(r,s,Side(r)*(d-r.Width*.5f),h);
+            Vector3 T(float s,float u,float y) => Vector3.Lerp(P(south,s,0,y),P(north,s,0,y),u);
+            Quaternion Heading(Road r,float s) => Quaternion.LookRotation(Sample(r,s+.5f)-Sample(r,s-.5f));
+            bool Junction(float s) => s > RakitCrossSouth-7 && s < RakitCrossNorth+7;
+            bool LineCross(float s) => Mathf.Abs(s-Lineynaya)<5;
+            void Ribbon(MeshBuffer mesh,Road r,float lo,float hi,Func<float,float> left,Func<float,float> right,float y0,float y1)
+            {
+                lo=Mathf.Max(lo,a);hi=Mathf.Min(hi,b);
+                if (hi-lo<.001f) return;
+                int n=Mathf.CeilToInt((hi-lo)/1.2f);
+                for(int i=0;i<n;i++)
+                {
+                    float s=Mathf.Lerp(lo,hi,(float)i/n),t=Mathf.Lerp(lo,hi,(float)(i+1)/n);
+                    mesh.Quad(P(r,s,left(s),y0),P(r,s,right(s),y1),P(r,t,right(t),y1),P(r,t,left(t),y0),true);
+                }
+            }
+            Transform Item(Transform parent,CityRoadKit.Kind kind,string name,Vector3 position,Quaternion rotation)
+            {
+                var obj=CityRoadKit.Spawn(kind,m,physics,collision);
+                obj.name=name;obj.hideFlags=HideFlags.DontSave;obj.transform.SetParent(parent,false);
+                obj.transform.SetLocalPositionAndRotation(position,rotation);return obj.transform;
+            }
+            var furniture=RadugaGroup(root,"Дорожные элементы · обе стороны");
+            foreach(var r in new[]{north,south})
+            {
+                bool outbound=r==north;
+                var group=RadugaGroup(root,outbound?"К Нартова":"К Шахтёров");
+                float W(float s)=>Width(r,s);
+                float D1(float s)=>Mathf.Lerp(Mathf.Max(r.Width,3*p.threeLaneWidth)/3,r.Width/2,Mix(s));
+                float D2(float s)=>Mathf.Lerp(2*Mathf.Max(r.Width,3*p.threeLaneWidth)/3,r.Width,Mix(s));
+                var road=new MeshBuffer();Ribbon(road,r,a,b,_=>0,W,.075f,.075f);
+                AddMesh("Асфальт · Ракитянского",road,m[3],collision,physics[2],asphalt,group);
+
+                if(p.markings)
+                {
+                    var dash=new MeshBuffer();var edges=new MeshBuffer();var zebra=new MeshBuffer();var stop=new MeshBuffer();
+                    void Line(MeshBuffer mesh,float lo,float hi,Func<float,float> d,float width=.14f)=>
+                        Ribbon(mesh,r,lo,hi,s=>d(s)-width*.5f,s=>d(s)+width*.5f,.09f,.09f);
+                    for(float s=1450;s<b;s+=9)
+                    {
+                        if(s+3<a || Junction(s+1.5f)||LineCross(s+1.5f)||s>2080)continue;
+                        Line(dash,s,s+3,D1);
+                        if(s<1497)Line(dash,s,s+3,D2);
+                    }
+                    Line(edges,a,RakitCrossSouth-7,_=>.16f);
+                    Line(edges,RakitCrossNorth+7,Lineynaya-5,_=>.16f);
+                    Line(edges,Lineynaya+5,2080,_=>.16f);
+                    if(p.junctionDetails)
+                    {
+                        foreach(float s in new[]{RakitCrossSouth,RakitCrossNorth})
+                        {
+                            if(!Own(s))continue;
+                            for(float d=.25f;d<W(s)-.2f;d+=.82f)
+                            {
+                                float x=d,y=Mathf.Min(d+.42f,W(s)-.15f);
+                                Ribbon(zebra,r,s-2,s+2,_=>x,_=>y,.092f,.092f);
+                            }
+                            if(s!=Lineynaya)
+                            {
+                                float t=s+(outbound?-4.5f:4.5f);
+                                Ribbon(stop,r,t-.18f,t+.18f,_=>.17f,u=>W(u)-.17f,.092f,.092f);
+                            }
+                        }
+                    }
+                    AddMesh("Прерывистая разметка и сужение",dash,m[4],false,null,white,group);
+                    AddMesh("Краевая разметка",edges,m[4],false,null,white,group);
+                    AddMesh("Переходы",zebra,m[4],false,null,white,group);
+                    AddMesh("Стоп-линии",stop,m[4],false,null,white,group);
+                }
+
+                if(p.sidewalks)
+                {
+                    var curb=new MeshBuffer();var walk=new MeshBuffer();var gutter=new MeshBuffer();var ramp=new MeshBuffer();
+                    var shoulder=new MeshBuffer();
+                    // Urban sidewalk up to the fork, then local gravel shoulders by private houses.
+                    foreach(var interval in new[]{(a,RakitCrossSouth-7),(RakitCrossNorth+7,1620f),(Lineynaya-23,Lineynaya-5),(Lineynaya+5,Lineynaya+23)})
+                    {
+                        float lo=interval.Item1,hi=interval.Item2;
+                        if(hi<=lo)continue;
+                        bool urban=hi<1621;
+                        float Gap(float s)=>urban?Mathf.Lerp(p.grassWidth,0,Mix(s)):0;
+                        float Walk(float s)=>urban?Mathf.Lerp(p.sidewalkWidth,2.1f,Mix(s)):1.8f;
+                        Ribbon(curb,r,lo,hi,W,W,.23f,.075f);
+                        Ribbon(curb,r,lo,hi,W,s=>W(s)+.18f,.23f,.23f);
+                        Ribbon(walk,r,lo,hi,s=>W(s)+.18f+Gap(s),s=>W(s)+.18f+Gap(s)+Walk(s),.20f,.20f);
+                        Ribbon(gutter,r,lo,hi,s=>W(s)-.28f,W,.081f,.081f);
+                    }
+                    foreach(float s in new[]{RakitCrossSouth,RakitCrossNorth,Lineynaya})
+                        Ribbon(ramp,r,s-3,s+3,W,t=>W(t)+2.1f,.075f,.17f);
+                    foreach(var range in new[]{(1620f,Lineynaya-23),(Lineynaya+23,2082f)})
+                        Ribbon(shoulder,r,range.Item1,range.Item2,W,s=>W(s)+1.15f,.065f,.035f);
+                    AddMesh("Бордюры",curb,m[2],collision,physics[2],concrete,group);
+                    AddMesh("Тротуары и остановочные подходы",walk,m[2],collision,physics[2],concrete,group);
+                    AddMesh("Лотки водоотвода",gutter,m[3],false,null,dark,group);
+                    AddMesh("Пониженные подходы",ramp,m[2],collision,physics[2],concrete,group);
+                    AddMesh("Гравийная обочина",shoulder,m[2],collision,physics[3],gravel,group);
+                }
+
+                if(p.trafficPaths)
+                {
+                    var pathRoot=RadugaGroup(group,"Траектории движения");
+                    for(int lane=0;lane<3;lane++)
+                    {
+                        float end=lane==2?Mathf.Min(b,1510):b;
+                        if(end<=a)continue;
+                        var path=RadugaGroup(pathRoot,$"Полоса {lane+1}");
+                        int count=Mathf.CeilToInt((end-a)/3);var pts=new Vector3[count+1];
+                        for(int i=0;i<=count;i++)
+                        {
+                            float t=(float)i/count,s=Mathf.Lerp(a,end,outbound?t:1-t);
+                            float d=lane==0?D1(s)*.5f:lane==1?(D1(s)+D2(s))*.5f:(D2(s)+W(s))*.5f;
+                            pts[i]=P(r,s,d,.14f);
+                        }
+                        path.gameObject.AddComponent<CityLanePath>().SetPoints(pts);
+                    }
+                }
+
+                if(p.streetLights)
+                    for(float s=1475;s<b;s+=40)
+                        if(Own(s)&&!Junction(s)&&!LineCross(s))
+                            Item(furniture,CityRoadKit.Kind.Lamp,"Фонарь",P(r,s,W(s)+.65f,.19f),Heading(r,s));
+                if(p.sidewalks)
+                    for(float s=1468;s<1620;s+=30)
+                        if(Own(s)&&!Junction(s))
+                            Item(furniture,CityRoadKit.Kind.DrainGrate,"Ливневая решётка",P(r,s,W(s)-.34f,.078f),Heading(r,s));
+                if(p.junctionDetails)
+                    foreach(float s in new[]{RakitCrossSouth,RakitCrossNorth})
+                    {
+                        if(!Own(s))continue;
+                        var rotation=Heading(r,s)*Quaternion.Euler(0,outbound?180:0,0);
+                        Item(furniture,CityRoadKit.Kind.CrossingSign,"Знак перехода",P(r,s,W(s)+.55f,.19f),rotation);
+                        Item(furniture,CityRoadKit.Kind.TrafficLight,"Светофор",P(r,s+(outbound?-4:4),W(s)+.7f,.19f),rotation);
+                        Item(furniture,CityRoadKit.Kind.TrafficLightHead,"Подвесной светофор",P(r,s,W(s)*.5f,5.75f),rotation);
+                    }
+                if(p.roadsideFences)
+                {
+                    // Independent reusable guardrail modules, with actual posts, on both approaches.
+                    for(float s=1670;s<1807;s+=2)
+                    {
+                        if(!Own(s)||LineCross(s)||LineCross(s+2)||s+2>b)continue;
+                        var guard=Item(furniture,CityRoadKit.Kind.Guardrail,"Барьер у остановки",P(r,s,-.2f,.02f),Heading(r,s));
+                        guard.localScale=new Vector3(1,1,Vector3.Distance(P(r,s,-.2f,0),P(r,s+2,-.2f,0))/2);
+                    }
+                }
+            }
+
+            var median=RadugaGroup(root,"Трамвайная зона · поворот и остановки");
+            var junction=new MeshBuffer();var bed=new MeshBuffer();var rail=new MeshBuffer();var grooves=new MeshBuffer();var wire=new MeshBuffer();
+            bool Paved(float s)=>Junction(s)||LineCross(s)||s>2078;
+            for(float s=a;s<b;s+=1.2f)
+            {
+                float t=Mathf.Min(b,s+1.2f),mid=(s+t)*.5f;
+                if(Paved(mid))junction.Quad(T(s,0,.076f),T(s,1,.076f),T(t,1,.076f),T(t,0,.076f),true);
+                float sw=Vector3.Distance(T(s,0,0),T(s,1,0)),tw=Vector3.Distance(T(t,0,0),T(t,1,0));
+                if(Mathf.Min(sw,tw)<4.2f)continue;
+                if(s<1498 || Paved(mid))
+                    bed.Quad(T(s,0,.068f),T(s,1,.068f),T(t,1,.068f),T(t,0,.068f),true);
+                if(!p.tramTracks)continue;
+                foreach(float d in new[]{-2f,-.48f,.48f,2f})
+                {
+                    float y=Paved(mid)?.085f:.04f;
+                    if(Paved(mid)||s<1498)Box(grooves,T(s,.5f+d/sw,.076f),T(t,.5f+d/tw,.076f),.18f,.008f);
+                    Box(rail,T(s,.5f+d/sw,y),T(t,.5f+d/tw,y),.065f,.018f);
+                }
+                if(p.contactWires)foreach(float d in new[]{-1.24f,1.24f})
+                    Tube(wire,T(s,.5f+d/sw,5.8f),T(t,.5f+d/tw,5.8f),.017f,5);
+            }
+            AddMesh("Асфальт перекрёстка и проездов",junction,m[3],collision,physics[2],asphalt,median);
+            // The Google panorama shows the crossing continuing across the paved tram zone.
+            if(p.markings&&p.junctionDetails)
+            {
+                var crossing=new MeshBuffer();
+                foreach(float s in new[]{RakitCrossSouth,RakitCrossNorth})
+                {
+                    if(!Own(s))continue;
+                    float width=Vector3.Distance(T(s,0,0),T(s,1,0));
+                    if(width<.5f)continue;
+                    for(float d=.2f;d<width-.15f;d+=.82f)
+                    {
+                        float u=d/width,v=Mathf.Min(d+.42f,width-.1f)/width;
+                        crossing.Quad(T(s-2,u,.094f),T(s-2,v,.094f),T(s+2,v,.094f),T(s+2,u,.094f),true);
+                    }
+                    var left=P(south,s,Width(south,s)+.7f,.19f);
+                    var right=P(north,s,Width(north,s)+.7f,.19f);
+                    var span=Item(furniture,CityRoadKit.Kind.SignSpan,"Растяжка светофоров",(left+right)*.5f,
+                        Quaternion.LookRotation(Vector3.Cross((right-left).normalized,Vector3.up)));
+                    span.localScale=new Vector3(Vector3.Distance(left,right)/20,1,1);
+                }
+                AddMesh("Зебра через трамвайную зону",crossing,m[4],false,null,white,median);
+            }
+            AddMesh("Трамвайное основание",bed,m[2],collision,physics[2],concrete,median);
+            AddMesh("Рельсовые канавки",grooves,m[3],false,null,dark,median);
+            AddMesh("Трамвайные рельсы",rail,m[4],false,null,steel,median);
+            AddMesh("Контактная сеть",wire,m[4],false,null,dark,median);
+            if(p.tramTracks&&p.contactWires)
+            {
+                var spans=new MeshBuffer();
+                for(float s=1475;s<b;s+=40)if(Own(s))
+                    Tube(spans,P(south,s,Width(south,s)+.65f,6.2f),P(north,s,Width(north,s)+.65f,6.2f),.014f,5);
+                AddMesh("Поперечные растяжки",spans,m[4],false,null,dark,median);
+            }
+            if(p.stopDetails)
+                foreach(var stop in new[]{(r:north,lo:1725f,hi:1756f),(r:south,lo:1768f,hi:1800f)})
+                {
+                    var platform=new MeshBuffer();
+                    Ribbon(platform,stop.r,stop.lo,stop.hi,_=>-1.45f,_=>-.18f,.23f,.23f);
+                    Ribbon(platform,stop.r,stop.lo,stop.hi,_=>-.18f,_=>-.18f,.23f,.075f);
+                    AddMesh("Посадочная площадка · Линейная",platform,m[2],collision,physics[2],concrete,median);
+                    if(Own(stop.lo+3))Item(median,CityRoadKit.Kind.TramSign,"Трамвайная остановка Линейная",P(stop.r,stop.lo+3,-.55f,.23f),Heading(stop.r,stop.lo+3));
+                }
+
+            if(Cell.y==2 && p.junctionDetails)
+            {
+                // The east branch and short OSM connector retain their actual axes.
+                var branch=RadugaGroup(root,"Ответвление · на восток");
+                foreach(string id in new[]{ForkEast,ForkLink})
+                {
+                    var r=CorridorAxis(data,edits,id);
+                    if(r.Points.Length<2)continue;
+                    float lo=Station(r.Points[0]),hi=Mathf.Min(ForkEnd,Station(r.Points[^1]));
+                    var surf=new MeshBuffer();var stripe=new MeshBuffer();var curb=new MeshBuffer();var walk=new MeshBuffer();
+                    float Half(float s)=>r.Width*.5f+(id==ForkEast?1.5f*Mathf.Clamp01((hi-s)/(hi-lo)):0);
+                    for(float s=lo;s<hi;s+=.9f)
+                    {
+                        float t=Mathf.Min(hi,s+.9f);
+                        surf.Quad(At(r,s,-Half(s),.081f),At(r,s,Half(s),.081f),At(r,t,Half(t),.081f),At(r,t,-Half(t),.081f),true);
+                        if(p.sidewalks&&id==ForkEast&&s>lo+7)
+                            foreach(float side in new[]{-1f,1f})
+                            {
+                                Vector3 B(float station,float off,float y)=>At(r,station,side*(Half(station)+off),y);
+                                curb.Quad(B(s,0,.081f),B(s,0,.22f),B(t,0,.22f),B(t,0,.081f));
+                                curb.Quad(B(s,0,.22f),B(s,.18f,.22f),B(t,.18f,.22f),B(t,0,.22f),true);
+                                walk.Quad(B(s,.18f,.20f),B(s,1.58f,.20f),B(t,1.58f,.20f),B(t,.18f,.20f),true);
+                            }
+                        if(p.markings&&id==ForkEast&&s>lo+7&&(s-lo)%6<2.7f)
+                            stripe.Quad(At(r,s,-.065f,.095f),At(r,s,.065f,.095f),At(r,t,.065f,.095f),At(r,t,-.065f,.095f),true);
+                    }
+                    AddMesh("Асфальт ответвления",surf,m[3],collision,physics[2],asphalt,branch);
+                    AddMesh("Разметка ответвления",stripe,m[4],false,null,white,branch);
+                    AddMesh("Бордюры ответвления",curb,m[2],collision,physics[2],concrete,branch);
+                    AddMesh("Тротуары ответвления",walk,m[2],collision,physics[2],concrete,branch);
+                    if(p.trafficPaths&&id==ForkEast)
+                        for(int i=0;i<2;i++)
+                        {
+                            var path=RadugaGroup(branch,i==0?"Выезд на восток":"Въезд с востока");
+                            var pts=Enumerable.Range(0,21).Select(j=>At(r,Mathf.Lerp(lo+.5f,hi,i==0?j/20f:1-j/20f),(i==0?1:-1)*r.Width*.25f,.14f)).ToArray();
+                            path.gameObject.AddComponent<CityLanePath>().SetPoints(pts);
+                        }
+                }
+            }
+        }
+    }
+}

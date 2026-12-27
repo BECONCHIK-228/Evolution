@@ -101,7 +101,7 @@ namespace Panos.City
             try
             {
                 var chunk = obj.AddComponent<CityChunk>();
-                chunk.Build(cell, reader, materials, surfacePhysics, edits, true);
+                chunk.Build(cell, reader, materials, surfacePhysics, edits, true, Data);
                 loaded.Add(cell, chunk);
                 return true;
             }

@@ -12,12 +12,76 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62ea313de451942638cb051bc3734057, type: 3}
   m_Name: ManualEdits
   m_EditorClassIdentifier: Assembly-CSharp::Panos.City.CityOverrides
+  raduga:
+    enabled: 1
+    start: 0
+    end: 280
+    laneWidth: 3.8
+    grassWidth: 2.2
+    sidewalkWidth: 3.2
+    guardrailEnd: 85
+    crossing: 56
+    tramTracks: 1
+    guardrails: 1
+    sidewalks: 1
+    markings: 1
+    trafficPaths: 1
+    streetLights: 1
+    contactWires: 1
+    lampSpacing: 40
+    extensionEnabled: 1
+    wideningStart: 230
+    extensionEnd: 560
+    threeLaneWidth: 3.65
+    junctionDetails: 1
+    stopDetails: 1
+    longEnabled: 1
+    longEnd: 1450
+    rakitEnabled: 1
+    roadsideGreenery: 0
+    roadsideFences: 1
   buildings:
   - id: 250540818432
     model: {fileID: 919132149155446097, guid: 103d3cb388b3149ee854646a56d42390, type: 3}
     blenderModel: 1
     offset: {x: 0, y: 0, z: 0}
     rotationY: 0
+    height: 0
+  - id: 350955214848
+    model: {fileID: 919132149155446097, guid: 258c9ed36ac04531ad66eb5cc1dc6b1a, type: 3}
+    blenderModel: 0
+    offset: {x: -34.74788, y: 0, z: 30.40486}
+    rotationY: 117.96887
+    height: 0
+  - id: 558412733440
+    model: {fileID: 919132149155446097, guid: 9aa33a88c56b44abb9ff1608d20ed1d4, type: 3}
+    blenderModel: 1
+    offset: {x: 0, y: 0, z: 0}
+    rotationY: 0
+    height: 0
+  - id: 100378260480
+    model: {fileID: 919132149155446097, guid: 8266c864d01f24cebb5841e87a71f5ac, type: 3}
+    blenderModel: 0
+    offset: {x: 0, y: 0, z: 0}
+    rotationY: 297.9
+    height: 0
+  - id: 89918258176
+    model: {fileID: 919132149155446097, guid: 4c6c71ccbfe94465b2c7c4f6b9745665, type: 3}
+    blenderModel: 0
+    offset: {x: 0, y: 0, z: 0}
+    rotationY: 298.02
+    height: 0
+  - id: 89918229504
+    model: {fileID: 919132149155446097, guid: 79745284ecbd4a64b2ab31590d8620f1, type: 3}
+    blenderModel: 0
+    offset: {x: 0, y: 0, z: 0}
+    rotationY: 298.02
+    height: 0
+  - id: -1335532544
+    model: {fileID: 919132149155446097, guid: 8a92b376efa94051a51763a77496bd4a, type: 3}
+    blenderModel: 0
+    offset: {x: 0, y: 0, z: 0}
+    rotationY: 298.02
     height: 0
   roads: []
   surfaces: []

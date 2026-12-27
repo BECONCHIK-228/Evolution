@@ -15,7 +15,7 @@ namespace Panos.CityEditor
         public const string ScenePath = "Assets/Scenes/Kemerovo.unity";
         private const string Root = "Assets/City";
 
-        [MenuItem("pAnos/Кемерово/Открыть карту")]
+        [MenuItem("pAnos/Кемерово/Открыть карту", false, 0)]
         public static void Open()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -188,6 +188,59 @@ namespace Panos.CityEditor
             }
             Debug.Log("KEMEROVO_DESTINATIONS_PASS: все шесть прежних контрольных точек покрыты.");
             world.Clear();
+        }
+
+        // Can be run in the interactive editor or with -executeMethod.
+        [MenuItem("pAnos/Кемерово/Проверки/Дорога Радуги")]
+        public static void VerifyRaduga()
+        {
+            var world = UnityEngine.Object.FindFirstObjectByType<CityWorld>();
+            if (!world)
+            {
+                if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+                EditorSceneManager.OpenScene(ScenePath);
+                world = UnityEngine.Object.FindFirstObjectByType<CityWorld>();
+            }
+            world.ShowArea(new Vector3(675, 0, 1394), 2);
+            world.Rebuild(new Vector2Int(0, 1));
+            try
+            {
+                var chunk = world.LoadedChunk(new Vector2Int(0, 1));
+                var paths = chunk.GetComponentsInChildren<CityLanePath>().Where(q=>!q.transform.parent.parent.parent.name.StartsWith("Шахтёров · продолжение")).ToArray();
+                var profile = world.Edits.raduga;
+                bool extended = profile.extensionEnabled;
+                int expected = extended ? 10 : 4;
+                if (paths.Length != expected) throw new InvalidDataException($"Ожидалось {expected} траекторий, получено {paths.Length}.");
+                if (paths.Count(p => p.Points[^1].z > p.Points[0].z) != expected / 2)
+                    throw new InvalidDataException("Направления движения не сбалансированы.");
+                Physics.SyncTransforms();
+                foreach (var path in paths)
+                {
+                    if (path.Points.Count < 2) throw new InvalidDataException("Пустая траектория.");
+                    float length = Vector3.Distance(path.Points[0], path.Points[^1]);
+                    if (length < 20) throw new InvalidDataException("Траектория короче участка.");
+                    foreach (var pos in path.Points.Skip(1).Take(path.Points.Count - 2))
+                    {
+                        var hits = Physics.RaycastAll(path.transform.TransformPoint(pos) + Vector3.up * 2, Vector3.down, 3);
+                        if (!hits.Any(h => h.collider.name == "Асфальт · две полосы" ||
+                                           h.collider.name == "Асфальт · расширение до трёх полос"))
+                            throw new InvalidDataException($"Нет дорожного коллайдера под траекторией {pos}.");
+                    }
+                }
+                if (extended)
+                {
+                    float Station(Vector3 p) => Vector3.Dot(p - new Vector3(675.1151f, 0, 370.116f), new Vector3(.452590f, 0, .891719f));
+                    foreach (float s in new[]{profile.wideningStart + 45, profile.extensionEnd - 35})
+                    {
+                        var crossing = paths.Where(p => s > Mathf.Min(Station(p.Points[0]), Station(p.Points[^1])) &&
+                                                        s < Mathf.Max(Station(p.Points[0]), Station(p.Points[^1]))).ToArray();
+                        if (crossing.Length != 6 || crossing.Count(p => p.Points[^1].z > p.Points[0].z) != 3)
+                            throw new InvalidDataException($"На отметке {s} м ожидалось 3+3 полосы.");
+                    }
+                }
+                Debug.Log($"RADUGA_PASS: {expected} траекторий, направления, дорожные коллайдеры{(extended ? ", 3+3 полосы после расширения" : "")}.");
+            }
+            finally { if (Application.isBatchMode) world.Clear(); }
         }
 
         public static void VerifyEditing()

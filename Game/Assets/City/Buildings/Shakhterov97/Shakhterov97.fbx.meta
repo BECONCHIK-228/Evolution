@@ -1,0 +1,291 @@
+fileFormatVersion: 2
+guid: 79745284ecbd4a64b2ab31590d8620f1
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Brick
+    second: {fileID: 2100000, guid: 9b8dad7a74ca4e9ebfd89ad2e92e1509, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Stone
+    second: {fileID: 2100000, guid: f0464bbd03384c5dba8c6c6b8e537f5e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Paving
+    second: {fileID: 2100000, guid: 71a6ef40e0794f52b3d6dbc318e7ecfa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Granite
+    second: {fileID: 2100000, guid: 42d989a9e77f4467b14f26286c67cf74, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Glass
+    second: {fileID: 2100000, guid: 369322b18e9649828738aa71d584abea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Ivory
+    second: {fileID: 2100000, guid: 1aad77fabde24883a9bcc9d6e2870c40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Clay
+    second: {fileID: 2100000, guid: 3588d0119f9143f2bd64506971f182e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Gold
+    second: {fileID: 2100000, guid: 6ca63ce56f7347f5af9683da461babfa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Champagne
+    second: {fileID: 2100000, guid: e6d46722d73f4af392bee67cb172c7b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Frame
+    second: {fileID: 2100000, guid: 3eb54d3f494a4842a61089f63d840114, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_White
+    second: {fileID: 2100000, guid: fe4ea11e440844728a908884a20f266c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Shadow
+    second: {fileID: 2100000, guid: 4c4a321f2b324677ad8951b0d1606803, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Bronze
+    second: {fileID: 2100000, guid: 22cf216a0ac44a0092da6cc7955ca1ea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Black
+    second: {fileID: 2100000, guid: 51d6c03d8a224cb289964c5003298d29, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Slate
+    second: {fileID: 2100000, guid: 9dd1f2612bac459db024b8f631875b2e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Pale
+    second: {fileID: 2100000, guid: 4dc64fdf5bfd47cd8ebf29161e4a72c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Teal
+    second: {fileID: 2100000, guid: fc4d3738175840188391a87d087c157b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Smoke
+    second: {fileID: 2100000, guid: 3ad1197fa9af498cb32f9b78e0e30e7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Roof
+    second: {fileID: 2100000, guid: f108952bf710481d86872eb20d91b82e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Red
+    second: {fileID: 2100000, guid: 4af606c68a7444c49576f657f228f283, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Wine
+    second: {fileID: 2100000, guid: 2909c68ead574519903e8737d17c03c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Blue
+    second: {fileID: 2100000, guid: 36bba137329943c5bbd0eeba4e53f00e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Navy
+    second: {fileID: 2100000, guid: 48cce30aeec84cd89fabc7a86f1215bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Green
+    second: {fileID: 2100000, guid: 3a7aef161c5b4726842285bf8aed2542, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Pink
+    second: {fileID: 2100000, guid: 52e85deb4d3f4bb2a46ccc5c81b54953, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Yellow
+    second: {fileID: 2100000, guid: bb92a5f9ae814b18b4baf3b11bb89aab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Stripe
+    second: {fileID: 2100000, guid: 7fe4262192d8450f94ba7e56aad530f6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Steel
+    second: {fileID: 2100000, guid: aacb820eeb51449abf8f6eb7c490694a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Grass
+    second: {fileID: 2100000, guid: aaafc8623a6b459b9291d7c5ce5d179c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Leaf
+    second: {fileID: 2100000, guid: 72189f7c797340328c710bb7c0b7019d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Bud
+    second: {fileID: 2100000, guid: 13fd7849ffcf43efaf85a770d34b475e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Pine
+    second: {fileID: 2100000, guid: 6f9501aa695e4ed1bc0598db4325b337, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Wood
+    second: {fileID: 2100000, guid: e6641a0c2fdc401c9b30c23e1bd0dac9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Aqua
+    second: {fileID: 2100000, guid: 88d4a91a7ea242e9a45cd317a4803c5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Road
+    second: {fileID: 2100000, guid: ff209fae16a84e52a7d33fa4cd88e625, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S95_Rubber
+    second: {fileID: 2100000, guid: e5436dd12d7a440fb0287321df28bdb0, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 1
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 1
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
