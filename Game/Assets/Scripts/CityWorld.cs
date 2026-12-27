@@ -19,6 +19,37 @@ namespace Panos.City
         private readonly List<Vector2Int> unloading = new();
 
         public CityOverrides Edits => edits;
+        private CityOverrides street, streetSource;
+        public StreetRevision.Index History {get; private set;}
+        public CityOverrides Street
+        {
+            get
+            {
+                if(street && streetSource==edits)return street;
+                if(!edits)return null;
+#if UNITY_EDITOR
+                if(!UnityEditor.EditorUtility.IsPersistent(edits))return edits;
+#endif
+                streetSource=edits;
+                street=ScriptableObject.CreateInstance<CityOverrides>();
+                street.hideFlags=HideFlags.HideAndDontSave;
+                History=new StreetRevision.Index();
+                History.Load(edits,street,Resources.LoadAll<StreetRevision>("StreetHistory"));
+                return street;
+            }
+        }
+
+        public void ReloadStreet()
+        {
+            Clear();
+            if(street)
+            {
+                if(Application.isPlaying)Destroy(street);
+                else DestroyImmediate(street);
+            }
+            street=null;
+            History=null;
+        }
         public int LoadedCount => loaded.Count;
         public int AvailableCount => Data.TileCount;
         public IEnumerable<CityChunk> LoadedChunks => loaded.Values;
@@ -35,6 +66,10 @@ namespace Panos.City
 
         public CityChunk LoadedChunk(Vector2Int cell) => loaded.TryGetValue(cell, out var chunk) ? chunk : null;
 
+        public Vector2Int CellAt(Vector3 localPosition) => CityData.CellAt(localPosition);
+
+        public bool HasCell(Vector2Int cell) => Data.HasTile(cell);
+
         private void Start()
         {
             if (cityCamera) ShowArea(cityCamera.transform.position, radius, 4);
@@ -43,6 +78,14 @@ namespace Panos.City
         private void LateUpdate()
         {
             if (cityCamera) ShowArea(cityCamera.transform.position, radius, 2);
+        }
+
+        public bool IsSoil(Collider surface)
+        {
+            if (!surface.transform.parent || !surface.transform.parent.TryGetComponent<CityChunk>(out var chunk)) return false;
+            if (surface.name == "Рельеф") return true;
+            if (surface.name != "Ручное покрытие") return false;
+            return chunk.Soil.Contains(surface);
         }
 
         public void ShowArea(Vector3 cameraPosition, int range, int perFrame = int.MaxValue)
@@ -95,13 +138,16 @@ namespace Panos.City
             if (loaded.ContainsKey(cell)) return false;
             using var reader = Data.Open(cell);
             if (reader == null) return false;
-            var obj = new GameObject($"Участок {cell.x}, {cell.y}") { hideFlags = HideFlags.DontSave };
+            var obj = new GameObject($"Участок {cell.x}, {cell.y}")
+            {
+                hideFlags = HideFlags.DontSave | HideFlags.NotEditable
+            };
             obj.transform.SetParent(transform, false);
             obj.transform.localPosition = CityData.Origin(cell);
             try
             {
                 var chunk = obj.AddComponent<CityChunk>();
-                chunk.Build(cell, reader, materials, surfacePhysics, edits, true, Data);
+                chunk.Build(cell, reader, materials, surfacePhysics, edits, true, Data, Street);
                 loaded.Add(cell, chunk);
                 return true;
             }
@@ -125,6 +171,6 @@ namespace Panos.City
             else DestroyImmediate(obj);
         }
 
-        private void OnDisable() => Clear();
+        private void OnDisable() => ReloadStreet();
     }
 }

@@ -1,0 +1,772 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using Panos.City;
+using Prop = Panos.City.CityOverrides.Prop;
+
+namespace Panos.CityEditor
+{
+    internal sealed partial class CityEditorWindow
+    {
+        private static readonly (string kind, string title, int category)[] Defaults =
+        {
+            ("Bench","Скамейка",1), ("Bin","Урна",1), ("Swing","Качели",1),
+            ("Lamp","Фонарь",2), ("Fence","Ограда",2), ("Stop","Остановка",2),
+            ("Sign","Знак",2), ("Signal","Светофор",2), ("Birch","Берёза",3),
+            ("Oak","Дуб",3), ("Pine","Сосна",3), ("Spruce","Ель",3),
+            ("Bush","Куст",3), ("Grass","Трава",3),
+            ("Linden","Липа",3),("Poplar","Тополь",3),("Rowan","Рябина",3),
+            ("Willow","Ива",3),("Lilac","Сирень",3),("Hedge","Изгородь",3),
+            ("Meadow","Разнотравье",3),("Daisy","Ромашки",3),("Fireweed","Иван-чай",3),
+            ("Pole","Опора",2),("Bollard","Столбик",2),("Cone","Конус",2),("Hydrant","Гидрант",2),
+            ("Manhole","Люк",2),("Board","Вывеска",2),("Barrier","Блок",2),
+            ("Garage","Гараж",1),("Kiosk","Киоск",1),("Box","Ящик",1),("Container","Контейнер",1),
+            ("Substation","Подстанция",1),("Planter","Клумба",1),
+            ("Sedan","Седан",4),("Taxi","Такси",4),("Hatch","Хэтчбек",4),
+            ("Cable","Провод",2),("Stripe","Разметка",2),("Paving","Плитка",2),("Pipe","Труба",2),
+            ("Dirt","Грунт",2),("Sand","Песок",2),("Rock","Камень",1),("AC","Кондиционер",5),
+            ("Balcony","Балкон",5),("Canopy","Козырёк",5),("Poster","Объявление",5),
+            ("Slide","Горка",1),("Sandbox","Песочница",1),("Gym","Турник",1),
+            ("TimberFence","Штакетник",1),("Ladder","Лестница",5),("Antenna","Антенна",5),
+            ("Meter","Паркомат",2),("Notice","Стенд",1),("Gate","Ворота",1)
+        };
+        private string[] Categories => new[] { "Все", "Двор", "Улица", "Зелень", "Машины", "Фасады" }.Concat(world.Street.library.Where(x => x.model).Select(x => x.category)).Distinct().ToArray();
+        private IEnumerable<(string kind, string title, int category)> Catalog
+        {
+            get
+            {
+                var names = Categories;
+                return Defaults.Concat(world.Street.library.Where(x => x.model).Select(x => (x.kind, x.title, Array.IndexOf(names, x.category))));
+            }
+        }
+        private static readonly string[] PlantNames = new[] { "Двор", "Лес", "Парк", "Пустырь", "Обочина" }
+            .Concat(Defaults.Where(x => x.category == 3).Select(x => x.title)).ToArray();
+        private static readonly string[][] Plants = new[]
+        {
+            new[]{"Birch","Bush","Grass"},new[]{"Pine","Spruce","Bush"},new[]{"Oak","Birch","Bush"},
+            new[]{"Grass","Grass","Bush"},new[]{"Grass","Bush"}
+        }.Concat(Defaults.Where(x => x.category == 3).Select(x => new[] { x.kind })).ToArray();
+        private readonly HashSet<string> selectedProps = new();
+        private readonly List<Prop> propClipboard = new();
+        private readonly HashSet<Vector2Int> dirtyCells = new();
+        private readonly System.Random random = new();
+        private string query = "";
+        [NonSerialized] private string propKind;
+        private int category, plant, propTool;
+        private bool erasePlants, snapProps, snapNeighbors, randomKind, lineProps, propPaste;
+        private float spacing = 2, vegetationRadius = 9, density = .05f;
+        private Vector3? lineStart, lastPlant;
+        private int propUndo = -1;
+        private float groupScale = 1, groupYaw;
+        private string templateName = "Двор";
+        private const string TemplateKey = "Panos.Kemerovo.Templates.";
+
+        [Serializable]
+        private class Layout
+        {
+            public string name; public List<Prop> items;
+        }
+        [Serializable]
+        private class Layouts
+        {
+            public List<Layout> list = new();
+        }
+        private Layouts templates;
+        private int templateIndex;
+
+        private List<Prop> SelectionProps() => world.Street.props.Where(p => selectedProps.Contains(p.id) && CanPick(p)).ToList();
+
+        private string PlacedId(Transform target)
+        {
+            if (!target || !world || !target.IsChildOf(world.transform)) return null;
+            var chunk = target.GetComponentInParent<CityChunk>();
+            return chunk ? chunk.Props.FirstOrDefault(pair => pair.Value && target.IsChildOf(pair.Value)).Key : null;
+        }
+
+        private void SelectPlaced(string id, bool toggle)
+        {
+            if (id == null) return;
+            var obj = world.Street.props.Find(p => p.id == id);
+            if (obj == null || !CanPick(obj)) return;
+            bool remove = toggle && selectedProps.Contains(id);
+            foreach (var p in world.Street.props)
+            {
+                if (p.id != id && (string.IsNullOrEmpty(obj.group) || obj.group != p.group)) continue;
+                if (remove) selectedProps.Remove(p.id);
+                else selectedProps.Add(p.id);
+            }
+            scroll = Vector2.zero;
+        }
+
+        private void AdoptUnitySelection()
+        {
+            if (mode != Mode.Objects || !world || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            var objects = Selection.objects.OfType<GameObject>().ToArray();
+            if (objects.Length == 0) return;
+            var ids = objects.Select(o => PlacedId(o.transform)).ToArray();
+            if (ids.Any(id => id == null)) return;
+            ResetPropTool();
+            selectedFixture = null;
+            selectedProps.Clear();
+            foreach (var id in ids) SelectPlaced(id, false);
+            // The city owns these temporary transforms. Only its handles persist edits.
+            // Unity can restore the old active object while dispatching selectionChanged.
+            EditorApplication.update += ReleaseSelection;
+            void ReleaseSelection()
+            {
+                EditorApplication.update -= ReleaseSelection;
+                if (this && mode == Mode.Objects && Selection.objects.SequenceEqual(objects))
+                    Selection.objects = Array.Empty<UnityEngine.Object>();
+            }
+            Repaint();
+            SceneView.RepaintAll();
+        }
+
+        private void DrawTransformToolbar()
+        {
+            int active = tool == 0 && propKind == null && !propPaste ? propTool : -1;
+            int next = GUILayout.Toolbar(active, new[] { "Сдвиг", "Поворот", "Размер" });
+            if (next < 0 || next == active) return;
+            ResetPropTool();
+            propTool = next;
+            scroll = Vector2.zero;
+            AdoptUnitySelection();
+            SceneView.RepaintAll();
+        }
+
+        private void DrawProps()
+        {
+            var selection = SelectionProps();
+            if (selection.Count > 0 && propKind == null && !propPaste)
+            {
+                GUILayout.Label($"Выбрано   {selection.Count}", EditorStyles.boldLabel);
+                bool locked = selection.Any(p => p.locked);
+                if (propTool == 2 && tool == 0)
+                {
+                    if (locked) EditorGUILayout.HelpBox("Разблокируйте объект, чтобы изменить размер.", MessageType.Info);
+                    else PropDimensions(selection);
+                }
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    if (GUILayout.Button("Копировать"))
+                        CopyProps(selection);
+                    if (GUILayout.Button(locked ? "Разблокировать" : "Закрепить"))
+                        EditProps("Фиксация объектов", selection, p => p.locked = !locked);
+                }
+                using (new EditorGUI.DisabledScope(locked))
+                {
+                    if (selection.All(p => !p.kind.StartsWith("@") && !p.kind.StartsWith("image-")))
+                    {
+                        var first = selection[0];
+                        ModelFinish(string.Join(",", selection.Select(p => p.id)), world.Street.Resolve(first.kind, first.variant),
+                            first.finishes, (slot, f) => Modify(selection, p => p.finishes = ReplaceFinish(p.finishes, slot, f)));
+                    }
+                    if (selection.Count == 1 && !selection[0].kind.StartsWith("@") && !selection[0].kind.StartsWith("image-"))
+                    {
+                        var prop = selection[0];
+                        using var buttons = new EditorGUILayout.HorizontalScope();
+                        if (GUILayout.Button("Открыть в Blender"))
+                            Handle(() => OpenStreet(prop));
+                        if (GUILayout.Button("Применить из Blender"))
+                            Handle(() =>
+                        {
+                            var variant = CityBlender.ApplyProp(prop);
+                            ApplyVariant(prop, variant);
+                            WatchStreet(prop);
+                        });
+                    }
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        if (selection.Count > 1 && GUILayout.Button("Группа"))
+                        {
+                            string group = Guid.NewGuid().ToString("N");
+                            EditProps("Группа", selection, p => p.group = group);
+                        }
+                        if (selection.Any(p => !string.IsNullOrEmpty(p.group)) && GUILayout.Button("Разгруппировать"))
+                            EditProps("Разгруппировать", selection, p => p.group = null);
+                        if (GUILayout.Button("Удалить"))
+                            DeleteProps(selection);
+                    }
+                }
+            }
+            if (tool == 0 && propTool == 2 && selection.Count == 0 && propKind == null && !propPaste)
+                GUILayout.Label("Щёлкни по предмету в Scene. Для дома выбери «Дом → Размер».", EditorStyles.wordWrappedMiniLabel);
+            if (selection.Count == 1 && world.History != null) DrawPast(selection[0]);
+            DrawFiles();
+            DrawWorkshop();
+            if (GUILayout.Button("Выделение и правка")) ResetPropTool();
+            GUILayout.Label(propPaste ? "Щёлкни для вставки. Esc — отмена." :
+                propKind != null ? "Щёлкни на земле. Esc — к выделению." :
+                "Shift + клик — несколько объектов. Delete — удалить.", EditorStyles.wordWrappedMiniLabel);
+            if (propClipboard.Count > 0 && GUILayout.Button("Вставить на карту"))
+            {
+                ResetPropTool();
+                propPaste = true;
+            }
+            DrawLayouts(selection);
+            query = EditorGUILayout.TextField("Поиск", query);
+            category = EditorGUILayout.Popup("Раздел", Mathf.Clamp(category, 0, Categories.Length - 1), Categories);
+            snapProps = EditorGUILayout.Toggle("Привязка к сетке 1 м", snapProps);
+            snapNeighbors = EditorGUILayout.Toggle("Привязка к объектам", snapNeighbors);
+            lineProps = EditorGUILayout.Toggle("Ряд по двум точкам", lineProps);
+            if (lineProps)
+                spacing = EditorGUILayout.Slider("Шаг, м", spacing, .5f, 30);
+            randomKind = EditorGUILayout.Toggle("Случайная модель", randomKind);
+            DrawPreview();
+            var entries = Catalog.Where(Matches).Where(x => !onlyStars || Star(x.kind)).OrderByDescending(x => Recent(x.kind)).ToArray();
+            DrawCatalog(entries, false);
+        }
+
+        private void DrawCatalog((string kind, string title, int category)[] entries, bool plants)
+        {
+            int cols = Mathf.Max(1, (int)((position.width - 24) / 100));
+            const float height = 100;
+            var label = new GUIStyle(EditorStyles.centeredGreyMiniLabel)
+            {
+                fontSize = 12, normal = { textColor = EditorStyles.label.normal.textColor }
+            };
+            for (int i = 0; i < entries.Length; i += cols)
+            {
+                var row = EditorGUILayout.GetControlRect(false, height, GUILayout.MinWidth(0));
+                float width = (row.width + 4) / cols;
+                for (int j = i; j < Mathf.Min(i + cols, entries.Length); j++)
+                {
+                    var item = entries[j];
+                    var model = world.Street.Resolve(item.kind);
+                    if (!model) continue;
+                    var rect = new Rect(row.x + (j - i) * width, row.y, width - 4, height);
+                    var content = new GUIContent("", item.title);
+                    if (plants)
+                    {
+                        if (GUI.Toggle(rect, singleKind == item.kind, content, "Button")) singleKind = item.kind;
+                    }
+                    else ModelButton(item, content, rect);
+                    if (Event.current.type != EventType.Repaint) continue;
+                    var preview = CatalogIcon(model) ?? AssetPreview.GetAssetPreview(model);
+                    if (!preview && AssetPreview.IsLoadingAssetPreview(model.GetInstanceID())) Repaint();
+                    GUI.DrawTexture(new Rect(rect.x + 4, rect.y + 3, rect.width - 8, height - 24),
+                        preview ? preview : AssetPreview.GetMiniThumbnail(model), ScaleMode.ScaleToFit);
+                    GUI.Label(new Rect(rect.x, rect.yMax - 21, rect.width, 19), item.title, label);
+                }
+            }
+        }
+
+        private bool Matches((string kind, string title, int category) item) =>
+            (category == 0 || category == item.category) && (item.title + " " + item.kind + " " + world.Street.library.Find(m => m.kind == item.kind)?.tags).Replace('ё', 'е').Contains((query ?? "").Trim().Replace('ё', 'е'), StringComparison.OrdinalIgnoreCase);
+
+        private void DrawLayouts(List<Prop> selection)
+        {
+            string key = TemplateKey + Application.dataPath;
+            templates ??= JsonUtility.FromJson<Layouts>(EditorPrefs.GetString(key, "{}")) ?? new Layouts();
+            if (selection.Count > 0)
+            {
+                using var row = new EditorGUILayout.HorizontalScope();
+                templateName = EditorGUILayout.TextField(templateName);
+                if (GUILayout.Button("Сохранить шаблон") && !string.IsNullOrWhiteSpace(templateName))
+                {
+                    templates.list.Add(new Layout { name = templateName.Trim(), items = RelativeProps(selection) });
+                    templateIndex = templates.list.Count - 1;
+                    EditorPrefs.SetString(key, JsonUtility.ToJson(templates));
+                }
+            }
+            if (templates.list.Count == 0)
+                return;
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                templateIndex = EditorGUILayout.Popup(Mathf.Clamp(templateIndex, 0, templates.list.Count - 1), templates.list.Select(t => t.name).ToArray());
+                if (GUILayout.Button("Разместить шаблон"))
+                {
+                    ResetPropTool();
+                    propClipboard.Clear();
+                    propClipboard.AddRange(templates.list[templateIndex].items);
+                    propPaste = true;
+                }
+                if (GUILayout.Button("×", GUILayout.Width(23)))
+                {
+                    templates.list.RemoveAt(templateIndex);
+                    EditorPrefs.SetString(key, JsonUtility.ToJson(templates));
+                }
+            }
+        }
+
+        private void DrawPlants()
+        {
+            plantTool = GUILayout.Toolbar(plantTool, new[] { "По одному", "Кисть", "Ластик" });
+            erasePlants = plantTool == 2;
+            if (plantTool == 0) { SinglePlantPanel(); return; }
+            if (!erasePlants)
+                plant = EditorGUILayout.Popup("Набор", plant, PlantNames);
+            vegetationRadius = EditorGUILayout.Slider("Радиус, м", vegetationRadius, 1, 55);
+            if (!erasePlants)
+                density = EditorGUILayout.Slider("Штук на 100 м²", density * 100, .5f, 25) / 100;
+            GUILayout.Label("Веди мышью с зажатой левой кнопкой. Один мазок отменяется целиком.", EditorStyles.wordWrappedMiniLabel);
+        }
+
+        private void ResetPropTool()
+        {
+            FinishProps();
+            propKind = null;
+            tool = 0;
+            editingLine = null;
+            sketch.Clear();
+            frameStart = null;
+            propPaste = false;
+            replaceMode = false;
+            lineStart = lastPlant = null;
+            groupScale = 1;
+            groupYaw = 0;
+        }
+
+        private void BeginProps(string action)
+        {
+            if (propUndo < 0)
+            {
+                Undo.IncrementCurrentGroup();
+                propUndo = Undo.GetCurrentGroup();
+                Undo.RegisterCompleteObjectUndo(world.Street, action);
+            }
+        }
+
+        private void FinishProps()
+        {
+            lastPlant = null;
+            if (propUndo < 0)
+                return;
+            Undo.CollapseUndoOperations(propUndo);
+            propUndo = -1;
+            if (world && !EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                SaveStreet();
+                foreach (var tile in dirtyCells)
+                    world.Rebuild(tile);
+            }
+            dirtyCells.Clear();
+            SceneView.RepaintAll();
+            Repaint();
+        }
+
+        private static Vector3 Center(List<Prop> items) => items.Aggregate(Vector3.zero, (sum, p) => sum + p.position) / items.Count;
+
+        private static List<Prop> RelativeProps(List<Prop> items)
+        {
+            var origin = Center(items);
+            var result = items.Select(p => p.Clone()).ToList();
+            foreach (var p in result)
+                p.position -= origin;
+            return result;
+        }
+
+        private void CopyProps(List<Prop> selection)
+        {
+            propClipboard.Clear();
+            propClipboard.AddRange(RelativeProps(selection));
+            ShowNotification(new GUIContent("Скопировано объектов: " + selection.Count));
+            Repaint();
+        }
+
+        private void DeleteProps(List<Prop> items)
+        {
+            if (items.Count == 0 || items.Any(p => p.locked))
+                return;
+            BeginProps("Удаление объектов");
+            foreach (var p in items)
+                dirtyCells.Add(world.CellAt(p.position));
+            world.Street.props.RemoveAll(p => items.Contains(p));
+            selectedProps.Clear();
+            FinishProps();
+        }
+
+        private void EditProps(string action, List<Prop> items, Action<Prop> change)
+        {
+            BeginProps(action);
+            foreach (var p in items)
+                change(p);
+            FinishProps();
+        }
+
+        private void PropHandles(List<Prop> items)
+        {
+            foreach (var p in items)
+            {
+                var chunk = world.LoadedChunk(world.CellAt(p.position));
+                if (chunk && chunk.Props.TryGetValue(p.id, out var obj) && Event.current.type == EventType.Repaint)
+                    Handles.DrawOutline(obj.GetComponentsInChildren<Renderer>(), p.locked ? Color.gray : Color.yellow, 0);
+            }
+            if (items.Count == 0 || items.Any(p => p.locked))
+                return;
+            var center = Center(items);
+            if (propTool == 2 && (items.Count == 1 || individualAxes))
+            {
+                var ratio = DragSize(center, items[0].Rotation);
+                if (ratio == Vector3.one) return;
+                BeginProps("Размер объектов");
+                foreach (var item in items)
+                {
+                    item.stretch = Vector3.Scale(Stretch(item), ratio);
+                    var chunk = world.LoadedChunk(world.CellAt(item.position));
+                    if (chunk && chunk.Props.TryGetValue(item.id, out var root))
+                        root.localScale = item.Size;
+                }
+                Repaint();
+                SceneView.RepaintAll();
+                return;
+            }
+            var translation = Vector3.zero;
+            float rotation = 0, factor = 1;
+            EditorGUI.BeginChangeCheck();
+            if (propTool == 0)
+            {
+                translation = Handles.PositionHandle(center, Quaternion.identity) - center;
+                translation.y = 0;
+                if (GUI.changed && (snapProps || snapNeighbors))
+                    translation = SnapPoint(center + translation, true) - center;
+            }
+            else if (propTool == 1)
+            {
+                using var color = new Handles.DrawingScope(Handles.yAxisColor);
+                var spin = Handles.Disc(Quaternion.Euler(0, groupYaw, 0), center, Vector3.up, HandleUtility.GetHandleSize(center), false, 0);
+                rotation = Mathf.DeltaAngle(groupYaw, spin.eulerAngles.y);
+            }
+            else
+            {
+                var next = Handles.ScaleSlider(groupScale, center, Vector3.right, Quaternion.identity, HandleUtility.GetHandleSize(center), 0);
+                factor = Mathf.Clamp(next / groupScale, .1f / items.Min(p => p.scale), 10 / items.Max(p => p.scale));
+            }
+            if (!EditorGUI.EndChangeCheck())
+                return;
+            var turn = Quaternion.Euler(0, rotation, 0);
+            Vector3 Target(Prop p) => center + translation + turn * ((p.position - center) * factor);
+            if (items.Any(p => !world.HasCell(world.CellAt(Target(p)))))
+                return;
+            BeginProps("Правка объектов");
+            groupYaw += rotation;
+            groupScale *= factor;
+            foreach (var p in items)
+            {
+                var old = world.CellAt(p.position);
+                p.position = OnSurface(Target(p)) + Vector3.up * p.elevation;
+                p.yaw += rotation;
+                p.scale *= factor;
+                var tile = world.CellAt(p.position);
+                dirtyCells.Add(old);
+                dirtyCells.Add(tile);
+                var chunk = world.LoadedChunk(old);
+                if (!chunk || !chunk.Props.TryGetValue(p.id, out var obj))
+                    continue;
+                obj.SetPositionAndRotation(p.position, p.Rotation);
+                obj.localScale = p.Size;
+                if (old != tile && world.LoadedChunk(tile))
+                {
+                    chunk.Props.Remove(p.id);
+                    var next = world.LoadedChunk(tile);
+                    obj.SetParent(next.transform, true);
+                    next.Props[p.id] = obj;
+                }
+            }
+            SceneView.RepaintAll();
+        }
+
+        private void AddProp(Prop prop)
+        {
+            var tile = world.CellAt(prop.position);
+            if (string.IsNullOrEmpty(prop.id))
+                prop.id = Guid.NewGuid().ToString("N");
+            world.Street.props.Add(prop);
+            world.LoadedChunk(tile)?.SpawnProp(prop);
+        }
+
+        private Vector3 SnapPoint(Vector3 point, bool moving)
+        {
+            if (snapProps)
+                point = new Vector3(Mathf.Round(point.x), point.y, Mathf.Round(point.z));
+            if (!snapNeighbors)
+                return point;
+            // Align each axis independently, preserving the spacing of a group.
+            float dx = .5f, dz = .5f;
+            var target = point;
+            foreach (var p in world.Street.props)
+            {
+                if (moving && selectedProps.Contains(p.id))
+                    continue;
+                var delta = p.position - point;
+                if (delta.sqrMagnitude > 100)
+                    continue;
+                if (Mathf.Abs(delta.x) < dx)
+                {
+                    dx = Mathf.Abs(delta.x);
+                    target.x = p.position.x;
+                }
+                if (Mathf.Abs(delta.z) < dz)
+                {
+                    dz = Mathf.Abs(delta.z);
+                    target.z = p.position.z;
+                }
+            }
+            return target;
+        }
+
+        private static Vector3 OnSurface(Vector3 point)
+        {
+            point.y = CityChunk.GroundHeight;
+            foreach (var hit in Physics.RaycastAll(point + Vector3.up, Vector3.down, 2))
+                if (hit.collider.name is "Дорожное полотно" or "Тротуары и дорожки" or "Ручное покрытие" or "Бордюры")
+                    point.y = Mathf.Max(point.y, hit.point.y);
+            return point;
+        }
+
+        private void StampProps(Vector3 point)
+        {
+            point = SnapPoint(point, false);
+            var batch = new List<Prop>();
+            if (propPaste)
+            {
+                var groups = new Dictionary<string, string>();
+                foreach (var original in propClipboard)
+                {
+                    var p = original.Clone();
+                    p.position += point;
+                    p.locked = false;
+                    p.roadSource = null;
+                    p.id = null;
+                    if (!string.IsNullOrEmpty(p.group))
+                    {
+                        if (!groups.ContainsKey(p.group))
+                            groups[p.group] = Guid.NewGuid().ToString("N");
+                        if (p.lineId == p.group)
+                            p.lineId = groups[p.group];
+                        p.group = groups[p.group];
+                    }
+                    batch.Add(p);
+                }
+            }
+            else
+            {
+                if (lineProps && !lineStart.HasValue)
+                {
+                    lineStart = point;
+                    return;
+                }
+                var start = lineProps ? lineStart.Value : point;
+                var delta = point - start;
+                float length = delta.magnitude;
+                int count = Mathf.Min(500, 1 + Mathf.FloorToInt(length / spacing));
+                var pool = Catalog.Where(Matches).ToArray();
+                for (int i = 0; i < count; i++)
+                {
+                    string kind = randomKind && pool.Length > 0 ? pool[random.Next(pool.Length)].kind : propKind;
+                    batch.Add(new Prop
+                    {
+                        kind = kind,
+                        position = start + delta.normalized * i * spacing,
+                        scale = stampScale,
+                        layer = activeLayer,
+                        caption = kind == "Board" ? caption : null,
+                        tint = letterColor,
+                        yaw = stampYaw + (length > 0 ? Mathf.Atan2(-delta.z, delta.x) * Mathf.Rad2Deg : 0)
+                    });
+                }
+            }
+            if (batch.Count == 0 || batch.Any(p => !world.HasCell(world.CellAt(p.position))))
+                return;
+            BeginProps("Размещение объектов");
+            selectedProps.Clear();
+            Physics.SyncTransforms();
+            foreach (var p in batch)
+            {
+                p.position = OnSurface(p.position) + Vector3.up * p.elevation;
+                AddProp(p);
+                selectedProps.Add(p.id);
+            }
+            groupScale = 1;
+            groupYaw = 0;
+            lineStart = null;
+            propPaste = false;
+            FinishProps();
+        }
+
+        private readonly RaycastHit[] plantingHits = new RaycastHit[16];
+
+        private bool TryPlant(ref Vector3 point)
+        {
+            // Check every layer. Painting grass over a road must not make it plantable.
+            int hits = Physics.RaycastNonAlloc(point + Vector3.up * 1000, Vector3.down, plantingHits, 1001);
+            if (hits == 0 || hits == plantingHits.Length)
+                return false;
+            for (int i = 0; i < hits; i++)
+            {
+                var hit = plantingHits[i];
+                if (!world.IsSoil(hit.collider))
+                    return false;
+                point.y = Mathf.Max(point.y, hit.point.y);
+            }
+            return true;
+        }
+
+        private void PaintPlants(Vector3 point)
+        {
+            if (lastPlant.HasValue && Vector3.Distance(lastPlant.Value, point) < vegetationRadius * .45f)
+                return;
+            BeginProps(erasePlants ? "Удаление зелени" : "Посадка");
+            if (erasePlants)
+            {
+                world.Street.props.RemoveAll(p =>
+                {
+                    if (!CanPick(p) || p.locked || !CityChunk.Vegetation(p.kind) || (p.position - point).sqrMagnitude > vegetationRadius * vegetationRadius)
+                        return false;
+                    var tile = world.CellAt(p.position);
+                    var chunk = world.LoadedChunk(tile);
+                    if (chunk && chunk.Props.Remove(p.id, out var obj))
+                        DestroyImmediate(obj.gameObject);
+                    selectedProps.Remove(p.id);
+                    return true;
+                });
+            }
+            else
+            {
+                Physics.SyncTransforms();
+                var pool = Plants[plant];
+                int count = Mathf.Max(1, Mathf.RoundToInt(Mathf.PI * vegetationRadius * vegetationRadius * density));
+                for (int i = 0; i < count; i++)
+                {
+                    float angle = (float)random.NextDouble() * Mathf.PI * 2;
+                    var p = point + new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)) * vegetationRadius * Mathf.Sqrt((float)random.NextDouble());
+                    if (lastPlant.HasValue && Vector3.Distance(lastPlant.Value, p) < vegetationRadius)
+                        continue;
+                    if (!world.LoadedChunk(world.CellAt(p)))
+                        continue;
+                    if (!TryPlant(ref p))
+                        continue;
+                    AddProp(new Prop
+                    {
+                        kind = pool[random.Next(pool.Length)],
+                        position = p,
+                        yaw = (float)random.NextDouble() * 360,
+                        scale = .75f + (float)random.NextDouble() * .55f
+                    });
+                }
+            }
+            lastPlant = point;
+            SceneView.RepaintAll();
+        }
+
+        private void PropCommands()
+        {
+            var input = Event.current;
+            if (GUIUtility.hotControl != 0 || EditorGUIUtility.editingTextField || input.alt)
+                return;
+            bool command = input.type is EventType.ExecuteCommand or EventType.ValidateCommand;
+            bool key = input.type == EventType.KeyDown && EditorGUI.actionKey;
+            if (!key && !command)
+                return;
+            bool copy = command ? input.commandName == "Copy" : input.keyCode == KeyCode.C;
+            bool paste = command ? input.commandName == "Paste" : input.keyCode == KeyCode.V;
+            var items = SelectionProps();
+            bool delete = command && (input.commandName == "Delete" || input.commandName == "SoftDelete");
+            if (!(delete && items.Count > 0) && !(copy && items.Count > 0) && !(paste && propClipboard.Count > 0))
+                return;
+            if (input.type != EventType.ValidateCommand)
+            {
+                if (delete)
+                    DeleteProps(items);
+                else if (copy)
+                    CopyProps(items);
+                else
+                {
+                    ResetPropTool();
+                    propPaste = true;
+                    Repaint();
+                }
+            }
+            input.Use();
+        }
+
+        private void PropsScene(SceneView view, Ray ray)
+        {
+            var e = Event.current;
+            if (e.type == EventType.Layout)
+                HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
+
+            if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape)
+            {
+                ResetPropTool();
+                if (mode == Mode.Plants && plantTool == 0) mode = Mode.Objects;
+                e.Use();
+                Repaint();
+                return;
+            }
+            if (mode == Mode.Plants && plantTool == 0) { SinglePlantScene(view, ray); return; }
+            if (mode == Mode.Objects && WorkshopScene(view, ray))
+                return;
+            if (mode == Mode.Objects && propKind == null && !propPaste)
+            {
+                var items = SelectionProps();
+                PropHandles(items);
+                if (e.type == EventType.KeyDown && (e.keyCode == KeyCode.Delete || e.keyCode == KeyCode.Backspace))
+                {
+                    DeleteProps(items);
+                    e.Use();
+                    return;
+                }
+            }
+            if (mode == Mode.Objects && propKind == null && !propPaste &&
+                e.type == EventType.MouseDown && e.button == 0 && GUIUtility.hotControl == 0)
+            {
+                // Pick the visible mesh first. Tree colliders cover only the trunk.
+                var picked = HandleUtility.PickGameObject(e.mousePosition, false);
+                var id = picked ? PlacedId(picked.transform) : null;
+                selectedFixture = null;
+                if (id == null && Physics.Raycast(ray, out var hit, 5500))
+                {
+                    id = PlacedId(hit.transform);
+                    var chunk = hit.transform.GetComponentInParent<CityChunk>();
+                    if (id == null && chunk)
+                    {
+                        var fixture = chunk.Fixtures.FirstOrDefault(pair => hit.transform.IsChildOf(pair.Key));
+                        selectedFixture = fixture.Key;
+                        fixtureKey = fixture.Value;
+                    }
+                }
+                if (!e.shift) selectedProps.Clear();
+                SelectPlaced(id, e.shift);
+                groupScale = 1;
+                groupYaw = 0;
+                e.Use();
+                view.Repaint();
+                Repaint();
+                return;
+            }
+            var ground = GroundUnder(ray);
+            if (!ground.HasValue)
+                return;
+            var point = ground.Value;
+            if (e.type == EventType.Repaint)
+            {
+                Handles.color = mode == Mode.Plants && erasePlants ? Color.red : Color.cyan;
+                if (mode == Mode.Plants)
+                    Handles.DrawWireDisc(point, Vector3.up, vegetationRadius);
+                else if (propPaste || propKind != null)
+                    Handles.DrawWireDisc(point, Vector3.up, .6f);
+                if (lineProps && lineStart.HasValue)
+                    Handles.DrawDottedLine(lineStart.Value, point, 4);
+            }
+            if (e.type == EventType.MouseMove)
+                view.Repaint();
+            if (e.button != 0 || GUIUtility.hotControl != 0)
+                return;
+            if (mode == Mode.Plants && (e.type == EventType.MouseDown || (e.type == EventType.MouseDrag && lastPlant.HasValue)))
+                PaintPlants(point);
+            else if (e.type == EventType.MouseDown)
+            {
+                if (propPaste || propKind != null)
+                    StampProps(point);
+            }
+            else
+                return;
+            e.Use();
+            view.Repaint();
+            Repaint();
+        }
+    }
+}

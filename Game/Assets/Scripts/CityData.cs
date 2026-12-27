@@ -17,6 +17,8 @@ namespace Panos.City
         public IEnumerable<Vector2Int> Tiles => tiles.Keys;
         public int TileCount => tiles.Count;
 
+        public bool HasTile(Vector2Int cell) => tiles.ContainsKey(cell);
+
         public CityData(TextAsset asset)
         {
             if (!asset) throw new InvalidDataException("Нет файла данных Кемерова.");

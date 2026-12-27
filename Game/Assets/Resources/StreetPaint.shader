@@ -1,0 +1,47 @@
+Shader "Panos/StreetPaint" {
+ Properties {
+  _MainTex("Image",2D)="white"{}
+  _Tint("Tint",Color)=(1,1,1,1)
+  _Style("Style",Float)=0
+  _Soft("Soft",Float)=0.2
+ }
+ SubShader {
+  Tags {"RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" "Queue"="Transparent"}
+  Pass {
+   Blend SrcAlpha OneMinusSrcAlpha
+   ZWrite Off
+   Cull Off
+   Offset -1,-1
+   HLSLPROGRAM
+   #pragma vertex vert
+   #pragma fragment frag
+   #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+   TEXTURE2D(_MainTex);
+   SAMPLER(sampler_MainTex);
+   CBUFFER_START(UnityPerMaterial)
+   float4 _Tint;
+   float _Style, _Soft;
+   CBUFFER_END
+   struct V {float4 pos:SV_POSITION;float2 uv:TEXCOORD0;};
+   V vert(float3 p:POSITION,float2 uv:TEXCOORD0) {
+    V o;o.pos=TransformObjectToHClip(p);o.uv=uv;return o;
+   }
+   float noise(float2 p){return frac(sin(dot(floor(p),float2(12.9898,78.233)))*43758.5453);}
+   half4 frag(V i):SV_Target {
+    float2 p=i.uv*2-1;
+    float n=noise(p*67);
+    float r=length(p);
+    float mask=1-smoothstep(1-max(_Soft,.001),1,r);
+    float4 c=_Tint;
+    if(_Style<.5)c*=SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,i.uv);
+    else if(_Style<1.5)c.a*=mask*(.55+.45*n);
+    else if(_Style<2.5)c.a*=mask*(1-smoothstep(.02,.05,abs(p.x-.18*sin(9*p.y)-.06*sin(28*p.y)-.02*sin(81*p.y))));
+    else if(_Style<3.5)c.a*=(1-smoothstep(.08,.1,abs(abs(p.x)-.55)))*step(.26,frac(p.y*18+abs(p.x)*4))*(.5+.5*n);
+    else if(_Style<4.5)c.a*=step(abs(p.x),p.y>.1?.52*(1-p.y):.1);
+    else c.a*=mask*(.5+.5*step(.06,min(frac(i.uv.x*10),frac(i.uv.y*10))));
+    return c;
+   }
+   ENDHLSL
+  }
+ }
+}
