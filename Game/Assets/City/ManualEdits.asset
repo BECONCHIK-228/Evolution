@@ -12,12 +12,145 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62ea313de451942638cb051bc3734057, type: 3}
   m_Name: ManualEdits
   m_EditorClassIdentifier: Assembly-CSharp::Panos.City.CityOverrides
+  props: []
   buildings:
   - id: 250540818432
     model: {fileID: 919132149155446097, guid: 103d3cb388b3149ee854646a56d42390, type: 3}
     blenderModel: 1
+    deleted: 1
     offset: {x: 0, y: 0, z: 0}
     rotationY: 0
     height: 0
+    modelHeight: 0
+    floors: 0
+    facade: 0
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
+  - id: 194199482368
+    model: {fileID: 0}
+    blenderModel: 0
+    deleted: 0
+    offset: {x: 39.762085, y: 0, z: -37.30481}
+    rotationY: 0
+    height: 0
+    modelHeight: 0
+    floors: 0
+    facade: 0
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
+  - id: manual-4dd6bbe77637422c98e9f48359c65ae5
+    model: {fileID: 0}
+    blenderModel: 0
+    deleted: 0
+    offset: {x: 132.47241, y: 0, z: -26.023071}
+    rotationY: 90
+    height: 35
+    modelHeight: 0
+    floors: 0
+    facade: 0
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: 4051544825451249684
+  - id: 191090321408
+    model: {fileID: 919132149155446097, guid: f83c07e115e3643bd8cc3b4d7d8bdad3, type: 3}
+    blenderModel: 1
+    deleted: 0
+    offset: {x: -3.982727, y: 0, z: 22.51184}
+    rotationY: 4.4857144
+    height: 0
+    modelHeight: 38
+    floors: 0
+    facade: 0
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
+  - id: 191090311168
+    model: {fileID: 0}
+    blenderModel: 0
+    deleted: 0
+    offset: {x: 0, y: 0, z: 0}
+    rotationY: 0
+    height: 33
+    modelHeight: 0
+    floors: 0
+    facade: 0
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
+  - id: 101244542976
+    model: {fileID: 0}
+    blenderModel: 0
+    deleted: 0
+    offset: {x: 0, y: 0, z: 0}
+    rotationY: 0
+    height: 50
+    modelHeight: 0
+    floors: 0
+    facade: 0
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
   roads: []
   surfaces: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 4051544825451249684
+      type: {class: CityOverrides/HouseFootprint, ns: Panos.City, asm: Assembly-CSharp}
+      data:
+        pivot: {x: 797.5118, y: -0.00000028482964, z: 1773.2417}
+        rings:
+        - vertices:
+          - {x: -28.723661, y: 4.380442}
+          - {x: 13.996658, y: -17.516203}
+          - {x: 28.723661, y: 11.204358}
+          - {x: 16.608189, y: 17.404882}
+          - {x: 8.615518, y: 1.831214}
+          - {x: -21.98933, y: 17.516203}
+        roof:
+        - {x: 8.615518, y: 1.831214}
+        - {x: -21.98933, y: 17.516203}
+        - {x: -28.723661, y: 4.380442}
+        - {x: 28.723661, y: 11.204358}
+        - {x: 16.608189, y: 17.404882}
+        - {x: 8.615518, y: 1.831214}
+        - {x: 13.996658, y: -17.516203}
+        - {x: 28.723661, y: 11.204358}
+        - {x: 8.615518, y: 1.831214}
+        - {x: 8.615518, y: 1.831214}
+        - {x: -28.723661, y: 4.380442}
+        - {x: 13.996658, y: -17.516203}

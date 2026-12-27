@@ -5,7 +5,7 @@ using UnityEngine.Rendering;
 
 namespace Panos.City
 {
-    public sealed class CityChunk : MonoBehaviour
+    public sealed partial class CityChunk : MonoBehaviour
     {
         public const float DefaultHouseHeight = 3.5f;
         public const float GroundHeight = 0f;
@@ -42,6 +42,26 @@ namespace Panos.City
             public float Width;
             public byte Kind;
             public Vector3[] Points;
+            public CityOverrides.RoadProfile Profile;
+            public int LaneCount => Kind == 0 ? 0 : Profile?.lanes ?? (Kind == 1 ? 1 : 2);
+
+            // Ordered lane centres in chunk coordinates, for drawing and future traffic.
+            public Vector3[] LaneRoute(int index)
+            {
+                if (index < 0 || index >= LaneCount) throw new System.ArgumentOutOfRangeException(nameof(index));
+                var path = Route;
+                var result = new Vector3[path.Length];
+                float shift = Width * ((index + .5f) / LaneCount - .5f);
+                for (int i = 0; i < path.Length; i++)
+                {
+                    var tangent = path[Mathf.Min(path.Length - 1, i + 1)] - path[Mathf.Max(0, i - 1)];
+                    result[i] = path[i] + Vector3.Cross(tangent, Vector3.up).normalized * shift;
+                }
+                if (Profile?.oneWay != true && index >= (LaneCount + 1) / 2) System.Array.Reverse(result);
+                return result;
+            }
+
+            public Vector3[] Route => Profile?.smooth == true ? SmoothPath(Points) : Points;
         }
 
         public Vector2Int Cell { get; private set; }
@@ -76,15 +96,23 @@ namespace Panos.City
         }
 
         internal void Build(Vector2Int cell, BinaryReader reader, Material[] materials,
-            PhysicsMaterial[] physics, CityOverrides edits, bool collision)
+            PhysicsMaterial[] physics, CityOverrides edits, bool collision, CityOverrides street = null)
         {
             Cell = cell;
+            overrides = street ? street : edits;
             // Keep the original elevations in the file; the editable city uses a common ground plane.
             reader.BaseStream.Position += (CityData.TerrainSteps + 1) * (CityData.TerrainSteps + 1) * sizeof(float);
             var ground = new MeshBuffer();
-            float size = CityData.CellSize;
-            ground.Quad(new Vector3(0, GroundHeight, 0), new Vector3(0, GroundHeight, size),
-                new Vector3(size, GroundHeight, size), new Vector3(size, GroundHeight, 0), true);
+            // Keep ground triangles below the physics mesh edge-length limit.
+            const int groundDivisions = 4;
+            const float step = (float)CityData.CellSize / groundDivisions;
+            for (int z = 0; z < groundDivisions; z++)
+            for (int x = 0; x < groundDivisions; x++)
+            {
+                var corner = new Vector3(x * step, GroundHeight, z * step);
+                ground.Quad(corner, corner + Vector3.forward * step, corner + new Vector3(step, 0, step),
+                    corner + Vector3.right * step, true);
+            }
             AddMesh("Рельеф", ground, materials[0], collision, physics[0]);
 
             var water = new MeshBuffer();
@@ -110,18 +138,26 @@ namespace Panos.City
                 if (changedRoads.TryGetValue(road.Id, out var changed))
                 {
                     if (changed.points is { Length: >= 2 }) road.Points = RoadPoints(changed);
+                    road.Profile = changed.profile;
                     if (changed.width > 0) road.Width = changed.width;
                 }
                 Roads.Add(road);
-                RenderRoad(road, sidewalks, streets, lines);
             }
             foreach (var changed in changedRoads.Values)
             {
                 if (!changed.id.StartsWith("manual-") || changed.points is not { Length: >= 2 }) continue;
-                var road = new Road { Id = changed.id, Width = changed.width, Kind = 2, Points = RoadPoints(changed) };
+                var road = new Road { Id = changed.id, Width = changed.width, Kind = changed.footpath ? (byte)0 : (byte)2, Points = RoadPoints(changed), Profile = changed.profile };
                 Roads.Add(road);
-                RenderRoad(road, sidewalks, streets, lines);
             }
+            // Intersections need the complete list, including roads drawn after this one.
+            foreach (var road in Roads)
+            {
+                changedRoads.TryGetValue(road.Id, out var change);
+                var walk = change?.walk ?? default;
+                var pavement = change?.pavement ?? default;
+                RenderRoad(road, walk.Active ? Styled(2, walk) : sidewalks, pavement.Active ? Styled(3, pavement) : streets, lines);
+            }
+            AddMesh("Бордюры", curbs, materials[2], collision);
             AddMesh("Тротуары и дорожки", sidewalks, materials[2], collision, physics[2]);
             AddMesh("Дорожное полотно", streets, materials[3], collision, physics[2]);
             AddMesh("Разметка", lines, materials[4], false);
@@ -142,55 +178,133 @@ namespace Panos.City
                 int rings = reader.ReadUInt16();
                 for (int r = 0; r < rings; r++) house.Rings.Add(ReadRing(reader, reader.ReadUInt16()));
                 house.Roof = ReadRing(reader, reader.ReadUInt16() * 3);
-                Houses.Add(house);
-                var origin = house.Pivot + (changed?.offset ?? Vector3.zero);
-                var rotation = Quaternion.Euler(0, changed?.rotationY ?? 0, 0);
-                if (changed != null && changed.model)
+                RenderHouse(house, changed, walls, roofs);
+            }
+            foreach (var changed in changedHouses.Values)
+            {
+                var copy = changed.copy;
+                if (copy == null || CityData.CellAt(copy.pivot + changed.offset) != cell) continue;
+                var house = new House
                 {
-                    var placement = new GameObject($"Дом {house.Id}") { hideFlags = HideFlags.DontSave };
-                    house.Model = placement.transform;
-                    house.Model.SetParent(transform, false);
-                    house.Model.SetLocalPositionAndRotation(origin, rotation);
-                    // FBX exchanges handedness on X; retain the imported prefab's own up-axis rotation and scale.
-                    if (changed.blenderModel || changed.model.name == $"House_{house.Id}")
-                        house.Model.localScale = new Vector3(-1, 1, 1);
-                    var model = Instantiate(changed.model, house.Model, false);
-                    foreach (var renderer in model.GetComponentsInChildren<MeshRenderer>())
-                    {
-                        var slots = renderer.sharedMaterials;
-                        for (int slot = 0; slot < slots.Length; slot++)
-                            if (slots[slot] && slots[slot].HasProperty("_BaseColor"))
-                                renderer.SetPropertyBlock(MaterialProperties(slots[slot]), slot);
-                    }
-                    continue;
-                }
-                float height = house.Height;
-                Vector3 At(Vector2 p, float y) => origin + rotation * new Vector3(p.x, y, p.y);
-                foreach (var ring in house.Rings)
-                {
-                    for (int p = 0; p < ring.Length; p++)
-                    {
-                        var a = ring[p];
-                        var b = ring[(p + 1) % ring.Length];
-                        walls.Quad(At(a, 0), At(a, height), At(b, height), At(b, 0));
-                    }
-                }
-                for (int p = 0; p < house.Roof.Length; p += 3)
-                    roofs.Triangle(At(house.Roof[p], height), At(house.Roof[p + 1], height), At(house.Roof[p + 2], height), true);
+                    Id = changed.id,
+                    Pivot = copy.pivot - CityData.Origin(cell),
+                    Height = changed.height > 0 ? changed.height : DefaultHouseHeight,
+                    Roof = copy.roof
+                };
+                foreach (var ring in copy.rings) house.Rings.Add(ring.vertices);
+                RenderHouse(house, changed, walls, roofs);
             }
             AddMesh("Фасады", walls, materials[5], collision);
             AddMesh("Крыши", roofs, materials[6], collision);
+            foreach (var (key, buffer) in styled)
+            {
+                string label = key.index switch { 2 => "Тротуары и дорожки", 3 => "Дорожное полотно", 5 => "Фасады", _ => "Крыши" };
+                AddMesh(label, buffer, materials[key.index], collision, key.index <= 3 ? physics[2] : null, key.finish, key.color);
+            }
+            styled.Clear();
 
-            if (edits) AddSurfaces(edits, materials, physics, collision);
+            if (edits)
+            {
+                AddSurfaces(edits, materials, physics, collision);
+                foreach (var prop in overrides.props)
+                    if (CityData.CellAt(prop.position) == cell) SpawnProp(prop);
+            }
+            FinishDetails(materials);
             if (reader.BaseStream.Position != reader.BaseStream.Length)
                 throw new InvalidDataException($"Неверная длина участка {cell}.");
+        }
+
+        private void RenderHouse(House house, CityOverrides.Building changed, MeshBuffer walls, MeshBuffer roofs)
+        {
+            if (changed?.deleted == true) return;
+            if (changed?.outline is { Length: > 0 } && changed.roof is { Length: > 0 })
+            {
+                house.Rings.Clear();
+                foreach (var ring in changed.outline) house.Rings.Add(ring.vertices);
+                house.Roof = changed.roof;
+            }
+            Houses.Add(house);
+            var origin = house.Pivot + (changed?.offset ?? Vector3.zero);
+            var rotation = Quaternion.Euler(0, changed?.rotationY ?? 0, 0);
+            if (changed != null && changed.model)
+            {
+                var placement = new GameObject($"Дом {house.Id}") { hideFlags = HideFlags.DontSave };
+                house.Model = placement.transform;
+                house.Model.SetParent(transform, false);
+                house.Model.SetLocalPositionAndRotation(origin, rotation);
+                // FBX exchanges handedness on X; retain the imported prefab's own up-axis rotation and scale.
+                if (changed.blenderModel || changed.model.name == $"House_{house.Id}")
+                    house.Model.localScale = new Vector3(-1, 1, 1);
+                var model = Instantiate(changed.model, house.Model, false);
+                var renderers = model.GetComponentsInChildren<Renderer>();
+                if (renderers.Length > 0)
+                {
+                    var bounds = renderers[0].bounds;
+                    foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+                    float originalHeight = bounds.size.y;
+                    if (originalHeight > .0001f)
+                    {
+                        house.Height = originalHeight;
+                        if (changed.modelHeight > 0)
+                        {
+                            float factor = changed.modelHeight / originalHeight;
+                            float bottom = bounds.min.y - house.Model.position.y;
+                            var scale = house.Model.localScale;
+                            scale.y = factor;
+                            house.Model.localScale = scale;
+                            // Keep the bottom fixed even when the FBX pivot is above the foundation.
+                            house.Model.localPosition += Vector3.up * (bottom * (1 - factor));
+                            house.Height = changed.modelHeight;
+                        }
+                    }
+                }
+                foreach (var renderer in renderers)
+                {
+                    if (renderer is not MeshRenderer) continue;
+                    var slots = renderer.sharedMaterials;
+                    for (int slot = 0; slot < slots.Length; slot++)
+                        if (slots[slot] && slots[slot].HasProperty("_BaseColor"))
+                            renderer.SetPropertyBlock(MaterialProperties(slots[slot]), slot);
+                }
+                CityFinish.ApplyModel(house.Model, changed.finishes);
+                return;
+            }
+            if (changed != null)
+            {
+                if (changed.facade > 0) walls = Detail(Facades[Mathf.Clamp(changed.facade - 1, 0, Facades.Length - 1)]);
+                Decorate(house, changed, origin, rotation);
+            }
+            float height = house.Height;
+            Vector3 At(Vector2 p, float y) => origin + rotation * new Vector3(p.x, y, p.y);
+            foreach (var ring in house.Rings)
+            {
+                for (int p = 0; p < ring.Length; p++)
+                {
+                    var a = ring[p];
+                    var b = ring[(p + 1) % ring.Length];
+                    var wall = walls;
+                    int facade = changed?.facade ?? 0;
+                    if (ring == house.Rings[0] && changed?.wallColors != null && p < changed.wallColors.Length)
+                    {
+                        int color = changed.wallColors[p];
+                        if (color > 0 && color <= Facades.Length) { facade = color; wall = Detail(Facades[color - 1]); }
+                    }
+                    if (changed?.wallFinish.Active == true)
+                        wall = Styled(5, changed.wallFinish, facade > 0 ? (Color)Facades[Mathf.Min(facade, Facades.Length) - 1] : null);
+                    wall.Quad(At(a, 0), At(a, height), At(b, height), At(b, 0));
+                }
+            }
+            if (changed?.roofFinish.Active == true) roofs = Styled(6, changed.roofFinish);
+            if (changed?.pitched == true && BuildRoof(house, roofs, origin, rotation)) return;
+            for (int p = 0; p < house.Roof.Length; p += 3)
+                roofs.Triangle(At(house.Roof[p], height), At(house.Roof[p + 1], height), At(house.Roof[p + 2], height), true);
         }
 
         private void AddSurfaces(CityOverrides edits, Material[] materials, PhysicsMaterial[] physics, bool collision)
         {
             const float size = 2;
             const int count = CityData.CellSize / (int)size;
-            var painted = new Dictionary<Vector2Int, int>();
+            var painted = new Dictionary<Vector2Int, (int index, CityFinish finish)>();
             foreach (var surface in edits.surfaces)
             {
                 if (surface.cell != Cell) continue;
@@ -204,23 +318,29 @@ namespace Panos.City
                 {
                     var q = new Vector2((x + .5f) * size, (z + .5f) * size) - surface.center;
                     if (surface.round && new Vector2(q.x / half.x, q.y / half.y).sqrMagnitude > 1) continue;
-                    painted[new Vector2Int(x, z)] = Mathf.Clamp(surface.material, 0, 3);
+                    painted[new Vector2Int(x, z)] = (Mathf.Clamp(surface.material, 0, 3), surface.finish);
                 }
             }
             if (painted.Count == 0) return;
-            var meshes = new[] { new MeshBuffer(), new MeshBuffer(), new MeshBuffer(), new MeshBuffer() };
+            var meshes = new Dictionary<(int index, CityFinish finish), MeshBuffer>();
             Vector3 Point(int x, int z) => new(x * size, GroundHeight + .13f, z * size);
             foreach (var (point, material) in painted)
             {
                 int x = point.x, z = point.y;
+                if (!meshes.ContainsKey(material)) meshes[material] = new MeshBuffer();
                 meshes[material].Quad(Point(x, z), Point(x, z + 1), Point(x + 1, z + 1), Point(x + 1, z), true);
             }
-            for (int i = 0; i < meshes.Length; i++)
-                AddMesh("Ручное покрытие", meshes[i], materials[7 + i], collision, physics[i]);
+            foreach (var (key, mesh) in meshes)
+                AddMesh("Ручное покрытие", mesh, materials[7 + key.index], collision, physics[key.index], key.finish, soil: key.index < 2);
         }
 
-        private static void RenderRoad(Road road, MeshBuffer sidewalks, MeshBuffer streets, MeshBuffer lines)
+        private void RenderRoad(Road road, MeshBuffer sidewalks, MeshBuffer streets, MeshBuffer lines)
         {
+            if (road.Profile != null)
+            {
+                ProfileRoad(road, sidewalks, streets, lines);
+                return;
+            }
             if (road.Kind == 0)
             {
                 Strip(sidewalks, road.Points, road.Width * .5f, .04f);
@@ -245,7 +365,7 @@ namespace Panos.City
             return points;
         }
 
-        private static void Strip(MeshBuffer mesh, Vector3[] points, float halfWidth, float lift)
+        private static void Strip(MeshBuffer mesh, Vector3[] points, float halfWidth, float lift, float offset = 0)
         {
             if (points.Length < 2) return;
             Vector3 Side(Vector3 a, Vector3 b)
@@ -259,18 +379,28 @@ namespace Panos.City
                 var previous = Side(points[Mathf.Max(0, i - 1)], points[i]);
                 var next = Side(points[i], points[Mathf.Min(points.Length - 1, i + 1)]);
                 var side = (previous + next).normalized;
-                edges[i] = side * (halfWidth / Mathf.Max(.45f, Mathf.Max(Vector3.Dot(side, previous), Vector3.Dot(side, next))));
+                edges[i] = side * (1f / Mathf.Max(.45f, Mathf.Max(Vector3.Dot(side, previous), Vector3.Dot(side, next))));
             }
             for (int i = 0; i + 1 < points.Length; i++)
             {
                 var a = points[i] + Vector3.up * lift;
                 var b = points[i + 1] + Vector3.up * lift;
-                mesh.Quad(a - edges[i], a + edges[i], b + edges[i + 1], b - edges[i + 1], true);
+                mesh.Quad(a + edges[i] * (offset - halfWidth), a + edges[i] * (offset + halfWidth),
+                    b + edges[i + 1] * (offset + halfWidth), b + edges[i + 1] * (offset - halfWidth), true);
             }
         }
 
+        internal readonly HashSet<Collider> Soil = new();
+        private readonly Dictionary<(int index, CityFinish finish, Color? color), MeshBuffer> styled = new();
+        private MeshBuffer Styled(int index, CityFinish finish, Color? color = null)
+        {
+            var key = (index, finish, color);
+            if (!styled.TryGetValue(key, out var buffer)) styled[key] = buffer = new MeshBuffer();
+            return buffer;
+        }
+
         private void AddMesh(string label, MeshBuffer data, Material material, bool collision,
-            PhysicsMaterial physics = null)
+            PhysicsMaterial physics = null, CityFinish finish = default, Color? tint = null, bool soil = false)
         {
             if (data.Vertices.Count == 0) return;
             var mesh = new Mesh { name = label, indexFormat = data.Vertices.Count > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
@@ -291,16 +421,18 @@ namespace Panos.City
             mesh.SetUVs(0, uv);
             mesh.RecalculateNormals();
             ownedMeshes.Add(mesh);
-            var child = new GameObject(label) { hideFlags = HideFlags.DontSave };
+            var child = new GameObject(label) { hideFlags = HideFlags.DontSave | HideFlags.NotEditable };
             child.transform.SetParent(transform, false);
             child.AddComponent<MeshFilter>().sharedMesh = mesh;
             var renderer = child.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = material;
-            renderer.SetPropertyBlock(MaterialProperties(material));
+            if (finish.Active) finish.Apply(renderer, 0, tint);
+            else renderer.SetPropertyBlock(MaterialProperties(material));
             if (collision)
             {
                 var collider = child.AddComponent<MeshCollider>();
                 collider.sharedMesh = mesh;
+                if (soil) Soil.Add(collider);
                 collider.sharedMaterial = physics;
             }
         }
