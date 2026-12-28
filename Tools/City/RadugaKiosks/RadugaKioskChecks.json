@@ -1,0 +1,4070 @@
+{
+  "rows": [
+    {
+      "name": "Raduga85Podorozhnik",
+      "label": "Raduga85Podorozhnik roof -1.575",
+      "kind": "roof",
+      "origin": {
+        "x": 674.195280614041,
+        "y": 7.19,
+        "z": 1453.7930203952455
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.87999981880188,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Podorozhnik",
+      "label": "Raduga85Podorozhnik roof 0",
+      "kind": "roof",
+      "origin": {
+        "x": 674.950692297991,
+        "y": 7.19,
+        "z": 1455.1750400001206
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.880000057220459,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Podorozhnik",
+      "label": "Raduga85Podorozhnik roof 1.575",
+      "kind": "roof",
+      "origin": {
+        "x": 675.706103981941,
+        "y": 7.19,
+        "z": 1456.5570596049956
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.880000295639038,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Podorozhnik",
+      "label": "Raduga85Podorozhnik entrance 0.0",
+      "kind": "body",
+      "origin": {
+        "x": 678.767698825741,
+        "y": 1.77,
+        "z": 1453.0886648730207
+      },
+      "direction": {
+        "x": -0.877472765,
+        "y": 0,
+        "z": 0.479626466
+      },
+      "maxDistance": 1.0,
+      "expected": 0,
+      "tolerance": 0.03,
+      "open": false
+    },
+    {
+      "name": "Raduga85Podorozhnik",
+      "label": "Raduga85Podorozhnik base support (-2.1, -3.0)",
+      "kind": "ground",
+      "origin": {
+        "x": 676.575895014391,
+        "y": 0.55,
+        "z": 1451.8934677956206
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Podorozhnik",
+      "label": "Raduga85Podorozhnik base support (-2.1, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 673.943476719391,
+        "y": 0.55,
+        "z": 1453.3323471936205
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Podorozhnik",
+      "label": "Raduga85Podorozhnik base support (-2.1, 3.0)",
+      "kind": "ground",
+      "origin": {
+        "x": 671.311058424391,
+        "y": 0.55,
+        "z": 1454.7712265916205
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Podorozhnik",
+      "label": "Raduga85Podorozhnik base support (0, -3.0)",
+      "kind": "ground",
+      "origin": {
+        "x": 677.583110592991,
+        "y": 0.55,
+        "z": 1453.7361606021207
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Podorozhnik",
+      "label": "Raduga85Podorozhnik base support (0, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 674.950692297991,
+        "y": 0.55,
+        "z": 1455.1750400001206
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Podorozhnik",
+      "label": "Raduga85Podorozhnik base support (0, 3.0)",
+      "kind": "ground",
+      "origin": {
+        "x": 672.3182740029911,
+        "y": 0.55,
+        "z": 1456.6139193981205
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Podorozhnik",
+      "label": "Raduga85Podorozhnik base support (2.1, -3.0)",
+      "kind": "ground",
+      "origin": {
+        "x": 678.5903261715911,
+        "y": 0.55,
+        "z": 1455.5788534086207
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Podorozhnik",
+      "label": "Raduga85Podorozhnik base support (2.1, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 675.9579078765911,
+        "y": 0.55,
+        "z": 1457.0177328066206
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Podorozhnik",
+      "label": "Raduga85Podorozhnik base support (2.1, 3.0)",
+      "kind": "ground",
+      "origin": {
+        "x": 673.3254895815911,
+        "y": 0.55,
+        "z": 1458.4566122046206
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Stoloto",
+      "label": "Raduga85Stoloto roof -1.065",
+      "kind": "roof",
+      "origin": {
+        "x": 679.1823767070911,
+        "y": 7.19,
+        "z": 1459.4725715048417
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.939999761581421,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Stoloto",
+      "label": "Raduga85Stoloto roof 0",
+      "kind": "roof",
+      "origin": {
+        "x": 679.6931788933811,
+        "y": 7.19,
+        "z": 1460.4070799995666
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.939999761581421,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Stoloto",
+      "label": "Raduga85Stoloto roof 1.065",
+      "kind": "roof",
+      "origin": {
+        "x": 680.203981079671,
+        "y": 7.19,
+        "z": 1461.3415884942915
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.939999761581421,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Stoloto",
+      "label": "Raduga85Stoloto entrance 0.0",
+      "kind": "body",
+      "origin": {
+        "x": 681.8210503485061,
+        "y": 1.77,
+        "z": 1459.2439858195166
+      },
+      "direction": {
+        "x": -0.877472765,
+        "y": 0,
+        "z": 0.479626466
+      },
+      "maxDistance": 1.0,
+      "expected": 0,
+      "tolerance": 0.03,
+      "open": false
+    },
+    {
+      "name": "Raduga85Stoloto",
+      "label": "Raduga85Stoloto base support (-1.42, -1.46)",
+      "kind": "ground",
+      "origin": {
+        "x": 680.2932195485611,
+        "y": 0.55,
+        "z": 1458.4608140329065
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Stoloto",
+      "label": "Raduga85Stoloto base support (-1.42, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 679.0121093116611,
+        "y": 0.55,
+        "z": 1459.1610686732665
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Stoloto",
+      "label": "Raduga85Stoloto base support (-1.42, 1.46)",
+      "kind": "ground",
+      "origin": {
+        "x": 677.7309990747611,
+        "y": 0.55,
+        "z": 1459.8613233136266
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Stoloto",
+      "label": "Raduga85Stoloto base support (0, -1.46)",
+      "kind": "ground",
+      "origin": {
+        "x": 680.974289130281,
+        "y": 0.55,
+        "z": 1459.7068253592065
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Stoloto",
+      "label": "Raduga85Stoloto base support (0, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 679.6931788933811,
+        "y": 0.55,
+        "z": 1460.4070799995666
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Stoloto",
+      "label": "Raduga85Stoloto base support (0, 1.46)",
+      "kind": "ground",
+      "origin": {
+        "x": 678.4120686564811,
+        "y": 0.55,
+        "z": 1461.1073346399266
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Stoloto",
+      "label": "Raduga85Stoloto base support (1.42, -1.46)",
+      "kind": "ground",
+      "origin": {
+        "x": 681.655358712001,
+        "y": 0.55,
+        "z": 1460.9528366855066
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Stoloto",
+      "label": "Raduga85Stoloto base support (1.42, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 680.374248475101,
+        "y": 0.55,
+        "z": 1461.6530913258666
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85Stoloto",
+      "label": "Raduga85Stoloto base support (1.42, 1.46)",
+      "kind": "ground",
+      "origin": {
+        "x": 679.093138238201,
+        "y": 0.55,
+        "z": 1462.3533459662267
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85SnezhnyGorodok",
+      "label": "Raduga85SnezhnyGorodok roof -0.966",
+      "kind": "roof",
+      "origin": {
+        "x": 667.7214255886714,
+        "y": 7.19,
+        "z": 1455.7745613086408
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.689999761581421,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85SnezhnyGorodok",
+      "label": "Raduga85SnezhnyGorodok roof 0",
+      "kind": "roof",
+      "origin": {
+        "x": 668.1847447548274,
+        "y": 7.19,
+        "z": 1456.6221999996308
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.69,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85SnezhnyGorodok",
+      "label": "Raduga85SnezhnyGorodok roof 0.966",
+      "kind": "roof",
+      "origin": {
+        "x": 668.6480639209834,
+        "y": 7.19,
+        "z": 1457.4698386906207
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.689999761581421,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85SnezhnyGorodok",
+      "label": "Raduga85SnezhnyGorodok entrance 0.0",
+      "kind": "body",
+      "origin": {
+        "x": 670.1151848378274,
+        "y": 1.77,
+        "z": 1455.5670217744307
+      },
+      "direction": {
+        "x": -0.877472765,
+        "y": 0,
+        "z": 0.479626466
+      },
+      "maxDistance": 1.0,
+      "expected": 0,
+      "tolerance": 0.03,
+      "open": false
+    },
+    {
+      "name": "Raduga85SnezhnyGorodok",
+      "label": "Raduga85SnezhnyGorodok base support (-1.29, -1.28)",
+      "kind": "ground",
+      "origin": {
+        "x": 668.6901510058194,
+        "y": 0.55,
+        "z": 1454.8780932018308
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85SnezhnyGorodok",
+      "label": "Raduga85SnezhnyGorodok base support (-1.29, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 667.5669858666195,
+        "y": 0.55,
+        "z": 1455.4920150783107
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85SnezhnyGorodok",
+      "label": "Raduga85SnezhnyGorodok base support (-1.29, 1.28)",
+      "kind": "ground",
+      "origin": {
+        "x": 666.4438207274195,
+        "y": 0.55,
+        "z": 1456.1059369547906
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85SnezhnyGorodok",
+      "label": "Raduga85SnezhnyGorodok base support (0, -1.28)",
+      "kind": "ground",
+      "origin": {
+        "x": 669.3079098940274,
+        "y": 0.55,
+        "z": 1456.0082781231508
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85SnezhnyGorodok",
+      "label": "Raduga85SnezhnyGorodok base support (0, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 668.1847447548274,
+        "y": 0.55,
+        "z": 1456.6221999996308
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85SnezhnyGorodok",
+      "label": "Raduga85SnezhnyGorodok base support (0, 1.28)",
+      "kind": "ground",
+      "origin": {
+        "x": 667.0615796156275,
+        "y": 0.55,
+        "z": 1457.2361218761107
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85SnezhnyGorodok",
+      "label": "Raduga85SnezhnyGorodok base support (1.29, -1.28)",
+      "kind": "ground",
+      "origin": {
+        "x": 669.9256687822353,
+        "y": 0.55,
+        "z": 1457.1384630444709
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85SnezhnyGorodok",
+      "label": "Raduga85SnezhnyGorodok base support (1.29, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 668.8025036430354,
+        "y": 0.55,
+        "z": 1457.7523849209508
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85SnezhnyGorodok",
+      "label": "Raduga85SnezhnyGorodok base support (1.29, 1.28)",
+      "kind": "ground",
+      "origin": {
+        "x": 667.6793385038354,
+        "y": 0.55,
+        "z": 1458.3663067974308
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83SibirskieBlinyT2",
+      "label": "Raduga83SibirskieBlinyT2 roof -2.175",
+      "kind": "roof",
+      "origin": {
+        "x": 658.4786150092389,
+        "y": 7.19,
+        "z": 1424.9912567364458
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.930000009536743,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83SibirskieBlinyT2",
+      "label": "Raduga83SibirskieBlinyT2 roof 0",
+      "kind": "roof",
+      "origin": {
+        "x": 659.5218025727888,
+        "y": 7.19,
+        "z": 1426.8997600003208
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.930000009536743,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83SibirskieBlinyT2",
+      "label": "Raduga83SibirskieBlinyT2 roof 2.175",
+      "kind": "roof",
+      "origin": {
+        "x": 660.5649901363388,
+        "y": 7.19,
+        "z": 1428.8082632641958
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.9300007247924804,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83SibirskieBlinyT2",
+      "label": "Raduga83SibirskieBlinyT2 entrance 0.0",
+      "kind": "body",
+      "origin": {
+        "x": 662.0445367721638,
+        "y": 1.77,
+        "z": 1425.520833910571
+      },
+      "direction": {
+        "x": -0.877472765,
+        "y": 0,
+        "z": 0.479626466
+      },
+      "maxDistance": 1.0,
+      "expected": 0,
+      "tolerance": 0.03,
+      "open": false
+    },
+    {
+      "name": "Raduga83SibirskieBlinyT2",
+      "label": "Raduga83SibirskieBlinyT2 base support (-2.9, -1.82)",
+      "kind": "ground",
+      "origin": {
+        "x": 659.7278862536888,
+        "y": 0.55,
+        "z": 1423.482168813701
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83SibirskieBlinyT2",
+      "label": "Raduga83SibirskieBlinyT2 base support (-2.9, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 658.1308858213888,
+        "y": 0.55,
+        "z": 1424.355088981821
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83SibirskieBlinyT2",
+      "label": "Raduga83SibirskieBlinyT2 base support (-2.9, 1.82)",
+      "kind": "ground",
+      "origin": {
+        "x": 656.5338853890888,
+        "y": 0.55,
+        "z": 1425.2280091499408
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83SibirskieBlinyT2",
+      "label": "Raduga83SibirskieBlinyT2 base support (0, -1.82)",
+      "kind": "ground",
+      "origin": {
+        "x": 661.1188030050888,
+        "y": 0.55,
+        "z": 1426.026839832201
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83SibirskieBlinyT2",
+      "label": "Raduga83SibirskieBlinyT2 base support (0, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 659.5218025727888,
+        "y": 0.55,
+        "z": 1426.8997600003208
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83SibirskieBlinyT2",
+      "label": "Raduga83SibirskieBlinyT2 base support (0, 1.82)",
+      "kind": "ground",
+      "origin": {
+        "x": 657.9248021404889,
+        "y": 0.55,
+        "z": 1427.7726801684407
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83SibirskieBlinyT2",
+      "label": "Raduga83SibirskieBlinyT2 base support (2.9, -1.82)",
+      "kind": "ground",
+      "origin": {
+        "x": 662.5097197564888,
+        "y": 0.55,
+        "z": 1428.5715108507009
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83SibirskieBlinyT2",
+      "label": "Raduga83SibirskieBlinyT2 base support (2.9, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 660.9127193241889,
+        "y": 0.55,
+        "z": 1429.4444310188208
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83SibirskieBlinyT2",
+      "label": "Raduga83SibirskieBlinyT2 base support (2.9, 1.82)",
+      "kind": "ground",
+      "origin": {
+        "x": 659.3157188918889,
+        "y": 0.55,
+        "z": 1430.3173511869406
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83ShoeRepair",
+      "label": "Raduga83ShoeRepair roof -1.035",
+      "kind": "roof",
+      "origin": {
+        "x": 654.4726020493357,
+        "y": 7.19,
+        "z": 1430.6670156878154
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.6999997520446777,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83ShoeRepair",
+      "label": "Raduga83ShoeRepair roof 0",
+      "kind": "roof",
+      "origin": {
+        "x": 654.9690154416458,
+        "y": 7.19,
+        "z": 1431.5751999995903
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.700000228881836,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83ShoeRepair",
+      "label": "Raduga83ShoeRepair roof 1.035",
+      "kind": "roof",
+      "origin": {
+        "x": 655.4654288339558,
+        "y": 7.19,
+        "z": 1432.4833843113652
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.700000228881836,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83ShoeRepair",
+      "label": "Raduga83ShoeRepair entrance 0.0",
+      "kind": "body",
+      "origin": {
+        "x": 656.8906807969958,
+        "y": 1.77,
+        "z": 1430.5248180390502
+      },
+      "direction": {
+        "x": -0.877472765,
+        "y": 0,
+        "z": 0.479626466
+      },
+      "maxDistance": 1.0,
+      "expected": 0,
+      "tolerance": 0.03,
+      "open": false
+    },
+    {
+      "name": "Raduga83ShoeRepair",
+      "label": "Raduga83ShoeRepair base support (-1.38, -1.27)",
+      "kind": "ground",
+      "origin": {
+        "x": 655.4232762756458,
+        "y": 0.55,
+        "z": 1429.7542027191382
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83ShoeRepair",
+      "label": "Raduga83ShoeRepair base support (-1.38, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 654.3071309185658,
+        "y": 0.55,
+        "z": 1430.3642875838902
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83ShoeRepair",
+      "label": "Raduga83ShoeRepair base support (-1.38, 1.27)",
+      "kind": "ground",
+      "origin": {
+        "x": 653.1909855614858,
+        "y": 0.55,
+        "z": 1430.9743724486423
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83ShoeRepair",
+      "label": "Raduga83ShoeRepair base support (0, -1.27)",
+      "kind": "ground",
+      "origin": {
+        "x": 656.0851607987257,
+        "y": 0.55,
+        "z": 1430.9651151348382
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83ShoeRepair",
+      "label": "Raduga83ShoeRepair base support (0, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 654.9690154416458,
+        "y": 0.55,
+        "z": 1431.5751999995903
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83ShoeRepair",
+      "label": "Raduga83ShoeRepair base support (0, 1.27)",
+      "kind": "ground",
+      "origin": {
+        "x": 653.8528700845658,
+        "y": 0.55,
+        "z": 1432.1852848643423
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83ShoeRepair",
+      "label": "Raduga83ShoeRepair base support (1.38, -1.27)",
+      "kind": "ground",
+      "origin": {
+        "x": 656.7470453218057,
+        "y": 0.55,
+        "z": 1432.1760275505383
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83ShoeRepair",
+      "label": "Raduga83ShoeRepair base support (1.38, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 655.6308999647257,
+        "y": 0.55,
+        "z": 1432.7861124152903
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83ShoeRepair",
+      "label": "Raduga83ShoeRepair base support (1.38, 1.27)",
+      "kind": "ground",
+      "origin": {
+        "x": 654.5147546076457,
+        "y": 0.55,
+        "z": 1433.3961972800423
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83TabakVape",
+      "label": "Raduga83TabakVape roof -1.095",
+      "kind": "roof",
+      "origin": {
+        "x": 649.9542704837835,
+        "y": 7.19,
+        "z": 1432.840767322622
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.7299999618530273,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83TabakVape",
+      "label": "Raduga83TabakVape roof 0",
+      "kind": "roof",
+      "origin": {
+        "x": 650.4794614640535,
+        "y": 7.19,
+        "z": 1433.801600000297
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.7299999618530273,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83TabakVape",
+      "label": "Raduga83TabakVape roof 1.095",
+      "kind": "roof",
+      "origin": {
+        "x": 651.0046524443236,
+        "y": 7.19,
+        "z": 1434.762432677972
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 2.7300002002716064,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83TabakVape",
+      "label": "Raduga83TabakVape entrance 0.0",
+      "kind": "body",
+      "origin": {
+        "x": 652.9363852060535,
+        "y": 1.77,
+        "z": 1432.458645895497
+      },
+      "direction": {
+        "x": -0.877472765,
+        "y": 0,
+        "z": 0.479626466
+      },
+      "maxDistance": 1.0,
+      "expected": 0,
+      "tolerance": 0.03,
+      "open": false
+    },
+    {
+      "name": "Raduga83TabakVape",
+      "label": "Raduga83TabakVape base support (-1.46, -1.76)",
+      "kind": "ground",
+      "origin": {
+        "x": 651.3235588900936,
+        "y": 0.55,
+        "z": 1431.6763471832369
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83TabakVape",
+      "label": "Raduga83TabakVape base support (-1.46, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 649.7792068236936,
+        "y": 0.55,
+        "z": 1432.5204897633969
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83TabakVape",
+      "label": "Raduga83TabakVape base support (-1.46, 1.76)",
+      "kind": "ground",
+      "origin": {
+        "x": 648.2348547572935,
+        "y": 0.55,
+        "z": 1433.3646323435569
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83TabakVape",
+      "label": "Raduga83TabakVape base support (0, -1.76)",
+      "kind": "ground",
+      "origin": {
+        "x": 652.0238135304536,
+        "y": 0.55,
+        "z": 1432.957457420137
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83TabakVape",
+      "label": "Raduga83TabakVape base support (0, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 650.4794614640535,
+        "y": 0.55,
+        "z": 1433.801600000297
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83TabakVape",
+      "label": "Raduga83TabakVape base support (0, 1.76)",
+      "kind": "ground",
+      "origin": {
+        "x": 648.9351093976535,
+        "y": 0.55,
+        "z": 1434.645742580457
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83TabakVape",
+      "label": "Raduga83TabakVape base support (1.46, -1.76)",
+      "kind": "ground",
+      "origin": {
+        "x": 652.7240681708136,
+        "y": 0.55,
+        "z": 1434.238567657037
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83TabakVape",
+      "label": "Raduga83TabakVape base support (1.46, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 651.1797161044135,
+        "y": 0.55,
+        "z": 1435.082710237197
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga83TabakVape",
+      "label": "Raduga83TabakVape base support (1.46, 1.76)",
+      "kind": "ground",
+      "origin": {
+        "x": 649.6353640380134,
+        "y": 0.55,
+        "z": 1435.926852817357
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop roof -2.6999999999999997",
+      "kind": "roof",
+      "origin": {
+        "x": 708.560402183946,
+        "y": 7.19,
+        "z": 1518.0393835344448
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 3.174999418258667,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop roof 0",
+      "kind": "roof",
+      "origin": {
+        "x": 709.855393642146,
+        "y": 7.19,
+        "z": 1520.4085599999448
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 3.1750001335144042,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop roof 2.6999999999999997",
+      "kind": "roof",
+      "origin": {
+        "x": 711.150385100346,
+        "y": 7.19,
+        "z": 1522.7777364654448
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 8,
+      "expected": 3.1750001335144042,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop entrance -2.2",
+      "kind": "body",
+      "origin": {
+        "x": 710.708718680821,
+        "y": 1.77,
+        "z": 1517.434932353395
+      },
+      "direction": {
+        "x": -0.877472765,
+        "y": 0,
+        "z": 0.479626466
+      },
+      "maxDistance": 1.0,
+      "expected": 0,
+      "tolerance": 0.03,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop entrance 2.6",
+      "kind": "body",
+      "origin": {
+        "x": 713.010925717621,
+        "y": 1.77,
+        "z": 1521.6468016253948
+      },
+      "direction": {
+        "x": -0.877472765,
+        "y": 0,
+        "z": 0.479626466
+      },
+      "maxDistance": 1.0,
+      "expected": 0,
+      "tolerance": 0.03,
+      "open": true
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop entrance 3.3",
+      "kind": "body",
+      "origin": {
+        "x": 713.346664243821,
+        "y": 1.77,
+        "z": 1522.2610325608948
+      },
+      "direction": {
+        "x": -0.877472765,
+        "y": 0,
+        "z": 0.479626466
+      },
+      "maxDistance": 1.0,
+      "expected": 0,
+      "tolerance": 0.03,
+      "open": true
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop base support (-3.6, -1.26)",
+      "kind": "ground",
+      "origin": {
+        "x": 709.2343540484461,
+        "y": 0.55,
+        "z": 1516.6453286987849
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop base support (-3.6, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 708.128738364546,
+        "y": 0.55,
+        "z": 1517.249658045945
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop base support (-3.6, 1.26)",
+      "kind": "ground",
+      "origin": {
+        "x": 707.023122680646,
+        "y": 0.55,
+        "z": 1517.853987393105
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop base support (0, -1.26)",
+      "kind": "ground",
+      "origin": {
+        "x": 710.9610093260461,
+        "y": 0.55,
+        "z": 1519.8042306527848
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop base support (0, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 709.855393642146,
+        "y": 0.55,
+        "z": 1520.4085599999448
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop base support (0, 1.26)",
+      "kind": "ground",
+      "origin": {
+        "x": 708.749777958246,
+        "y": 0.55,
+        "z": 1521.0128893471049
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop base support (3.6, -1.26)",
+      "kind": "ground",
+      "origin": {
+        "x": 712.6876646036461,
+        "y": 0.55,
+        "z": 1522.9631326067847
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop base support (3.6, 0)",
+      "kind": "ground",
+      "origin": {
+        "x": 711.5820489197461,
+        "y": 0.55,
+        "z": 1523.5674619539448
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkStop",
+      "label": "Raduga85MzhkStop base support (3.6, 1.26)",
+      "kind": "ground",
+      "origin": {
+        "x": 710.476433235846,
+        "y": 0.55,
+        "z": 1524.1717913011048
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.19,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-24.5367, -56.4065]",
+      "kind": "pad",
+      "origin": {
+        "x": 672.9191642614535,
+        "y": 1.5,
+        "z": 1459.2770482272747
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000041484832764,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-24.5367, -53.7815]",
+      "kind": "pad",
+      "origin": {
+        "x": 671.6601447882035,
+        "y": 1.5,
+        "z": 1456.9736822191496
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000017642974854,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-24.5367, -51.1565]",
+      "kind": "pad",
+      "origin": {
+        "x": 670.4011253149536,
+        "y": 1.5,
+        "z": 1454.6703162110248
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.18999981880187988,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-20.7867, -56.4065]",
+      "kind": "pad",
+      "origin": {
+        "x": 676.2096871302035,
+        "y": 1.5,
+        "z": 1457.4784489797746
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000005722045898,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-20.7867, -53.7815]",
+      "kind": "pad",
+      "origin": {
+        "x": 674.9506676569534,
+        "y": 1.5,
+        "z": 1455.1750829716495
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.18999993801116943,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-20.7867, -51.1565]",
+      "kind": "pad",
+      "origin": {
+        "x": 673.6916481837035,
+        "y": 1.5,
+        "z": 1452.8717169635247
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.18999946117401123,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-20.959699999999998, -62.4221]",
+      "kind": "pad",
+      "origin": {
+        "x": 678.9431253107281,
+        "y": 1.5,
+        "z": 1462.8399495235267
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000113010406494,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-20.959699999999998, -60.6471]",
+      "kind": "pad",
+      "origin": {
+        "x": 678.091788333578,
+        "y": 1.5,
+        "z": 1461.2824353656517
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1900007724761963,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-20.959699999999998, -58.8721]",
+      "kind": "pad",
+      "origin": {
+        "x": 677.2404513564281,
+        "y": 1.5,
+        "z": 1459.7249212077768
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000065326690674,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-19.1347, -62.4221]",
+      "kind": "pad",
+      "origin": {
+        "x": 680.5445131068531,
+        "y": 1.5,
+        "z": 1461.9646312230766
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000113010406494,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-19.1347, -60.6471]",
+      "kind": "pad",
+      "origin": {
+        "x": 679.693176129703,
+        "y": 1.5,
+        "z": 1460.4071170652016
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000065326690674,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-19.1347, -58.8721]",
+      "kind": "pad",
+      "origin": {
+        "x": 678.8418391525531,
+        "y": 1.5,
+        "z": 1458.8496029073267
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1900005340576172,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-29.0177, -53.416199999999996]",
+      "kind": "pad",
+      "origin": {
+        "x": 667.5529817802087,
+        "y": 1.5,
+        "z": 1458.8023476122412
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000041484832764,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-29.0177, -51.8062]",
+      "kind": "pad",
+      "origin": {
+        "x": 666.7807831699487,
+        "y": 1.5,
+        "z": 1457.3896164605912
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000029563903809,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-29.0177, -50.1962]",
+      "kind": "pad",
+      "origin": {
+        "x": 666.0085845596888,
+        "y": 1.5,
+        "z": 1455.9768853089413
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000005722045898,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-27.4177, -53.416199999999996]",
+      "kind": "pad",
+      "origin": {
+        "x": 668.9569382042087,
+        "y": 1.5,
+        "z": 1458.0349452666412
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000029563903809,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-27.4177, -51.8062]",
+      "kind": "pad",
+      "origin": {
+        "x": 668.1847395939486,
+        "y": 1.5,
+        "z": 1456.6222141149913
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000017642974854,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-27.4177, -50.1962]",
+      "kind": "pad",
+      "origin": {
+        "x": 667.4125409836887,
+        "y": 1.5,
+        "z": 1455.2094829633413
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.18999993801116943,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-25.8177, -53.416199999999996]",
+      "kind": "pad",
+      "origin": {
+        "x": 670.3608946282087,
+        "y": 1.5,
+        "z": 1457.2675429210412
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000017642974854,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-25.8177, -51.8062]",
+      "kind": "pad",
+      "origin": {
+        "x": 669.5886960179487,
+        "y": 1.5,
+        "z": 1455.8548117693913
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000017642974854,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding pad [-25.8177, -50.1962]",
+      "kind": "pad",
+      "origin": {
+        "x": 668.8164974076888,
+        "y": 1.5,
+        "z": 1454.4420806177413
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.18999958038330078,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding old sidewalk [-17.0367, -56.4065]",
+      "kind": "ground",
+      "origin": {
+        "x": 679.5002099989536,
+        "y": 0.55,
+        "z": 1455.6798497322748
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.2,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding old sidewalk [-17.0367, -53.7815]",
+      "kind": "ground",
+      "origin": {
+        "x": 678.2411905257035,
+        "y": 0.55,
+        "z": 1453.3764837241497
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.2,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding old sidewalk [-17.0367, -51.1565]",
+      "kind": "ground",
+      "origin": {
+        "x": 676.9821710524535,
+        "y": 0.55,
+        "z": 1451.0731177160249
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.2,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding old sidewalk [-17.3097, -62.4221]",
+      "kind": "ground",
+      "origin": {
+        "x": 682.145900902978,
+        "y": 0.55,
+        "z": 1461.0893129226265
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.2,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding old sidewalk [-17.3097, -60.6471]",
+      "kind": "ground",
+      "origin": {
+        "x": 681.294563925828,
+        "y": 0.55,
+        "z": 1459.5317987647516
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.2,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85NorthKioskLanding",
+      "label": "Raduga85NorthKioskLanding old sidewalk [-17.3097, -58.8721]",
+      "kind": "ground",
+      "origin": {
+        "x": 680.4432269486781,
+        "y": 0.55,
+        "z": 1457.9742846068766
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 0.7,
+      "expected": 0.2,
+      "tolerance": 0.025,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkLanding",
+      "label": "Raduga85MzhkLanding pad [-23.0215, -132.26330000000002]",
+      "kind": "pad",
+      "origin": {
+        "x": 710.6316399010503,
+        "y": 1.5,
+        "z": 1525.1125942460435
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1900007724761963,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkLanding",
+      "label": "Raduga85MzhkLanding pad [-23.0215, -127.7633]",
+      "kind": "pad",
+      "origin": {
+        "x": 708.4733208040503,
+        "y": 1.5,
+        "z": 1521.1639668035436
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000017642974854,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkLanding",
+      "label": "Raduga85MzhkLanding pad [-23.0215, -123.2633]",
+      "kind": "pad",
+      "origin": {
+        "x": 706.3150017070503,
+        "y": 1.5,
+        "z": 1517.2153393610436
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.18999958038330078,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkLanding",
+      "label": "Raduga85MzhkLanding pad [-21.4465, -132.26330000000002]",
+      "kind": "pad",
+      "origin": {
+        "x": 712.0136595059253,
+        "y": 1.5,
+        "z": 1524.3571825620934
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19000065326690674,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkLanding",
+      "label": "Raduga85MzhkLanding pad [-21.4465, -127.7633]",
+      "kind": "pad",
+      "origin": {
+        "x": 709.8553404089253,
+        "y": 1.5,
+        "z": 1520.4085551195935
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.18999993801116943,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkLanding",
+      "label": "Raduga85MzhkLanding pad [-21.4465, -123.2633]",
+      "kind": "pad",
+      "origin": {
+        "x": 707.6970213119253,
+        "y": 1.5,
+        "z": 1516.4599276770934
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.18999946117401123,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkLanding",
+      "label": "Raduga85MzhkLanding pad [-19.8715, -132.26330000000002]",
+      "kind": "pad",
+      "origin": {
+        "x": 713.3956791108003,
+        "y": 1.5,
+        "z": 1523.6017708781435
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1900005340576172,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkLanding",
+      "label": "Raduga85MzhkLanding pad [-19.8715, -127.7633]",
+      "kind": "pad",
+      "origin": {
+        "x": 711.2373600138003,
+        "y": 1.5,
+        "z": 1519.6531434356434
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.18999993801116943,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkLanding",
+      "label": "Raduga85MzhkLanding pad [-19.8715, -123.2633]",
+      "kind": "pad",
+      "origin": {
+        "x": 709.0790409168003,
+        "y": 1.5,
+        "z": 1515.7045159931436
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.18999922275543213,
+      "tolerance": 0.012,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 1",
+      "kind": "pad",
+      "origin": {
+        "x": 717.6674421507267,
+        "y": 1.5,
+        "z": 1523.2448930096039
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 2",
+      "kind": "pad",
+      "origin": {
+        "x": 718.1481424391937,
+        "y": 1.5,
+        "z": 1522.982142312649
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 3",
+      "kind": "pad",
+      "origin": {
+        "x": 718.6307732509076,
+        "y": 1.5,
+        "z": 1522.7183363920117
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 4",
+      "kind": "pad",
+      "origin": {
+        "x": 719.1134040626215,
+        "y": 1.5,
+        "z": 1522.4545304713745
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 5",
+      "kind": "pad",
+      "origin": {
+        "x": 719.5941043510885,
+        "y": 1.5,
+        "z": 1522.1917797744195
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 6",
+      "kind": "pad",
+      "origin": {
+        "x": 717.4327838890841,
+        "y": 1.5,
+        "z": 1522.8044785571367
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 7",
+      "kind": "pad",
+      "origin": {
+        "x": 717.9134873065708,
+        "y": 1.5,
+        "z": 1522.5417261498603
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 8",
+      "kind": "pad",
+      "origin": {
+        "x": 718.3961212598706,
+        "y": 1.5,
+        "z": 1522.2779185120326
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 9",
+      "kind": "pad",
+      "origin": {
+        "x": 718.8787552131705,
+        "y": 1.5,
+        "z": 1522.0141108742048
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 10",
+      "kind": "pad",
+      "origin": {
+        "x": 719.3594586306572,
+        "y": 1.5,
+        "z": 1521.7513584669284
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 11",
+      "kind": "pad",
+      "origin": {
+        "x": 716.9625268517239,
+        "y": 1.5,
+        "z": 1521.9218844640154
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 12",
+      "kind": "pad",
+      "origin": {
+        "x": 717.443236539791,
+        "y": 1.5,
+        "z": 1521.659128629241
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 13",
+      "kind": "pad",
+      "origin": {
+        "x": 717.9258767888543,
+        "y": 1.5,
+        "z": 1521.3953175501497
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 14",
+      "kind": "pad",
+      "origin": {
+        "x": 718.4085170379177,
+        "y": 1.5,
+        "z": 1521.1315064710589
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 15",
+      "kind": "pad",
+      "origin": {
+        "x": 718.8892267259848,
+        "y": 1.5,
+        "z": 1520.868750636284
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 16",
+      "kind": "pad",
+      "origin": {
+        "x": 716.4922559062261,
+        "y": 1.5,
+        "z": 1521.03929797308
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 17",
+      "kind": "pad",
+      "origin": {
+        "x": 716.9729622987876,
+        "y": 1.5,
+        "z": 1520.776543939628
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 18",
+      "kind": "pad",
+      "origin": {
+        "x": 717.4555992391104,
+        "y": 1.5,
+        "z": 1520.5127346690942
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 19",
+      "kind": "pad",
+      "origin": {
+        "x": 717.9382361794333,
+        "y": 1.5,
+        "z": 1520.24892539856
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 20",
+      "kind": "pad",
+      "origin": {
+        "x": 718.4189425719948,
+        "y": 1.5,
+        "z": 1519.9861713651085
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 21",
+      "kind": "pad",
+      "origin": {
+        "x": 716.0219798420219,
+        "y": 1.5,
+        "z": 1520.1567142800284
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 22",
+      "kind": "pad",
+      "origin": {
+        "x": 716.5026799644528,
+        "y": 1.5,
+        "z": 1519.893963673829
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 23",
+      "kind": "pad",
+      "origin": {
+        "x": 716.9853106094637,
+        "y": 1.5,
+        "z": 1519.6301578443113
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 24",
+      "kind": "pad",
+      "origin": {
+        "x": 717.4679412544746,
+        "y": 1.5,
+        "z": 1519.3663520147938
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 25",
+      "kind": "pad",
+      "origin": {
+        "x": 717.9486413769055,
+        "y": 1.5,
+        "z": 1519.1036014085944
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 26",
+      "kind": "pad",
+      "origin": {
+        "x": 715.551701529495,
+        "y": 1.5,
+        "z": 1519.2741318159099
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 27",
+      "kind": "pad",
+      "origin": {
+        "x": 716.0324000893282,
+        "y": 1.5,
+        "z": 1519.011382063826
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 28",
+      "kind": "pad",
+      "origin": {
+        "x": 716.5150291654662,
+        "y": 1.5,
+        "z": 1518.747577091854
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 29",
+      "kind": "pad",
+      "origin": {
+        "x": 716.9976582416041,
+        "y": 1.5,
+        "z": 1518.4837721198821
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 30",
+      "kind": "pad",
+      "origin": {
+        "x": 717.4783568014375,
+        "y": 1.5,
+        "z": 1518.2210223677982
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 31",
+      "kind": "pad",
+      "origin": {
+        "x": 715.0814223862594,
+        "y": 1.5,
+        "z": 1518.3915498058564
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 32",
+      "kind": "pad",
+      "origin": {
+        "x": 715.5621209460928,
+        "y": 1.5,
+        "z": 1518.1288000537725
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 33",
+      "kind": "pad",
+      "origin": {
+        "x": 716.0447500222307,
+        "y": 1.5,
+        "z": 1517.8649950818005
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 34",
+      "kind": "pad",
+      "origin": {
+        "x": 716.5273790983686,
+        "y": 1.5,
+        "z": 1517.6011901098288
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 35",
+      "kind": "pad",
+      "origin": {
+        "x": 717.008077658202,
+        "y": 1.5,
+        "z": 1517.3384403577447
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 36",
+      "kind": "pad",
+      "origin": {
+        "x": 714.6111421095229,
+        "y": 1.5,
+        "z": 1517.5089684153743
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 37",
+      "kind": "pad",
+      "origin": {
+        "x": 715.091840660355,
+        "y": 1.5,
+        "z": 1517.2462186682105
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 38",
+      "kind": "pad",
+      "origin": {
+        "x": 715.5744697274554,
+        "y": 1.5,
+        "z": 1516.9824137011785
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 39",
+      "kind": "pad",
+      "origin": {
+        "x": 716.0570987945559,
+        "y": 1.5,
+        "z": 1516.7186087341468
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 40",
+      "kind": "pad",
+      "origin": {
+        "x": 716.5377973453878,
+        "y": 1.5,
+        "z": 1516.4558589869828
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 41",
+      "kind": "pad",
+      "origin": {
+        "x": 714.1408614138637,
+        "y": 1.5,
+        "z": 1516.6263872538755
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 42",
+      "kind": "pad",
+      "origin": {
+        "x": 714.6215599646957,
+        "y": 1.5,
+        "z": 1516.3636375067117
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 43",
+      "kind": "pad",
+      "origin": {
+        "x": 715.1041890317962,
+        "y": 1.5,
+        "z": 1516.0998325396797
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 44",
+      "kind": "pad",
+      "origin": {
+        "x": 715.5868180988966,
+        "y": 1.5,
+        "z": 1515.836027572648
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 45",
+      "kind": "pad",
+      "origin": {
+        "x": 716.0675166497286,
+        "y": 1.5,
+        "z": 1515.573277825484
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 46",
+      "kind": "pad",
+      "origin": {
+        "x": 713.6705841177346,
+        "y": 1.5,
+        "z": 1515.7438042341942
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 47",
+      "kind": "pad",
+      "origin": {
+        "x": 714.1512826955669,
+        "y": 1.5,
+        "z": 1515.4810544722718
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 48",
+      "kind": "pad",
+      "origin": {
+        "x": 714.6339117897761,
+        "y": 1.5,
+        "z": 1515.2172494904223
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 49",
+      "kind": "pad",
+      "origin": {
+        "x": 715.1165408839853,
+        "y": 1.5,
+        "z": 1514.9534445085728
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 50",
+      "kind": "pad",
+      "origin": {
+        "x": 715.5972394618177,
+        "y": 1.5,
+        "z": 1514.6906947466505
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 51",
+      "kind": "pad",
+      "origin": {
+        "x": 713.2003080787117,
+        "y": 1.5,
+        "z": 1514.8612205273787
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 52",
+      "kind": "pad",
+      "origin": {
+        "x": 713.681006656544,
+        "y": 1.5,
+        "z": 1514.5984707654563
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 53",
+      "kind": "pad",
+      "origin": {
+        "x": 714.1636357507532,
+        "y": 1.5,
+        "z": 1514.3346657836069
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 54",
+      "kind": "pad",
+      "origin": {
+        "x": 714.6462648449624,
+        "y": 1.5,
+        "z": 1514.0708608017571
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 55",
+      "kind": "pad",
+      "origin": {
+        "x": 715.1269634227948,
+        "y": 1.5,
+        "z": 1513.808111039835
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 56",
+      "kind": "pad",
+      "origin": {
+        "x": 712.7300297750993,
+        "y": 1.5,
+        "z": 1513.9786380583873
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 57",
+      "kind": "pad",
+      "origin": {
+        "x": 713.2107283349327,
+        "y": 1.5,
+        "z": 1513.7158883063034
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 58",
+      "kind": "pad",
+      "origin": {
+        "x": 713.6933574110706,
+        "y": 1.5,
+        "z": 1513.4520833343315
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 59",
+      "kind": "pad",
+      "origin": {
+        "x": 714.1759864872084,
+        "y": 1.5,
+        "z": 1513.1882783623596
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 60",
+      "kind": "pad",
+      "origin": {
+        "x": 714.6566850470418,
+        "y": 1.5,
+        "z": 1512.9255286102757
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 61",
+      "kind": "pad",
+      "origin": {
+        "x": 712.2597506318638,
+        "y": 1.5,
+        "z": 1513.0960560483338
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 62",
+      "kind": "pad",
+      "origin": {
+        "x": 712.7404491916972,
+        "y": 1.5,
+        "z": 1512.83330629625
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 63",
+      "kind": "pad",
+      "origin": {
+        "x": 713.223078267835,
+        "y": 1.5,
+        "z": 1512.569501324278
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 64",
+      "kind": "pad",
+      "origin": {
+        "x": 713.7057073439729,
+        "y": 1.5,
+        "z": 1512.3056963523063
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 65",
+      "kind": "pad",
+      "origin": {
+        "x": 714.1864059038063,
+        "y": 1.5,
+        "z": 1512.0429466002224
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 66",
+      "kind": "pad",
+      "origin": {
+        "x": 711.7894692431372,
+        "y": 1.5,
+        "z": 1512.2134752656655
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 67",
+      "kind": "pad",
+      "origin": {
+        "x": 712.2701725043256,
+        "y": 1.5,
+        "z": 1511.9507229438216
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 68",
+      "kind": "pad",
+      "origin": {
+        "x": 712.7528063006995,
+        "y": 1.5,
+        "z": 1511.6869153917696
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 69",
+      "kind": "pad",
+      "origin": {
+        "x": 713.2354400970734,
+        "y": 1.5,
+        "z": 1511.4231078397177
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 70",
+      "kind": "pad",
+      "origin": {
+        "x": 713.7161433582618,
+        "y": 1.5,
+        "z": 1511.1603555178738
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 71",
+      "kind": "pad",
+      "origin": {
+        "x": 711.319187020028,
+        "y": 1.5,
+        "z": 1511.3308949390705
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 72",
+      "kind": "pad",
+      "origin": {
+        "x": 711.7998965524686,
+        "y": 1.5,
+        "z": 1511.0681391893613
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 73",
+      "kind": "pad",
+      "origin": {
+        "x": 712.2825366452804,
+        "y": 1.5,
+        "z": 1510.8043281956773
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 74",
+      "kind": "pad",
+      "origin": {
+        "x": 712.7651767380922,
+        "y": 1.5,
+        "z": 1510.5405172019935
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 75",
+      "kind": "pad",
+      "origin": {
+        "x": 713.2458862705328,
+        "y": 1.5,
+        "z": 1510.2777614522843
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 76",
+      "kind": "pad",
+      "origin": {
+        "x": 710.8489276502455,
+        "y": 1.5,
+        "z": 1510.448302120851
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 77",
+      "kind": "pad",
+      "origin": {
+        "x": 711.3296341987302,
+        "y": 1.5,
+        "z": 1510.1855480021716
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 78",
+      "kind": "pad",
+      "origin": {
+        "x": 711.8122712956025,
+        "y": 1.5,
+        "z": 1509.9217386460678
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 79",
+      "kind": "pad",
+      "origin": {
+        "x": 712.2949083924748,
+        "y": 1.5,
+        "z": 1509.6579292899637
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 80",
+      "kind": "pad",
+      "origin": {
+        "x": 712.7756149409595,
+        "y": 1.5,
+        "z": 1509.3951751712843
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 81",
+      "kind": "pad",
+      "origin": {
+        "x": 710.6142724583061,
+        "y": 1.5,
+        "z": 1510.0078859904843
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19999,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 82",
+      "kind": "pad",
+      "origin": {
+        "x": 711.0949758783306,
+        "y": 1.5,
+        "z": 1509.7451335818205
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1975,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 83",
+      "kind": "pad",
+      "origin": {
+        "x": 711.5776098341787,
+        "y": 1.5,
+        "z": 1509.4813259426
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.195,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 84",
+      "kind": "pad",
+      "origin": {
+        "x": 712.0602437900267,
+        "y": 1.5,
+        "z": 1509.2175183033794
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.1925,
+      "tolerance": 0.004,
+      "open": false
+    },
+    {
+      "name": "Raduga85MzhkBoardingStrip",
+      "label": "Raduga85MzhkBoardingStrip exact strip 85",
+      "kind": "pad",
+      "origin": {
+        "x": 712.5409472100513,
+        "y": 1.5,
+        "z": 1508.9547658947158
+      },
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "maxDistance": 2,
+      "expected": 0.19001,
+      "tolerance": 0.004,
+      "open": false
+    }
+  ]
+}

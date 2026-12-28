@@ -1,0 +1,809 @@
+{
+  "before": {
+    "meshes": {
+      "Shakhterov81_Shell": {
+        "hash": "26a8ec70787204bef394821b117065f604589a8a4b2c2ff99f97f1bb3a61dfa4",
+        "triangles": 7268
+      },
+      "Shakhterov81_Frames": {
+        "hash": "02c0fe8bca96afd6a391ff13cce60c5c42c29ff8059a02636471e4d9a59b3a28",
+        "triangles": 55176
+      },
+      "Shakhterov81_Glazing": {
+        "hash": "48352ed197e0684220294d0fc70caa6e2eab8f12c0d1f746e2735d5644bfc7ad",
+        "triangles": 4208
+      },
+      "Shakhterov81_Trim": {
+        "hash": "b9a08613195378ee90b2076966ef27c30a0149f27451e5415978f73033cedeb3",
+        "triangles": 7732
+      },
+      "Shakhterov81_Fixtures": {
+        "hash": "c796e5ef015bd4a7fe70a90557201b5b0715e7efc88332698251de2747e4b88d",
+        "triangles": 4344
+      },
+      "Shakhterov81_Entrances": {
+        "hash": "e6c9bd5949ab308b6a32ae9f2368b262c38baf7ca54f5e39109dfcaead109e3c",
+        "triangles": 5152
+      },
+      "Shakhterov81_Collision": {
+        "hash": "ed66a8faf0be013feac1c1f14c7ac23d28722a622493d32a3e765616e3f604fd",
+        "triangles": 340
+      },
+      "Shakhterov81_Balconies": {
+        "hash": "e1cdfbf030ebf3f02b1309d278f974754b9124874e73c58fe66047c3a9bd41db",
+        "triangles": 39672
+      },
+      "Shakhterov81_Shopfront": {
+        "hash": "755d30490f2765d7ef1deaf74da8537b8179d6d327f339d9c99a8c8191948c5e",
+        "triangles": 564
+      },
+      "Shakhterov81_Signage": {
+        "hash": "8119176aa33be1b11a9cce063ed55289add89f5d14a6178ecf6507bd13ff439e",
+        "triangles": 44
+      },
+      "Shakhterov81_Roof": {
+        "hash": "0e9935899418191a5933180a2e325875670a63480a1cf210b0b356709340c939",
+        "triangles": 1374
+      }
+    },
+    "tests": [
+      {
+        "s": 35.05,
+        "z": 2.78,
+        "targetDistance": 6.789693023936434,
+        "closest": [
+          6.789692401885986,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 35.05,
+        "z": 2.85,
+        "targetDistance": 6.801693263024874,
+        "closest": [
+          6.801692962646484,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 35.05,
+        "z": 2.92,
+        "targetDistance": 6.814391512276549,
+        "closest": [
+          6.814390659332275,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 35.05,
+        "z": 2.99,
+        "targetDistance": 6.827783789936844,
+        "closest": [
+          6.827783107757568,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 35.05,
+        "z": 3.075,
+        "targetDistance": 6.844973084708241,
+        "closest": [
+          6.844973564147949,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 36.291666666666664,
+        "z": 2.78,
+        "targetDistance": 6.789693023936434,
+        "closest": [
+          6.789692401885986,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 36.291666666666664,
+        "z": 2.85,
+        "targetDistance": 6.801693263024874,
+        "closest": [
+          6.801692008972168,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 36.291666666666664,
+        "z": 2.92,
+        "targetDistance": 6.814391512276549,
+        "closest": [
+          6.814390659332275,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 36.291666666666664,
+        "z": 2.99,
+        "targetDistance": 6.827783789936844,
+        "closest": [
+          6.82778263092041,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 36.291666666666664,
+        "z": 3.075,
+        "targetDistance": 6.844973084708241,
+        "closest": [
+          6.844973087310791,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 37.53333333333333,
+        "z": 2.78,
+        "targetDistance": 6.789691338426769,
+        "closest": [
+          6.789689064025879,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 37.53333333333333,
+        "z": 2.85,
+        "targetDistance": 6.801691580488956,
+        "closest": [
+          6.801690578460693,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 37.53333333333333,
+        "z": 2.92,
+        "targetDistance": 6.814389832875947,
+        "closest": [
+          6.492448806762695,
+          "Shakhterov81_Entrances"
+        ],
+        "visible": false
+      },
+      {
+        "s": 37.53333333333333,
+        "z": 2.99,
+        "targetDistance": 6.827782113830284,
+        "closest": [
+          6.404549598693848,
+          "Shakhterov81_Entrances"
+        ],
+        "visible": false
+      },
+      {
+        "s": 37.53333333333333,
+        "z": 3.075,
+        "targetDistance": 6.844971412810769,
+        "closest": [
+          6.420673370361328,
+          "Shakhterov81_Entrances"
+        ],
+        "visible": false
+      },
+      {
+        "s": 38.775,
+        "z": 2.78,
+        "targetDistance": 6.789693023936434,
+        "closest": [
+          6.7896928787231445,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 38.775,
+        "z": 2.85,
+        "targetDistance": 6.801693263024874,
+        "closest": [
+          6.801693439483643,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 38.775,
+        "z": 2.92,
+        "targetDistance": 6.814391512276549,
+        "closest": [
+          6.492451190948486,
+          "Shakhterov81_Entrances"
+        ],
+        "visible": false
+      },
+      {
+        "s": 38.775,
+        "z": 2.99,
+        "targetDistance": 6.827783789936844,
+        "closest": [
+          6.4045515060424805,
+          "Shakhterov81_Entrances"
+        ],
+        "visible": false
+      },
+      {
+        "s": 38.775,
+        "z": 3.075,
+        "targetDistance": 6.844973084708241,
+        "closest": [
+          6.4206767082214355,
+          "Shakhterov81_Entrances"
+        ],
+        "visible": false
+      },
+      {
+        "s": 40.016666666666666,
+        "z": 2.78,
+        "targetDistance": 6.789691338426769,
+        "closest": [
+          6.7896904945373535,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 40.016666666666666,
+        "z": 2.85,
+        "targetDistance": 6.801691580488956,
+        "closest": [
+          6.80169153213501,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 40.016666666666666,
+        "z": 2.92,
+        "targetDistance": 6.814389832875947,
+        "closest": [
+          6.492448806762695,
+          "Shakhterov81_Entrances"
+        ],
+        "visible": false
+      },
+      {
+        "s": 40.016666666666666,
+        "z": 2.99,
+        "targetDistance": 6.827782113830284,
+        "closest": [
+          6.404549598693848,
+          "Shakhterov81_Entrances"
+        ],
+        "visible": false
+      },
+      {
+        "s": 40.016666666666666,
+        "z": 3.075,
+        "targetDistance": 6.844971412810769,
+        "closest": [
+          6.420673847198486,
+          "Shakhterov81_Entrances"
+        ],
+        "visible": false
+      },
+      {
+        "s": 41.25833333333333,
+        "z": 2.78,
+        "targetDistance": 6.789691338426769,
+        "closest": [
+          6.789689540863037,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 41.25833333333333,
+        "z": 2.85,
+        "targetDistance": 6.801691580488956,
+        "closest": [
+          6.80169153213501,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 41.25833333333333,
+        "z": 2.92,
+        "targetDistance": 6.814389832875947,
+        "closest": [
+          6.814388751983643,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 41.25833333333333,
+        "z": 2.99,
+        "targetDistance": 6.827782113830284,
+        "closest": [
+          6.827782154083252,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 41.25833333333333,
+        "z": 3.075,
+        "targetDistance": 6.844971412810769,
+        "closest": [
+          6.844969749450684,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 42.5,
+        "z": 2.78,
+        "targetDistance": 6.7896926025590565,
+        "closest": [
+          6.789690971374512,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 42.5,
+        "z": 2.85,
+        "targetDistance": 6.801692842390933,
+        "closest": [
+          6.801692008972168,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 42.5,
+        "z": 2.92,
+        "targetDistance": 6.814391092426437,
+        "closest": [
+          6.814391136169434,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 42.5,
+        "z": 2.99,
+        "targetDistance": 6.827783370910242,
+        "closest": [
+          6.827783584594727,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 42.5,
+        "z": 3.075,
+        "targetDistance": 6.844972666733911,
+        "closest": [
+          6.844971656799316,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      }
+    ],
+    "visible": 26,
+    "total": 35
+  },
+  "after": {
+    "meshes": {
+      "Shakhterov81_Shell": {
+        "hash": "26a8ec70787204bef394821b117065f604589a8a4b2c2ff99f97f1bb3a61dfa4",
+        "triangles": 7268
+      },
+      "Shakhterov81_Frames": {
+        "hash": "02c0fe8bca96afd6a391ff13cce60c5c42c29ff8059a02636471e4d9a59b3a28",
+        "triangles": 55176
+      },
+      "Shakhterov81_Glazing": {
+        "hash": "48352ed197e0684220294d0fc70caa6e2eab8f12c0d1f746e2735d5644bfc7ad",
+        "triangles": 4208
+      },
+      "Shakhterov81_Trim": {
+        "hash": "b9a08613195378ee90b2076966ef27c30a0149f27451e5415978f73033cedeb3",
+        "triangles": 7732
+      },
+      "Shakhterov81_Fixtures": {
+        "hash": "c796e5ef015bd4a7fe70a90557201b5b0715e7efc88332698251de2747e4b88d",
+        "triangles": 4344
+      },
+      "Shakhterov81_Entrances": {
+        "hash": "a18b032d667950d56bf437559968cc0bc7e59f1a38706f8f229bc053f8919903",
+        "triangles": 5080
+      },
+      "Shakhterov81_Collision": {
+        "hash": "ed66a8faf0be013feac1c1f14c7ac23d28722a622493d32a3e765616e3f604fd",
+        "triangles": 340
+      },
+      "Shakhterov81_Balconies": {
+        "hash": "e1cdfbf030ebf3f02b1309d278f974754b9124874e73c58fe66047c3a9bd41db",
+        "triangles": 39672
+      },
+      "Shakhterov81_Shopfront": {
+        "hash": "755d30490f2765d7ef1deaf74da8537b8179d6d327f339d9c99a8c8191948c5e",
+        "triangles": 564
+      },
+      "Shakhterov81_Signage": {
+        "hash": "8119176aa33be1b11a9cce063ed55289add89f5d14a6178ecf6507bd13ff439e",
+        "triangles": 44
+      },
+      "Shakhterov81_Roof": {
+        "hash": "0e9935899418191a5933180a2e325875670a63480a1cf210b0b356709340c939",
+        "triangles": 1374
+      }
+    },
+    "tests": [
+      {
+        "s": 35.05,
+        "z": 2.78,
+        "targetDistance": 6.789693023936434,
+        "closest": [
+          6.789692401885986,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 35.05,
+        "z": 2.85,
+        "targetDistance": 6.801693263024874,
+        "closest": [
+          6.801692962646484,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 35.05,
+        "z": 2.92,
+        "targetDistance": 6.814391512276549,
+        "closest": [
+          6.814390659332275,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 35.05,
+        "z": 2.99,
+        "targetDistance": 6.827783789936844,
+        "closest": [
+          6.827783107757568,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 35.05,
+        "z": 3.075,
+        "targetDistance": 6.844973084708241,
+        "closest": [
+          6.844973564147949,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 36.291666666666664,
+        "z": 2.78,
+        "targetDistance": 6.789693023936434,
+        "closest": [
+          6.789692401885986,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 36.291666666666664,
+        "z": 2.85,
+        "targetDistance": 6.801693263024874,
+        "closest": [
+          6.801692008972168,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 36.291666666666664,
+        "z": 2.92,
+        "targetDistance": 6.814391512276549,
+        "closest": [
+          6.814390659332275,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 36.291666666666664,
+        "z": 2.99,
+        "targetDistance": 6.827783789936844,
+        "closest": [
+          6.82778263092041,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 36.291666666666664,
+        "z": 3.075,
+        "targetDistance": 6.844973084708241,
+        "closest": [
+          6.844973087310791,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 37.53333333333333,
+        "z": 2.78,
+        "targetDistance": 6.789691338426769,
+        "closest": [
+          6.789689064025879,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 37.53333333333333,
+        "z": 2.85,
+        "targetDistance": 6.801691580488956,
+        "closest": [
+          6.801690578460693,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 37.53333333333333,
+        "z": 2.92,
+        "targetDistance": 6.814389832875947,
+        "closest": [
+          6.814389228820801,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 37.53333333333333,
+        "z": 2.99,
+        "targetDistance": 6.827782113830284,
+        "closest": [
+          6.827780723571777,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 37.53333333333333,
+        "z": 3.075,
+        "targetDistance": 6.844971412810769,
+        "closest": [
+          6.844969272613525,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 38.775,
+        "z": 2.78,
+        "targetDistance": 6.789693023936434,
+        "closest": [
+          6.7896928787231445,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 38.775,
+        "z": 2.85,
+        "targetDistance": 6.801693263024874,
+        "closest": [
+          6.801693439483643,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 38.775,
+        "z": 2.92,
+        "targetDistance": 6.814391512276549,
+        "closest": [
+          6.814391136169434,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 38.775,
+        "z": 2.99,
+        "targetDistance": 6.827783789936844,
+        "closest": [
+          6.827783107757568,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 38.775,
+        "z": 3.075,
+        "targetDistance": 6.844973084708241,
+        "closest": [
+          6.844974040985107,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 40.016666666666666,
+        "z": 2.78,
+        "targetDistance": 6.789691338426769,
+        "closest": [
+          6.7896904945373535,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 40.016666666666666,
+        "z": 2.85,
+        "targetDistance": 6.801691580488956,
+        "closest": [
+          6.80169153213501,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 40.016666666666666,
+        "z": 2.92,
+        "targetDistance": 6.814389832875947,
+        "closest": [
+          6.814388751983643,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 40.016666666666666,
+        "z": 2.99,
+        "targetDistance": 6.827782113830284,
+        "closest": [
+          6.827782154083252,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 40.016666666666666,
+        "z": 3.075,
+        "targetDistance": 6.844971412810769,
+        "closest": [
+          6.844970226287842,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 41.25833333333333,
+        "z": 2.78,
+        "targetDistance": 6.789691338426769,
+        "closest": [
+          6.789689540863037,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 41.25833333333333,
+        "z": 2.85,
+        "targetDistance": 6.801691580488956,
+        "closest": [
+          6.80169153213501,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 41.25833333333333,
+        "z": 2.92,
+        "targetDistance": 6.814389832875947,
+        "closest": [
+          6.814388751983643,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 41.25833333333333,
+        "z": 2.99,
+        "targetDistance": 6.827782113830284,
+        "closest": [
+          6.827782154083252,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 41.25833333333333,
+        "z": 3.075,
+        "targetDistance": 6.844971412810769,
+        "closest": [
+          6.844969749450684,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 42.5,
+        "z": 2.78,
+        "targetDistance": 6.7896926025590565,
+        "closest": [
+          6.789690971374512,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 42.5,
+        "z": 2.85,
+        "targetDistance": 6.801692842390933,
+        "closest": [
+          6.801692008972168,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 42.5,
+        "z": 2.92,
+        "targetDistance": 6.814391092426437,
+        "closest": [
+          6.814391136169434,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 42.5,
+        "z": 2.99,
+        "targetDistance": 6.827783370910242,
+        "closest": [
+          6.827783584594727,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      },
+      {
+        "s": 42.5,
+        "z": 3.075,
+        "targetDistance": 6.844972666733911,
+        "closest": [
+          6.844971656799316,
+          "Shakhterov81_Signage"
+        ],
+        "visible": true
+      }
+    ],
+    "visible": 35,
+    "total": 35
+  },
+  "changedMeshes": [
+    "Shakhterov81_Entrances"
+  ]
+}

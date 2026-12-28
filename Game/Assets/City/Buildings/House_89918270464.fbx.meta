@@ -1,0 +1,276 @@
+fileFormatVersion: 2
+guid: 8c24df2b85813420ca6fcab8eed2ece0
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_address
+    second: {fileID: 2100000, guid: a339a7b601315459796f2c36815e8c14, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_aluminum
+    second: {fileID: 2100000, guid: 4538256b686824c6c959cd045c0d6e2c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_balcony
+    second: {fileID: 2100000, guid: 4713773d7002045aba2609b238283f8e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_balconyDark
+    second: {fileID: 2100000, guid: afa782d15425548af9325f13b1062b1f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_base
+    second: {fileID: 2100000, guid: 5d55cc786edb749b7965c1ce781a250a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_black
+    second: {fileID: 2100000, guid: 47f074eea533743478db2add4c3ac9a2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_collision
+    second: {fileID: 2100000, guid: 91d40c5777a334e81a5fcc6bb20279f3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_curtain
+    second: {fileID: 2100000, guid: d237375974ad04a0d990a341d7d91582, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_curtainGrey
+    second: {fileID: 2100000, guid: 3f608bb2044c14f649a0f1bf7cba605d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_darkWood
+    second: {fileID: 2100000, guid: 736a9f03132e646f3a3b91da753f7289, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_glass1
+    second: {fileID: 2100000, guid: 74a63a374dd5347c6806103bae9e2a0d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_glass2
+    second: {fileID: 2100000, guid: 110b179c40a0f4c5393a1220b2baec7f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_glass3
+    second: {fileID: 2100000, guid: 2ad4173ad003c4f2390b95474ff55725, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_glass4
+    second: {fileID: 2100000, guid: 48f00f38ba67f4c3f8123038d707e15c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_glassTan
+    second: {fileID: 2100000, guid: a261d9148f6e24efa93a257ca6366c9e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_granite
+    second: {fileID: 2100000, guid: dbf5a93580f7343b683ff45812addcfb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_light
+    second: {fileID: 2100000, guid: 75a023e1411264a88a0bb0c35e9d0855, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_lightbrick
+    second: {fileID: 2100000, guid: 0806579e816cf4ad487e603add93b78a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_metalBrown
+    second: {fileID: 2100000, guid: 01fe3f6529d1a4120b6f489982d083fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_metalGreen
+    second: {fileID: 2100000, guid: 8d1fcc7036e6c431d8d144e69092778a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_metalIvory
+    second: {fileID: 2100000, guid: 46a8a0e376221438782a8251fc68d668, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_pipe
+    second: {fileID: 2100000, guid: 19b23b8da017a4aa5acc6c85603ce2fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_plinthDark
+    second: {fileID: 2100000, guid: dc1b8092fdc3a40aea954cfe77e181ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_pvc
+    second: {fileID: 2100000, guid: 82f92341a8ea54957814e5d74b071266, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_pvcOld
+    second: {fileID: 2100000, guid: e910abbb6aea545c48208a3f7d1c9979, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_reveal
+    second: {fileID: 2100000, guid: 4d6ebddeeb1494e849712dde1f81f1d4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_roof
+    second: {fileID: 2100000, guid: 0333dc32c266b4bb88d13cf8a14d2369, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_seam
+    second: {fileID: 2100000, guid: 42abd658c3bff4beaaa2aaa483b3737c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_signWhite
+    second: {fileID: 2100000, guid: c75a101ae08fd4a69998b9a2c86bfe5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_steelBlue
+    second: {fileID: 2100000, guid: 2f5b69124b04e4cc1ab201bfeb4fd617, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_steelBrown
+    second: {fileID: 2100000, guid: b49bb9e98283f4138b6f696fb2aede06, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_wallSide
+    second: {fileID: 2100000, guid: 39ff9c89c95584eefabdeeeb9745983f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S83A_wood
+    second: {fileID: 2100000, guid: b065840005e0d4ec789f361b12a25493, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

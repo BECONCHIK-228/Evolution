@@ -1,0 +1,281 @@
+fileFormatVersion: 2
+guid: b5a92af9bf3fe4ca1b5ec91ef99482f9
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_address
+    second: {fileID: 2100000, guid: 9458ea38442e7456084e5920f3961221, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_aluminum
+    second: {fileID: 2100000, guid: fc1e23c8f09924ef0bc71139e30f722f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_balcony
+    second: {fileID: 2100000, guid: eeece92c6b5414900b2189d8fa9d3f6e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_balconyDark
+    second: {fileID: 2100000, guid: 4edb4999f0e474c39a9bd378915552de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_black
+    second: {fileID: 2100000, guid: a57aa0bbe6b244895b54d64470bb7706, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_bluePanel
+    second: {fileID: 2100000, guid: 62f89914d258646529bfea10f847f8aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_childWall
+    second: {fileID: 2100000, guid: cb3f3a98edd9c49d597a64e315ab080e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_collision
+    second: {fileID: 2100000, guid: ab121a2e1a0aa45b0bc0797bc08b43cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_curtain
+    second: {fileID: 2100000, guid: 3fc03694517224310ab5906c4cba9e01, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_curtainGrey
+    second: {fileID: 2100000, guid: e9d19aa39b02742c19b267f405f3e367, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_darkWood
+    second: {fileID: 2100000, guid: f8a340a55090c4dd1905d272a234f967, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_glass1
+    second: {fileID: 2100000, guid: 372732c3b62de417db8029adee6c4187, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_glass2
+    second: {fileID: 2100000, guid: 532eabc6a611e4798b724c7fce047db6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_glass3
+    second: {fileID: 2100000, guid: 2843375b6b8dc4a1ea29b4bd99693a58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_glass4
+    second: {fileID: 2100000, guid: c97c680d1c7504e0ba989576c16ce0e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_glassTan
+    second: {fileID: 2100000, guid: 80c79b7e2bb47426c8da8b76b66f86e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_granite
+    second: {fileID: 2100000, guid: f61cda2b19e48473a9f84d3934b33ca4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_metalAzure
+    second: {fileID: 2100000, guid: 2561a689083f542a0b4f2efb1306f728, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_metalIvory
+    second: {fileID: 2100000, guid: 897325c41786e451c8e21026d8ae0fde, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_paintedwhite
+    second: {fileID: 2100000, guid: 009cbe50fb6594888b6d998a50d50d7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_pipe
+    second: {fileID: 2100000, guid: eabe58ae65a2c4e52b107b31a4f384db, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_plinthDark
+    second: {fileID: 2100000, guid: e94eeeacb54a642d3a23db60b17f53ea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_plinthRed
+    second: {fileID: 2100000, guid: 7b8b1765c8b2a4ec09e43bf8c0f2a8c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_pvc
+    second: {fileID: 2100000, guid: c4571443d7f554828a116b7938b7420b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_pvcOld
+    second: {fileID: 2100000, guid: 139c91200cfd147cdb36e37e6dbaf7bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_reveal
+    second: {fileID: 2100000, guid: 9e3372fde309549d6a2e05dd63a70829, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_roof
+    second: {fileID: 2100000, guid: 5bbf74676306c4ecc9f92eeb02899c85, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_rust
+    second: {fileID: 2100000, guid: 34f21b3ca598a44d1b9240d85ff7ddcc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_seam
+    second: {fileID: 2100000, guid: 6f044066788b9488aa2ea2415222c05b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_signWhite
+    second: {fileID: 2100000, guid: 5f67b075a094a4da48616c195a0f5e5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_steelBlue
+    second: {fileID: 2100000, guid: 272b90a6ad04b490ea118cce75a392b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_steelBrown
+    second: {fileID: 2100000, guid: e679047ee91e64182b323ef0b41f5e95, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_tintedTan
+    second: {fileID: 2100000, guid: eccec11fe9f2f471d9e1b704f74d855e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Q85_N10_wood
+    second: {fileID: 2100000, guid: fcff38800af5e4f60ab286450d2d740d, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

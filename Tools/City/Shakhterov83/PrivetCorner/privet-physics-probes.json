@@ -1,0 +1,313 @@
+{
+  "rays": [
+    {
+      "label": "Privet arc 0.12 0.70",
+      "mesh": "PrivetShopWall_Collision",
+      "origin": [
+        653.7031936645508,
+        0.7,
+        1413.0192852020264
+      ],
+      "direction": [
+        -0.9512703748898003,
+        0,
+        0.3083580286890856
+      ],
+      "distance": 1.1220002432690703,
+      "tolerance": 0.025
+    },
+    {
+      "label": "Privet arc 0.12 1.65",
+      "mesh": "PrivetShopWall_Collision",
+      "origin": [
+        653.7031936645508,
+        1.65,
+        1413.0192852020264
+      ],
+      "direction": [
+        -0.9512703748898003,
+        0,
+        0.3083580286890856
+      ],
+      "distance": 1.1220002432690703,
+      "tolerance": 0.025
+    },
+    {
+      "label": "Privet arc 0.28 0.70",
+      "mesh": "PrivetShopWall_Collision",
+      "origin": [
+        653.9882049560547,
+        0.7,
+        1414.562780380249
+      ],
+      "direction": [
+        -0.9986643861368796,
+        0,
+        0.05166666102865218
+      ],
+      "distance": 1.1220010320566784,
+      "tolerance": 0.025
+    },
+    {
+      "label": "Privet arc 0.28 1.65",
+      "mesh": "PrivetShopWall_Collision",
+      "origin": [
+        653.9882049560547,
+        1.65,
+        1414.562780380249
+      ],
+      "direction": [
+        -0.9986643861368796,
+        0,
+        0.05166666102865218
+      ],
+      "distance": 1.1220010320566784,
+      "tolerance": 0.025
+    },
+    {
+      "label": "Privet arc 0.50 0.70",
+      "mesh": "PrivetShopWall_Collision",
+      "origin": [
+        653.7423629760742,
+        0.7,
+        1416.6816730499268
+      ],
+      "direction": [
+        -0.9586257028541041,
+        0,
+        -0.28466956603661514
+      ],
+      "distance": 1.1219986893990652,
+      "tolerance": 0.025
+    },
+    {
+      "label": "Privet arc 0.50 1.65",
+      "mesh": "PrivetShopWall_Collision",
+      "origin": [
+        653.7423629760742,
+        1.65,
+        1416.6816730499268
+      ],
+      "direction": [
+        -0.9586257028541041,
+        0,
+        -0.28466956603661514
+      ],
+      "distance": 1.1219986893990652,
+      "tolerance": 0.025
+    },
+    {
+      "label": "Privet arc 0.72 0.70",
+      "mesh": "PrivetShopWall_Collision",
+      "origin": [
+        652.7919883728027,
+        0.7,
+        1418.5913200378418
+      ],
+      "direction": [
+        -0.8086322732376942,
+        0,
+        -0.588314411414882
+      ],
+      "distance": 1.1219979872016461,
+      "tolerance": 0.025
+    },
+    {
+      "label": "Privet arc 0.72 1.65",
+      "mesh": "PrivetShopWall_Collision",
+      "origin": [
+        652.7919883728027,
+        1.65,
+        1418.5913200378418
+      ],
+      "direction": [
+        -0.8086322732376942,
+        0,
+        -0.588314411414882
+      ],
+      "distance": 1.1219979872016461,
+      "tolerance": 0.025
+    },
+    {
+      "label": "Privet arc 0.88 0.70",
+      "mesh": "PrivetShopWall_Collision",
+      "origin": [
+        651.7107734680176,
+        0.7,
+        1419.7291774749756
+      ],
+      "direction": [
+        -0.6287965546369393,
+        0,
+        -0.7775698636628832
+      ],
+      "distance": 1.1219991276802868,
+      "tolerance": 0.025
+    },
+    {
+      "label": "Privet arc 0.88 1.65",
+      "mesh": "PrivetShopWall_Collision",
+      "origin": [
+        651.7107734680176,
+        1.65,
+        1419.7291774749756
+      ],
+      "direction": [
+        -0.6287965546369393,
+        0,
+        -0.7775698636628832
+      ],
+      "distance": 1.1219991276802868,
+      "tolerance": 0.025
+    },
+    {
+      "label": "Privet flat threshold -0.72 -0.09",
+      "mesh": "EntrySteps_Collision",
+      "origin": [
+        652.914852142334,
+        1.3,
+        1415.6848640441895
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "height": 0.225,
+      "distance": 1.075,
+      "tolerance": 0.006
+    },
+    {
+      "label": "Privet flat threshold -0.72 0.07",
+      "mesh": "EntrySteps_Collision",
+      "origin": [
+        652.7566795349121,
+        1.3,
+        1415.6378955841064
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "height": 0.225,
+      "distance": 1.075,
+      "tolerance": 0.006
+    },
+    {
+      "label": "Privet flat threshold 0.00 -0.09",
+      "mesh": "EntrySteps_Collision",
+      "origin": [
+        652.709903717041,
+        1.3,
+        1416.3750801086426
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "height": 0.225,
+      "distance": 1.075,
+      "tolerance": 0.006
+    },
+    {
+      "label": "Privet flat threshold 0.00 0.07",
+      "mesh": "EntrySteps_Collision",
+      "origin": [
+        652.5517311096191,
+        1.3,
+        1416.3281116485596
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "height": 0.225,
+      "distance": 1.075,
+      "tolerance": 0.006
+    },
+    {
+      "label": "Privet flat threshold 0.72 -0.09",
+      "mesh": "EntrySteps_Collision",
+      "origin": [
+        652.504955291748,
+        1.3,
+        1417.065294265747
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "height": 0.225,
+      "distance": 1.075,
+      "tolerance": 0.006
+    },
+    {
+      "label": "Privet flat threshold 0.72 0.07",
+      "mesh": "EntrySteps_Collision",
+      "origin": [
+        652.3467826843262,
+        1.3,
+        1417.018325805664
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "height": 0.225,
+      "distance": 1.075,
+      "tolerance": 0.006
+    }
+  ],
+  "removedEntries": [
+    "Avenue_Shop_10-entrance",
+    "North_Shop_01-entrance"
+  ],
+  "threshold": {
+    "address": "83",
+    "kind": "Privet_Corner_Entrance-flat",
+    "centreWorld": [
+      652.7530403137207,
+      1416.387887954712
+    ],
+    "toeWorld": [
+      652.7530403137207,
+      1416.387887954712
+    ],
+    "doorWorld": [
+      652.6236267089844,
+      1416.3494606018066
+    ],
+    "thresholdWorld": [
+      652.6236267089844,
+      1416.3494606018066
+    ],
+    "width": 2.283493644316822,
+    "outer": 0.135,
+    "top": 0.225,
+    "bottom": 0.19,
+    "flatThreshold": true,
+    "polygon": [
+      [
+        653.0780410766602,
+        1415.2933731079102
+      ],
+      [
+        652.4280395507812,
+        1417.482400894165
+      ],
+      [
+        652.1164855957031,
+        1417.3898887634277
+      ],
+      [
+        652.766487121582,
+        1415.2008609771729
+      ]
+    ]
+  }
+}

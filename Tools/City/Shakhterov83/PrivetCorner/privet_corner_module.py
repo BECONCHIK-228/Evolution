@@ -1,0 +1,179 @@
+# Focused reconstructed storefront from Nov 2025 card photos, and rounded upper
+# loggia stack visible above the entrance. No photograph used as an asset.
+import bisect
+class CPath:
+ def __init__(self,f0,f1,tangent,offset,side0,side1,small_offset=.24):
+  # Quarter-arc at the exact 89.98-degree exterior corner, with smoothly
+  # tapering wings matching adjacent non-target facade offsets.
+  self.f0=f0;self.f1=f1;self.C=f0.b;u=f0.u;v=f0.v;self.u=u;self.v=v
+  self.r=tangent+offset;self.L0=side0-tangent;self.L1=side1-tangent
+  points=[];arc_index0=None;arc_index1=None
+  def blend(a):return a*a*(3-2*a)
+  N=max(2,math.ceil(self.L0/.30))
+  for i in range(N+1):
+   t=i/N;d=small_offset+(offset-small_offset)*blend(t);points.append(self.C-u*(side0-self.L0*t)-v*d)
+  arc_index0=len(points)-1
+  N=max(10,math.ceil(self.r*pi/2/.28))
+  for i in range(1,N+1):
+   q=i/N*pi/2;points.append(self.C-u*tangent+v*tangent+self.r*(u*sin(q)-v*cos(q)))
+  arc_index1=len(points)-1
+  N=max(2,math.ceil(self.L1/.30))
+  for i in range(1,N+1):
+   t=i/N;d=offset+(small_offset-offset)*blend(t);points.append(self.C+f1.u*(tangent+self.L1*t)-f1.v*d)
+  self.ps=points;self.ss=[0.]
+  for a,b in zip(points,points[1:]):self.ss.append(self.ss[-1]+(b-a).length)
+  self.L=self.ss[-1];self.arc0=self.ss[arc_index0];self.arc1=self.ss[arc_index1];self.mid=(self.arc0+self.arc1)/2
+ def raw0(self,s):
+  s=min(self.L,max(0.,s));i=max(0,min(len(self.ss)-2,bisect.bisect_right(self.ss,s)-1));t=(s-self.ss[i])/max(1e-8,self.ss[i+1]-self.ss[i]);return self.ps[i].lerp(self.ps[i+1],t)
+ def tangent(self,s):
+  a=self.raw0(max(0.,s-.045));b=self.raw0(min(self.L,s+.045));u=b-a;return u.normalized()
+ def raw(self,s,n=0):
+  u=self.tangent(s);return self.raw0(s)+Vector((-u.y,u.x))*n
+ def p(self,s,n,z):return world(self.raw(s,n),z)
+ def xy(self,s,n):
+  a=self.raw(s,n);return [a.x+J['pivot']['x'],a.y+J['pivot']['z']]
+ def plane(self,s0,s1,name):return F(self.raw0(s0),self.raw0(s1),name)
+ def breakpoints(self,a,b):return sorted(set([a,b]+[s for s in self.ss if a+.00001<s<b-.00001]))
+ def sweep(self,g,m,a,b,n0,n1,z0,z1):
+  if b-a<.0002:return
+  ts=self.breakpoints(a,b);vv=[];ff=[]
+  for s in ts:vv.extend([self.p(s,n0,z0),self.p(s,n1,z0),self.p(s,n0,z1),self.p(s,n1,z1)])
+  for k in range(len(ts)-1):
+   i=4*k;j=i+4;ff.extend([[i,i+1,j+1,j],[i+2,j+2,j+3,i+3],[i,j,j+2,i+2],[j+1,i+1,i+3,j+3]])
+  n=len(vv)-4;ff.extend([[1,0,2,3],[n,n+1,n+3,n+2]])
+  add(g,m,vv,ff,rev=(SIGNX==1))
+ def sign_text(self,g,m,body,s,n,z,width,height,depth=.055):
+  # Editable .blend sign reads normally; same per-label chirality correction as
+  # earlier calibrated FBX pipeline, mapped along the gently rounded fascia.
+  cu=bpy.data.curves.new(g+'__'+body,'FONT');cu.font=fonts['c'];cu.body=body;cu.align_x='CENTER';cu.align_y='CENTER';cu.resolution_u=4;cu.extrude=depth/2
+  ob=bpy.data.objects.new(g+'__'+body,cu);S.collection.objects.link(ob);cu.materials.append(Mats[m]);bpy.context.view_layer.update();tmp=ob.evaluated_get(bpy.context.evaluated_depsgraph_get());me=tmp.to_mesh();vs=[v.co.copy() for v in me.vertices];x0=min(v.x for v in vs);x1=max(v.x for v in vs);z0=min(v.y for v in vs);z1=max(v.y for v in vs);xx=(x0+x1)/2;zz=(z0+z1)/2
+  def cv(v,sign):return self.p(s+sign*(v.x-xx)*width/max(.001,x1-x0),n-v.z,z+(v.y-zz)*height/max(.001,z1-z0))
+  name=g+'__'+m;first=len(batches.get(name,{}).get('v',[]));pf=len(batches.get(name,{}).get('f',[]));add(g,m,[cv(v,-1) for v in vs],[list(p.vertices)for p in me.polygons],rev=(SIGNX!=1));u=self.tangent(s)
+  labelInfos[name].append({'text':body,'center':list(self.p(s,n,z)),'axis':list(Vector((u.x,-u.y,0))),'start':first,'count':len(vs),'faceStart':pf,'faceCount':len(me.polygons),'vertices':[tuple(cv(v,1))for v in vs]})
+  tmp.to_mesh_clear();bpy.data.objects.remove(ob,do_unlink=True)
+
+def leaf_patch(f,g,t,z,r=.069,rot=pi/4,n0=-.032,n1=-.028):
+ # Four separate geometric white leaf petals; an alternating lattice gives the
+ # distinctive frosted-glass band without photographic texture/copyright asset.
+ for k in range(4):
+  a=rot+k*pi/2;ux,uy=cos(a),sin(a);vx,vy=-uy,ux
+  poly=[]
+  for h,w in [(r*.15,0),(r*.58,r*.30),(r*.98,0),(r*.58,-r*.30)]:poly.append((t+ux*h+vx*w,z+uy*h+vy*w))
+  f.facadepoly(g,'signWhite',n0,n1,poly)
+def frost_band(f,g,l,r):
+ # Two and a half staggered rows of opaque white petals, small dark gaps.
+ step=.172
+ for j,z in enumerate((.575,.735,.895)):
+  x=l+.105+(step*.5 if j%2 else 0)
+  while x<r-.105:
+   leaf_patch(f,g,x,z,.106,pi/4);x+=step
+
+def curved_glass_panel(f,g,lo,hi,z0,z1,mat='glass1',frost=True,door=False):
+ # Flat glazing facets with separately modeled gray aluminium rails; window is
+ # recessed a few millimetres from painted mullions. No duplicate panel boxes.
+ if hi-lo<.08:return
+ f.rect(g,mat,lo+.044,hi-.044,z0+.035,z1-.035,.013,scale=(2.0,2.0))
+ f.box(g,'black',lo+.012,hi-.012,.056,.105,z0+.012,z1-.012)
+ for x in(lo,hi):f.box(g,'aluminum',x-.025,x+.025,-.03,.04,z0,z1)
+ for z in(z0,z1):f.box(g,'aluminum',lo+.026,hi-.026,-.03,.04,z-.026,z+.026)
+ if frost:frost_band(f,g+'-Frost',lo+.045,hi-.045)
+ if door:
+  x=hi-.14 if (lo+hi)/2<f.L/2 else lo+.14
+  f.rod(g,'aluminum',(x,-.085,z0+.90),(x,-.085,z0+1.31),.015,8)
+  f.rod(g,'aluminum',(x,-.055,z0+.90),(x,-.085,z0+.90),.013,8)
+  f.rod(g,'aluminum',(x,-.055,z0+1.31),(x,-.085,z0+1.31),.013,8)
+  for z in(z0+.22,z1-.26):f.pbox(g,'pipe',lo+.055 if (hi+lo)/2<f.L/2 else hi-.055,-.042,z,.046,.039,.096)
+
+def snow_logo(path,s,z):
+ # Raised sixfold turquoise-backed white Siberian snowflake, center hexagonal
+ # ring and six stylized sprigs. Approximate geometric recreation from the 2025 card.
+ f=path.plane(s-.37,s+.37,'PrivetLogo');c=f.L/2;r=.293
+ star=[(c+(r if k%2==0 else r*.77)*cos(pi/6+k*pi/6),z+(r if k%2==0 else r*.77)*sin(pi/6+k*pi/6)) for k in range(12)]
+ f.facadepoly('Privet_Corner_Logo','shopTurquoise',-.227,-.174,star)
+ for rr in(.066,.108):
+  pts=[(c+rr*cos(pi/6+i*pi/3),z+rr*sin(pi/6+i*pi/3)) for i in range(7)]
+  for (x,y),(xx,yy) in zip(pts,pts[1:]):f.rod('Privet_Corner_Logo','signWhite',(x,-.238,y),(xx,-.238,yy),.010,6)
+ for k in range(6):
+  a=pi/2+k*pi/3;ux,uy=cos(a),sin(a);vx,vy=-uy,ux
+  A=(c+ux*.108,z+uy*.108);B=(c+ux*.267,z+uy*.267);f.rod('Privet_Corner_Logo','signWhite',(A[0],-.239,A[1]),(B[0],-.239,B[1]),.009,6)
+  for q in(.153,.192,.230):
+   for sm in(-1,1):
+    p=[(c+ux*q,z+uy*q),(c+ux*(q+.023)+vx*sm*.049,z+uy*(q+.023)+vy*sm*.049),(c+ux*(q+.052)+vx*sm*.033,z+uy*(q+.052)+vy*sm*.033),(c+ux*(q+.032),z+uy*(q+.032))];f.facadepoly('Privet_Corner_Logo','signWhite',-.254,-.239,p)
+  # tip leaf, like the photographed six-branch decorative flower
+  p=[(c+ux*.249,z+uy*.249),(c+ux*.269+vx*.017,z+uy*.269+vy*.017),(c+ux*.291,z+uy*.291),(c+ux*.269-vx*.017,z+uy*.269-vy*.017)];f.facadepoly('Privet_Corner_Logo','signWhite',-.254,-.239,p)
+
+def privet_corner(f0,f1):
+ # Bright continuous fascia, original 20.3m retail envelope; taper back to the
+ # immediately adjacent Bakery / Commission facade, only this corner replaced.
+ p=CPath(f0,f1,3.40,1.77,f0.L-73.20,11.50,.245);s=p.mid
+ doorA=s-1.10;doorB=s+1.10
+ # A continuous narrow light tile plinth, exactly interrupted at the flat entrance.
+ for a,b in ((0,doorA),(doorB,p.L)):
+  p.sweep('Privet_Corner_Plinth','shopWhite',a,b,-.023,.135,.185,.305)
+  p.sweep('Privet_Corner_Sill','aluminum',a,b,-.045,.04,.305,.352)
+ p.sweep('Privet_Corner_MasonryBacking','shopSlate',0,p.L,.16,.28,.19,2.62)
+ p.sweep('Privet_Corner_Soffit','black',0,p.L,-.19,.25,2.60,2.70)
+ p.sweep('Privet_Corner_ContinuousFrieze','shopTurquoise',0,p.L,-.177,.22,2.70,3.285)
+ p.sweep('Privet_Corner_ParapetCap','aluminum',0,p.L,-.181,.23,3.285,3.307)
+ # Narrow dark fascia underside shadow line; deliberately not two boxed stores.
+ p.sweep('Privet_Corner_TransomTrim','black',0,p.L,-.092,.075,2.565,2.60)
+ # Perimeter glazing divided into realistic panels and upper transom. Actual
+ # centered doors face the plaza, and adjacent columns conceal panel joints.
+ def side_panels(a,b,n0):
+  n=max(1,round((b-a)/1.20));cuts=[a+(b-a)*i/n for i in range(n+1)]
+  for i in range(n):
+   f=p.plane(cuts[i],cuts[i+1],'PrivetPanel');mat=('glass1','glass2','glass1','glass4')[(i+n0)%4];curved_glass_panel(f,'Privet_Corner_Vitrines',.0,f.L,.35,2.11,mat,True);curved_glass_panel(f,'Privet_Corner_Transoms',.0,f.L,2.136,2.555,'glass2',False)
+ side_panels(.025,doorA,0);side_panels(doorB,p.L-.025,2)
+ # Chord, not a curved glass leaf: real pair of near-flush doors, transom and frame.
+ f=p.plane(doorA,doorB,'PrivetEntrance');D=f.L;curved_glass_panel(f,'Privet_Corner_Entrance',0,D/2,.225,2.11,'glass1',True,True);curved_glass_panel(f,'Privet_Corner_Entrance',D/2,D,.225,2.11,'glass1',True,True);curved_glass_panel(f,'Privet_Corner_EntranceTransom',0,D,2.136,2.555,'glass2',False)
+ # 3cm rise relative to the photographed/native 19cm rendered walkway. No steps or rails.
+ f.box('Privet_Corner_Threshold','plinthDark',-.05,D+.05,-.135,.19,.176,.225)
+ f.box('EntrySteps_Collision','collision',-.05,D+.05,-.135,.19,.176,.225)
+ # Glass line physically closes the exterior; no new interior or pass-through void.
+ p.sweep('PrivetShopWall_Collision','collision',0,p.L,.072,.16,.2,2.60)
+ for off in(-1.78,1.78):
+  cs=s+off;fcl=p.plane(cs-.34,cs+.34,'PrivetColumn');c=fcl.L/2
+  fcl.box('Privet_Corner_Columns','shopWhite',c-.27,c+.27,-.245,.085,.19,2.415)
+  fcl.box('Privet_Corner_Columns','aluminum',c-.273,c+.273,-.247,-.228,.985,.995)
+  # Chamfered projecting square capital as photographed.
+  fcl.ppoly('Privet_Corner_Capitals','shopWhite',c-.47,c+.47,[(-.29,2.48),(-.245,2.415),(.085,2.415),(.145,2.48),(.18,2.605),(-.32,2.605)])
+  for t in (c-.16,c+.16):
+   fcl.disk('Privet_Corner_BaseVents','aluminum',t,-.254,.295,.050,.024,12);fcl.disk('Privet_Corner_BaseVents','black',t,-.270,.295,.033,.020,12)
+ # One clear sign, only at entrance. Retain source readability and corrected FBX chirality.
+ p.sign_text('Privet_Corner_SingleSign','signWhite','ПРИВЕТ ИЗ СИБИРИ',s+.36,-.208,2.995,5.62,.385,.066);snow_logo(p,s-3.04,2.995)
+ # Storefront-end closure panels join the exact neighbors without altering them.
+ for a in(0,p.L-.045):p.sweep('Privet_Corner_EndClosure','shopSlate',a,min(p.L,a+.045),-.175,.30,.19,2.70)
+ # Physical threshold manifest uses the outer lip and central door exactly.
+ t=D/2;threshold={'address':address,'kind':'Privet_Corner_Entrance-flat','centreWorld':f.xy(t,-.135),'toeWorld':f.xy(t,-.135),'doorWorld':f.xy(t,0.),'thresholdWorld':f.xy(t,0.),'width':D+.10,'outer':.135,'top':.225,'bottom':.19,'flatThreshold':True,'polygon':[f.xy(-.05,-.135),f.xy(D+.05,-.135),f.xy(D+.05,.19),f.xy(-.05,.19)]};thresholds.append(threshold)
+ # Native probe contract from exact authored path and threshold; all rays in world X/Z.
+ probes=[]
+ for f0a in (.12,.28,.50,.72,.88):
+  u0=p.arc0+(p.arc1-p.arc0)*f0a;orig=p.xy(u0,-1.05);tar=p.xy(u0,.072);dx=tar[0]-orig[0];dz=tar[1]-orig[1];ln=math.hypot(dx,dz)
+  for y in (.70,1.65):probes.append(dict(label=f"Privet arc {f0a:.2f} {y:.2f}",mesh="PrivetShopWall_Collision",origin=[orig[0],y,orig[1]],direction=[dx/ln,0,dz/ln],distance=ln,tolerance=.025))
+ for off in (-.72,0.,.72):
+  for n in (-.09,.075):
+   x,y=f.xy(D/2+off,n);probes.append(dict(label=f"Privet flat threshold {off:.2f} {n:.2f}",mesh="EntrySteps_Collision",origin=[x,1.3,y],direction=[0,-1,0],height=.225,distance=1.3-.225,tolerance=.006))
+ (W/"privet-physics-probes.json").write_text(json.dumps({"rays":probes,"removedEntries":["Avenue_Shop_10-entrance","North_Shop_01-entrance"],"threshold":threshold},ensure_ascii=False,indent=2))
+ # Upper corner has a more compact rounded balcony bay, as seen stacked above
+ # the storefront in Nov 2025. Only first north-corner balcony was suppressed;
+ # remaining adjacent rectilinear balcony stacks and all raw wall openings stay.
+ q=CPath(f0,f1,1.75,1.02,4.35,3.40,.74)
+ for lev in range(5):
+  z=3.22+lev*2.85;g='Privet_Corner_Loggia_%02d'%(lev+1)
+  q.sweep(g,'balconyDark',0,q.L,-.035,.16,z+.035,z+.18)
+  q.sweep(g,'balcony',0,q.L,-.012,.11,z+.18,z+.935)
+  q.sweep(g,'balconyDark',0,q.L,-.035,.12,z+.075,z+.11)
+  q.sweep(g,'balcony',0,q.L,-.043,.125,z+2.67,z+2.81)
+  q.sweep(g,'pipe',0,q.L,-.048,.13,z+2.80,z+2.825)
+  N=max(6,round(q.L/.99))
+  for i in range(N):
+   f=q.plane(q.L*i/N,q.L*(i+1)/N,g);mat=('glass2','glass1','glass3','glass2')[(i+lev)%4]
+   f.rect(g,mat,.055,f.L-.055,z+.985,z+2.64,.018)
+   f.rect(g,'black',.03,f.L-.03,z+.96,z+2.67,.11)
+   for x in(0,f.L):f.box(g,'pvc',x-.035,x+.035,-.028,.052,z+.935,z+2.68)
+   for zz in(z+.95,z+2.66):f.box(g,'pvc',.036,f.L-.036,-.032,.053,zz-.025,zz+.025)
+  # Restrained sloping concrete end cheeks, matching photographed architectural fins.
+  for at in(.085,q.L-.085):
+   f=q.plane(max(0.,at-.085),min(q.L,at+.085),g);c=f.L/2
+   f.ppoly(g,'balcony',c-.19,c+.19,[(-.065,z+.065),(-.19,z+.27),(-.225,z+.67),(-.12,z+1.78),(.18,z+2.11),(.22,z+.075)])
+ print('PRIVET_CORNER',p.L,'center',threshold,'arc',p.arc0,p.arc1,'upper arc',q.arc0,q.arc1,flush=True)

@@ -332,6 +332,7 @@ namespace Panos.City
                     var breaks = outbound ? new[] { crossing, 179f } : new[] { 32f, crossing, 189f };
                     var cuts = new List<float> { start, end };
                     if (outbound && radugaFrontActive) { cuts.Add(165f); cuts.Add(193f); }
+                    if (!outbound && quarter8183Active) cuts.Add(27.5f);
                     foreach (float b in breaks)
                     {
                         cuts.Add(Mathf.Clamp(b - 4.5f, start, end));
@@ -344,6 +345,7 @@ namespace Panos.City
                         bool gap = Array.Exists(breaks, v => Mathf.Abs(mid - v) < 4.49f);
                         if (gap || b - a < .01f) continue;
                         if (outbound && radugaFrontActive && mid > 165f && mid < 193f) continue;
+                        if (!outbound && quarter8183Active && mid < 27.5f) continue;
                         float c = side * half, g = side * (half + .18f + p.grassWidth);
                         if (side > 0) Band(curb, road, a, b, c, c, .23f, .076f);
                         else Band(curb, road, a, b, c, c, .076f, .23f);

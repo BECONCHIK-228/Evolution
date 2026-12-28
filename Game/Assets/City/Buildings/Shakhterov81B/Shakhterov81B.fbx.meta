@@ -1,0 +1,321 @@
+fileFormatVersion: 2
+guid: a36a2b8e4a1f64bfbb1891217c11fc34
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_BrickBand
+    second: {fileID: 2100000, guid: 723ad4ea0e766418bb5bd724400f859f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Collision
+    second: {fileID: 2100000, guid: f6bd5c940d97c49d79e98aef9f8819c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_ComfortCoping
+    second: {fileID: 2100000, guid: 0eff2a77f72674c21a0022feb5fa76df, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_ComfortPavers
+    second: {fileID: 2100000, guid: 618b505c08baf4e499291052a8486b65, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_ComfortRailBlue
+    second: {fileID: 2100000, guid: ecbf12d8a2e084b84942b076d9f4a6c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_ComfortRailLight
+    second: {fileID: 2100000, guid: c274293fc215f4c1983694e2f40a8e7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_ComfortRed
+    second: {fileID: 2100000, guid: 8afd99b2f94ff47c694f0fdd1a0acf18, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Concrete
+    second: {fileID: 2100000, guid: 50553dde6d68348bb943e4bd154bdf60, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_CreamRoughcast
+    second: {fileID: 2100000, guid: 67d034cb769974eee8b2c2fa45aa2652, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_DarkTile
+    second: {fileID: 2100000, guid: 8d459676d93614314926bad18d4605e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_DoorBrown
+    second: {fileID: 2100000, guid: 9f7e6787f4ddb485b9c81fa116146907, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_FixtureWhite
+    second: {fileID: 2100000, guid: d4ce865358dd74613a1ece6b572ade29, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_FrameDark
+    second: {fileID: 2100000, guid: ed8e6838ead2c4a06803a4ec1e0c758e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_FrameIvory
+    second: {fileID: 2100000, guid: 4d946b902ba7b44ad83f62d30590df38, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_FrameWood
+    second: {fileID: 2100000, guid: 4280b2c968d0e495e8ad8d01ca360292, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Glass
+    second: {fileID: 2100000, guid: bed138c9530de4d1cbfcee4ace05ff59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_IvorySheet
+    second: {fileID: 2100000, guid: a217e6315056f4b6aa0decd6e644bca1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Metal
+    second: {fileID: 2100000, guid: eda99e91587a14332a11b13dcd2f6553, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_MetalDark
+    second: {fileID: 2100000, guid: f75120c80774041d7af5c1cc009d99d2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_MetalLight
+    second: {fileID: 2100000, guid: 01765dd8a2ef54ffb8c5f0ea1e30309d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Olive
+    second: {fileID: 2100000, guid: 6f440a114edb64fefb2aff4fd59dfaab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_PaleBrick
+    second: {fileID: 2100000, guid: 7b9a77d6f9d9e4f9ba741c533eff7688, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_PaleGrey
+    second: {fileID: 2100000, guid: de9566ed418504a92a83f5b0e8489082, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_PlinthBrown
+    second: {fileID: 2100000, guid: bbbc2531fc0ef464ebdd63df49784c00, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_PlinthRed
+    second: {fileID: 2100000, guid: c8bb6a74805e84e5aa0cdd0acf628fac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Roof
+    second: {fileID: 2100000, guid: d7d98b3ab2f7840168a1744b445c4f52, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Seam
+    second: {fileID: 2100000, guid: 5a364a9f1f88b41c888707fa13825d4c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Shadow
+    second: {fileID: 2100000, guid: 6d88c478a1e94419b87e0b8ec32c241f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Sign_akvarelik
+    second: {fileID: 2100000, guid: c8d0a950b0f6f46b38f36285693b53e6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Sign_bakery
+    second: {fileID: 2100000, guid: f9bc00ac7c16446269a532a9242f829f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Sign_begemag
+    second: {fileID: 2100000, guid: 25d5b84c9809d48afb374d413176eb14, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Sign_bikerack
+    second: {fileID: 2100000, guid: 92d0dc55db9644f2795b2fc64e0de358, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Sign_directory
+    second: {fileID: 2100000, guid: 276d4667a260b41c189c24e596a379d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Sign_komfort
+    second: {fileID: 2100000, guid: 180aeacdf702f4c948499665da3246f0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Sign_meitan
+    second: {fileID: 2100000, guid: 7a3e9245447e64a629007b3e9670516f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Sign_papa
+    second: {fileID: 2100000, guid: 917d55418c28747f3a39568375c93828, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Sign_rossko
+    second: {fileID: 2100000, guid: e85ba0d536b4a4ed2a5a0735567041ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Sign_rossko_window
+    second: {fileID: 2100000, guid: 2779a8fbc1faa4d459dc59098e313501, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_StoreCream
+    second: {fileID: 2100000, guid: 026a0e5e746244680b4d1fe23523c5f2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_StoreWhite
+    second: {fileID: 2100000, guid: 0cfee809a5ed8440fb710c6bf72999b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_Taupe
+    second: {fileID: 2100000, guid: f778e419937894fac8a60118a41ed305, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S81_VentDark
+    second: {fileID: 2100000, guid: 20bb9f49ba8854c3f97e32dd00899119, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

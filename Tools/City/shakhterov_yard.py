@@ -1,4 +1,5 @@
 """From repo root: Blender 5.3 -b --factory-startup --python Tools/City/shakhterov_yard.py
+Append -- --yard-only to refresh the site FBX and source without rewriting house FBXs.
 Requires shapely 2.1 in Blender Python or work/yard313. East, north, up in metres.
 KMC1 footprints, Yandex satellite 86.12195,55.40310. Panorama 2025 views
 86.120666,55.403096 / 86.122495,55.403774 / 86.123099,55.403842.
@@ -643,34 +644,6 @@ def yard():
             u=j*1.5
             if hard.contains(LineString([loc(u,-.94),loc(u,.94)])):
                 box('joint',u,0,.206,.014,1.88,.006)
-    clear=union_all([asphalt,hard,buildings,court,sand])
-    shrubs=[]
-    for a,b in [((918,1724),(930,1719)),((922,1750),(926,1757)),((960,1778),(963,1785)),((1009,1863),(1013,1871)),((1002,1858),(1006,1864)),((986,1788),(987,1773)),((1011,1809),(1037,1816)),((1016,1841),(1027,1842)),((1032,1820),(1043,1790)),((1048,1845),(1041,1825)),((1010,1764),(1044,1774)),((1014,1749),(1036,1743)),((974,1744),(983,1765)),((1055,1809),(1069,1783)),((996,1779),(1002,1791)),((935,1787),(998,1891))]:
-        for j in range(10):
-            x,y=LineString([a,b]).interpolate(j/10,normalized=True).coords[0]
-            if clear.distance(Point(x,y))>1.8:shrubs.append((x,y))
-    group='Green'
-    # Batch the local street library into one non-colliding planting mesh.
-    for model,positions in [('Bush',shrubs),('Rowan',shrubs[::7])]:
-        bpy.ops.object.select_all(action='DESELECT')
-        bpy.ops.import_scene.fbx(filepath=str(root/'Game/Assets/Resources/Street'/(model+'.fbx')))
-        for ob in list(bpy.context.selected_objects):
-            if ob.type=='MESH':
-                verts=[ob.matrix_world@v.co for v in ob.data.vertices]
-                base=min(v.z for v in verts)
-                height=max(v.z for v in verts)-base
-                for x,y in positions:
-                    size=rng.uniform(3.2,5.7) if model=='Rowan' else rng.uniform(.72,1.52)
-                    rot=Matrix.Rotation(rng.uniform(0,6.28),3,'Z')
-                    vs=[Vector((x,y,0))+rot@(v-Vector((0,0,base)))*(size/height) for v in verts]
-                    for slot,m in enumerate(ob.data.materials):
-                        mats[m.name]=m
-                        faces=[tuple(f.vertices) for f in ob.data.polygons if f.material_index==slot]
-                        if faces:
-                            used=sorted({i for face in faces for i in face})
-                            remap={i:j for j,i in enumerate(used)}
-                            add(m.name,[vs[i] for i in used],[[remap[i] for i in f] for f in faces])
-            bpy.data.objects.remove(ob,do_unlink=True)
     group='Furniture'
 
     for x,y in [(970,1784),(1018,1801),(1048,1802),(1044,1862),(1088,1852),(991,1717)]:
@@ -779,8 +752,9 @@ def export(name):
         mesh.flip_normals()
     bpy.context.view_layer.objects.active=objects[0]
     directory='Resources/Kemerovo' if name=='Yard5864' else 'City/Buildings'
-    bpy.ops.export_scene.fbx(filepath=str(root/'Game/Assets'/directory/(name+'.fbx')),
-        use_selection=True,object_types={'MESH'},axis_forward='-Z',axis_up='Y',bake_anim=False)
+    if name=='Yard5864' or '--yard-only' not in sys.argv:
+        bpy.ops.export_scene.fbx(filepath=str(root/'Game/Assets'/directory/(name+'.fbx')),
+            use_selection=True,object_types={'MESH'},axis_forward='-Z',axis_up='Y',bake_anim=False)
     for o in objects:
         o.data.transform(Matrix.Diagonal((1,-1,1,1)))
         o.data.flip_normals()

@@ -3,7 +3,12 @@ guid: 3a6fd276a9bb4f2f8e68525e9ff17b16
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mamontova25
+    second: {fileID: 2100000, guid: 78aed9f1fb954f2a9fb2a2195b1d2303, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -1,0 +1,3022 @@
+{
+  "schema": 1,
+  "placementConvention": {
+    "blenderModel": true,
+    "yaw": 0.0,
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "fbxAxisForward": "-Z",
+    "fbxAxisUp": "Y",
+    "bakeAxisConversion": false,
+    "useFileScale": true,
+    "globalScale": 1,
+    "addColliders": false,
+    "collisionSuffix": "_Collision",
+    "collisionRendererEnabled": false,
+    "collisionType": "MeshCollider"
+  },
+  "models": [
+    {
+      "address": "81",
+      "id": "89918280704",
+      "name": "Shakhterov81",
+      "pivot": {
+        "x": 519.8966674804688,
+        "y": 0,
+        "z": 1236.3087921142578
+      },
+      "height": 15.0,
+      "worldConvention": "Blender X=x,Y=-world z,Z=h; prefab blenderModel=true, yaw0; no scale",
+      "footprint": [
+        {
+          "x": -17.414411544799805,
+          "y": 52.01983642578125
+        },
+        {
+          "x": -23.47214698791504,
+          "y": 40.39802932739258
+        },
+        {
+          "x": 22.036754608154297,
+          "y": 16.709131240844727
+        },
+        {
+          "x": -4.407351016998291,
+          "y": -34.041656494140625
+        },
+        {
+          "x": -35.94804763793945,
+          "y": -17.62195587158203
+        },
+        {
+          "x": -41.63903045654297,
+          "y": -28.542448043823242
+        },
+        {
+          "x": 3.4525301456451416,
+          "y": -52.01983642578125
+        },
+        {
+          "x": 41.63903045654297,
+          "y": 21.273252487182617
+        }
+      ],
+      "entrances": [
+        {
+          "edge": 1,
+          "s": 6.4131507736653255,
+          "kind": "residential",
+          "toeWorld": [
+            501.35128593444824,
+            0.075,
+            1272.2821197509766
+          ],
+          "thresholdWorld": [
+            502.11313247680664,
+            0.27,
+            1273.7457084655762
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 1,
+          "s": 19.239452320995976,
+          "kind": "residential",
+          "toeWorld": [
+            512.7285118103027,
+            0.075,
+            1266.3598957061768
+          ],
+          "thresholdWorld": [
+            513.4903583526611,
+            0.27,
+            1267.8234844207764
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 1,
+          "s": 32.065753868326624,
+          "kind": "residential",
+          "toeWorld": [
+            524.1057376861572,
+            0.075,
+            1260.437671661377
+          ],
+          "thresholdWorld": [
+            524.8675842285156,
+            0.27,
+            1261.9012603759766
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 1,
+          "s": 44.89205541565728,
+          "kind": "residential",
+          "toeWorld": [
+            535.4829635620117,
+            0.075,
+            1254.5154476165771
+          ],
+          "thresholdWorld": [
+            536.2448101043701,
+            0.27,
+            1255.9790363311768
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 2,
+          "s": 7.153378839351017,
+          "kind": "residential",
+          "toeWorld": [
+            537.1646347045898,
+            0.075,
+            1247.4365253448486
+          ],
+          "thresholdWorld": [
+            538.627908706665,
+            0.27,
+            1246.674075126648
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 2,
+          "s": 21.46013651805305,
+          "kind": "residential",
+          "toeWorld": [
+            530.5536088943481,
+            0.075,
+            1234.7488300800323
+          ],
+          "thresholdWorld": [
+            532.016881942749,
+            0.27,
+            1233.986379623413
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 2,
+          "s": 35.76689419675509,
+          "kind": "residential",
+          "toeWorld": [
+            523.942581653595,
+            0.075,
+            1222.061131477356
+          ],
+          "thresholdWorld": [
+            525.405855178833,
+            0.27,
+            1221.2986812591553
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 2,
+          "s": 50.07365187545712,
+          "kind": "residential",
+          "toeWorld": [
+            517.3315567970276,
+            0.075,
+            1209.3734378814697
+          ],
+          "thresholdWorld": [
+            518.7948303222656,
+            0.27,
+            1208.6109867095947
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 3,
+          "s": 8.889678421984064,
+          "kind": "residential",
+          "toeWorld": [
+            508.36605167388916,
+            0.075,
+            1207.8356170654297
+          ],
+          "thresholdWorld": [
+            507.6041421890259,
+            0.27,
+            1206.3720607757568
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 3,
+          "s": 26.66903526595219,
+          "kind": "residential",
+          "toeWorld": [
+            492.595703125,
+            0.075,
+            1216.045467376709
+          ],
+          "thresholdWorld": [
+            491.8337936401367,
+            0.27,
+            1214.5819110870361
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 6,
+          "s": 38.75,
+          "kind": "commercial",
+          "toeWorld": [
+            543.1606826782227,
+            0.075,
+            1217.6609477996826
+          ],
+          "thresholdWorld": [
+            541.2539558410645,
+            0.33,
+            1218.6543731689453
+          ],
+          "width": 3.1
+        },
+        {
+          "edge": 6,
+          "s": 66.62,
+          "kind": "commercial",
+          "toeWorld": [
+            556.0382499694824,
+            0.075,
+            1242.377447128296
+          ],
+          "thresholdWorld": [
+            554.1315231323242,
+            0.33,
+            1243.3708724975586
+          ],
+          "width": 2.55
+        },
+        {
+          "edge": 6,
+          "s": 78.48,
+          "kind": "commercial",
+          "toeWorld": [
+            561.5182609558105,
+            0.075,
+            1252.8954830169678
+          ],
+          "thresholdWorld": [
+            559.6115341186523,
+            0.33,
+            1253.8889083862305
+          ],
+          "width": 2.85
+        }
+      ],
+      "boundsLocalBlender": [
+        [
+          -41.74101257324219,
+          42.28002166748047
+        ],
+        [
+          -52.1218376159668,
+          52.1218376159668
+        ],
+        [
+          -0.07999999821186066,
+          15.729999542236328
+        ]
+      ],
+      "meshStats": {
+        "Shakhterov81_Shell": {
+          "polygonCount": 3634,
+          "triangles": 7268,
+          "vertices": 6138,
+          "materials": [
+            "S81_Olive",
+            "S81_Concrete",
+            "S81_Shadow",
+            "S81_PlinthBrown",
+            "S81_MauveTile"
+          ]
+        },
+        "Shakhterov81_Frames": {
+          "polygonCount": 27588,
+          "triangles": 55176,
+          "vertices": 31208,
+          "materials": [
+            "S81_Shadow",
+            "S81_FrameWood",
+            "S81_FrameIvory",
+            "S81_FrameDark"
+          ]
+        },
+        "Shakhterov81_Glazing": {
+          "polygonCount": 2104,
+          "triangles": 4208,
+          "vertices": 8416,
+          "materials": [
+            "S81_Glass"
+          ]
+        },
+        "Shakhterov81_Trim": {
+          "polygonCount": 3866,
+          "triangles": 7732,
+          "vertices": 5240,
+          "materials": [
+            "S81_PaleGrey",
+            "S81_PlinthBrown",
+            "S81_Seam",
+            "S81_Concrete"
+          ]
+        },
+        "Shakhterov81_Fixtures": {
+          "polygonCount": 2076,
+          "triangles": 4344,
+          "vertices": 2832,
+          "materials": [
+            "S81_FixtureWhite",
+            "S81_VentDark",
+            "S81_MetalLight",
+            "S81_MetalDark",
+            "S81_Metal"
+          ]
+        },
+        "Shakhterov81_Entrances": {
+          "polygonCount": 2076,
+          "triangles": 5080,
+          "vertices": 2982,
+          "materials": [
+            "S81_Shadow",
+            "S81_DoorBrown",
+            "S81_MetalDark",
+            "S81_MetalLight",
+            "S81_Concrete",
+            "S81_Metal",
+            "S81_DarkTile",
+            "S81_MarkYellow"
+          ]
+        },
+        "Shakhterov81_Collision": {
+          "polygonCount": 176,
+          "triangles": 340,
+          "vertices": 206,
+          "materials": [
+            "S81_Collision"
+          ]
+        },
+        "Shakhterov81_Balconies": {
+          "polygonCount": 19242,
+          "triangles": 39672,
+          "vertices": 23700,
+          "materials": [
+            "S81_Concrete",
+            "S81_IvorySheet",
+            "S81_FrameIvory",
+            "S81_Mustard",
+            "S81_FrameWood",
+            "S81_MetalDark",
+            "S81_PaleGrey"
+          ]
+        },
+        "Shakhterov81_Shopfront": {
+          "polygonCount": 282,
+          "triangles": 564,
+          "vertices": 376,
+          "materials": [
+            "S81_LightPanels",
+            "S81_MarkBlue",
+            "S81_StoreCream",
+            "S81_StoreWhite"
+          ]
+        },
+        "Shakhterov81_Signage": {
+          "polygonCount": 22,
+          "triangles": 44,
+          "vertices": 40,
+          "materials": [
+            "S81_StoreWhite",
+            "S81_Sign_cson",
+            "S81_Sign_gratsiya",
+            "S81_Sign_moyatsena"
+          ]
+        },
+        "Shakhterov81_Roof": {
+          "polygonCount": 690,
+          "triangles": 1374,
+          "vertices": 920,
+          "materials": [
+            "S81_Concrete",
+            "S81_Roof",
+            "S81_Olive",
+            "S81_PaleBrick",
+            "S81_VentDark"
+          ]
+        }
+      },
+      "materials": {
+        "S81_LightPanels": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_plaster_light.png",
+          "normalPath": "Textures/Shakhterov81/S81_plaster_light_normal.png",
+          "metallic": 0,
+          "smoothness": 0.1,
+          "normalStrength": 0.55
+        },
+        "S81_PaleBrick": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_brick_pale.png",
+          "normalPath": "Textures/Shakhterov81/S81_brick_pale_normal.png",
+          "metallic": 0,
+          "smoothness": 0.08,
+          "normalStrength": 0.55
+        },
+        "S81_Concrete": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_concrete.png",
+          "normalPath": "Textures/Shakhterov81/S81_concrete_normal.png",
+          "metallic": 0,
+          "smoothness": 0.1,
+          "normalStrength": 0.55
+        },
+        "S81_Roof": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_roof.png",
+          "normalPath": "Textures/Shakhterov81/S81_roof_normal.png",
+          "metallic": 0,
+          "smoothness": 0.07,
+          "normalStrength": 0.55
+        },
+        "S81_Glass": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_glazing.png",
+          "normalPath": null,
+          "metallic": 0.04,
+          "smoothness": 0.52
+        },
+        "S81_FrameIvory": {
+          "baseColor": [
+            0.8823529411764706,
+            0.8745098039215686,
+            0.8352941176470589,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.03,
+          "smoothness": 0.35
+        },
+        "S81_FrameWood": {
+          "baseColor": [
+            0.5098039215686274,
+            0.44313725490196076,
+            0.33725490196078434,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.2
+        },
+        "S81_FrameDark": {
+          "baseColor": [
+            0.3843137254901961,
+            0.39215686274509803,
+            0.37254901960784315,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.1,
+          "smoothness": 0.34
+        },
+        "S81_Shadow": {
+          "baseColor": [
+            0.33725490196078434,
+            0.3254901960784314,
+            0.28627450980392155,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.03
+        },
+        "S81_Seam": {
+          "baseColor": [
+            0.49019607843137253,
+            0.4745098039215686,
+            0.4235294117647059,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.05
+        },
+        "S81_Metal": {
+          "baseColor": [
+            0.43529411764705883,
+            0.44313725490196076,
+            0.42745098039215684,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.42,
+          "smoothness": 0.42
+        },
+        "S81_MetalDark": {
+          "baseColor": [
+            0.27058823529411763,
+            0.27450980392156865,
+            0.25882352941176473,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.38,
+          "smoothness": 0.35
+        },
+        "S81_MetalLight": {
+          "baseColor": [
+            0.7254901960784313,
+            0.7254901960784313,
+            0.6784313725490196,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.25,
+          "smoothness": 0.35
+        },
+        "S81_IvorySheet": {
+          "baseColor": [
+            0.803921568627451,
+            0.788235294117647,
+            0.7333333333333333,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.1,
+          "smoothness": 0.28
+        },
+        "S81_Mustard": {
+          "baseColor": [
+            0.6549019607843137,
+            0.49019607843137253,
+            0.2549019607843137,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.06,
+          "smoothness": 0.24
+        },
+        "S81_PaleGrey": {
+          "baseColor": [
+            0.6666666666666666,
+            0.6627450980392157,
+            0.6235294117647059,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.05,
+          "smoothness": 0.22
+        },
+        "S81_PlinthBrown": {
+          "baseColor": [
+            0.4117647058823529,
+            0.2823529411764706,
+            0.25098039215686274,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.08
+        },
+        "S81_DarkTile": {
+          "baseColor": [
+            0.3254901960784314,
+            0.3215686274509804,
+            0.2980392156862745,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.2
+        },
+        "S81_StoreCream": {
+          "baseColor": [
+            0.8274509803921568,
+            0.788235294117647,
+            0.6901960784313725,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.2
+        },
+        "S81_StoreWhite": {
+          "baseColor": [
+            0.8156862745098039,
+            0.807843137254902,
+            0.7490196078431373,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.12,
+          "smoothness": 0.28
+        },
+        "S81_VentDark": {
+          "baseColor": [
+            0.23529411764705882,
+            0.22745098039215686,
+            0.19607843137254902,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.1
+        },
+        "S81_DoorBrown": {
+          "baseColor": [
+            0.4117647058823529,
+            0.3254901960784314,
+            0.2549019607843137,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.18,
+          "smoothness": 0.22
+        },
+        "S81_FixtureWhite": {
+          "baseColor": [
+            0.803921568627451,
+            0.8,
+            0.7450980392156863,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.04,
+          "smoothness": 0.25
+        },
+        "S81_MarkBlue": {
+          "baseColor": [
+            0.17254901960784313,
+            0.3411764705882353,
+            0.6,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.25
+        },
+        "S81_MarkYellow": {
+          "baseColor": [
+            0.807843137254902,
+            0.6941176470588235,
+            0.19215686274509805,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.28
+        },
+        "S81_Collision": {
+          "baseColor": [
+            0.3137254901960784,
+            0.35294117647058826,
+            0.39215686274509803,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.09
+        },
+        "S81_Olive": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_roughcast_olive.png",
+          "normalPath": "Textures/Shakhterov81/S81_roughcast_olive_normal.png",
+          "metallic": 0,
+          "smoothness": 0.07,
+          "normalStrength": 0.55
+        },
+        "S81_MauveTile": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_pink_plinth.png",
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.1
+        },
+        "S81_Sign_moyatsena": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_moyatsena.png",
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.24
+        },
+        "S81_Sign_gratsiya": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_gratsiya.png",
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.24
+        },
+        "S81_Sign_cson": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_cson.png",
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.24
+        }
+      },
+      "fbxPath": "Game/Assets/City/Buildings/Shakhterov81/Shakhterov81.fbx",
+      "blendPath": "Art/Blender/Shakhterov81.blend",
+      "fbxSHA256": "8b18773ff827e3891f725af28c321b35b1ce03fcfcaf3f3f12c226fc6da86f37",
+      "blendSHA256": "21de1e71bc78b1d336595970425b424c8e746c9ef3d6fa2da424e33be9046fa3"
+    },
+    {
+      "address": "81А",
+      "id": "89918261248",
+      "name": "Shakhterov81A",
+      "pivot": {
+        "x": 449.7015380859375,
+        "y": 0,
+        "z": 1270.5953521728516
+      },
+      "height": 14.55,
+      "worldConvention": "Blender X=x,Y=-world z,Z=h; prefab blenderModel=true, yaw0; no scale",
+      "footprint": [
+        {
+          "x": -23.238183975219727,
+          "y": -29.889419555664062
+        },
+        {
+          "x": -12.235615730285645,
+          "y": -35.822776794433594
+        },
+        {
+          "x": 23.238183975219727,
+          "y": 29.889419555664062
+        },
+        {
+          "x": 12.241938591003418,
+          "y": 35.822776794433594
+        }
+      ],
+      "entrances": [
+        {
+          "edge": 1,
+          "s": 12.445975784663164,
+          "kind": "residential",
+          "toeWorld": [
+            444.8301658630371,
+            0.075,
+            1244.9407958984375
+          ],
+          "thresholdWorld": [
+            443.37822246551514,
+            0.27,
+            1245.7246074676514
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 1,
+          "s": 37.33792735398949,
+          "kind": "residential",
+          "toeWorld": [
+            456.6547660827637,
+            0.075,
+            1266.84486246109
+          ],
+          "thresholdWorld": [
+            455.2028226852417,
+            0.27,
+            1267.6286735534668
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 1,
+          "s": 62.22987892331582,
+          "kind": "residential",
+          "toeWorld": [
+            468.47936248779297,
+            0.075,
+            1288.7489223480225
+          ],
+          "thresholdWorld": [
+            467.0274200439453,
+            0.27,
+            1289.5327339172363
+          ],
+          "width": 2.23
+        }
+      ],
+      "boundsLocalBlender": [
+        [
+          -23.339374542236328,
+          23.33938217163086
+        ],
+        [
+          -35.92398452758789,
+          35.92399597167969
+        ],
+        [
+          -0.07999999821186066,
+          15.279999732971191
+        ]
+      ],
+      "meshStats": {
+        "Shakhterov81A_Shell": {
+          "polygonCount": 1493,
+          "triangles": 2986,
+          "vertices": 2522,
+          "materials": [
+            "S81_LightPanels",
+            "S81_PlinthBrown",
+            "S81_Concrete",
+            "S81_Shadow"
+          ]
+        },
+        "Shakhterov81A_Trim": {
+          "polygonCount": 1550,
+          "triangles": 3100,
+          "vertices": 2408,
+          "materials": [
+            "S81_PlinthBrown",
+            "S81_PanelJoint",
+            "S81_PaleGrey"
+          ]
+        },
+        "Shakhterov81A_Fixtures": {
+          "polygonCount": 1116,
+          "triangles": 2352,
+          "vertices": 1528,
+          "materials": [
+            "S81_VentDark",
+            "S81_MetalDark",
+            "S81_Metal",
+            "S81_FixtureWhite",
+            "S81_MetalLight"
+          ]
+        },
+        "Shakhterov81A_Roof": {
+          "polygonCount": 2066,
+          "triangles": 4130,
+          "vertices": 2756,
+          "materials": [
+            "S81_StoreCream",
+            "S81_Roof",
+            "S81_LightPanels",
+            "S81_BrickBand",
+            "S81_PaleBrick",
+            "S81_Concrete",
+            "S81_VentDark"
+          ]
+        },
+        "Shakhterov81A_Frames": {
+          "polygonCount": 10788,
+          "triangles": 21576,
+          "vertices": 12136,
+          "materials": [
+            "S81_Shadow",
+            "S81_FrameIvory",
+            "S81_FrameWood",
+            "S81_FrameDark"
+          ]
+        },
+        "Shakhterov81A_Glazing": {
+          "polygonCount": 770,
+          "triangles": 1540,
+          "vertices": 3080,
+          "materials": [
+            "S81_Glass"
+          ]
+        },
+        "Shakhterov81A_Entrances": {
+          "polygonCount": 522,
+          "triangles": 1272,
+          "vertices": 750,
+          "materials": [
+            "S81_Shadow",
+            "S81_DoorBrown",
+            "S81_MetalDark",
+            "S81_MetalLight",
+            "S81_Concrete",
+            "S81_Metal"
+          ]
+        },
+        "Shakhterov81A_Collision": {
+          "polygonCount": 44,
+          "triangles": 84,
+          "vertices": 54,
+          "materials": [
+            "S81_Collision"
+          ]
+        },
+        "Shakhterov81A_Balconies": {
+          "polygonCount": 6468,
+          "triangles": 13224,
+          "vertices": 7952,
+          "materials": [
+            "S81_Concrete",
+            "S81_IvorySheet",
+            "S81_FrameWood",
+            "S81_PaleGrey",
+            "S81_FrameIvory",
+            "S81_MetalDark",
+            "S81_BlueSheet"
+          ]
+        }
+      },
+      "materials": {
+        "S81_LightPanels": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_plaster_light.png",
+          "normalPath": "Textures/Shakhterov81/S81_plaster_light_normal.png",
+          "metallic": 0,
+          "smoothness": 0.1,
+          "normalStrength": 0.55
+        },
+        "S81_PaleBrick": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_brick_pale.png",
+          "normalPath": "Textures/Shakhterov81/S81_brick_pale_normal.png",
+          "metallic": 0,
+          "smoothness": 0.08,
+          "normalStrength": 0.55
+        },
+        "S81_Concrete": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_concrete.png",
+          "normalPath": "Textures/Shakhterov81/S81_concrete_normal.png",
+          "metallic": 0,
+          "smoothness": 0.1,
+          "normalStrength": 0.55
+        },
+        "S81_Roof": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_roof.png",
+          "normalPath": "Textures/Shakhterov81/S81_roof_normal.png",
+          "metallic": 0,
+          "smoothness": 0.07,
+          "normalStrength": 0.55
+        },
+        "S81_Glass": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_glazing.png",
+          "normalPath": null,
+          "metallic": 0.04,
+          "smoothness": 0.52
+        },
+        "S81_FrameIvory": {
+          "baseColor": [
+            0.8823529411764706,
+            0.8745098039215686,
+            0.8352941176470589,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.03,
+          "smoothness": 0.35
+        },
+        "S81_FrameWood": {
+          "baseColor": [
+            0.5098039215686274,
+            0.44313725490196076,
+            0.33725490196078434,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.2
+        },
+        "S81_FrameDark": {
+          "baseColor": [
+            0.3843137254901961,
+            0.39215686274509803,
+            0.37254901960784315,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.1,
+          "smoothness": 0.34
+        },
+        "S81_Shadow": {
+          "baseColor": [
+            0.33725490196078434,
+            0.3254901960784314,
+            0.28627450980392155,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.03
+        },
+        "S81_PanelJoint": {
+          "baseColor": [
+            0.6509803921568628,
+            0.6274509803921569,
+            0.5686274509803921,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.08
+        },
+        "S81_Metal": {
+          "baseColor": [
+            0.43529411764705883,
+            0.44313725490196076,
+            0.42745098039215684,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.42,
+          "smoothness": 0.42
+        },
+        "S81_MetalDark": {
+          "baseColor": [
+            0.27058823529411763,
+            0.27450980392156865,
+            0.25882352941176473,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.38,
+          "smoothness": 0.35
+        },
+        "S81_MetalLight": {
+          "baseColor": [
+            0.7254901960784313,
+            0.7254901960784313,
+            0.6784313725490196,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.25,
+          "smoothness": 0.35
+        },
+        "S81_IvorySheet": {
+          "baseColor": [
+            0.803921568627451,
+            0.788235294117647,
+            0.7333333333333333,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.1,
+          "smoothness": 0.28
+        },
+        "S81_PaleGrey": {
+          "baseColor": [
+            0.6666666666666666,
+            0.6627450980392157,
+            0.6235294117647059,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.05,
+          "smoothness": 0.22
+        },
+        "S81_BlueSheet": {
+          "baseColor": [
+            0.24705882352941178,
+            0.4196078431372549,
+            0.5803921568627451,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.08,
+          "smoothness": 0.28
+        },
+        "S81_PlinthBrown": {
+          "baseColor": [
+            0.4117647058823529,
+            0.2823529411764706,
+            0.25098039215686274,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.08
+        },
+        "S81_StoreCream": {
+          "baseColor": [
+            0.8274509803921568,
+            0.788235294117647,
+            0.6901960784313725,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.2
+        },
+        "S81_VentDark": {
+          "baseColor": [
+            0.23529411764705882,
+            0.22745098039215686,
+            0.19607843137254902,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.1
+        },
+        "S81_DoorBrown": {
+          "baseColor": [
+            0.4117647058823529,
+            0.3254901960784314,
+            0.2549019607843137,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.18,
+          "smoothness": 0.22
+        },
+        "S81_FixtureWhite": {
+          "baseColor": [
+            0.803921568627451,
+            0.8,
+            0.7450980392156863,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.04,
+          "smoothness": 0.25
+        },
+        "S81_BrickBand": {
+          "baseColor": [
+            0.6431372549019608,
+            0.592156862745098,
+            0.45098039215686275,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.12
+        },
+        "S81_Collision": {
+          "baseColor": [
+            0.3137254901960784,
+            0.35294117647058826,
+            0.39215686274509803,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.09
+        }
+      },
+      "fbxPath": "Game/Assets/City/Buildings/Shakhterov81A/Shakhterov81A.fbx",
+      "blendPath": "Art/Blender/Shakhterov81A.blend",
+      "fbxSHA256": "6cfc23f85f5e0a303a9f27b3045166c431ea4dd39a5f76f4ebc21ba6857338d7",
+      "blendSHA256": "b4c184880db672ea95a791b656d812a8154ae4d5004e5311ab65f59e179aea2d"
+    },
+    {
+      "address": "81Б",
+      "id": "89918237696",
+      "name": "Shakhterov81B",
+      "pivot": {
+        "x": 563.7899780273438,
+        "y": 0,
+        "z": 1313.85986328125
+      },
+      "height": 18.55,
+      "worldConvention": "Blender X=x,Y=-world z,Z=h; prefab blenderModel=true, yaw0; no scale",
+      "footprint": [
+        {
+          "x": -21.445524215698242,
+          "y": -26.477462768554688
+        },
+        {
+          "x": -11.834084510803223,
+          "y": -31.943273544311523
+        },
+        {
+          "x": 21.445524215698242,
+          "y": 26.46632957458496
+        },
+        {
+          "x": 11.802468299865723,
+          "y": 31.943273544311523
+        }
+      ],
+      "entrances": [
+        {
+          "edge": 1,
+          "s": 6.0,
+          "kind": "commercial",
+          "toeWorld": [
+            557.6196622848511,
+            0.075,
+            1285.5951385498047
+          ],
+          "thresholdWorld": [
+            555.3606109619141,
+            0.45,
+            1286.8822612762451
+          ],
+          "width": 2.8
+        },
+        {
+          "edge": 1,
+          "s": 19.0,
+          "kind": "commercial",
+          "toeWorld": [
+            564.0552790164948,
+            0.075,
+            1296.8903980255127
+          ],
+          "thresholdWorld": [
+            561.7962274551392,
+            0.45,
+            1298.1775217056274
+          ],
+          "width": 2.8
+        },
+        {
+          "edge": 1,
+          "s": 32.0,
+          "kind": "commercial",
+          "toeWorld": [
+            570.4908952713013,
+            0.075,
+            1308.185655593872
+          ],
+          "thresholdWorld": [
+            568.2318439483643,
+            0.45,
+            1309.4727787971497
+          ],
+          "width": 2.55
+        },
+        {
+          "edge": 1,
+          "s": 45.0,
+          "kind": "commercial",
+          "toeWorld": [
+            576.9265117645264,
+            0.075,
+            1319.48091506958
+          ],
+          "thresholdWorld": [
+            574.6674604415894,
+            0.45,
+            1320.7680382728577
+          ],
+          "width": 2.9
+        },
+        {
+          "edge": 1,
+          "s": 59.0,
+          "kind": "commercial",
+          "toeWorld": [
+            583.857177734375,
+            0.075,
+            1331.6450386047363
+          ],
+          "thresholdWorld": [
+            581.5981254577637,
+            0.45,
+            1332.9321613311768
+          ],
+          "width": 3.0
+        },
+        {
+          "edge": 1,
+          "s": -2.7,
+          "kind": "commercial annex (confirmed gallery, approximate envelope)",
+          "toeWorld": [
+            552.921760559082,
+            0.075,
+            1278.2587776184082
+          ],
+          "thresholdWorld": [
+            551.1032238006592,
+            0.45,
+            1279.2949104309082
+          ],
+          "width": 2.24
+        },
+        {
+          "edge": 3,
+          "s": 8.402391533780039,
+          "kind": "residential",
+          "toeWorld": [
+            570.0024175643921,
+            0.075,
+            1339.3166694641113
+          ],
+          "thresholdWorld": [
+            571.4364471435547,
+            0.27,
+            1338.500545501709
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 3,
+          "s": 25.207174601340114,
+          "kind": "residential",
+          "toeWorld": [
+            561.6904191970825,
+            0.075,
+            1324.7114839553833
+          ],
+          "thresholdWorld": [
+            563.1244487762451,
+            0.27,
+            1323.8953590393066
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 3,
+          "s": 42.011957668900195,
+          "kind": "residential",
+          "toeWorld": [
+            553.3784198760986,
+            0.075,
+            1310.106299161911
+          ],
+          "thresholdWorld": [
+            554.8124494552612,
+            0.27,
+            1309.290174484253
+          ],
+          "width": 2.23
+        },
+        {
+          "edge": 3,
+          "s": 58.81674073646027,
+          "kind": "residential",
+          "toeWorld": [
+            545.0664215087891,
+            0.075,
+            1295.501111984253
+          ],
+          "thresholdWorld": [
+            546.5004501342773,
+            0.27,
+            1294.6849880218506
+          ],
+          "width": 2.23
+        }
+      ],
+      "boundsLocalBlender": [
+        [
+          -21.545473098754883,
+          23.357030868530273
+        ],
+        [
+          -32.043270111083984,
+          37.7242546081543
+        ],
+        [
+          -0.07999999821186066,
+          19.280000686645508
+        ]
+      ],
+      "meshStats": {
+        "Shakhterov81B_Shell": {
+          "polygonCount": 1062,
+          "triangles": 2124,
+          "vertices": 1779,
+          "materials": [
+            "S81_Taupe",
+            "S81_Concrete",
+            "S81_Shadow",
+            "S81_PlinthBrown",
+            "S81_StoreCream"
+          ]
+        },
+        "Shakhterov81B_Trim": {
+          "polygonCount": 1169,
+          "triangles": 2362,
+          "vertices": 1612,
+          "materials": [
+            "S81_PlinthBrown",
+            "S81_PaleGrey",
+            "S81_BrickBand",
+            "S81_Olive",
+            "S81_Seam"
+          ]
+        },
+        "Shakhterov81B_Fixtures": {
+          "polygonCount": 654,
+          "triangles": 1380,
+          "vertices": 896,
+          "materials": [
+            "S81_VentDark",
+            "S81_MetalDark",
+            "S81_Metal",
+            "S81_FixtureWhite",
+            "S81_MetalLight"
+          ]
+        },
+        "Shakhterov81B_Frames": {
+          "polygonCount": 10104,
+          "triangles": 20208,
+          "vertices": 11520,
+          "materials": [
+            "S81_Shadow",
+            "S81_FrameIvory",
+            "S81_FrameWood",
+            "S81_FrameDark"
+          ]
+        },
+        "Shakhterov81B_Glazing": {
+          "polygonCount": 804,
+          "triangles": 1608,
+          "vertices": 3216,
+          "materials": [
+            "S81_Glass"
+          ]
+        },
+        "Shakhterov81B_Entrances": {
+          "polygonCount": 1793,
+          "triangles": 4602,
+          "vertices": 2628,
+          "materials": [
+            "S81_PlinthRed",
+            "S81_DarkTile",
+            "S81_Concrete",
+            "S81_Metal",
+            "S81_MetalLight",
+            "S81_Shadow",
+            "S81_DoorBrown",
+            "S81_MetalDark"
+          ]
+        },
+        "Shakhterov81B_Collision": {
+          "polygonCount": 182,
+          "triangles": 360,
+          "vertices": 208,
+          "materials": [
+            "S81_Collision"
+          ]
+        },
+        "Shakhterov81B_Shopfront": {
+          "polygonCount": 168,
+          "triangles": 336,
+          "vertices": 221,
+          "materials": [
+            "S81_StoreCream",
+            "S81_StoreWhite",
+            "S81_DarkTile"
+          ]
+        },
+        "Shakhterov81B_Signage": {
+          "polygonCount": 56,
+          "triangles": 112,
+          "vertices": 112,
+          "materials": [
+            "S81_StoreWhite",
+            "S81_Sign_papa",
+            "S81_Sign_komfort",
+            "S81_Sign_meitan",
+            "S81_Sign_directory",
+            "S81_Sign_akvarelik",
+            "S81_Sign_rossko",
+            "S81_Sign_rossko_window",
+            "S81_Sign_bakery"
+          ]
+        },
+        "Shakhterov81B_Roof": {
+          "polygonCount": 200,
+          "triangles": 398,
+          "vertices": 268,
+          "materials": [
+            "S81_Roof",
+            "S81_Taupe",
+            "S81_Concrete",
+            "S81_PaleBrick",
+            "S81_VentDark"
+          ]
+        },
+        "Shakhterov81B_Balconies": {
+          "polygonCount": 5484,
+          "triangles": 11544,
+          "vertices": 6736,
+          "materials": [
+            "S81_Concrete",
+            "S81_Olive",
+            "S81_FrameIvory",
+            "S81_CreamRoughcast",
+            "S81_PaleGrey",
+            "S81_FrameWood",
+            "S81_IvorySheet"
+          ]
+        }
+      },
+      "materials": {
+        "S81_CreamRoughcast": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_plaster_cream.png",
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.06
+        },
+        "S81_PaleBrick": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_brick_pale.png",
+          "normalPath": "Textures/Shakhterov81/S81_brick_pale_normal.png",
+          "metallic": 0,
+          "smoothness": 0.08,
+          "normalStrength": 0.55
+        },
+        "S81_Concrete": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_concrete.png",
+          "normalPath": "Textures/Shakhterov81/S81_concrete_normal.png",
+          "metallic": 0,
+          "smoothness": 0.1,
+          "normalStrength": 0.55
+        },
+        "S81_Roof": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_roof.png",
+          "normalPath": "Textures/Shakhterov81/S81_roof_normal.png",
+          "metallic": 0,
+          "smoothness": 0.07,
+          "normalStrength": 0.55
+        },
+        "S81_Glass": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_glazing.png",
+          "normalPath": null,
+          "metallic": 0.04,
+          "smoothness": 0.52
+        },
+        "S81_FrameIvory": {
+          "baseColor": [
+            0.8823529411764706,
+            0.8745098039215686,
+            0.8352941176470589,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.03,
+          "smoothness": 0.35
+        },
+        "S81_FrameWood": {
+          "baseColor": [
+            0.5098039215686274,
+            0.44313725490196076,
+            0.33725490196078434,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.2
+        },
+        "S81_FrameDark": {
+          "baseColor": [
+            0.3843137254901961,
+            0.39215686274509803,
+            0.37254901960784315,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.1,
+          "smoothness": 0.34
+        },
+        "S81_Shadow": {
+          "baseColor": [
+            0.33725490196078434,
+            0.3254901960784314,
+            0.28627450980392155,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.03
+        },
+        "S81_Seam": {
+          "baseColor": [
+            0.49019607843137253,
+            0.4745098039215686,
+            0.4235294117647059,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.05
+        },
+        "S81_Metal": {
+          "baseColor": [
+            0.43529411764705883,
+            0.44313725490196076,
+            0.42745098039215684,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.42,
+          "smoothness": 0.42
+        },
+        "S81_MetalDark": {
+          "baseColor": [
+            0.27058823529411763,
+            0.27450980392156865,
+            0.25882352941176473,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.38,
+          "smoothness": 0.35
+        },
+        "S81_MetalLight": {
+          "baseColor": [
+            0.7254901960784313,
+            0.7254901960784313,
+            0.6784313725490196,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.25,
+          "smoothness": 0.35
+        },
+        "S81_IvorySheet": {
+          "baseColor": [
+            0.803921568627451,
+            0.788235294117647,
+            0.7333333333333333,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.1,
+          "smoothness": 0.28
+        },
+        "S81_PaleGrey": {
+          "baseColor": [
+            0.6666666666666666,
+            0.6627450980392157,
+            0.6235294117647059,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.05,
+          "smoothness": 0.22
+        },
+        "S81_PlinthRed": {
+          "baseColor": [
+            0.6078431372549019,
+            0.25882352941176473,
+            0.2196078431372549,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.12
+        },
+        "S81_PlinthBrown": {
+          "baseColor": [
+            0.4117647058823529,
+            0.2823529411764706,
+            0.25098039215686274,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.08
+        },
+        "S81_DarkTile": {
+          "baseColor": [
+            0.3254901960784314,
+            0.3215686274509804,
+            0.2980392156862745,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.2
+        },
+        "S81_StoreCream": {
+          "baseColor": [
+            0.8274509803921568,
+            0.788235294117647,
+            0.6901960784313725,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.2
+        },
+        "S81_StoreWhite": {
+          "baseColor": [
+            0.8156862745098039,
+            0.807843137254902,
+            0.7490196078431373,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.12,
+          "smoothness": 0.28
+        },
+        "S81_VentDark": {
+          "baseColor": [
+            0.23529411764705882,
+            0.22745098039215686,
+            0.19607843137254902,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.1
+        },
+        "S81_DoorBrown": {
+          "baseColor": [
+            0.4117647058823529,
+            0.3254901960784314,
+            0.2549019607843137,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.18,
+          "smoothness": 0.22
+        },
+        "S81_FixtureWhite": {
+          "baseColor": [
+            0.803921568627451,
+            0.8,
+            0.7450980392156863,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.04,
+          "smoothness": 0.25
+        },
+        "S81_BrickBand": {
+          "baseColor": [
+            0.6431372549019608,
+            0.592156862745098,
+            0.45098039215686275,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.12
+        },
+        "S81_Collision": {
+          "baseColor": [
+            0.3137254901960784,
+            0.35294117647058826,
+            0.39215686274509803,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.09
+        },
+        "S81_Taupe": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_roughcast_taupe.png",
+          "normalPath": "Textures/Shakhterov81/S81_roughcast_taupe_normal.png",
+          "metallic": 0,
+          "smoothness": 0.08,
+          "normalStrength": 0.55
+        },
+        "S81_Olive": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_roughcast_olive.png",
+          "normalPath": "Textures/Shakhterov81/S81_roughcast_olive_normal.png",
+          "metallic": 0,
+          "smoothness": 0.07,
+          "normalStrength": 0.55
+        },
+        "S81_Sign_papa": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_papa.png",
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.24
+        },
+        "S81_Sign_komfort": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_komfort.png",
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.24
+        },
+        "S81_Sign_meitan": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_meitan.png",
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.24
+        },
+        "S81_Sign_directory": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_directory.png",
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.24
+        },
+        "S81_Sign_akvarelik": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_akvarelik.png",
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.24
+        },
+        "S81_Sign_rossko": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_rossko.png",
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.24
+        },
+        "S81_Sign_rossko_window": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_rossko_window.png",
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.24
+        },
+        "S81_Sign_bakery": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_bakery.png",
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.24
+        }
+      },
+      "fbxPath": "Game/Assets/City/Buildings/Shakhterov81B/Shakhterov81B.fbx",
+      "blendPath": "Art/Blender/Shakhterov81B.blend",
+      "fbxSHA256": "4591055075b65f74e32277aa4c82ecf9dcac6e943a2c096e5d25bf8d091c2b95",
+      "blendSHA256": "86e69538447487673360a53e865fdeae322c1c305b3c00a9563843bf7b415e59"
+    },
+    {
+      "address": "81В",
+      "id": "99072876544",
+      "name": "Shakhterov81V",
+      "pivot": {
+        "x": 524.822509765625,
+        "y": 0,
+        "z": 1348.1352844238281
+      },
+      "height": 7.0,
+      "worldConvention": "Blender X=x,Y=-world z,Z=h; prefab blenderModel=true, yaw0; no scale",
+      "footprint": [
+        {
+          "x": -23.212890625,
+          "y": 3.334033966064453
+        },
+        {
+          "x": -20.664594650268555,
+          "y": 2.9555459022521973
+        },
+        {
+          "x": -23.187597274780273,
+          "y": -13.809246063232422
+        },
+        {
+          "x": -16.44062042236328,
+          "y": -14.833390235900879
+        },
+        {
+          "x": -16.25092124938965,
+          "y": -13.597738265991211
+        },
+        {
+          "x": -5.469667911529541,
+          "y": -15.223010063171387
+        },
+        {
+          "x": -5.659367561340332,
+          "y": -16.458662033081055
+        },
+        {
+          "x": 1.302603006362915,
+          "y": -17.505069732666016
+        },
+        {
+          "x": 3.1300411224365234,
+          "y": -5.348926067352295
+        },
+        {
+          "x": 21.056640625,
+          "y": -8.054001808166504
+        },
+        {
+          "x": 23.212890625,
+          "y": 6.261750221252441
+        },
+        {
+          "x": 9.788492202758789,
+          "y": 8.276641845703125
+        },
+        {
+          "x": 8.081196784973145,
+          "y": -3.0112059116363525
+        },
+        {
+          "x": 0.29719582200050354,
+          "y": -1.842345952987671
+        },
+        {
+          "x": 2.674762487411499,
+          "y": 13.931697845458984
+        },
+        {
+          "x": -21.081933975219727,
+          "y": 17.505069732666016
+        }
+      ],
+      "entrances": [
+        {
+          "edge": 1,
+          "s": 8.0,
+          "kind": "residential",
+          "toeWorld": [
+            501.28629875183105,
+            0.075,
+            1343.4329047203064
+          ],
+          "thresholdWorld": [
+            502.96736907958984,
+            0.31,
+            1343.179913520813
+          ],
+          "width": 2.3899999999999997
+        },
+        {
+          "edge": 4,
+          "s": 4.668,
+          "kind": "residential",
+          "toeWorld": [
+            512.9340238571167,
+            0.075,
+            1332.160701751709
+          ],
+          "thresholdWorld": [
+            513.1874351501465,
+            0.31,
+            1333.8417081832886
+          ],
+          "width": 2.3899999999999997
+        },
+        {
+          "edge": 14,
+          "s": 12.0,
+          "kind": "residential",
+          "toeWorld": [
+            515.8836221694946,
+            0.075,
+            1365.5329761505127
+          ],
+          "thresholdWorld": [
+            515.6307601928711,
+            0.31,
+            1363.851887702942
+          ],
+          "width": 2.3899999999999997
+        }
+      ],
+      "boundsLocalBlender": [
+        [
+          -23.714048385620117,
+          23.341440200805664
+        ],
+        [
+          -17.633623123168945,
+          17.633625030517578
+        ],
+        [
+          -0.07999999821186066,
+          7.730000019073486
+        ]
+      ],
+      "meshStats": {
+        "Shakhterov81V_Shell": {
+          "polygonCount": 605,
+          "triangles": 1210,
+          "vertices": 970,
+          "materials": [
+            "S81_PaleBrick",
+            "S81_PlinthBrown",
+            "S81_Concrete",
+            "S81_Shadow"
+          ]
+        },
+        "Shakhterov81V_Trim": {
+          "polygonCount": 930,
+          "triangles": 1860,
+          "vertices": 1238,
+          "materials": [
+            "S81_PlinthBrown",
+            "S81_PaleGrey",
+            "S81_Concrete"
+          ]
+        },
+        "Shakhterov81V_Fixtures": {
+          "polygonCount": 680,
+          "triangles": 1424,
+          "vertices": 928,
+          "materials": [
+            "S81_VentDark",
+            "S81_MetalDark",
+            "S81_Metal"
+          ]
+        },
+        "Shakhterov81V_Frames": {
+          "polygonCount": 5928,
+          "triangles": 11856,
+          "vertices": 7104,
+          "materials": [
+            "S81_Shadow",
+            "S81_FrameIvory",
+            "S81_FrameDark"
+          ]
+        },
+        "Shakhterov81V_Glazing": {
+          "polygonCount": 588,
+          "triangles": 1176,
+          "vertices": 2352,
+          "materials": [
+            "S81_Glass"
+          ]
+        },
+        "Shakhterov81V_Entrances": {
+          "polygonCount": 522,
+          "triangles": 1272,
+          "vertices": 750,
+          "materials": [
+            "S81_Shadow",
+            "S81_DoorBrown",
+            "S81_MetalDark",
+            "S81_MetalLight",
+            "S81_Concrete",
+            "S81_Metal"
+          ]
+        },
+        "Shakhterov81V_Collision": {
+          "polygonCount": 80,
+          "triangles": 132,
+          "vertices": 78,
+          "materials": [
+            "S81_Collision"
+          ]
+        },
+        "Shakhterov81V_Roof": {
+          "polygonCount": 314,
+          "triangles": 614,
+          "vertices": 416,
+          "materials": [
+            "S81_Roof",
+            "S81_PaleBrick",
+            "S81_Concrete",
+            "S81_VentDark"
+          ]
+        }
+      },
+      "materials": {
+        "S81_PaleBrick": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_brick_pale.png",
+          "normalPath": "Textures/Shakhterov81/S81_brick_pale_normal.png",
+          "metallic": 0,
+          "smoothness": 0.08,
+          "normalStrength": 0.55
+        },
+        "S81_Concrete": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_concrete.png",
+          "normalPath": "Textures/Shakhterov81/S81_concrete_normal.png",
+          "metallic": 0,
+          "smoothness": 0.1,
+          "normalStrength": 0.55
+        },
+        "S81_Roof": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_roof.png",
+          "normalPath": "Textures/Shakhterov81/S81_roof_normal.png",
+          "metallic": 0,
+          "smoothness": 0.07,
+          "normalStrength": 0.55
+        },
+        "S81_Glass": {
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Textures/Shakhterov81/S81_glazing.png",
+          "normalPath": null,
+          "metallic": 0.04,
+          "smoothness": 0.52
+        },
+        "S81_FrameIvory": {
+          "baseColor": [
+            0.8823529411764706,
+            0.8745098039215686,
+            0.8352941176470589,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.03,
+          "smoothness": 0.35
+        },
+        "S81_FrameDark": {
+          "baseColor": [
+            0.3843137254901961,
+            0.39215686274509803,
+            0.37254901960784315,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.1,
+          "smoothness": 0.34
+        },
+        "S81_Shadow": {
+          "baseColor": [
+            0.33725490196078434,
+            0.3254901960784314,
+            0.28627450980392155,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.03
+        },
+        "S81_Metal": {
+          "baseColor": [
+            0.43529411764705883,
+            0.44313725490196076,
+            0.42745098039215684,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.42,
+          "smoothness": 0.42
+        },
+        "S81_MetalDark": {
+          "baseColor": [
+            0.27058823529411763,
+            0.27450980392156865,
+            0.25882352941176473,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.38,
+          "smoothness": 0.35
+        },
+        "S81_MetalLight": {
+          "baseColor": [
+            0.7254901960784313,
+            0.7254901960784313,
+            0.6784313725490196,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.25,
+          "smoothness": 0.35
+        },
+        "S81_PaleGrey": {
+          "baseColor": [
+            0.6666666666666666,
+            0.6627450980392157,
+            0.6235294117647059,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.05,
+          "smoothness": 0.22
+        },
+        "S81_PlinthBrown": {
+          "baseColor": [
+            0.4117647058823529,
+            0.2823529411764706,
+            0.25098039215686274,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.08
+        },
+        "S81_VentDark": {
+          "baseColor": [
+            0.23529411764705882,
+            0.22745098039215686,
+            0.19607843137254902,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.1
+        },
+        "S81_DoorBrown": {
+          "baseColor": [
+            0.4117647058823529,
+            0.3254901960784314,
+            0.2549019607843137,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0.18,
+          "smoothness": 0.22
+        },
+        "S81_Collision": {
+          "baseColor": [
+            0.3137254901960784,
+            0.35294117647058826,
+            0.39215686274509803,
+            1.0
+          ],
+          "albedoPath": null,
+          "normalPath": null,
+          "metallic": 0,
+          "smoothness": 0.09
+        }
+      },
+      "fbxPath": "Game/Assets/City/Buildings/Shakhterov81V/Shakhterov81V.fbx",
+      "blendPath": "Art/Blender/Shakhterov81V.blend",
+      "fbxSHA256": "ad19d6af965e504cfd0ec533855d8251d68306a070b19c99ba9578323732a1ad",
+      "blendSHA256": "66e0cc3cbcfc9faace870d5e75e39c109df27c86f4d714550f6d1222249de889"
+    }
+  ],
+  "materials": {
+    "S81_LightPanels": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_plaster_light.png",
+      "normalPath": "Textures/Shakhterov81/S81_plaster_light_normal.png",
+      "metallic": 0,
+      "smoothness": 0.1,
+      "normalStrength": 0.55
+    },
+    "S81_PaleBrick": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_brick_pale.png",
+      "normalPath": "Textures/Shakhterov81/S81_brick_pale_normal.png",
+      "metallic": 0,
+      "smoothness": 0.08,
+      "normalStrength": 0.55
+    },
+    "S81_Concrete": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_concrete.png",
+      "normalPath": "Textures/Shakhterov81/S81_concrete_normal.png",
+      "metallic": 0,
+      "smoothness": 0.1,
+      "normalStrength": 0.55
+    },
+    "S81_Roof": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_roof.png",
+      "normalPath": "Textures/Shakhterov81/S81_roof_normal.png",
+      "metallic": 0,
+      "smoothness": 0.07,
+      "normalStrength": 0.55
+    },
+    "S81_Glass": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_glazing.png",
+      "normalPath": null,
+      "metallic": 0.04,
+      "smoothness": 0.52
+    },
+    "S81_FrameIvory": {
+      "baseColor": [
+        0.8823529411764706,
+        0.8745098039215686,
+        0.8352941176470589,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.03,
+      "smoothness": 0.35
+    },
+    "S81_FrameWood": {
+      "baseColor": [
+        0.5098039215686274,
+        0.44313725490196076,
+        0.33725490196078434,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.2
+    },
+    "S81_FrameDark": {
+      "baseColor": [
+        0.3843137254901961,
+        0.39215686274509803,
+        0.37254901960784315,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.1,
+      "smoothness": 0.34
+    },
+    "S81_Shadow": {
+      "baseColor": [
+        0.33725490196078434,
+        0.3254901960784314,
+        0.28627450980392155,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.03
+    },
+    "S81_Seam": {
+      "baseColor": [
+        0.49019607843137253,
+        0.4745098039215686,
+        0.4235294117647059,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.05
+    },
+    "S81_Metal": {
+      "baseColor": [
+        0.43529411764705883,
+        0.44313725490196076,
+        0.42745098039215684,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.42,
+      "smoothness": 0.42
+    },
+    "S81_MetalDark": {
+      "baseColor": [
+        0.27058823529411763,
+        0.27450980392156865,
+        0.25882352941176473,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.38,
+      "smoothness": 0.35
+    },
+    "S81_MetalLight": {
+      "baseColor": [
+        0.7254901960784313,
+        0.7254901960784313,
+        0.6784313725490196,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.25,
+      "smoothness": 0.35
+    },
+    "S81_IvorySheet": {
+      "baseColor": [
+        0.803921568627451,
+        0.788235294117647,
+        0.7333333333333333,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.1,
+      "smoothness": 0.28
+    },
+    "S81_Mustard": {
+      "baseColor": [
+        0.6549019607843137,
+        0.49019607843137253,
+        0.2549019607843137,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.06,
+      "smoothness": 0.24
+    },
+    "S81_PaleGrey": {
+      "baseColor": [
+        0.6666666666666666,
+        0.6627450980392157,
+        0.6235294117647059,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.05,
+      "smoothness": 0.22
+    },
+    "S81_PlinthBrown": {
+      "baseColor": [
+        0.4117647058823529,
+        0.2823529411764706,
+        0.25098039215686274,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.08
+    },
+    "S81_DarkTile": {
+      "baseColor": [
+        0.3254901960784314,
+        0.3215686274509804,
+        0.2980392156862745,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.2
+    },
+    "S81_StoreCream": {
+      "baseColor": [
+        0.8274509803921568,
+        0.788235294117647,
+        0.6901960784313725,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.2
+    },
+    "S81_StoreWhite": {
+      "baseColor": [
+        0.8156862745098039,
+        0.807843137254902,
+        0.7490196078431373,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.12,
+      "smoothness": 0.28
+    },
+    "S81_VentDark": {
+      "baseColor": [
+        0.23529411764705882,
+        0.22745098039215686,
+        0.19607843137254902,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.1
+    },
+    "S81_DoorBrown": {
+      "baseColor": [
+        0.4117647058823529,
+        0.3254901960784314,
+        0.2549019607843137,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.18,
+      "smoothness": 0.22
+    },
+    "S81_FixtureWhite": {
+      "baseColor": [
+        0.803921568627451,
+        0.8,
+        0.7450980392156863,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.04,
+      "smoothness": 0.25
+    },
+    "S81_MarkBlue": {
+      "baseColor": [
+        0.17254901960784313,
+        0.3411764705882353,
+        0.6,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.25
+    },
+    "S81_MarkYellow": {
+      "baseColor": [
+        0.807843137254902,
+        0.6941176470588235,
+        0.19215686274509805,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.28
+    },
+    "S81_Collision": {
+      "baseColor": [
+        0.3137254901960784,
+        0.35294117647058826,
+        0.39215686274509803,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.09
+    },
+    "S81_Olive": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_roughcast_olive.png",
+      "normalPath": "Textures/Shakhterov81/S81_roughcast_olive_normal.png",
+      "metallic": 0,
+      "smoothness": 0.07,
+      "normalStrength": 0.55
+    },
+    "S81_MauveTile": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_pink_plinth.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.1
+    },
+    "S81_Sign_moyatsena": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_moyatsena.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.24
+    },
+    "S81_Sign_gratsiya": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_gratsiya.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.24
+    },
+    "S81_Sign_cson": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_cson.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.24
+    },
+    "S81_PanelJoint": {
+      "baseColor": [
+        0.6509803921568628,
+        0.6274509803921569,
+        0.5686274509803921,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.08
+    },
+    "S81_BlueSheet": {
+      "baseColor": [
+        0.24705882352941178,
+        0.4196078431372549,
+        0.5803921568627451,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.08,
+      "smoothness": 0.28
+    },
+    "S81_BrickBand": {
+      "baseColor": [
+        0.6431372549019608,
+        0.592156862745098,
+        0.45098039215686275,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.12
+    },
+    "S81_CreamRoughcast": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_plaster_cream.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.06
+    },
+    "S81_PlinthRed": {
+      "baseColor": [
+        0.6078431372549019,
+        0.25882352941176473,
+        0.2196078431372549,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.12
+    },
+    "S81_Taupe": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_roughcast_taupe.png",
+      "normalPath": "Textures/Shakhterov81/S81_roughcast_taupe_normal.png",
+      "metallic": 0,
+      "smoothness": 0.08,
+      "normalStrength": 0.55
+    },
+    "S81_Sign_papa": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_papa.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.24
+    },
+    "S81_Sign_komfort": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_komfort.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.24
+    },
+    "S81_Sign_meitan": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_meitan.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.24
+    },
+    "S81_Sign_directory": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_directory.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.24
+    },
+    "S81_Sign_akvarelik": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_akvarelik.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.24
+    },
+    "S81_Sign_rossko": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_rossko.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.24
+    },
+    "S81_Sign_rossko_window": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_rossko_window.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.24
+    },
+    "S81_Sign_bakery": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/Shakhterov81/S81_bakery.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.24
+    }
+  }
+}

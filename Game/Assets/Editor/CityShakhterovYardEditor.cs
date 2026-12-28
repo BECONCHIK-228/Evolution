@@ -31,6 +31,11 @@ namespace Panos.CityEditor
         {
             var city = Load();
             Physics.SyncTransforms();
+            var siteMeshes = city.LoadedChunk(new Vector2Int(0, 1)).GetComponentsInChildren<MeshFilter>()
+                .Where(m => m.sharedMesh && m.sharedMesh.name.StartsWith("Yard5864_"))
+                .Select(m => m.sharedMesh.name).OrderBy(n => n).ToArray();
+            if (!siteMeshes.SequenceEqual(new[] {"Yard5864_Furniture", "Yard5864_Kerbs", "Yard5864_Paving"}))
+                throw new InvalidOperationException("Состав двора без посадок изменён: " + string.Join(", ", siteMeshes));
             var houses = city.LoadedChunks.SelectMany(c => c.Houses).ToArray();
             foreach (var id in new[] {"191090311168", "250540818432", "250541772800", "250541773824", "101244542976"})
             {

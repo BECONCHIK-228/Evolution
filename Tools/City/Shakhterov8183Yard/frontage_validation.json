@@ -1,0 +1,61 @@
+{
+  "previousPayloadSHA256": "88362158ea27743a2e9aad6433e32d07cb33eacbd647f3e403a4e3c1707a947c",
+  "newPayloadSHA256": "9817877a766027ca3269467a93fae12d1f5c7b50ee1978e55c56d2e0ca061ad9",
+  "changedSerializedGroups": [
+    "west_parking_apron_reconstruction_Road",
+    "rounded_curb_CurbRose",
+    "curb_faces_CurbRose",
+    "curb_faces_CurbRose.001",
+    "asphalt_footways_Walk",
+    "commercial_paver_walk_Pavers",
+    "planted_verges_Grass"
+  ],
+  "originalProbesPassed": 347,
+  "previousNorthGradePassed": 72,
+  "denseSamples": {
+    "road": 5578,
+    "walk": 9053,
+    "curb": 316,
+    "grass": 1695
+  },
+  "overlapCount": 0,
+  "uncoveredCount": 0,
+  "extraNativeProbes": 119,
+  "geometry": {
+    "zones": [
+      [
+        -27.6,
+        0.0,
+        -10.65,
+        72.0
+      ],
+      [
+        -27.6,
+        174.0,
+        -10.65,
+        243.2196058
+      ]
+    ],
+    "northernWalkEnd": 72.0,
+    "southernWalkStart": 174.0,
+    "northSidewalkTransition": [
+      45.0,
+      64.0
+    ],
+    "southSidewalkTransition": [
+      203.0,
+      225.0
+    ],
+    "grassEnds": [
+      49.2,
+      220.6
+    ],
+    "legacyShoulderMeshes": [
+      "west_curb_CurbRose",
+      "west_verge_Grass",
+      "west_walk_Walk"
+    ],
+    "partitionAreaM2": 1586.4355060437492,
+    "maxOverlapM2": 0.0
+  }
+}

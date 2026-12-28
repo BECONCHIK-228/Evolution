@@ -1,0 +1,634 @@
+{
+  "address": "Цимлянская улица 6",
+  "id": "100378312704",
+  "name": "Tsimlyanskaya6",
+  "pivot": {
+    "x": 364.1976623535156,
+    "y": 0,
+    "z": 1322.0808410644531
+  },
+  "height": 10.25,
+  "worldConvention": "Blender X=x,Y=-world z,Z=h; prefab blenderModel=true, yaw0; no scale",
+  "footprint": [
+    {
+      "x": -17.57881736755371,
+      "y": -0.7903720140457153
+    },
+    {
+      "x": -21.183107376098633,
+      "y": 1.0909359455108643
+    },
+    {
+      "x": -26.912031173706055,
+      "y": -9.85181999206543
+    },
+    {
+      "x": 20.405338287353516,
+      "y": -34.6093864440918
+    },
+    {
+      "x": 26.912031173706055,
+      "y": -22.18607521057129
+    },
+    {
+      "x": -1.302603006362915,
+      "y": -7.425044059753418
+    },
+    {
+      "x": 16.459590911865234,
+      "y": 26.494159698486328
+    },
+    {
+      "x": 0.961143970489502,
+      "y": 34.6093864440918
+    }
+  ],
+  "entrances": [
+    {
+      "edge": 2,
+      "s": 12.2,
+      "kind": "public vestibule",
+      "toeWorld": [
+        346.62113189697266,
+        0.075,
+        1303.7554836273193
+      ],
+      "thresholdWorld": [
+        347.16818046569824,
+        0.42,
+        1304.8010177612305
+      ],
+      "width": 2.75,
+      "landingRayDepth": 2.2
+    }
+  ],
+  "approaches": [
+    {
+      "kind": "accessible ramp toe",
+      "world": [
+        339.5659809112549,
+        0.075,
+        1308.174859046936
+      ],
+      "width": 1.1700000000000002
+    }
+  ],
+  "roofParts": [
+    {
+      "poly": [
+        [
+          -26.912031173706055,
+          9.85181999206543
+        ],
+        [
+          20.405338287353516,
+          34.6093864440918
+        ],
+        [
+          26.912031173706055,
+          22.18607521057129
+        ],
+        [
+          -1.302603006362915,
+          7.425044059753418
+        ],
+        [
+          -16.80598258972168,
+          -0.686691164970398
+        ],
+        [
+          -17.57881736755371,
+          0.7903720140457153
+        ],
+        [
+          -21.183107376098633,
+          -1.0909359455108643
+        ]
+      ],
+      "origin": [
+        -5.209310531616211,
+        10.44072437286377
+      ],
+      "cross": [
+        -0.4635995924472809,
+        0.8860448002815247
+      ],
+      "mid": 2.5275216102600098,
+      "half": 7.01205587387085,
+      "eave": 10.25,
+      "rise": 1.18
+    },
+    {
+      "poly": [
+        [
+          -16.80598258972168,
+          -0.686691164970398
+        ],
+        [
+          -1.302603006362915,
+          7.425044059753418
+        ],
+        [
+          16.459590911865234,
+          -26.494159698486328
+        ],
+        [
+          0.961143970489502,
+          -34.6093864440918
+        ]
+      ],
+      "origin": [
+        -0.17196261882781982,
+        -13.59129810333252
+      ],
+      "cross": [
+        0.8860448002815247,
+        0.4635995924472809
+      ],
+      "mid": -0.0006883144378662109,
+      "half": 8.755228281021118,
+      "eave": 6.68,
+      "rise": 0.93
+    }
+  ],
+  "roofSamples": [
+    {
+      "world": [
+        364.14496819178265,
+        7.3005637841198245,
+        1342.1852324406307
+      ],
+      "sourceTriangle": 0
+    },
+    {
+      "world": [
+        363.39038586616516,
+        7.30046633056469,
+        1328.1737556060154
+      ],
+      "sourceTriangle": 1
+    },
+    {
+      "world": [
+        342.3063437143962,
+        11.224065048584029,
+        1318.897089044253
+      ],
+      "sourceTriangle": 2
+    },
+    {
+      "world": [
+        348.93317850430805,
+        11.130329079619814,
+        1316.0584290424983
+      ],
+      "sourceTriangle": 3
+    },
+    {
+      "world": [
+        363.76346135139465,
+        11.036742884067952,
+        1308.9265279769897
+      ],
+      "sourceTriangle": 4
+    },
+    {
+      "world": [
+        370.9994417826335,
+        11.036666532928464,
+        1299.8650805155437
+      ],
+      "sourceTriangle": 5
+    }
+  ],
+  "boundsLocalBlender": [
+    [
+      -26.9518985748291,
+      26.951894760131836
+    ],
+    [
+      -34.649253845214844,
+      34.64925765991211
+    ],
+    [
+      -0.07999999821186066,
+      11.640000343322754
+    ]
+  ],
+  "meshStats": {
+    "Tsimlyanskaya6_Shell": {
+      "polygonCount": 855,
+      "triangles": 1710,
+      "vertices": 1379,
+      "materials": [
+        "QE_OldWhite",
+        "QE_Taupe",
+        "QE_Concrete",
+        "QE_Shadow",
+        "QE_Basement"
+      ]
+    },
+    "Tsimlyanskaya6_Fixtures": {
+      "polygonCount": 971,
+      "triangles": 2186,
+      "vertices": 1384,
+      "materials": [
+        "QE_VentDark",
+        "QE_MetalDark",
+        "QE_Metal",
+        "QE_OldWhite",
+        "QE_MarkBlue",
+        "QE_MarkRed"
+      ]
+    },
+    "Tsimlyanskaya6_Frames": {
+      "polygonCount": 7764,
+      "triangles": 15528,
+      "vertices": 9040,
+      "materials": [
+        "QE_Shadow",
+        "QE_FrameIvory",
+        "QE_FrameWood"
+      ]
+    },
+    "Tsimlyanskaya6_Glazing": {
+      "polygonCount": 638,
+      "triangles": 1276,
+      "vertices": 2552,
+      "materials": [
+        "QE_Glass"
+      ]
+    },
+    "Tsimlyanskaya6_Trim": {
+      "polygonCount": 948,
+      "triangles": 1896,
+      "vertices": 1264,
+      "materials": [
+        "QE_PaleGrey"
+      ]
+    },
+    "Tsimlyanskaya6_Weathering": {
+      "polygonCount": 59,
+      "triangles": 75,
+      "vertices": 74,
+      "materials": [
+        "QE_RedBrick"
+      ]
+    },
+    "Tsimlyanskaya6_Signage": {
+      "polygonCount": 14,
+      "triangles": 28,
+      "vertices": 24,
+      "materials": [
+        "QE_StoreWhite",
+        "QE_Sign6",
+        "QE_SignCampus"
+      ]
+    },
+    "Tsimlyanskaya6_Entrances": {
+      "polygonCount": 219,
+      "triangles": 546,
+      "vertices": 360,
+      "materials": [
+        "QE_StoreWhite",
+        "QE_Concrete",
+        "QE_Seam",
+        "QE_IvorySheet",
+        "QE_MetalLight",
+        "QE_FrameIvory",
+        "QE_Metal"
+      ]
+    },
+    "Tsimlyanskaya6_Collision": {
+      "polygonCount": 75,
+      "triangles": 132,
+      "vertices": 76,
+      "materials": [
+        "QE_Collision"
+      ]
+    },
+    "Tsimlyanskaya6_Roof": {
+      "polygonCount": 544,
+      "triangles": 1184,
+      "vertices": 796,
+      "materials": [
+        "QE_MetalDark",
+        "QE_RoofMetalGray",
+        "QE_Taupe",
+        "QE_SheetSilver",
+        "QE_PaleBrick",
+        "QE_MetalLight",
+        "QE_VentDark",
+        "QE_Metal"
+      ]
+    }
+  },
+  "materials": {
+    "QE_PaleBrick": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_brick_pale.png",
+      "normalPath": "Textures/QuarterEast/QE_brick_pale_normal.png",
+      "metallic": 0,
+      "smoothness": 0.08,
+      "normalStrength": 0.6
+    },
+    "QE_RedBrick": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_brick_red.png",
+      "normalPath": "Textures/QuarterEast/QE_brick_red_normal.png",
+      "metallic": 0,
+      "smoothness": 0.08,
+      "normalStrength": 0.6
+    },
+    "QE_Concrete": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_concrete.png",
+      "normalPath": "Textures/QuarterEast/QE_concrete_normal.png",
+      "metallic": 0,
+      "smoothness": 0.1,
+      "normalStrength": 0.6
+    },
+    "QE_Glass": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_glazing.png",
+      "normalPath": null,
+      "metallic": 0.04,
+      "smoothness": 0.52
+    },
+    "QE_FrameIvory": {
+      "baseColor": [
+        0.8823529411764706,
+        0.8745098039215686,
+        0.8352941176470589,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.03,
+      "smoothness": 0.35
+    },
+    "QE_FrameWood": {
+      "baseColor": [
+        0.5098039215686274,
+        0.44313725490196076,
+        0.33725490196078434,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.2
+    },
+    "QE_Shadow": {
+      "baseColor": [
+        0.33725490196078434,
+        0.3254901960784314,
+        0.28627450980392155,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.03
+    },
+    "QE_Seam": {
+      "baseColor": [
+        0.49019607843137253,
+        0.4745098039215686,
+        0.4235294117647059,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.05
+    },
+    "QE_Metal": {
+      "baseColor": [
+        0.43529411764705883,
+        0.44313725490196076,
+        0.42745098039215684,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.42,
+      "smoothness": 0.42
+    },
+    "QE_MetalDark": {
+      "baseColor": [
+        0.27058823529411763,
+        0.27450980392156865,
+        0.25882352941176473,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.38,
+      "smoothness": 0.35
+    },
+    "QE_MetalLight": {
+      "baseColor": [
+        0.7254901960784313,
+        0.7254901960784313,
+        0.6784313725490196,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.25,
+      "smoothness": 0.35
+    },
+    "QE_IvorySheet": {
+      "baseColor": [
+        0.803921568627451,
+        0.788235294117647,
+        0.7333333333333333,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.1,
+      "smoothness": 0.28
+    },
+    "QE_PaleGrey": {
+      "baseColor": [
+        0.6666666666666666,
+        0.6627450980392157,
+        0.6235294117647059,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.05,
+      "smoothness": 0.22
+    },
+    "QE_StoreWhite": {
+      "baseColor": [
+        0.8156862745098039,
+        0.807843137254902,
+        0.7490196078431373,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.12,
+      "smoothness": 0.28
+    },
+    "QE_VentDark": {
+      "baseColor": [
+        0.23529411764705882,
+        0.22745098039215686,
+        0.19607843137254902,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.1
+    },
+    "QE_MarkRed": {
+      "baseColor": [
+        0.6549019607843137,
+        0.14901960784313725,
+        0.13333333333333333,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.06,
+      "smoothness": 0.35
+    },
+    "QE_MarkBlue": {
+      "baseColor": [
+        0.17254901960784313,
+        0.3411764705882353,
+        0.6,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.25
+    },
+    "QE_Collision": {
+      "baseColor": [
+        0.3137254901960784,
+        0.35294117647058826,
+        0.39215686274509803,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.09
+    },
+    "QE_Taupe": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_roughcast_taupe.png",
+      "normalPath": "Textures/QuarterEast/QE_roughcast_taupe_normal.png",
+      "metallic": 0,
+      "smoothness": 0.08,
+      "normalStrength": 0.6
+    },
+    "QE_Basement": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_basement.png",
+      "normalPath": "Textures/QuarterEast/QE_basement_normal.png",
+      "metallic": 0,
+      "smoothness": 0.1,
+      "normalStrength": 0.6
+    },
+    "QE_RoofMetalGray": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_roof_metal_gray.png",
+      "normalPath": "Textures/QuarterEast/QE_roof_metal_gray_normal.png",
+      "metallic": 0.18,
+      "smoothness": 0.21,
+      "normalStrength": 0.6
+    },
+    "QE_SheetSilver": {
+      "baseColor": [
+        0.6901960784313725,
+        0.6980392156862745,
+        0.6823529411764706,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.13,
+      "smoothness": 0.35
+    },
+    "QE_OldWhite": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_facade_cream.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.1
+    },
+    "QE_Sign6": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_addr_tsim6.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.24
+    },
+    "QE_SignCampus": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_campus_sign.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.25
+    }
+  }
+}

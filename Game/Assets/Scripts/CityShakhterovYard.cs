@@ -44,7 +44,7 @@ namespace Panos.City
             }
             foreach (var collider in site.GetComponentsInChildren<MeshCollider>())
             {
-                collider.enabled = collision && !collider.name.EndsWith("_Green");
+                collider.enabled = collision;
                 collider.sharedMaterial = asphalt;
             }
         }

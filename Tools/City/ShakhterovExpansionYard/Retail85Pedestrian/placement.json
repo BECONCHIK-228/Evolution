@@ -1,0 +1,3135 @@
+{
+  "id": "107817450496",
+  "address": "85",
+  "cell": [
+    0,
+    1
+  ],
+  "pivot": [
+    662.5570068359375,
+    0,
+    1511.7144775390625
+  ],
+  "rotationY": 0,
+  "modelScale": [
+    1,
+    1
+  ],
+  "blenderModel": true,
+  "rawRings": [
+    {
+      "vertices": [
+        {
+          "x": 14.100993156433105,
+          "y": 45.44082260131836
+        },
+        {
+          "x": 20.013294219970703,
+          "y": 42.29046630859375
+        },
+        {
+          "x": 16.31415367126465,
+          "y": 35.35523223876953
+        },
+        {
+          "x": 20.993408203125,
+          "y": 32.861663818359375
+        },
+        {
+          "x": -14.92934799194336,
+          "y": -34.642784118652344
+        },
+        {
+          "x": -20.063879013061523,
+          "y": -31.915443420410156
+        },
+        {
+          "x": -23.756696701049805,
+          "y": -38.85068130493164
+        },
+        {
+          "x": -30.08001136779785,
+          "y": -35.477684020996094
+        },
+        {
+          "x": -35.454830169677734,
+          "y": -45.585540771484375
+        },
+        {
+          "x": -18.002479553222656,
+          "y": -54.858497619628906
+        },
+        {
+          "x": -9.276304244995117,
+          "y": -38.449928283691406
+        },
+        {
+          "x": -4.508523941040039,
+          "y": -40.9880256652832
+        },
+        {
+          "x": 32.24890899658203,
+          "y": 28.063772201538086
+        },
+        {
+          "x": 27.234519958496094,
+          "y": 30.724319458007812
+        },
+        {
+          "x": 35.454830169677734,
+          "y": 46.164405822753906
+        },
+        {
+          "x": 19.11538314819336,
+          "y": 54.858497619628906
+        },
+        {
+          "x": 16.434297561645508,
+          "y": 49.81570053100586
+        }
+      ]
+    }
+  ],
+  "fbxPath": "Game/Assets/City/Buildings/House_107817450496.fbx",
+  "blendPath": "Art/Blender/Quarter85West/Quarter85_85.blend",
+  "materials": [
+    {
+      "name": "Q85_85_wall",
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.01,
+      "smoothness": 0.24,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0,
+      "albedoPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_PanelGreen_Albedo.png",
+      "normalPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_PanelGreen_Normal.png",
+      "normalStrength": 0.48,
+      "normalScale": 0.48
+    },
+    {
+      "name": "Q85_85_balcony",
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.24,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0,
+      "albedoPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_ConcreteCream_Albedo.png",
+      "normalPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_ConcreteCream_Normal.png",
+      "normalStrength": 0.48,
+      "normalScale": 0.48
+    },
+    {
+      "name": "Q85_85_balconyDark",
+      "baseColor": [
+        0.6738595407338318,
+        0.6738595407338318,
+        0.6559306827469925,
+        1.0
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.19999999999999996,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0,
+      "albedoPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_ConcreteCream_Albedo.png",
+      "normalPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_ConcreteCream_Normal.png",
+      "normalStrength": 0.48,
+      "normalScale": 0.48
+    },
+    {
+      "name": "Q85_85_roof",
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.01,
+      "smoothness": 0.16000000000000003,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0,
+      "albedoPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_RoofFelt_Albedo.png",
+      "normalPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_RoofFelt_Normal.png",
+      "normalStrength": 0.48,
+      "normalScale": 0.48
+    },
+    {
+      "name": "Q85_85_granite",
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.05,
+      "smoothness": 0.36,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0,
+      "albedoPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_Granite_Albedo.png",
+      "normalPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_Granite_Normal.png",
+      "normalStrength": 0.48,
+      "normalScale": 0.48
+    },
+    {
+      "name": "Q85_85_plinthDark",
+      "baseColor": [
+        0.036306484118193906,
+        0.039681909478526005,
+        0.036306484118193906,
+        1.0
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.31999999999999995,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_seam",
+      "baseColor": [
+        0.033104766570885055,
+        0.033104766570885055,
+        0.024515013703524748,
+        1.0
+      ],
+      "metallic": 0,
+      "smoothness": 0.13,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_reveal",
+      "baseColor": [
+        0.11280478678675158,
+        0.11280478678675158,
+        0.07828831963873101,
+        1.0
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.17000000000000004,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_black",
+      "baseColor": [
+        0.010816382958706206,
+        0.013228551510535251,
+        0.013782561407972177,
+        1.0
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.44999999999999996,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_pvc",
+      "baseColor": [
+        0.748414103499371,
+        0.7677687605549981,
+        0.7105664902244221,
+        1.0
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.64,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_pvcOld",
+      "baseColor": [
+        0.46236136930676214,
+        0.44798841244188325,
+        0.38005633644979925,
+        1.0
+      ],
+      "metallic": 0.04,
+      "smoothness": 0.53,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_wood",
+      "baseColor": [
+        0.13286832155381798,
+        0.05925352111727415,
+        0.030074104146591292,
+        1.0
+      ],
+      "metallic": 0.04,
+      "smoothness": 0.43000000000000005,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_darkWood",
+      "baseColor": [
+        0.05925352111727415,
+        0.0432336359153358,
+        0.036306484118193906,
+        1.0
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.31000000000000005,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_aluminum",
+      "baseColor": [
+        0.3546920614940455,
+        0.38005633644979925,
+        0.3931231302267222,
+        1.0
+      ],
+      "metallic": 0.44,
+      "smoothness": 0.64,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_metalGreen",
+      "baseColor": [
+        0.030074104146591292,
+        0.10653922395082352,
+        0.05087608817155679,
+        1.0
+      ],
+      "metallic": 0.25,
+      "smoothness": 0.53,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_metalIvory",
+      "baseColor": [
+        0.3672464682101826,
+        0.38005633644979925,
+        0.31854677812509186,
+        1.0
+      ],
+      "metallic": 0.22,
+      "smoothness": 0.53,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_glass1",
+      "baseColor": [
+        0.06838485415816624,
+        0.12596738774090202,
+        0.17064493581555268,
+        1.0
+      ],
+      "metallic": 0.23,
+      "smoothness": 0.84,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_glass2",
+      "baseColor": [
+        0.147318999244498,
+        0.20490176639819646,
+        0.23302199930143813,
+        1.0
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.83,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_glass3",
+      "baseColor": [
+        0.24286681390410306,
+        0.28464669032765505,
+        0.28464669032765505,
+        1.0
+      ],
+      "metallic": 0.22,
+      "smoothness": 0.8,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_glass4",
+      "baseColor": [
+        0.0432336359153358,
+        0.06838485415816624,
+        0.07828831963873101,
+        1.0
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.84,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_glassTan",
+      "baseColor": [
+        0.15487248594976835,
+        0.15487248594976835,
+        0.1192801876221121,
+        1.0
+      ],
+      "metallic": 0.13,
+      "smoothness": 0.78,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_curtain",
+      "baseColor": [
+        0.5870163508936885,
+        0.6038273388553378,
+        0.5382355236010181,
+        1.0
+      ],
+      "metallic": 0.05,
+      "smoothness": 0.62,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_curtainGrey",
+      "baseColor": [
+        0.38005633644979925,
+        0.3931231302267222,
+        0.3672464682101826,
+        1.0
+      ],
+      "metallic": 0.04,
+      "smoothness": 0.6799999999999999,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_steelBlue",
+      "baseColor": [
+        0.06838485415816624,
+        0.1192801876221121,
+        0.15487248594976835,
+        1.0
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.47,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_steelBrown",
+      "baseColor": [
+        0.06372379528489175,
+        0.041435575208927454,
+        0.028622072468987392,
+        1.0
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.5,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_shopWhite",
+      "baseColor": [
+        0.692071056865372,
+        0.7293470915734015,
+        0.7293470915734015,
+        1.0
+      ],
+      "metallic": 0.21,
+      "smoothness": 0.61,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_shopGreen",
+      "baseColor": [
+        0.033104766570885055,
+        0.20490176639819646,
+        0.09462962659456918,
+        1.0
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.5700000000000001,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_signWhite",
+      "baseColor": [
+        0.8688993866725532,
+        0.8688993866725532,
+        0.7677687605549981,
+        1.0
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.5800000000000001,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_signYellow",
+      "baseColor": [
+        0.8688993866725532,
+        0.4200332886842154,
+        0.027211780951381357,
+        1.0
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.5800000000000001,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_address",
+      "baseColor": [
+        0.001393188854489164,
+        0.06372379528489175,
+        0.30699931892751636,
+        1.0
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.5900000000000001,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_light",
+      "baseColor": [
+        0.7105664902244221,
+        0.6382832153523972,
+        0.40644830114675407,
+        1.0
+      ],
+      "metallic": 0.05,
+      "smoothness": 0.65,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_pipe",
+      "baseColor": [
+        0.10653922395082352,
+        0.1192801876221121,
+        0.11280478678675158,
+        1.0
+      ],
+      "metallic": 0.45,
+      "smoothness": 0.54,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_paintedwhite",
+      "baseColor": [
+        0.748414103499371,
+        0.748414103499371,
+        0.6738595407338318,
+        1.0
+      ],
+      "metallic": 0.01,
+      "smoothness": 0.20999999999999996,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_plinthRed",
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.01,
+      "smoothness": 0.18000000000000005,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0,
+      "albedoPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_PlinthRed_Albedo.png",
+      "normalPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_PlinthRed_Normal.png",
+      "normalStrength": 0.48,
+      "normalScale": 0.48
+    },
+    {
+      "name": "Q85_85_childWall",
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.01,
+      "smoothness": 0.22999999999999998,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0,
+      "albedoPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_ChildRough_Albedo.png",
+      "normalPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_ChildRough_Normal.png",
+      "normalStrength": 0.48,
+      "normalScale": 0.48
+    },
+    {
+      "name": "Q85_85_metalAzure",
+      "baseColor": [
+        0.036306484118193906,
+        0.20490176639819646,
+        0.30699931892751636,
+        1.0
+      ],
+      "metallic": 0.31,
+      "smoothness": 0.55,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_shopGray",
+      "baseColor": [
+        0.5382355236010181,
+        0.6038273388553378,
+        0.6038273388553378,
+        1.0
+      ],
+      "metallic": 0.18,
+      "smoothness": 0.48,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_tintedTan",
+      "baseColor": [
+        0.5542217602988447,
+        0.46236136930676214,
+        0.26327340845612224,
+        1.0
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.28,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_retailGrey",
+      "baseColor": [
+        0.3931231302267222,
+        0.38005633644979925,
+        0.3546920614940455,
+        1.0
+      ],
+      "metallic": 0.025,
+      "smoothness": 0.39,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_retailGreyLight",
+      "baseColor": [
+        0.5225215539683921,
+        0.5070785101492276,
+        0.47699978456654196,
+        1.0
+      ],
+      "metallic": 0.025,
+      "smoothness": 0.41000000000000003,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_pharmacySlate",
+      "baseColor": [
+        0.17064493581555268,
+        0.18731666848765954,
+        0.18731666848765954,
+        1.0
+      ],
+      "metallic": 0.03,
+      "smoothness": 0.41000000000000003,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_retailSkirt",
+      "baseColor": [
+        0.09462962659456918,
+        0.09462962659456918,
+        0.08898152563840141,
+        1.0
+      ],
+      "metallic": 0.04,
+      "smoothness": 0.28,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_krugerRed",
+      "baseColor": [
+        0.5382355236010181,
+        0.030074104146591292,
+        0.01960664851623822,
+        1.0
+      ],
+      "metallic": 0.05,
+      "smoothness": 0.52,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_krugerDark",
+      "baseColor": [
+        0.01341174889765847,
+        0.06372379528489175,
+        0.039681909478526005,
+        1.0
+      ],
+      "metallic": 0.05,
+      "smoothness": 0.5,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_krugerStripe",
+      "baseColor": [
+        0.027211780951381357,
+        0.11280478678675158,
+        0.06372379528489175,
+        1.0
+      ],
+      "metallic": 0.04,
+      "smoothness": 0.49,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_retailWhite",
+      "baseColor": [
+        0.8688993866725532,
+        0.8688993866725532,
+        0.8073459089125289,
+        1.0
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.48,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_signInk",
+      "baseColor": [
+        0.0432336359153358,
+        0.05925352111727415,
+        0.05087608817155679,
+        1.0
+      ],
+      "metallic": 0.025,
+      "smoothness": 0.43000000000000005,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_notaryRed",
+      "baseColor": [
+        0.3546920614940455,
+        0.01341174889765847,
+        0.01960664851623822,
+        1.0
+      ],
+      "metallic": 0.055,
+      "smoothness": 0.56,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_pharmacyOrange",
+      "baseColor": [
+        1.0,
+        0.10048150993772331,
+        0.00926431084760073,
+        1.0
+      ],
+      "metallic": 0.08,
+      "smoothness": 0.6,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_pharmacyBlue",
+      "baseColor": [
+        0.014349874706802563,
+        0.19599417930148813,
+        0.47699978456654196,
+        1.0
+      ],
+      "metallic": 0.05,
+      "smoothness": 0.52,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_pharmacyRed",
+      "baseColor": [
+        0.6382832153523972,
+        0.010022825574869039,
+        0.010022825574869039,
+        1.0
+      ],
+      "metallic": 0.07,
+      "smoothness": 0.5800000000000001,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_florenciaBlue",
+      "baseColor": [
+        0.021980947079887205,
+        0.08898152563840141,
+        0.40644830114675407,
+        1.0
+      ],
+      "metallic": 0.09,
+      "smoothness": 0.62,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_florenciaGold",
+      "baseColor": [
+        0.6382832153523972,
+        0.38005633644979925,
+        0.05925352111727415,
+        1.0
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.54,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_ekonaGreen",
+      "baseColor": [
+        0.030074104146591292,
+        0.34239163959260344,
+        0.039681909478526005,
+        1.0
+      ],
+      "metallic": 0.04,
+      "smoothness": 0.51,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_ekonaLime",
+      "baseColor": [
+        0.27383841647314605,
+        0.5704815954749093,
+        0.010022825574869039,
+        1.0
+      ],
+      "metallic": 0.025,
+      "smoothness": 0.5700000000000001,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_ekonaOrange",
+      "baseColor": [
+        1.0,
+        0.24286681390410306,
+        0.007194409291082934,
+        1.0
+      ],
+      "metallic": 0.025,
+      "smoothness": 0.56,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_ekonaCream",
+      "baseColor": [
+        0.6559306827469925,
+        0.6382832153523972,
+        0.46236136930676214,
+        1.0
+      ],
+      "metallic": 0.025,
+      "smoothness": 0.32999999999999996,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_tyWine",
+      "baseColor": [
+        0.26327340845612224,
+        0.010022825574869039,
+        0.017389102368488736,
+        1.0
+      ],
+      "metallic": 0.045,
+      "smoothness": 0.56,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_tyGold",
+      "baseColor": [
+        0.748414103499371,
+        0.23302199930143813,
+        0.039681909478526005,
+        1.0
+      ],
+      "metallic": 0.12,
+      "smoothness": 0.53,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_orthBrown",
+      "baseColor": [
+        0.15487248594976835,
+        0.06838485415816624,
+        0.039681909478526005,
+        1.0
+      ],
+      "metallic": 0.035,
+      "smoothness": 0.48,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_orthGreen",
+      "baseColor": [
+        0.05087608817155679,
+        0.4200332886842154,
+        0.05925352111727415,
+        1.0
+      ],
+      "metallic": 0.06,
+      "smoothness": 0.6,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_stepRed",
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.015,
+      "smoothness": 0.18000000000000005,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0,
+      "albedoPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_PlinthRed_Albedo.png",
+      "normalPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_PlinthRed_Normal.png",
+      "normalStrength": 0.48,
+      "normalScale": 0.48
+    },
+    {
+      "name": "Q85_85_stepGray",
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.015,
+      "smoothness": 0.19999999999999996,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0,
+      "albedoPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_Granite_Albedo.png",
+      "normalPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_Granite_Normal.png",
+      "normalStrength": 0.48,
+      "normalScale": 0.48
+    },
+    {
+      "name": "Q85_85_stepCream",
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.015,
+      "smoothness": 0.28,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0,
+      "albedoPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_TileCream_Albedo.png",
+      "normalPath": "Assets/City/Buildings/Textures/Quarter85West/Q85_TileCream_Normal.png",
+      "normalStrength": 0.48,
+      "normalScale": 0.48
+    },
+    {
+      "name": "Q85_85_stepDark",
+      "baseColor": [
+        0.0432336359153358,
+        0.04696420068912289,
+        0.05087608817155679,
+        1.0
+      ],
+      "metallic": 0.03,
+      "smoothness": 0.14,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_safetyYellow",
+      "baseColor": [
+        0.9551045992337789,
+        0.5704815954749093,
+        0.010022825574869039,
+        1.0
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.39,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_shopRail",
+      "baseColor": [
+        0.30699931892751636,
+        0.34239163959260344,
+        0.3546920614940455,
+        1.0
+      ],
+      "metallic": 0.23,
+      "smoothness": 0.56,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_shopSilicone",
+      "baseColor": [
+        0.027211780951381357,
+        0.039681909478526005,
+        0.036306484118193906,
+        1.0
+      ],
+      "metallic": 0.09,
+      "smoothness": 0.41000000000000003,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_shopGlassCool",
+      "baseColor": [
+        0.11280478678675158,
+        0.20490176639819646,
+        0.23302199930143813,
+        1.0
+      ],
+      "metallic": 0.18,
+      "smoothness": 0.81,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_shopGlassSoft",
+      "baseColor": [
+        0.22341399352485986,
+        0.29569980462568246,
+        0.30699931892751636,
+        1.0
+      ],
+      "metallic": 0.15,
+      "smoothness": 0.78,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_shopDarkRecess",
+      "baseColor": [
+        0.0549717326875717,
+        0.06372379528489175,
+        0.0549717326875717,
+        1.0
+      ],
+      "metallic": 0.01,
+      "smoothness": 0.20999999999999996,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_shopInteriorWhite",
+      "baseColor": [
+        0.5704815954749093,
+        0.5870163508936885,
+        0.5704815954749093,
+        1.0
+      ],
+      "metallic": 0.02,
+      "smoothness": 0.39,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_shopPaintDoor",
+      "baseColor": [
+        0.5382355236010181,
+        0.5542217602988447,
+        0.5225215539683921,
+        1.0
+      ],
+      "metallic": 0.03,
+      "smoothness": 0.5,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_shopPosterBlue",
+      "baseColor": [
+        0.033104766570885055,
+        0.19599417930148813,
+        0.3931231302267222,
+        1.0
+      ],
+      "metallic": 0.01,
+      "smoothness": 0.28,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 1.0
+    },
+    {
+      "name": "Q85_85_retailTransGlass",
+      "baseColor": [
+        0.28464669032765505,
+        0.4200332886842154,
+        0.44798841244188325,
+        0.27
+      ],
+      "metallic": 0.09,
+      "smoothness": 0.81,
+      "emission": 0.0,
+      "emissionColor": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "alpha": 0.27
+    }
+  ],
+  "stats": {
+    "objects": 738,
+    "fbxMeshes": 80,
+    "vertices": 193966,
+    "triangles": 244044,
+    "colliders": [
+      "HouseWall_Collision",
+      "EntrySteps_Collision",
+      "HouseRoof_Collision",
+      "ShopFront_Collision",
+      "EntryRamp_Collision"
+    ]
+  },
+  "entryThresholds": [
+    {
+      "address": "85",
+      "kind": "85_Edge03-entrance",
+      "centreWorld": [
+        678.6765785217285,
+        1538.504014968872
+      ],
+      "doorWorld": [
+        679.9566173553467,
+        1537.8228378295898
+      ],
+      "width": 2.82,
+      "outer": 1.45,
+      "top": 0.34,
+      "polygon": [
+        [
+          679.3389644622803,
+          1539.7487411499023
+        ],
+        [
+          678.0141935348511,
+          1537.2592868804932
+        ],
+        [
+          679.2942314147949,
+          1536.578109741211
+        ],
+        [
+          680.6190032958984,
+          1539.0675640106201
+        ]
+      ]
+    },
+    {
+      "address": "85",
+      "kind": "85_Edge03-entrance",
+      "centreWorld": [
+        671.4936828613281,
+        1525.006233215332
+      ],
+      "doorWorld": [
+        672.773720741272,
+        1524.3250560760498
+      ],
+      "width": 2.82,
+      "outer": 1.45,
+      "top": 0.34,
+      "polygon": [
+        [
+          672.1560688018799,
+          1526.2509593963623
+        ],
+        [
+          670.831295967102,
+          1523.7615051269531
+        ],
+        [
+          672.1113338470459,
+          1523.080327987671
+        ],
+        [
+          673.4361066818237,
+          1525.56978225708
+        ]
+      ]
+    },
+    {
+      "address": "85",
+      "kind": "85_Edge03-entrance",
+      "centreWorld": [
+        664.3060863018036,
+        1511.499620616436
+      ],
+      "doorWorld": [
+        665.586124420166,
+        1510.8184432983398
+      ],
+      "width": 2.82,
+      "outer": 1.45,
+      "top": 0.34,
+      "polygon": [
+        [
+          664.9684722423553,
+          1512.7443487644196
+        ],
+        [
+          663.6437003612518,
+          1510.254896402359
+        ],
+        [
+          664.9237384796143,
+          1509.5737190246582
+        ],
+        [
+          666.2485103607178,
+          1512.0631713867188
+        ]
+      ]
+    },
+    {
+      "address": "85",
+      "kind": "85_Edge03-entrance",
+      "centreWorld": [
+        657.1231908798218,
+        1498.001844406128
+      ],
+      "doorWorld": [
+        658.4032287597656,
+        1497.3206672668457
+      ],
+      "width": 2.82,
+      "outer": 1.45,
+      "top": 0.34,
+      "polygon": [
+        [
+          657.7855768203735,
+          1499.2465686798096
+        ],
+        [
+          656.46080493927,
+          1496.757116317749
+        ],
+        [
+          657.7408428192139,
+          1496.0759391784668
+        ],
+        [
+          659.0656147003174,
+          1498.5653915405273
+        ]
+      ]
+    },
+    {
+      "address": "85",
+      "kind": "85_Edge03-entrance",
+      "centreWorld": [
+        649.9402952194214,
+        1484.5040607452393
+      ],
+      "doorWorld": [
+        651.2203330993652,
+        1483.822883605957
+      ],
+      "width": 2.82,
+      "outer": 1.45,
+      "top": 0.34,
+      "polygon": [
+        [
+          650.6026792526245,
+          1485.748785018921
+        ],
+        [
+          649.277907371521,
+          1483.2593326568604
+        ],
+        [
+          650.5579452514648,
+          1482.5781555175781
+        ],
+        [
+          651.8827171325684,
+          1485.0676078796387
+        ]
+      ]
+    },
+    {
+      "address": "85",
+      "kind": "85_Edge03-Shop-entrance",
+      "centreWorld": [
+        680.5413398742676,
+        1541.6463165283203
+      ],
+      "doorWorld": [
+        681.6713047027588,
+        1541.0450019836426
+      ],
+      "width": 2.1799999999999997,
+      "outer": 1.28,
+      "top": 0.26,
+      "polygon": [
+        [
+          681.0533981323242,
+          1542.6085510253906
+        ],
+        [
+          680.0292835235596,
+          1540.6840801239014
+        ],
+        [
+          681.1592483520508,
+          1540.0827655792236
+        ],
+        [
+          682.1833629608154,
+          1542.007236480713
+        ]
+      ]
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_Kruger-Entry",
+      "centreWorld": [
+        642.7079067230225,
+        1456.8179931640625
+      ],
+      "toeWorld": [
+        642.7079067230225,
+        1456.8179931640625
+      ],
+      "doorWorld": [
+        642.8580532073975,
+        1457.1005783081055
+      ],
+      "thresholdWorld": [
+        642.8580532073975,
+        1457.1005783081055
+      ],
+      "width": 1.44,
+      "outer": 0.31999999999999995,
+      "top": 0.08,
+      "bottom": 0.08,
+      "polygon": [
+        [
+          642.0720844268799,
+          1457.1558227539062
+        ],
+        [
+          643.343729019165,
+          1456.4801597595215
+        ],
+        [
+          643.5173358917236,
+          1456.806900024414
+        ],
+        [
+          642.2456912994385,
+          1457.4825630187988
+        ]
+      ],
+      "flatThreshold": true,
+      "brand": "Крюгер"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_SideEntry",
+      "centreWorld": [
+        628.5267944335938,
+        1462.4164505004883
+      ],
+      "toeWorld": [
+        628.5267944335938,
+        1462.4164505004883
+      ],
+      "doorWorld": [
+        629.7138977050781,
+        1464.6506576538086
+      ],
+      "thresholdWorld": [
+        629.7138977050781,
+        1464.6506576538086
+      ],
+      "width": 1.8,
+      "outer": 2.53,
+      "top": 0.79,
+      "bottom": 0.08,
+      "firstTreadTop": 0.19833333333333336,
+      "polygon": [
+        [
+          627.7320175170898,
+          1462.8387413024902
+        ],
+        [
+          629.3215751647949,
+          1461.9941596984863
+        ],
+        [
+          630.2083854675293,
+          1463.6631927490234
+        ],
+        [
+          628.6188278198242,
+          1464.5077743530273
+        ]
+      ],
+      "landingPolygon": [
+        [
+          628.6188278198242,
+          1464.5077743530273
+        ],
+        [
+          630.2083854675293,
+          1463.6631927490234
+        ],
+        [
+          630.5297927856445,
+          1464.26810836792
+        ],
+        [
+          628.9402351379395,
+          1465.1126899719238
+        ]
+      ]
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_Notary-Entry",
+      "centreWorld": [
+        653.891731262207,
+        1468.1094512939453
+      ],
+      "toeWorld": [
+        653.891731262207,
+        1468.1094512939453
+      ],
+      "doorWorld": [
+        651.3666019439697,
+        1469.4523277282715
+      ],
+      "thresholdWorld": [
+        651.3666019439697,
+        1469.4523277282715
+      ],
+      "width": 1.97,
+      "outer": 2.86,
+      "top": 0.92,
+      "bottom": 0.08,
+      "firstTreadTop": 0.2,
+      "polygon": [
+        [
+          653.4292373657227,
+          1467.2397842407227
+        ],
+        [
+          654.35422706604,
+          1468.979118347168
+        ],
+        [
+          652.5265979766846,
+          1469.9510612487793
+        ],
+        [
+          651.6016082763672,
+          1468.211727142334
+        ]
+      ],
+      "landingPolygon": [
+        [
+          651.6016082763672,
+          1468.211727142334
+        ],
+        [
+          652.5265979766846,
+          1469.9510612487793
+        ],
+        [
+          651.7893667221069,
+          1470.3431243896484
+        ],
+        [
+          650.8643770217896,
+          1468.6037902832031
+        ]
+      ],
+      "brand": "Нотариус"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_AptekaPlus-Entry",
+      "centreWorld": [
+        662.0319845676422,
+        1471.5060768127441
+      ],
+      "toeWorld": [
+        662.0319845676422,
+        1471.5060768127441
+      ],
+      "doorWorld": [
+        659.3484997749329,
+        1472.9345397949219
+      ],
+      "thresholdWorld": [
+        659.3484997749329,
+        1472.9345397949219
+      ],
+      "width": 2.08,
+      "outer": 3.04,
+      "top": 0.92,
+      "bottom": 0.08,
+      "firstTreadTop": 0.2,
+      "polygon": [
+        [
+          661.5432994365692,
+          1470.5880432128906
+        ],
+        [
+          662.5206696987152,
+          1472.4241104125977
+        ],
+        [
+          660.4992289543152,
+          1473.500156402588
+        ],
+        [
+          659.5218586921692,
+          1471.6640892028809
+        ]
+      ],
+      "landingPolygon": [
+        [
+          658.8969058990479,
+          1470.490062713623
+        ],
+        [
+          660.536819934845,
+          1473.5707740783691
+        ],
+        [
+          659.8350532054901,
+          1473.9443359375
+        ],
+        [
+          658.1951394081116,
+          1470.863624572754
+        ]
+      ],
+      "ramp": {
+        "polygon": [
+          [
+            660.9183466434479,
+            1469.4140167236328
+          ],
+          [
+            661.4117305278778,
+            1470.340877532959
+          ],
+          [
+            659.3902897834778,
+            1471.4169235229492
+          ],
+          [
+            658.8969058990479,
+            1470.490062713623
+          ]
+        ],
+        "toeWorld": [
+          661.1650383472443,
+          1469.8774490356445
+        ],
+        "top": 0.92,
+        "bottom": 0.08,
+        "axis": "normalFacade"
+      },
+      "brand": "АптекаПлюс"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_Commission-Entry",
+      "centreWorld": [
+        666.2316234111786,
+        1478.6505813598633
+      ],
+      "toeWorld": [
+        666.2316234111786,
+        1478.6505813598633
+      ],
+      "doorWorld": [
+        663.5746204853058,
+        1480.064947128296
+      ],
+      "thresholdWorld": [
+        663.5746204853058,
+        1480.064947128296
+      ],
+      "width": 2.02,
+      "outer": 3.01,
+      "top": 0.91,
+      "bottom": 0.08,
+      "firstTreadTop": 0.19857142857142857,
+      "polygon": [
+        [
+          665.7570350170135,
+          1477.7590255737305
+        ],
+        [
+          666.7062120437622,
+          1479.5421333312988
+        ],
+        [
+          664.7112526893616,
+          1480.6040840148926
+        ],
+        [
+          663.7620760202408,
+          1478.8209762573242
+        ]
+      ],
+      "landingPolygon": [
+        [
+          663.705689072609,
+          1478.7150497436523
+        ],
+        [
+          665.2939157485962,
+          1481.6986637115479
+        ],
+        [
+          664.5921492576599,
+          1482.0722255706787
+        ],
+        [
+          663.0039224624634,
+          1479.0886116027832
+        ]
+      ],
+      "ramp": {
+        "polygon": [
+          [
+            666.7672967910767,
+            1479.656883239746
+          ],
+          [
+            667.2888746261597,
+            1480.636713027954
+          ],
+          [
+            665.2939157485962,
+            1481.6986637115479
+          ],
+          [
+            664.7723379135132,
+            1480.7188358306885
+          ]
+        ],
+        "toeWorld": [
+          667.0280857086182,
+          1480.1467990875244
+        ],
+        "top": 0.91,
+        "bottom": 0.08,
+        "axis": "normalFacade"
+      },
+      "brand": "Просто 585 / Скупка"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_Florencia-Entry",
+      "centreWorld": [
+        671.1916751861572,
+        1488.2450981140137
+      ],
+      "toeWorld": [
+        671.1916751861572,
+        1488.2450981140137
+      ],
+      "doorWorld": [
+        668.3228182792664,
+        1489.77223777771
+      ],
+      "thresholdWorld": [
+        668.3228182792664,
+        1489.77223777771
+      ],
+      "width": 1.91,
+      "outer": 3.25,
+      "top": 0.94,
+      "bottom": 0.08,
+      "firstTreadTop": 0.20285714285714285,
+      "polygon": [
+        [
+          670.7429304122925,
+          1487.4020957946777
+        ],
+        [
+          671.640419960022,
+          1489.0881004333496
+        ],
+        [
+          669.468915939331,
+          1490.2440299987793
+        ],
+        [
+          668.5714263916016,
+          1488.5580234527588
+        ]
+      ],
+      "landingPolygon": [
+        [
+          668.5220880508423,
+          1488.465337753296
+        ],
+        [
+          670.039831161499,
+          1491.3165397644043
+        ],
+        [
+          669.3027558326721,
+          1491.708896636963
+        ],
+        [
+          667.7850127220154,
+          1488.8576946258545
+        ]
+      ],
+      "ramp": {
+        "polygon": [
+          [
+            671.6850595474243,
+            1489.1719589233398
+          ],
+          [
+            672.2113351821899,
+            1490.1606101989746
+          ],
+          [
+            670.039831161499,
+            1491.3165397644043
+          ],
+          [
+            669.5135555267334,
+            1490.3278884887695
+          ]
+        ],
+        "toeWorld": [
+          671.9481973648071,
+          1489.6662864685059
+        ],
+        "top": 0.94,
+        "bottom": 0.08,
+        "axis": "normalFacade"
+      },
+      "brand": "Флоренция"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_Ekona-Entry",
+      "centreWorld": [
+        675.4438743591309,
+        1495.871410369873
+      ],
+      "toeWorld": [
+        675.4438743591309,
+        1495.871410369873
+      ],
+      "doorWorld": [
+        673.7547416687012,
+        1499.9765434265137
+      ],
+      "thresholdWorld": [
+        673.7547416687012,
+        1499.9765434265137
+      ],
+      "width": 2.14,
+      "outer": 3.42,
+      "top": 0.91,
+      "bottom": 0.08,
+      "firstTreadTop": 0.19857142857142857,
+      "polygon": [
+        [
+          674.9410924911499,
+          1494.926893234253
+        ],
+        [
+          675.9466562271118,
+          1496.8159255981445
+        ],
+        [
+          674.1017608642578,
+          1497.7979936599731
+        ],
+        [
+          673.0961971282959,
+          1495.9089612960815
+        ]
+      ],
+      "landingPolygon": [
+        [
+          672.5558242797852,
+          1494.8938274383545
+        ],
+        [
+          676.5874757766724,
+          1502.4676084518433
+        ],
+        [
+          675.3737277984619,
+          1503.1137065887451
+        ],
+        [
+          671.3420763015747,
+          1495.539924621582
+        ]
+      ],
+      "ramp": {
+        "polygon": [
+          [
+            674.4195156097412,
+            1493.9470691680908
+          ],
+          [
+            674.9175977706909,
+            1494.8827571868896
+          ],
+          [
+            673.0727024078369,
+            1495.8648252487183
+          ],
+          [
+            672.5746202468872,
+            1494.9291381835938
+          ]
+        ],
+        "toeWorld": [
+          674.6685562133789,
+          1494.4149112701416
+        ],
+        "top": 0.91,
+        "bottom": 0.08,
+        "axis": "normalFacade"
+      },
+      "stairAlignmentWorld": [
+        672.4249544143677,
+        1497.4784317016602
+      ],
+      "brand": "Экона"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_TyIYa-Entry",
+      "centreWorld": [
+        681.3482704162598,
+        1507.4102053642273
+      ],
+      "toeWorld": [
+        681.3482704162598,
+        1507.4102053642273
+      ],
+      "doorWorld": [
+        678.5014820098877,
+        1508.9255990982056
+      ],
+      "thresholdWorld": [
+        678.5014820098877,
+        1508.9255990982056
+      ],
+      "width": 2.55,
+      "outer": 3.225,
+      "top": 0.93,
+      "bottom": 0.08,
+      "firstTreadTop": 0.20142857142857146,
+      "polygon": [
+        [
+          680.7491607666016,
+          1506.284728527069
+        ],
+        [
+          681.947380065918,
+          1508.5356783866882
+        ],
+        [
+          679.7979431152344,
+          1509.6798593997955
+        ],
+        [
+          678.599723815918,
+          1507.4289093017578
+        ]
+      ],
+      "landingPolygon": [
+        [
+          678.0147132873535,
+          1506.3299179077148
+        ],
+        [
+          679.8190879821777,
+          1509.7195856571198
+        ],
+        [
+          679.0820121765137,
+          1510.1119433641434
+        ],
+        [
+          677.2776374816895,
+          1506.7222757339478
+        ]
+      ],
+      "ramp": {
+        "polygon": [
+          [
+            680.1641502380371,
+            1505.1857371330261
+          ],
+          [
+            680.7045211791992,
+            1506.2008700370789
+          ],
+          [
+            678.5550842285156,
+            1507.3450508117676
+          ],
+          [
+            678.0147132873535,
+            1506.3299179077148
+          ]
+        ],
+        "toeWorld": [
+          680.4343338012695,
+          1505.6933016777039
+        ],
+        "top": 0.93,
+        "bottom": 0.08,
+        "axis": "normalFacade"
+      },
+      "brand": "Ты и Я"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_OrthDoctor-Entry",
+      "centreWorld": [
+        696.635139465332,
+        1547.9943580627441
+      ],
+      "toeWorld": [
+        696.635139465332,
+        1547.9943580627441
+      ],
+      "doorWorld": [
+        694.2871704101562,
+        1549.2444190979004
+      ],
+      "thresholdWorld": [
+        694.2871704101562,
+        1549.2444190979004
+      ],
+      "width": 2.52,
+      "outer": 2.66,
+      "top": 0.96,
+      "bottom": 0.08,
+      "firstTreadTop": 0.20571428571428574,
+      "polygon": [
+        [
+          696.0430068969727,
+          1546.8821640014648
+        ],
+        [
+          697.2272720336914,
+          1549.1065521240234
+        ],
+        [
+          695.4795379638672,
+          1550.0370483398438
+        ],
+        [
+          694.2952709197998,
+          1547.8126602172852
+        ]
+      ],
+      "landingPolygon": [
+        [
+          694.2952709197998,
+          1547.8126602172852
+        ],
+        [
+          695.4795379638672,
+          1550.0370483398438
+        ],
+        [
+          694.8395843505859,
+          1550.377758026123
+        ],
+        [
+          693.6553173065186,
+          1548.1533699035645
+        ]
+      ],
+      "brand": "Орт Доктор"
+    }
+  ],
+  "floorCount": 9,
+  "notes": "Nine storeys, distinct gray green panels and white geometric bands. Residential courtyard entry count inferred from 5 lifts and checked view. Entrance placement from 2025 panorama and satellite, not surveyed. 2025 street retail and dated official Maps business exterior galleries: Kruger, Notary, AptekaPlus, adjacent commission store, Florencia, Ekona, Ty i Ya, Ort Doctor. Preserve original upper floors and 5 courtyard residential entrances. Door centers approximate; observed facades rebuilt as true geometry.",
+  "retailEntries": [
+    {
+      "address": "85",
+      "kind": "Retail85_Kruger-Entry",
+      "centreWorld": [
+        642.7079067230225,
+        1456.8179931640625
+      ],
+      "toeWorld": [
+        642.7079067230225,
+        1456.8179931640625
+      ],
+      "doorWorld": [
+        642.8580532073975,
+        1457.1005783081055
+      ],
+      "thresholdWorld": [
+        642.8580532073975,
+        1457.1005783081055
+      ],
+      "width": 1.44,
+      "outer": 0.31999999999999995,
+      "top": 0.08,
+      "bottom": 0.08,
+      "polygon": [
+        [
+          642.0720844268799,
+          1457.1558227539062
+        ],
+        [
+          643.343729019165,
+          1456.4801597595215
+        ],
+        [
+          643.5173358917236,
+          1456.806900024414
+        ],
+        [
+          642.2456912994385,
+          1457.4825630187988
+        ]
+      ],
+      "flatThreshold": true,
+      "brand": "Крюгер"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_SideEntry",
+      "centreWorld": [
+        628.5267944335938,
+        1462.4164505004883
+      ],
+      "toeWorld": [
+        628.5267944335938,
+        1462.4164505004883
+      ],
+      "doorWorld": [
+        629.7138977050781,
+        1464.6506576538086
+      ],
+      "thresholdWorld": [
+        629.7138977050781,
+        1464.6506576538086
+      ],
+      "width": 1.8,
+      "outer": 2.53,
+      "top": 0.79,
+      "bottom": 0.08,
+      "firstTreadTop": 0.19833333333333336,
+      "polygon": [
+        [
+          627.7320175170898,
+          1462.8387413024902
+        ],
+        [
+          629.3215751647949,
+          1461.9941596984863
+        ],
+        [
+          630.2083854675293,
+          1463.6631927490234
+        ],
+        [
+          628.6188278198242,
+          1464.5077743530273
+        ]
+      ],
+      "landingPolygon": [
+        [
+          628.6188278198242,
+          1464.5077743530273
+        ],
+        [
+          630.2083854675293,
+          1463.6631927490234
+        ],
+        [
+          630.5297927856445,
+          1464.26810836792
+        ],
+        [
+          628.9402351379395,
+          1465.1126899719238
+        ]
+      ]
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_Notary-Entry",
+      "centreWorld": [
+        653.891731262207,
+        1468.1094512939453
+      ],
+      "toeWorld": [
+        653.891731262207,
+        1468.1094512939453
+      ],
+      "doorWorld": [
+        651.3666019439697,
+        1469.4523277282715
+      ],
+      "thresholdWorld": [
+        651.3666019439697,
+        1469.4523277282715
+      ],
+      "width": 1.97,
+      "outer": 2.86,
+      "top": 0.92,
+      "bottom": 0.08,
+      "firstTreadTop": 0.2,
+      "polygon": [
+        [
+          653.4292373657227,
+          1467.2397842407227
+        ],
+        [
+          654.35422706604,
+          1468.979118347168
+        ],
+        [
+          652.5265979766846,
+          1469.9510612487793
+        ],
+        [
+          651.6016082763672,
+          1468.211727142334
+        ]
+      ],
+      "landingPolygon": [
+        [
+          651.6016082763672,
+          1468.211727142334
+        ],
+        [
+          652.5265979766846,
+          1469.9510612487793
+        ],
+        [
+          651.7893667221069,
+          1470.3431243896484
+        ],
+        [
+          650.8643770217896,
+          1468.6037902832031
+        ]
+      ],
+      "brand": "Нотариус"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_AptekaPlus-Entry",
+      "centreWorld": [
+        662.0319845676422,
+        1471.5060768127441
+      ],
+      "toeWorld": [
+        662.0319845676422,
+        1471.5060768127441
+      ],
+      "doorWorld": [
+        659.3484997749329,
+        1472.9345397949219
+      ],
+      "thresholdWorld": [
+        659.3484997749329,
+        1472.9345397949219
+      ],
+      "width": 2.08,
+      "outer": 3.04,
+      "top": 0.92,
+      "bottom": 0.08,
+      "firstTreadTop": 0.2,
+      "polygon": [
+        [
+          661.5432994365692,
+          1470.5880432128906
+        ],
+        [
+          662.5206696987152,
+          1472.4241104125977
+        ],
+        [
+          660.4992289543152,
+          1473.500156402588
+        ],
+        [
+          659.5218586921692,
+          1471.6640892028809
+        ]
+      ],
+      "landingPolygon": [
+        [
+          658.8969058990479,
+          1470.490062713623
+        ],
+        [
+          660.536819934845,
+          1473.5707740783691
+        ],
+        [
+          659.8350532054901,
+          1473.9443359375
+        ],
+        [
+          658.1951394081116,
+          1470.863624572754
+        ]
+      ],
+      "ramp": {
+        "polygon": [
+          [
+            660.9183466434479,
+            1469.4140167236328
+          ],
+          [
+            661.4117305278778,
+            1470.340877532959
+          ],
+          [
+            659.3902897834778,
+            1471.4169235229492
+          ],
+          [
+            658.8969058990479,
+            1470.490062713623
+          ]
+        ],
+        "toeWorld": [
+          661.1650383472443,
+          1469.8774490356445
+        ],
+        "top": 0.92,
+        "bottom": 0.08,
+        "axis": "normalFacade"
+      },
+      "brand": "АптекаПлюс"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_Commission-Entry",
+      "centreWorld": [
+        666.2316234111786,
+        1478.6505813598633
+      ],
+      "toeWorld": [
+        666.2316234111786,
+        1478.6505813598633
+      ],
+      "doorWorld": [
+        663.5746204853058,
+        1480.064947128296
+      ],
+      "thresholdWorld": [
+        663.5746204853058,
+        1480.064947128296
+      ],
+      "width": 2.02,
+      "outer": 3.01,
+      "top": 0.91,
+      "bottom": 0.08,
+      "firstTreadTop": 0.19857142857142857,
+      "polygon": [
+        [
+          665.7570350170135,
+          1477.7590255737305
+        ],
+        [
+          666.7062120437622,
+          1479.5421333312988
+        ],
+        [
+          664.7112526893616,
+          1480.6040840148926
+        ],
+        [
+          663.7620760202408,
+          1478.8209762573242
+        ]
+      ],
+      "landingPolygon": [
+        [
+          663.705689072609,
+          1478.7150497436523
+        ],
+        [
+          665.2939157485962,
+          1481.6986637115479
+        ],
+        [
+          664.5921492576599,
+          1482.0722255706787
+        ],
+        [
+          663.0039224624634,
+          1479.0886116027832
+        ]
+      ],
+      "ramp": {
+        "polygon": [
+          [
+            666.7672967910767,
+            1479.656883239746
+          ],
+          [
+            667.2888746261597,
+            1480.636713027954
+          ],
+          [
+            665.2939157485962,
+            1481.6986637115479
+          ],
+          [
+            664.7723379135132,
+            1480.7188358306885
+          ]
+        ],
+        "toeWorld": [
+          667.0280857086182,
+          1480.1467990875244
+        ],
+        "top": 0.91,
+        "bottom": 0.08,
+        "axis": "normalFacade"
+      },
+      "brand": "Просто 585 / Скупка"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_Florencia-Entry",
+      "centreWorld": [
+        671.1916751861572,
+        1488.2450981140137
+      ],
+      "toeWorld": [
+        671.1916751861572,
+        1488.2450981140137
+      ],
+      "doorWorld": [
+        668.3228182792664,
+        1489.77223777771
+      ],
+      "thresholdWorld": [
+        668.3228182792664,
+        1489.77223777771
+      ],
+      "width": 1.91,
+      "outer": 3.25,
+      "top": 0.94,
+      "bottom": 0.08,
+      "firstTreadTop": 0.20285714285714285,
+      "polygon": [
+        [
+          670.7429304122925,
+          1487.4020957946777
+        ],
+        [
+          671.640419960022,
+          1489.0881004333496
+        ],
+        [
+          669.468915939331,
+          1490.2440299987793
+        ],
+        [
+          668.5714263916016,
+          1488.5580234527588
+        ]
+      ],
+      "landingPolygon": [
+        [
+          668.5220880508423,
+          1488.465337753296
+        ],
+        [
+          670.039831161499,
+          1491.3165397644043
+        ],
+        [
+          669.3027558326721,
+          1491.708896636963
+        ],
+        [
+          667.7850127220154,
+          1488.8576946258545
+        ]
+      ],
+      "ramp": {
+        "polygon": [
+          [
+            671.6850595474243,
+            1489.1719589233398
+          ],
+          [
+            672.2113351821899,
+            1490.1606101989746
+          ],
+          [
+            670.039831161499,
+            1491.3165397644043
+          ],
+          [
+            669.5135555267334,
+            1490.3278884887695
+          ]
+        ],
+        "toeWorld": [
+          671.9481973648071,
+          1489.6662864685059
+        ],
+        "top": 0.94,
+        "bottom": 0.08,
+        "axis": "normalFacade"
+      },
+      "brand": "Флоренция"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_Ekona-Entry",
+      "centreWorld": [
+        675.4438743591309,
+        1495.871410369873
+      ],
+      "toeWorld": [
+        675.4438743591309,
+        1495.871410369873
+      ],
+      "doorWorld": [
+        673.7547416687012,
+        1499.9765434265137
+      ],
+      "thresholdWorld": [
+        673.7547416687012,
+        1499.9765434265137
+      ],
+      "width": 2.14,
+      "outer": 3.42,
+      "top": 0.91,
+      "bottom": 0.08,
+      "firstTreadTop": 0.19857142857142857,
+      "polygon": [
+        [
+          674.9410924911499,
+          1494.926893234253
+        ],
+        [
+          675.9466562271118,
+          1496.8159255981445
+        ],
+        [
+          674.1017608642578,
+          1497.7979936599731
+        ],
+        [
+          673.0961971282959,
+          1495.9089612960815
+        ]
+      ],
+      "landingPolygon": [
+        [
+          672.5558242797852,
+          1494.8938274383545
+        ],
+        [
+          676.5874757766724,
+          1502.4676084518433
+        ],
+        [
+          675.3737277984619,
+          1503.1137065887451
+        ],
+        [
+          671.3420763015747,
+          1495.539924621582
+        ]
+      ],
+      "ramp": {
+        "polygon": [
+          [
+            674.4195156097412,
+            1493.9470691680908
+          ],
+          [
+            674.9175977706909,
+            1494.8827571868896
+          ],
+          [
+            673.0727024078369,
+            1495.8648252487183
+          ],
+          [
+            672.5746202468872,
+            1494.9291381835938
+          ]
+        ],
+        "toeWorld": [
+          674.6685562133789,
+          1494.4149112701416
+        ],
+        "top": 0.91,
+        "bottom": 0.08,
+        "axis": "normalFacade"
+      },
+      "stairAlignmentWorld": [
+        672.4249544143677,
+        1497.4784317016602
+      ],
+      "brand": "Экона"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_TyIYa-Entry",
+      "centreWorld": [
+        681.3482704162598,
+        1507.4102053642273
+      ],
+      "toeWorld": [
+        681.3482704162598,
+        1507.4102053642273
+      ],
+      "doorWorld": [
+        678.5014820098877,
+        1508.9255990982056
+      ],
+      "thresholdWorld": [
+        678.5014820098877,
+        1508.9255990982056
+      ],
+      "width": 2.55,
+      "outer": 3.225,
+      "top": 0.93,
+      "bottom": 0.08,
+      "firstTreadTop": 0.20142857142857146,
+      "polygon": [
+        [
+          680.7491607666016,
+          1506.284728527069
+        ],
+        [
+          681.947380065918,
+          1508.5356783866882
+        ],
+        [
+          679.7979431152344,
+          1509.6798593997955
+        ],
+        [
+          678.599723815918,
+          1507.4289093017578
+        ]
+      ],
+      "landingPolygon": [
+        [
+          678.0147132873535,
+          1506.3299179077148
+        ],
+        [
+          679.8190879821777,
+          1509.7195856571198
+        ],
+        [
+          679.0820121765137,
+          1510.1119433641434
+        ],
+        [
+          677.2776374816895,
+          1506.7222757339478
+        ]
+      ],
+      "ramp": {
+        "polygon": [
+          [
+            680.1641502380371,
+            1505.1857371330261
+          ],
+          [
+            680.7045211791992,
+            1506.2008700370789
+          ],
+          [
+            678.5550842285156,
+            1507.3450508117676
+          ],
+          [
+            678.0147132873535,
+            1506.3299179077148
+          ]
+        ],
+        "toeWorld": [
+          680.4343338012695,
+          1505.6933016777039
+        ],
+        "top": 0.93,
+        "bottom": 0.08,
+        "axis": "normalFacade"
+      },
+      "brand": "Ты и Я"
+    },
+    {
+      "address": "85",
+      "kind": "Retail85_OrthDoctor-Entry",
+      "centreWorld": [
+        696.635139465332,
+        1547.9943580627441
+      ],
+      "toeWorld": [
+        696.635139465332,
+        1547.9943580627441
+      ],
+      "doorWorld": [
+        694.2871704101562,
+        1549.2444190979004
+      ],
+      "thresholdWorld": [
+        694.2871704101562,
+        1549.2444190979004
+      ],
+      "width": 2.52,
+      "outer": 2.66,
+      "top": 0.96,
+      "bottom": 0.08,
+      "firstTreadTop": 0.20571428571428574,
+      "polygon": [
+        [
+          696.0430068969727,
+          1546.8821640014648
+        ],
+        [
+          697.2272720336914,
+          1549.1065521240234
+        ],
+        [
+          695.4795379638672,
+          1550.0370483398438
+        ],
+        [
+          694.2952709197998,
+          1547.8126602172852
+        ]
+      ],
+      "landingPolygon": [
+        [
+          694.2952709197998,
+          1547.8126602172852
+        ],
+        [
+          695.4795379638672,
+          1550.0370483398438
+        ],
+        [
+          694.8395843505859,
+          1550.377758026123
+        ],
+        [
+          693.6553173065186,
+          1548.1533699035645
+        ]
+      ],
+      "brand": "Орт Доктор"
+    }
+  ]
+}

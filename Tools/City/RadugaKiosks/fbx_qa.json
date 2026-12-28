@@ -1,0 +1,603 @@
+{
+  "assets": {
+    "Raduga85Podorozhnik": {
+      "renderMeshes": 15,
+      "collisionMarkers": [
+        "Body_Collision"
+      ],
+      "importedVertexCount": 17322,
+      "importedFaceCount": 14836,
+      "boundsBlenderWorldAlignedLocal": [
+        [
+          -4.495258331298828,
+          4.495258331298828
+        ],
+        [
+          -4.0476813316345215,
+          4.04768180847168
+        ],
+        [
+          -6.59451018236723e-07,
+          5.440000057220459
+        ]
+      ],
+      "checks": [
+        {
+          "roofAtU": -1.575,
+          "height": 2.68999981880188
+        },
+        {
+          "roofAtU": 0,
+          "height": 2.690000057220459
+        },
+        {
+          "roofAtU": 1.575,
+          "height": 2.690000295639038
+        },
+        {
+          "entranceAtU": 0.0,
+          "open": false,
+          "expected": false
+        }
+      ],
+      "pass": true
+    },
+    "Raduga85Stoloto": {
+      "renderMeshes": 17,
+      "collisionMarkers": [
+        "Body_Collision"
+      ],
+      "importedVertexCount": 9368,
+      "importedFaceCount": 8048,
+      "boundsBlenderWorldAlignedLocal": [
+        [
+          -2.5531840324401855,
+          2.5531840324401855
+        ],
+        [
+          -2.5332913398742676,
+          2.533292293548584
+        ],
+        [
+          -3.994983330812829e-07,
+          3.4049999713897705
+        ]
+      ],
+      "checks": [
+        {
+          "roofAtU": -1.065,
+          "height": 2.749999761581421
+        },
+        {
+          "roofAtU": 0,
+          "height": 2.749999761581421
+        },
+        {
+          "roofAtU": 1.065,
+          "height": 2.749999761581421
+        },
+        {
+          "entranceAtU": 0.0,
+          "open": false,
+          "expected": false
+        }
+      ],
+      "pass": true
+    },
+    "Raduga85SnezhnyGorodok": {
+      "renderMeshes": 20,
+      "collisionMarkers": [
+        "Body_Collision"
+      ],
+      "importedVertexCount": 5512,
+      "importedFaceCount": 4744,
+      "boundsBlenderWorldAlignedLocal": [
+        [
+          -2.292353868484497,
+          2.321197748184204
+        ],
+        [
+          -2.280592441558838,
+          2.4031312465667725
+        ],
+        [
+          -3.896436453487695e-07,
+          2.7130002975463867
+        ]
+      ],
+      "checks": [
+        {
+          "roofAtU": -0.966,
+          "height": 2.499999761581421
+        },
+        {
+          "roofAtU": 0,
+          "height": 2.5
+        },
+        {
+          "roofAtU": 0.966,
+          "height": 2.499999761581421
+        },
+        {
+          "entranceAtU": 0.0,
+          "open": false,
+          "expected": false
+        }
+      ],
+      "pass": true
+    },
+    "Raduga83SibirskieBlinyT2": {
+      "renderMeshes": 21,
+      "collisionMarkers": [
+        "Body_Collision"
+      ],
+      "importedVertexCount": 28896,
+      "importedFaceCount": 24925,
+      "boundsBlenderWorldAlignedLocal": [
+        [
+          -3.835355758666992,
+          4.126206874847412
+        ],
+        [
+          -4.41121244430542,
+          4.402439117431641
+        ],
+        [
+          -0.005000706296414137,
+          5.460000038146973
+        ]
+      ],
+      "checks": [
+        {
+          "roofAtU": -2.175,
+          "height": 2.740000009536743
+        },
+        {
+          "roofAtU": 0,
+          "height": 2.740000009536743
+        },
+        {
+          "roofAtU": 2.175,
+          "height": 2.7400007247924805
+        },
+        {
+          "entranceAtU": 0.0,
+          "open": false,
+          "expected": false
+        }
+      ],
+      "pass": true
+    },
+    "Raduga83ShoeRepair": {
+      "renderMeshes": 14,
+      "collisionMarkers": [
+        "Body_Collision"
+      ],
+      "importedVertexCount": 21432,
+      "importedFaceCount": 18436,
+      "boundsBlenderWorldAlignedLocal": [
+        [
+          -2.3229963779449463,
+          2.3229963779449463
+        ],
+        [
+          -2.3767054080963135,
+          2.37670636177063
+        ],
+        [
+          -3.7835297916899435e-07,
+          2.7330002784729004
+        ]
+      ],
+      "checks": [
+        {
+          "roofAtU": -1.035,
+          "height": 2.5099997520446777
+        },
+        {
+          "roofAtU": 0,
+          "height": 2.510000228881836
+        },
+        {
+          "roofAtU": 1.035,
+          "height": 2.510000228881836
+        },
+        {
+          "entranceAtU": 0.0,
+          "open": false,
+          "expected": false
+        }
+      ],
+      "pass": true
+    },
+    "Raduga83TabakVape": {
+      "renderMeshes": 11,
+      "collisionMarkers": [
+        "Body_Collision"
+      ],
+      "importedVertexCount": 2552,
+      "importedFaceCount": 2127,
+      "boundsBlenderWorldAlignedLocal": [
+        [
+          -2.724332571029663,
+          2.724332571029663
+        ],
+        [
+          -2.5751399993896484,
+          2.5751404762268066
+        ],
+        [
+          -4.195435678866488e-07,
+          2.753000497817993
+        ]
+      ],
+      "checks": [
+        {
+          "roofAtU": -1.095,
+          "height": 2.5399999618530273
+        },
+        {
+          "roofAtU": 0,
+          "height": 2.5399999618530273
+        },
+        {
+          "roofAtU": 1.095,
+          "height": 2.5400002002716064
+        },
+        {
+          "entranceAtU": 0.0,
+          "open": false,
+          "expected": false
+        }
+      ],
+      "pass": true
+    },
+    "Raduga85MzhkStop": {
+      "renderMeshes": 19,
+      "collisionMarkers": [
+        "RearWall_Collision",
+        "Retail_Collision",
+        "RightWall_Collision",
+        "Roof_Collision"
+      ],
+      "importedVertexCount": 18712,
+      "importedFaceCount": 16154,
+      "boundsBlenderWorldAlignedLocal": [
+        [
+          -3.638558864593506,
+          3.638558864593506
+        ],
+        [
+          -4.80026912689209,
+          4.82023811340332
+        ],
+        [
+          -7.718551842117449e-07,
+          3.434999704360962
+        ]
+      ],
+      "checks": [
+        {
+          "roofAtU": -2.6999999999999997,
+          "height": 2.984999418258667
+        },
+        {
+          "roofAtU": 0,
+          "height": 2.9850001335144043
+        },
+        {
+          "roofAtU": 2.6999999999999997,
+          "height": 2.9850001335144043
+        },
+        {
+          "entranceAtU": -2.2,
+          "open": false,
+          "expected": false
+        },
+        {
+          "entranceAtU": 2.6,
+          "open": true,
+          "expected": true
+        },
+        {
+          "entranceAtU": 3.3,
+          "open": true,
+          "expected": true
+        }
+      ],
+      "pass": true
+    },
+    "Raduga85NorthKioskLanding": {
+      "renderMeshes": 9,
+      "collisionMarkers": [
+        "LandingSurface_Collision"
+      ],
+      "importedVertexCount": 11440,
+      "importedFaceCount": 2866,
+      "boundsBlenderWorldAlignedLocal": [
+        [
+          -13.081021308898926,
+          8.417814254760742
+        ],
+        [
+          -7.597199440002441,
+          12.21776008605957
+        ],
+        [
+          -1.990525788642117e-06,
+          0.1999969780445099
+        ]
+      ],
+      "checks": [
+        {
+          "footprint": [
+            -24.5367,
+            -56.4065
+          ],
+          "height": 0.19000041484832764,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -24.5367,
+            -53.7815
+          ],
+          "height": 0.19000017642974854,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -24.5367,
+            -51.1565
+          ],
+          "height": 0.18999981880187988,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -20.7867,
+            -56.4065
+          ],
+          "height": 0.19000005722045898,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -20.7867,
+            -53.7815
+          ],
+          "height": 0.18999993801116943,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -20.7867,
+            -51.1565
+          ],
+          "height": 0.18999946117401123,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -20.959699999999998,
+            -62.4221
+          ],
+          "height": 0.19000113010406494,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -20.959699999999998,
+            -60.6471
+          ],
+          "height": 0.1900007724761963,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -20.959699999999998,
+            -58.8721
+          ],
+          "height": 0.19000065326690674,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -19.1347,
+            -62.4221
+          ],
+          "height": 0.19000113010406494,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -19.1347,
+            -60.6471
+          ],
+          "height": 0.19000065326690674,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -19.1347,
+            -58.8721
+          ],
+          "height": 0.1900005340576172,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -29.0177,
+            -53.416199999999996
+          ],
+          "height": 0.19000041484832764,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -29.0177,
+            -51.8062
+          ],
+          "height": 0.19000029563903809,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -29.0177,
+            -50.1962
+          ],
+          "height": 0.19000005722045898,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -27.4177,
+            -53.416199999999996
+          ],
+          "height": 0.19000029563903809,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -27.4177,
+            -51.8062
+          ],
+          "height": 0.19000017642974854,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -27.4177,
+            -50.1962
+          ],
+          "height": 0.18999993801116943,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -25.8177,
+            -53.416199999999996
+          ],
+          "height": 0.19000017642974854,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -25.8177,
+            -51.8062
+          ],
+          "height": 0.19000017642974854,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -25.8177,
+            -50.1962
+          ],
+          "height": 0.18999958038330078,
+          "normalZ": 1.0
+        }
+      ],
+      "pass": true
+    },
+    "Raduga85MzhkLanding": {
+      "renderMeshes": 6,
+      "collisionMarkers": [
+        "LandingSurface_Collision"
+      ],
+      "importedVertexCount": 8173,
+      "importedFaceCount": 2046,
+      "boundsBlenderWorldAlignedLocal": [
+        [
+          -8.519327163696289,
+          7.874940872192383
+        ],
+        [
+          -6.168553352355957,
+          6.229911804199219
+        ],
+        [
+          -1.0078946388603072e-06,
+          0.19999654591083527
+        ]
+      ],
+      "checks": [
+        {
+          "footprint": [
+            -23.0215,
+            -132.26330000000002
+          ],
+          "height": 0.1900007724761963,
+          "normalZ": 0.9999999403953552
+        },
+        {
+          "footprint": [
+            -23.0215,
+            -127.7633
+          ],
+          "height": 0.19000017642974854,
+          "normalZ": 0.9999999403953552
+        },
+        {
+          "footprint": [
+            -23.0215,
+            -123.2633
+          ],
+          "height": 0.18999958038330078,
+          "normalZ": 0.9999999403953552
+        },
+        {
+          "footprint": [
+            -21.4465,
+            -132.26330000000002
+          ],
+          "height": 0.19000065326690674,
+          "normalZ": 0.9999999403953552
+        },
+        {
+          "footprint": [
+            -21.4465,
+            -127.7633
+          ],
+          "height": 0.18999993801116943,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -21.4465,
+            -123.2633
+          ],
+          "height": 0.18999946117401123,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -19.8715,
+            -132.26330000000002
+          ],
+          "height": 0.1900005340576172,
+          "normalZ": 0.9999999403953552
+        },
+        {
+          "footprint": [
+            -19.8715,
+            -127.7633
+          ],
+          "height": 0.18999993801116943,
+          "normalZ": 1.0
+        },
+        {
+          "footprint": [
+            -19.8715,
+            -123.2633
+          ],
+          "height": 0.18999922275543213,
+          "normalZ": 1.0
+        }
+      ],
+      "pass": true
+    }
+  },
+  "geometryChecksPassed": 60,
+  "assetCount": 9
+}

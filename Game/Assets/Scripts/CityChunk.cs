@@ -206,6 +206,8 @@ namespace Panos.City
             PrepareBarbarashaEastStage(edits, materials, physics, collision);
             PrepareRadugaFrontSite(edits, materials, physics, collision);
             PrepareRadugaMallRear(edits, materials, physics, collision);
+            PrepareQuarter8183Stage(edits, materials, physics, collision);
+            PrepareExpansionYardStage(edits, materials, physics, collision);
             var yard = YardPrefab();
             // Intersections need the complete list, including roads drawn after this one.
             foreach (var road in Roads)
@@ -267,6 +269,8 @@ namespace Panos.City
             BuildShakhterovYard(yard, collision, physics[2], materials);
             BuildMallSite(collision, physics[2], materials);
             FinishRadugaMallRear(materials, physics, collision);
+            FinishQuarter8183Stage(edits);
+            BuildRadugaKiosks(edits, physics[2], collision);
             AddMesh("Фасады", walls, materials[5], collision);
             AddMesh("Крыши", roofs, materials[6], collision);
             foreach (var (key, buffer) in styled)
@@ -425,6 +429,8 @@ namespace Panos.City
             if (TryRenderBarbarashaEastStageRoad(road, sidewalks, streets, lines)) return;
             if (TryRenderRadugaFrontSiteRoad(road, sidewalks, streets, lines)) return;
             if (TryRenderRadugaMallRearRoad(road, sidewalks, streets, lines)) return;
+            if (TryRenderExpansionYardStageRoad(road, sidewalks, streets, lines)) return;
+            if (TryRenderQuarter8183StageRoad(road, sidewalks, streets, lines)) return;
             if (road.Profile != null)
             {
                 ProfileRoad(road, sidewalks, streets, lines);

@@ -1,0 +1,3802 @@
+{
+  "passed": 198,
+  "total": 198,
+  "checks": [
+    {
+      "name": "all original material definitions exact (new photo-detail slots explicitly additive)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "original tower pivot and KMC1 footprint exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "four residential entries exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Shell all original geometry and UV exact",
+      "pass": true,
+      "detail": 1062
+    },
+    {
+      "name": "Trim all original geometry and UV exact",
+      "pass": true,
+      "detail": 1169
+    },
+    {
+      "name": "Fixtures all original geometry and UV exact",
+      "pass": true,
+      "detail": 654
+    },
+    {
+      "name": "Balconies all original geometry and UV exact",
+      "pass": true,
+      "detail": 5484
+    },
+    {
+      "name": "Frames unchanged upper story geometry and UV",
+      "pass": true,
+      "detail": 7818
+    },
+    {
+      "name": "Glazing unchanged upper story geometry and UV",
+      "pass": true,
+      "detail": 599
+    },
+    {
+      "name": "Entrances unchanged upper story geometry and UV",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "Collision unchanged upper story geometry and UV",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "name": "Roof unchanged upper story geometry and UV",
+      "pass": true,
+      "detail": 194
+    },
+    {
+      "name": "original tower collision roof exact",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "name": "verified brand frontage and UV: bakery",
+      "pass": true,
+      "detail": {
+        "s": [
+          -5.28,
+          11.73
+        ],
+        "faces": 2
+      }
+    },
+    {
+      "name": "verified brand frontage and UV: begemag",
+      "pass": true,
+      "detail": {
+        "s": [
+          11.85,
+          20.66
+        ],
+        "faces": 1
+      }
+    },
+    {
+      "name": "verified brand frontage and UV: papa",
+      "pass": true,
+      "detail": {
+        "s": [
+          20.85,
+          26.12
+        ],
+        "faces": 1
+      }
+    },
+    {
+      "name": "verified brand frontage and UV: komfort",
+      "pass": true,
+      "detail": {
+        "s": [
+          26.3,
+          35.02
+        ],
+        "faces": 1
+      }
+    },
+    {
+      "name": "verified brand frontage and UV: meitan",
+      "pass": true,
+      "detail": {
+        "s": [
+          35.18,
+          38.12
+        ],
+        "faces": 1
+      }
+    },
+    {
+      "name": "verified brand frontage and UV: directory",
+      "pass": true,
+      "detail": {
+        "s": [
+          38.26,
+          41.32
+        ],
+        "faces": 1
+      }
+    },
+    {
+      "name": "verified brand frontage and UV: akvarelik",
+      "pass": true,
+      "detail": {
+        "s": [
+          41.52,
+          44.62
+        ],
+        "faces": 1
+      }
+    },
+    {
+      "name": "verified brand frontage and UV: rossko",
+      "pass": true,
+      "detail": {
+        "s": [
+          45.46,
+          66.95510030731174
+        ],
+        "faces": 1
+      }
+    },
+    {
+      "name": "bakery continuous texture across short building seam",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "observed window graphic and bicycle rack sign preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "logo face unobstructed bakery",
+      "pass": true,
+      "detail": [
+        8.997001647949219,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed bakery",
+      "pass": true,
+      "detail": [
+        8.997000694274902,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed bakery",
+      "pass": true,
+      "detail": [
+        8.99699878692627,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed begemag",
+      "pass": true,
+      "detail": [
+        8.997001647949219,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed begemag",
+      "pass": true,
+      "detail": [
+        8.997000694274902,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed begemag",
+      "pass": true,
+      "detail": [
+        8.997002601623535,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed papa",
+      "pass": true,
+      "detail": [
+        8.99699878692627,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed papa",
+      "pass": true,
+      "detail": [
+        8.997000694274902,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed papa",
+      "pass": true,
+      "detail": [
+        8.99699878692627,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed komfort",
+      "pass": true,
+      "detail": [
+        8.99699878692627,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed komfort",
+      "pass": true,
+      "detail": [
+        8.997002601623535,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed komfort",
+      "pass": true,
+      "detail": [
+        8.997001647949219,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed meitan",
+      "pass": true,
+      "detail": [
+        8.997002601623535,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed meitan",
+      "pass": true,
+      "detail": [
+        8.99699878692627,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed meitan",
+      "pass": true,
+      "detail": [
+        8.996999740600586,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed directory",
+      "pass": true,
+      "detail": [
+        8.996999740600586,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed directory",
+      "pass": true,
+      "detail": [
+        8.99699878692627,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed directory",
+      "pass": true,
+      "detail": [
+        8.997001647949219,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed akvarelik",
+      "pass": true,
+      "detail": [
+        8.997000694274902,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed akvarelik",
+      "pass": true,
+      "detail": [
+        8.997000694274902,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed akvarelik",
+      "pass": true,
+      "detail": [
+        8.996999740600586,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed rossko",
+      "pass": true,
+      "detail": [
+        8.99699878692627,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed rossko",
+      "pass": true,
+      "detail": [
+        8.996997833251953,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "logo face unobstructed rossko",
+      "pass": true,
+      "detail": [
+        8.99699878692627,
+        "Shakhterov81B_Signage"
+      ]
+    },
+    {
+      "name": "original tower roof surface",
+      "pass": true,
+      "detail": {
+        "s": 44.808701038360596,
+        "d": -7.382253646850586,
+        "world": [
+          567.7241363525391,
+          18.549999237060547,
+          1324.5039138793945
+        ],
+        "actual": 18.549999237060547
+      }
+    },
+    {
+      "name": "original tower roof surface",
+      "pass": true,
+      "detail": {
+        "s": 22.4053475856781,
+        "d": -3.6856298446655273,
+        "world": [
+          559.8452849388123,
+          18.549999237060547,
+          1303.208396911621
+        ],
+        "actual": 18.549999237060547
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": -4.2,
+        "d": 1.3,
+        "world": [
+          551.0062208175659,
+          6.320000171661377,
+          1277.6237907409668
+        ],
+        "actual": 6.319999694824219
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": -4.2,
+        "d": 5.25,
+        "world": [
+          554.4382419586182,
+          6.320000171661377,
+          1275.6683540344238
+        ],
+        "actual": 6.319999694824219
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": -4.2,
+        "d": 12.551733333333335,
+        "world": [
+          560.7824687957764,
+          6.320000171661377,
+          1272.0536499023438
+        ],
+        "actual": 6.319999694824219
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": -4.2,
+        "d": 13.801733333333335,
+        "world": [
+          561.8685512542725,
+          0.699999988079071,
+          1271.4348411560059
+        ],
+        "actual": 0.7000000476837158
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": -4.2,
+        "d": 16.301733333333335,
+        "world": [
+          564.040717124939,
+          0.699999988079071,
+          1270.1972198486328
+        ],
+        "actual": 0.7000000476837158
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": -4.2,
+        "d": 19.511733333333336,
+        "world": [
+          566.8297777175903,
+          0.699999988079071,
+          1268.6081199645996
+        ],
+        "actual": 0.7000000476837158
+      }
+    },
+    {
+      "name": "new retail body physical external wall",
+      "pass": true,
+      "detail": {
+        "s": -4.2,
+        "d": 12.92473554611206
+      }
+    },
+    {
+      "name": "no ghost geometry on lower plaza beyond podium and stairs",
+      "pass": true,
+      "detail": {
+        "world": [
+          568.2894716262817,
+          0.1899999976158142,
+          1267.776439666748
+        ]
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": -2.5,
+        "d": 1.3,
+        "world": [
+          551.8478012084961,
+          6.320000171661377,
+          1279.1008605957031
+        ],
+        "actual": 6.320000171661377
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": -2.5,
+        "d": 5.25,
+        "world": [
+          555.279821395874,
+          6.320000171661377,
+          1277.1454238891602
+        ],
+        "actual": 6.320000648498535
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": -2.5,
+        "d": 12.150155555555555,
+        "world": [
+          561.2751331329346,
+          6.320000171661377,
+          1273.7295188903809
+        ],
+        "actual": 6.319999694824219
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": -2.5,
+        "d": 13.400155555555555,
+        "world": [
+          562.3612155914307,
+          0.699999988079071,
+          1273.110710144043
+        ],
+        "actual": 0.6999999284744263
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": -2.5,
+        "d": 15.900155555555553,
+        "world": [
+          564.5333805084229,
+          0.699999988079071,
+          1271.8730926513672
+        ],
+        "actual": 0.6999999284744263
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": -2.5,
+        "d": 19.110155555555554,
+        "world": [
+          567.3224391937256,
+          0.699999988079071,
+          1270.2839889526367
+        ],
+        "actual": 0.7000000476837158
+      }
+    },
+    {
+      "name": "new retail body physical external wall",
+      "pass": true,
+      "detail": {
+        "s": -2.5,
+        "d": 12.523157596588135
+      }
+    },
+    {
+      "name": "no ghost geometry on lower plaza beyond podium and stairs",
+      "pass": true,
+      "detail": {
+        "world": [
+          568.7821350097656,
+          0.1899999976158142,
+          1269.4523086547852
+        ]
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 1.0,
+        "d": 1.3,
+        "world": [
+          553.5804672241211,
+          6.320000171661377,
+          1282.1418933868408
+        ],
+        "actual": 6.319999694824219
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 1.0,
+        "d": 5.25,
+        "world": [
+          557.0124878883362,
+          6.320000171661377,
+          1280.1864547729492
+        ],
+        "actual": 6.319999694824219
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 1.0,
+        "d": 11.5456,
+        "world": [
+          562.4825210571289,
+          6.320000171661377,
+          1277.0698356628418
+        ],
+        "actual": 6.320000171661377
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 1.0,
+        "d": 12.7956,
+        "world": [
+          563.568603515625,
+          0.699999988079071,
+          1276.451026916504
+        ],
+        "actual": 0.7000000476837158
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 1.0,
+        "d": 15.2956,
+        "world": [
+          565.7407684326172,
+          0.699999988079071,
+          1275.2134094238281
+        ],
+        "actual": 0.6999999284744263
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 1.0,
+        "d": 18.5056,
+        "world": [
+          568.5298290252686,
+          0.699999988079071,
+          1273.6243057250977
+        ],
+        "actual": 0.7000000476837158
+      }
+    },
+    {
+      "name": "new retail body physical external wall",
+      "pass": true,
+      "detail": {
+        "s": 1.0,
+        "d": 11.918601274490356
+      }
+    },
+    {
+      "name": "no ghost geometry on lower plaza beyond podium and stairs",
+      "pass": true,
+      "detail": {
+        "world": [
+          569.98952293396,
+          0.1899999976158142,
+          1272.792625427246
+        ]
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 12,
+        "d": 1.3,
+        "world": [
+          559.0259881019592,
+          6.320000171661377,
+          1291.699420928955
+        ],
+        "actual": 6.320000171661377
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 12,
+        "d": 5.25,
+        "world": [
+          562.4580092430115,
+          6.320000171661377,
+          1289.743984222412
+        ],
+        "actual": 6.320000648498535
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 12,
+        "d": 11.3916,
+        "world": [
+          567.7942361831665,
+          6.320000171661377,
+          1286.7036018371582
+        ],
+        "actual": 6.319999694824219
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 12,
+        "d": 12.6416,
+        "world": [
+          568.8803186416626,
+          0.699999988079071,
+          1286.0847930908203
+        ],
+        "actual": 0.7000001668930054
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 12,
+        "d": 15.1416,
+        "world": [
+          571.0524835586548,
+          0.699999988079071,
+          1284.847173690796
+        ],
+        "actual": 0.6999999284744263
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 12,
+        "d": 18.3516,
+        "world": [
+          573.8415451049805,
+          0.699999988079071,
+          1283.258071899414
+        ],
+        "actual": 0.6999999284744263
+      }
+    },
+    {
+      "name": "new retail body physical external wall",
+      "pass": true,
+      "detail": {
+        "s": 12,
+        "d": 11.7646005153656
+      }
+    },
+    {
+      "name": "no ghost geometry on lower plaza beyond podium and stairs",
+      "pass": true,
+      "detail": {
+        "world": [
+          575.3012399673462,
+          0.1899999976158142,
+          1282.4263916015625
+        ]
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 25,
+        "d": 1.3,
+        "world": [
+          565.4616047143936,
+          6.320000171661377,
+          1302.9946794509888
+        ],
+        "actual": 6.320000171661377
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 25,
+        "d": 5.25,
+        "world": [
+          568.8936257362366,
+          6.320000171661377,
+          1301.0392417907715
+        ],
+        "actual": 6.319999694824219
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 25,
+        "d": 11.2096,
+        "world": [
+          574.071720123291,
+          6.320000171661377,
+          1298.0889568328857
+        ],
+        "actual": 6.320000648498535
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 25,
+        "d": 12.4596,
+        "world": [
+          575.1578025817871,
+          0.635185182094574,
+          1297.4701480865479
+        ],
+        "actual": 0.6351852416992188
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 25,
+        "d": 14.959599999999998,
+        "world": [
+          577.3299674987793,
+          0.635185182094574,
+          1296.2325286865234
+        ],
+        "actual": 0.6351852416992188
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 25,
+        "d": 18.1696,
+        "world": [
+          580.119026184082,
+          0.635185182094574,
+          1294.6434288024902
+        ],
+        "actual": 0.6351852416992188
+      }
+    },
+    {
+      "name": "new retail body physical external wall",
+      "pass": true,
+      "detail": {
+        "s": 25,
+        "d": 11.582601070404053
+      }
+    },
+    {
+      "name": "no ghost geometry on lower plaza beyond podium and stairs",
+      "pass": true,
+      "detail": {
+        "world": [
+          581.5787220001221,
+          0.1899999976158142,
+          1293.8117485046387
+        ]
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 36.4,
+        "d": 1.3,
+        "world": [
+          571.1051468849182,
+          6.320000171661377,
+          1312.8997523784637
+        ],
+        "actual": 6.319999694824219
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 36.4,
+        "d": 5.25,
+        "world": [
+          574.5371685028076,
+          6.320000171661377,
+          1310.944314956665
+        ],
+        "actual": 6.320000171661377
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 36.4,
+        "d": 11.05,
+        "world": [
+          579.5765905380249,
+          6.320000171661377,
+          1308.073040008545
+        ],
+        "actual": 6.320000648498535
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 36.4,
+        "d": 12.3,
+        "world": [
+          580.6626739501953,
+          0.529629647731781,
+          1307.4542307853699
+        ],
+        "actual": 0.5296295881271362
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 36.4,
+        "d": 14.8,
+        "world": [
+          582.8348388671875,
+          0.529629647731781,
+          1306.2166118621826
+        ],
+        "actual": 0.5296295881271362
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 36.4,
+        "d": 18.01,
+        "world": [
+          585.6238975524902,
+          0.529629647731781,
+          1304.6275100708008
+        ],
+        "actual": 0.5296295881271362
+      }
+    },
+    {
+      "name": "new retail body physical external wall",
+      "pass": true,
+      "detail": {
+        "s": 36.4,
+        "d": 11.42300033569336
+      }
+    },
+    {
+      "name": "no ghost geometry on lower plaza beyond podium and stairs",
+      "pass": true,
+      "detail": {
+        "world": [
+          587.0835952758789,
+          0.1899999976158142,
+          1303.7958297729492
+        ]
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 47,
+        "d": 1.3,
+        "world": [
+          576.3526487350464,
+          6.320000171661377,
+          1322.1097326278687
+        ],
+        "actual": 6.320000171661377
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 47,
+        "d": 5.25,
+        "world": [
+          579.7846698760986,
+          6.320000171661377,
+          1320.1542949676514
+        ],
+        "actual": 6.320000171661377
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 47,
+        "d": 10.9016,
+        "world": [
+          584.6951522827148,
+          6.320000171661377,
+          1317.3564848899841
+        ],
+        "actual": 6.320000648498535
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 47,
+        "d": 12.1516,
+        "world": [
+          585.7812347412109,
+          0.44999998807907104,
+          1316.737675666809
+        ],
+        "actual": 0.44999992847442627
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 47,
+        "d": 14.651599999999998,
+        "world": [
+          587.9533996582031,
+          0.44999998807907104,
+          1315.500057220459
+        ],
+        "actual": 0.45000016689300537
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 47,
+        "d": 17.8616,
+        "world": [
+          590.7424621582031,
+          0.44999998807907104,
+          1313.9109544754028
+        ],
+        "actual": 0.45000016689300537
+      }
+    },
+    {
+      "name": "new retail body physical external wall",
+      "pass": true,
+      "detail": {
+        "s": 47,
+        "d": 11.274602890014648
+      }
+    },
+    {
+      "name": "no ghost geometry on lower plaza beyond podium and stairs",
+      "pass": true,
+      "detail": {
+        "world": [
+          592.2021560668945,
+          0.1899999976158142,
+          1313.0792760849
+        ]
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 59,
+        "d": 1.3,
+        "world": [
+          582.2932186126709,
+          6.320000171661377,
+          1332.5361232757568
+        ],
+        "actual": 6.320000171661377
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 59,
+        "d": 5.25,
+        "world": [
+          585.7252388000488,
+          6.320000171661377,
+          1330.5806865692139
+        ],
+        "actual": 6.320000171661377
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 59,
+        "d": 10.733600000000001,
+        "world": [
+          590.4897537231445,
+          6.320000171661377,
+          1327.866044998169
+        ],
+        "actual": 6.320000648498535
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 59,
+        "d": 11.983600000000001,
+        "world": [
+          591.5758361816406,
+          0.44999998807907104,
+          1327.2472352981567
+        ],
+        "actual": 0.44999992847442627
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 59,
+        "d": 14.4836,
+        "world": [
+          593.7480010986328,
+          0.44999998807907104,
+          1326.0096168518066
+        ],
+        "actual": 0.44999992847442627
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 59,
+        "d": 17.6936,
+        "world": [
+          596.5370597839355,
+          0.44999998807907104,
+          1324.4205150604248
+        ],
+        "actual": 0.45000016689300537
+      }
+    },
+    {
+      "name": "new retail body physical external wall",
+      "pass": true,
+      "detail": {
+        "s": 59,
+        "d": 11.10660171508789
+      }
+    },
+    {
+      "name": "no ghost geometry on lower plaza beyond podium and stairs",
+      "pass": true,
+      "detail": {
+        "world": [
+          597.9967575073242,
+          0.1899999976158142,
+          1323.5888347625732
+        ]
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 66.22510030731173,
+        "d": 1.3,
+        "world": [
+          585.8699855804443,
+          6.320000171661377,
+          1338.8137645721436
+        ],
+        "actual": 6.320000171661377
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 66.22510030731173,
+        "d": 5.25,
+        "world": [
+          589.3020057678223,
+          6.320000171661377,
+          1336.8583278656006
+        ],
+        "actual": 6.320000171661377
+      }
+    },
+    {
+      "name": "new physically continuous flat retail roof",
+      "pass": true,
+      "detail": {
+        "s": 66.22510030731173,
+        "d": 10.632448595697637,
+        "world": [
+          593.9786338806152,
+          6.320000171661377,
+          1334.193759918213
+        ],
+        "actual": 6.320000171661377
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 66.22510030731173,
+        "d": 11.882448595697637,
+        "world": [
+          595.0647163391113,
+          0.44999998807907104,
+          1333.574951171875
+        ],
+        "actual": 0.44999992847442627
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 66.22510030731173,
+        "d": 14.382448595697635,
+        "world": [
+          597.2368812561035,
+          0.44999998807907104,
+          1332.3373336791992
+        ],
+        "actual": 0.44999992847442627
+      }
+    },
+    {
+      "name": "upper red podium surface",
+      "pass": true,
+      "detail": {
+        "s": 66.22510030731173,
+        "d": 17.592448595697636,
+        "world": [
+          600.0259399414062,
+          0.44999998807907104,
+          1330.7482299804688
+        ],
+        "actual": 0.44999992847442627
+      }
+    },
+    {
+      "name": "new retail body physical external wall",
+      "pass": true,
+      "detail": {
+        "s": 66.22510030731173,
+        "d": 11.005447387695312
+      }
+    },
+    {
+      "name": "no ghost geometry on lower plaza beyond podium and stairs",
+      "pass": true,
+      "detail": {
+        "world": [
+          601.4856338500977,
+          0.1899999976158142,
+          1329.9165496826172
+        ]
+      }
+    },
+    {
+      "name": "exact continuous podium gradient joint",
+      "pass": true,
+      "detail": {
+        "s": 17.98,
+        "d": 15.15788,
+        "world": [
+          574.0270128250122,
+          0.699999988079071,
+          1290.0349292755127
+        ],
+        "actual": 0.6999999284744263
+      }
+    },
+    {
+      "name": "exact continuous podium gradient joint",
+      "pass": true,
+      "detail": {
+        "s": 18.02,
+        "d": 15.15732,
+        "world": [
+          574.0463285446167,
+          0.6998147964477539,
+          1290.0699634552002
+        ],
+        "actual": 0.6998149156570435
+      }
+    },
+    {
+      "name": "exact continuous podium gradient joint",
+      "pass": true,
+      "detail": {
+        "s": 44.98,
+        "d": 14.77988,
+        "world": [
+          587.0648612976074,
+          0.4501851797103882,
+          1313.6814408302307
+        ],
+        "actual": 0.4501851797103882
+      }
+    },
+    {
+      "name": "exact continuous podium gradient joint",
+      "pass": true,
+      "detail": {
+        "s": 45.02,
+        "d": 14.77932,
+        "world": [
+          587.0841770172119,
+          0.44999998807907104,
+          1313.716474056244
+        ],
+        "actual": 0.44999992847442627
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 2.16,
+        "d": 18.82936,
+        "world": [
+          569.3853855133057,
+          0.5724999904632568,
+          1274.4719161987305
+        ],
+        "actual": 0.5725001096725464
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 2.16,
+        "d": 19.14936,
+        "world": [
+          569.6634254455566,
+          0.4449999928474426,
+          1274.3134994506836
+        ],
+        "actual": 0.4449998140335083
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 2.16,
+        "d": 19.46936,
+        "world": [
+          569.9414615631104,
+          0.3174999952316284,
+          1274.1550827026367
+        ],
+        "actual": 0.31750011444091797
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 2.16,
+        "d": 19.789360000000002,
+        "world": [
+          570.2194995880127,
+          0.1899999976158142,
+          1273.996669769287
+        ],
+        "actual": 0.19000005722045898
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 3.0,
+        "d": 18.817600000000002,
+        "world": [
+          569.7910099029541,
+          0.5724999904632568,
+          1275.2075843811035
+        ],
+        "actual": 0.5725001096725464
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 3.0,
+        "d": 19.137600000000003,
+        "world": [
+          570.0690460205078,
+          0.4449999928474426,
+          1275.0491676330566
+        ],
+        "actual": 0.4449998140335083
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 3.0,
+        "d": 19.457600000000003,
+        "world": [
+          570.3470840454102,
+          0.3174999952316284,
+          1274.890754699707
+        ],
+        "actual": 0.31750035285949707
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 3.0,
+        "d": 19.777600000000003,
+        "world": [
+          570.6251201629639,
+          0.1899999976158142,
+          1274.7323379516602
+        ],
+        "actual": 0.19000005722045898
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 3.8400000000000003,
+        "d": 18.80584,
+        "world": [
+          570.1966314315796,
+          0.5724999904632568,
+          1275.9432525634766
+        ],
+        "actual": 0.5724999904632568
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 3.8400000000000003,
+        "d": 19.12584,
+        "world": [
+          570.4746675491333,
+          0.4449999928474426,
+          1275.7848358154297
+        ],
+        "actual": 0.44499969482421875
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 3.8400000000000003,
+        "d": 19.44584,
+        "world": [
+          570.7527055740356,
+          0.3174999952316284,
+          1275.6264190673828
+        ],
+        "actual": 0.31750011444091797
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 3.8400000000000003,
+        "d": 19.76584,
+        "world": [
+          571.030743598938,
+          0.1899999976158142,
+          1275.4680061340332
+        ],
+        "actual": 0.19000005722045898
+      }
+    },
+    {
+      "name": "shared courtyard exact toe/threshold",
+      "pass": true,
+      "detail": 1.773669055182836e-06
+    },
+    {
+      "name": "new retail entrance landing",
+      "pass": true,
+      "detail": {
+        "s": 3.0,
+        "d": 12.267600000000002,
+        "world": [
+          564.0999374389648,
+          0.699999988079071,
+          1278.4501419067383
+        ],
+        "actual": 0.6999999284744263
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 14.404,
+        "d": 18.657944,
+        "world": [
+          575.2978115081787,
+          0.5724999904632568,
+          1285.1951694488525
+        ],
+        "actual": 0.5725002288818359
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 14.404,
+        "d": 18.977944,
+        "world": [
+          575.5758476257324,
+          0.4449999928474426,
+          1285.0367546081543
+        ],
+        "actual": 0.4450000524520874
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 14.404,
+        "d": 19.297944,
+        "world": [
+          575.8538837432861,
+          0.3174999952316284,
+          1284.8783378601074
+        ],
+        "actual": 0.31750035285949707
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 14.404,
+        "d": 19.617944,
+        "world": [
+          576.1319236755371,
+          0.1899999976158142,
+          1284.7199230194092
+        ],
+        "actual": 0.19000005722045898
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 15.34,
+        "d": 18.644840000000002,
+        "world": [
+          575.7497901916504,
+          0.5724999904632568,
+          1286.0149154663086
+        ],
+        "actual": 0.5725001096725464
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 15.34,
+        "d": 18.964840000000002,
+        "world": [
+          576.0278263092041,
+          0.4449999928474426,
+          1285.8564987182617
+        ],
+        "actual": 0.44499993324279785
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 15.34,
+        "d": 19.284840000000003,
+        "world": [
+          576.3058624267578,
+          0.3174999952316284,
+          1285.698085784912
+        ],
+        "actual": 0.31750011444091797
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 15.34,
+        "d": 19.604840000000003,
+        "world": [
+          576.5839004516602,
+          0.1899999976158142,
+          1285.5396690368652
+        ],
+        "actual": 0.19000029563903809
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 16.276,
+        "d": 18.631736,
+        "world": [
+          576.2017669677734,
+          0.5724999904632568,
+          1286.834659576416
+        ],
+        "actual": 0.5725001096725464
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 16.276,
+        "d": 18.951736,
+        "world": [
+          576.4798049926758,
+          0.4449999928474426,
+          1286.6762428283691
+        ],
+        "actual": 0.4449998140335083
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 16.276,
+        "d": 19.271736,
+        "world": [
+          576.7578411102295,
+          0.3174999952316284,
+          1286.5178298950195
+        ],
+        "actual": 0.31750011444091797
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 16.276,
+        "d": 19.591736,
+        "world": [
+          577.0358791351318,
+          0.1899999976158142,
+          1286.3594131469727
+        ],
+        "actual": 0.19000005722045898
+      }
+    },
+    {
+      "name": "shared courtyard exact toe/threshold",
+      "pass": true,
+      "detail": 1.8523537619330455e-06
+    },
+    {
+      "name": "new retail entrance landing",
+      "pass": true,
+      "detail": {
+        "s": 15.0,
+        "d": 12.0996,
+        "world": [
+          569.8945355415344,
+          0.699999988079071,
+          1288.9597053527832
+        ],
+        "actual": 0.7000001668930054
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 33.779999999999994,
+        "d": 18.386680000000002,
+        "world": [
+          584.6541576385498,
+          0.43259260058403015,
+          1302.164605140686
+        ],
+        "actual": 0.43259263038635254
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 33.779999999999994,
+        "d": 18.706680000000002,
+        "world": [
+          584.9321937561035,
+          0.311296284198761,
+          1302.0061902999878
+        ],
+        "actual": 0.3112964630126953
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 33.779999999999994,
+        "d": 19.026680000000002,
+        "world": [
+          585.2102317810059,
+          0.1899999976158142,
+          1301.8477754592896
+        ],
+        "actual": 0.19000029563903809
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 34.8,
+        "d": 18.3724,
+        "world": [
+          585.1466979980469,
+          0.42629629373550415,
+          1303.057918548584
+        ],
+        "actual": 0.4262964725494385
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 34.8,
+        "d": 18.6924,
+        "world": [
+          585.4247360229492,
+          0.3081481456756592,
+          1302.8995037078857
+        ],
+        "actual": 0.3081483840942383
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 34.8,
+        "d": 19.0124,
+        "world": [
+          585.7027702331543,
+          0.1899999976158142,
+          1302.7410879135132
+        ],
+        "actual": 0.19000029563903809
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 35.82,
+        "d": 18.35812,
+        "world": [
+          585.6392402648926,
+          0.41999998688697815,
+          1303.951231956482
+        ],
+        "actual": 0.4200000762939453
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 35.82,
+        "d": 18.67812,
+        "world": [
+          585.9172782897949,
+          0.3050000071525574,
+          1303.7928161621094
+        ],
+        "actual": 0.30499982833862305
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 35.82,
+        "d": 18.99812,
+        "world": [
+          586.1953125,
+          0.1899999976158142,
+          1303.6344013214111
+        ],
+        "actual": 0.19000029563903809
+      }
+    },
+    {
+      "name": "shared courtyard exact toe/threshold",
+      "pass": true,
+      "detail": 1.492213414167054e-06
+    },
+    {
+      "name": "new retail entrance landing",
+      "pass": true,
+      "detail": {
+        "s": 34.8,
+        "d": 11.8224,
+        "world": [
+          579.4556245803833,
+          0.5444444417953491,
+          1306.3004789352417
+        ],
+        "actual": 0.5444443225860596
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 54.01,
+        "d": 18.168460000000003,
+        "world": [
+          594.479362487793,
+          0.3199999928474426,
+          1319.8497924804688
+        ],
+        "actual": 0.32000017166137695
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 54.01,
+        "d": 18.618460000000002,
+        "world": [
+          594.8703498840332,
+          0.1899999976158142,
+          1319.6270217895508
+        ],
+        "actual": 0.19000005722045898
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 55.0,
+        "d": 18.154600000000002,
+        "world": [
+          594.9574165344238,
+          0.3199999928474426,
+          1320.7168340682983
+        ],
+        "actual": 0.31999993324279785
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 55.0,
+        "d": 18.6046,
+        "world": [
+          595.3484077453613,
+          0.1899999976158142,
+          1320.494062423706
+        ],
+        "actual": 0.19000005722045898
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 55.99,
+        "d": 18.14074,
+        "world": [
+          595.4354724884033,
+          0.3199999928474426,
+          1321.583875656128
+        ],
+        "actual": 0.32000017166137695
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 55.99,
+        "d": 18.59074,
+        "world": [
+          595.8264617919922,
+          0.1899999976158142,
+          1321.3611040115356
+        ],
+        "actual": 0.18999981880187988
+      }
+    },
+    {
+      "name": "shared courtyard exact toe/threshold",
+      "pass": true,
+      "detail": 2.9108497301422176e-06
+    },
+    {
+      "name": "new retail entrance landing",
+      "pass": true,
+      "detail": {
+        "s": 55.0,
+        "d": 11.5396,
+        "world": [
+          589.2098693847656,
+          0.44999998807907104,
+          1323.991572380066
+        ],
+        "actual": 0.44999992847442627
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 63.5,
+        "d": 18.035600000000002,
+        "world": [
+          599.0619239807129,
+          0.3199999928474426,
+          1328.1611051559448
+        ],
+        "actual": 0.31999969482421875
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 63.5,
+        "d": 18.4856,
+        "world": [
+          599.4529113769531,
+          0.1899999976158142,
+          1327.9383344650269
+        ],
+        "actual": 0.19000005722045898
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 64.55,
+        "d": 18.0209,
+        "world": [
+          599.5689544677734,
+          0.3199999928474426,
+          1329.080693244934
+        ],
+        "actual": 0.31999993324279785
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 64.55,
+        "d": 18.4709,
+        "world": [
+          599.9599418640137,
+          0.1899999976158142,
+          1328.857922554016
+        ],
+        "actual": 0.19000005722045898
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 65.6,
+        "d": 18.006200000000003,
+        "world": [
+          600.0759811401367,
+          0.3199999928474426,
+          1330.0002746582031
+        ],
+        "actual": 0.31999993324279785
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": 65.6,
+        "d": 18.456200000000003,
+        "world": [
+          600.466968536377,
+          0.1899999976158142,
+          1329.7775039672852
+        ],
+        "actual": 0.19000029563903809
+      }
+    },
+    {
+      "name": "shared courtyard exact toe/threshold",
+      "pass": true,
+      "detail": 4.884548502559483e-06
+    },
+    {
+      "name": "new retail entrance landing",
+      "pass": true,
+      "detail": {
+        "s": 64.55,
+        "d": 11.4059,
+        "world": [
+          593.821403503418,
+          0.44999998807907104,
+          1332.355432510376
+        ],
+        "actual": 0.45000016689300537
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": -3.3720000000000003,
+        "d": 19.633641333333333,
+        "world": [
+          567.3455972671509,
+          0.5724999904632568,
+          1269.267189025879
+        ],
+        "actual": 0.5725001096725464
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": -3.3720000000000003,
+        "d": 19.908641333333335,
+        "world": [
+          567.5845365524292,
+          0.4449999928474426,
+          1269.1310539245605
+        ],
+        "actual": 0.44499993324279785
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": -3.3720000000000003,
+        "d": 20.183641333333334,
+        "world": [
+          567.8234739303589,
+          0.3174999952316284,
+          1268.994915008545
+        ],
+        "actual": 0.31750011444091797
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": -3.3720000000000003,
+        "d": 20.458641333333333,
+        "world": [
+          568.0624113082886,
+          0.1899999976158142,
+          1268.8587760925293
+        ],
+        "actual": 0.19000005722045898
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": -2.7,
+        "d": 19.474899999999998,
+        "world": [
+          567.5403432846069,
+          0.5724999904632568,
+          1269.9296531677246
+        ],
+        "actual": 0.5724998712539673
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": -2.7,
+        "d": 19.7499,
+        "world": [
+          567.7792825698853,
+          0.4449999928474426,
+          1269.793514251709
+        ],
+        "actual": 0.4449998140335083
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": -2.7,
+        "d": 20.0249,
+        "world": [
+          568.0182218551636,
+          0.3174999952316284,
+          1269.6573753356934
+        ],
+        "actual": 0.31750011444091797
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": -2.7,
+        "d": 20.299899999999997,
+        "world": [
+          568.2571592330933,
+          0.1899999976158142,
+          1269.521240234375
+        ],
+        "actual": 0.19000029563903809
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": -2.028,
+        "d": 19.316158666666666,
+        "world": [
+          567.7350912094116,
+          0.5724999904632568,
+          1270.5921173095703
+        ],
+        "actual": 0.5724998712539673
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": -2.028,
+        "d": 19.59115866666667,
+        "world": [
+          567.9740285873413,
+          0.4449999928474426,
+          1270.4559783935547
+        ],
+        "actual": 0.4449998140335083
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": -2.028,
+        "d": 19.866158666666667,
+        "world": [
+          568.2129678726196,
+          0.3174999952316284,
+          1270.319839477539
+        ],
+        "actual": 0.31750011444091797
+      }
+    },
+    {
+      "name": "actual step tread physical grade",
+      "pass": true,
+      "detail": {
+        "s": -2.028,
+        "d": 20.141158666666666,
+        "world": [
+          568.451907157898,
+          0.1899999976158142,
+          1270.1837005615234
+        ],
+        "actual": 0.18999981880187988
+      }
+    },
+    {
+      "name": "shared courtyard exact toe/threshold",
+      "pass": true,
+      "detail": 1.3356875570025295e-06
+    },
+    {
+      "name": "new retail entrance landing",
+      "pass": true,
+      "detail": {
+        "s": -2.7,
+        "d": 12.9474,
+        "world": [
+          561.8688220977783,
+          0.699999988079071,
+          1273.161075592041
+        ],
+        "actual": 0.7000000476837158
+      }
+    },
+    {
+      "name": "short confirmed stroller ramp physical approach",
+      "pass": true,
+      "detail": {
+        "s": 13.44,
+        "d": 18.70344,
+        "world": [
+          574.8601150512695,
+          0.6234999895095825,
+          1284.335060119629
+        ],
+        "actual": 0.6234995126724243
+      }
+    },
+    {
+      "name": "short confirmed stroller ramp physical approach",
+      "pass": true,
+      "detail": {
+        "s": 13.44,
+        "d": 19.08744,
+        "world": [
+          575.1937599182129,
+          0.47049999237060547,
+          1284.1449604034424
+        ],
+        "actual": 0.47049951553344727
+      }
+    },
+    {
+      "name": "short confirmed stroller ramp physical approach",
+      "pass": true,
+      "detail": {
+        "s": 13.44,
+        "d": 19.47144,
+        "world": [
+          575.5274028778076,
+          0.3174999952316284,
+          1283.9548625946045
+        ],
+        "actual": 0.31750035285949707
+      }
+    },
+    {
+      "name": "short confirmed stroller ramp physical approach",
+      "pass": true,
+      "detail": {
+        "s": 13.44,
+        "d": 19.72744,
+        "world": [
+          575.749834060669,
+          0.21549999713897705,
+          1283.828130722046
+        ],
+        "actual": 0.2154998779296875
+      }
+    }
+  ],
+  "roofSamples": [
+    {
+      "world": [
+        567.7241363525391,
+        18.549999237060547,
+        1324.5039138793945
+      ],
+      "s": 44.808701038360596,
+      "d": -7.382253646850586,
+      "expected": 18.55
+    },
+    {
+      "world": [
+        559.8452849388123,
+        18.549999237060547,
+        1303.208396911621
+      ],
+      "s": 22.4053475856781,
+      "d": -3.6856298446655273,
+      "expected": 18.55
+    }
+  ],
+  "retailRoofSamples": [
+    {
+      "world": [
+        551.0062208175659,
+        6.320000171661377,
+        1277.6237907409668
+      ],
+      "s": -4.2,
+      "d": 1.3,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        554.4382419586182,
+        6.320000171661377,
+        1275.6683540344238
+      ],
+      "s": -4.2,
+      "d": 5.25,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        560.7824687957764,
+        6.320000171661377,
+        1272.0536499023438
+      ],
+      "s": -4.2,
+      "d": 12.551733333333335,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        551.8478012084961,
+        6.320000171661377,
+        1279.1008605957031
+      ],
+      "s": -2.5,
+      "d": 1.3,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        555.279821395874,
+        6.320000171661377,
+        1277.1454238891602
+      ],
+      "s": -2.5,
+      "d": 5.25,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        561.2751331329346,
+        6.320000171661377,
+        1273.7295188903809
+      ],
+      "s": -2.5,
+      "d": 12.150155555555555,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        553.5804672241211,
+        6.320000171661377,
+        1282.1418933868408
+      ],
+      "s": 1.0,
+      "d": 1.3,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        557.0124878883362,
+        6.320000171661377,
+        1280.1864547729492
+      ],
+      "s": 1.0,
+      "d": 5.25,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        562.4825210571289,
+        6.320000171661377,
+        1277.0698356628418
+      ],
+      "s": 1.0,
+      "d": 11.5456,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        559.0259881019592,
+        6.320000171661377,
+        1291.699420928955
+      ],
+      "s": 12,
+      "d": 1.3,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        562.4580092430115,
+        6.320000171661377,
+        1289.743984222412
+      ],
+      "s": 12,
+      "d": 5.25,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        567.7942361831665,
+        6.320000171661377,
+        1286.7036018371582
+      ],
+      "s": 12,
+      "d": 11.3916,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        565.4616047143936,
+        6.320000171661377,
+        1302.9946794509888
+      ],
+      "s": 25,
+      "d": 1.3,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        568.8936257362366,
+        6.320000171661377,
+        1301.0392417907715
+      ],
+      "s": 25,
+      "d": 5.25,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        574.071720123291,
+        6.320000171661377,
+        1298.0889568328857
+      ],
+      "s": 25,
+      "d": 11.2096,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        571.1051468849182,
+        6.320000171661377,
+        1312.8997523784637
+      ],
+      "s": 36.4,
+      "d": 1.3,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        574.5371685028076,
+        6.320000171661377,
+        1310.944314956665
+      ],
+      "s": 36.4,
+      "d": 5.25,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        579.5765905380249,
+        6.320000171661377,
+        1308.073040008545
+      ],
+      "s": 36.4,
+      "d": 11.05,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        576.3526487350464,
+        6.320000171661377,
+        1322.1097326278687
+      ],
+      "s": 47,
+      "d": 1.3,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        579.7846698760986,
+        6.320000171661377,
+        1320.1542949676514
+      ],
+      "s": 47,
+      "d": 5.25,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        584.6951522827148,
+        6.320000171661377,
+        1317.3564848899841
+      ],
+      "s": 47,
+      "d": 10.9016,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        582.2932186126709,
+        6.320000171661377,
+        1332.5361232757568
+      ],
+      "s": 59,
+      "d": 1.3,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        585.7252388000488,
+        6.320000171661377,
+        1330.5806865692139
+      ],
+      "s": 59,
+      "d": 5.25,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        590.4897537231445,
+        6.320000171661377,
+        1327.866044998169
+      ],
+      "s": 59,
+      "d": 10.733600000000001,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        585.8699855804443,
+        6.320000171661377,
+        1338.8137645721436
+      ],
+      "s": 66.22510030731173,
+      "d": 1.3,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        589.3020057678223,
+        6.320000171661377,
+        1336.8583278656006
+      ],
+      "s": 66.22510030731173,
+      "d": 5.25,
+      "expected": 6.32
+    },
+    {
+      "world": [
+        593.9786338806152,
+        6.320000171661377,
+        1334.193759918213
+      ],
+      "s": 66.22510030731173,
+      "d": 10.632448595697637,
+      "expected": 6.32
+    }
+  ],
+  "podiumSamples": [
+    {
+      "world": [
+        561.8685512542725,
+        0.699999988079071,
+        1271.4348411560059
+      ],
+      "s": -4.2,
+      "d": 13.801733333333335,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        564.040717124939,
+        0.699999988079071,
+        1270.1972198486328
+      ],
+      "s": -4.2,
+      "d": 16.301733333333335,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        566.8297777175903,
+        0.699999988079071,
+        1268.6081199645996
+      ],
+      "s": -4.2,
+      "d": 19.511733333333336,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        562.3612155914307,
+        0.699999988079071,
+        1273.110710144043
+      ],
+      "s": -2.5,
+      "d": 13.400155555555555,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        564.5333805084229,
+        0.699999988079071,
+        1271.8730926513672
+      ],
+      "s": -2.5,
+      "d": 15.900155555555553,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        567.3224391937256,
+        0.699999988079071,
+        1270.2839889526367
+      ],
+      "s": -2.5,
+      "d": 19.110155555555554,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        563.568603515625,
+        0.699999988079071,
+        1276.451026916504
+      ],
+      "s": 1.0,
+      "d": 12.7956,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        565.7407684326172,
+        0.699999988079071,
+        1275.2134094238281
+      ],
+      "s": 1.0,
+      "d": 15.2956,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        568.5298290252686,
+        0.699999988079071,
+        1273.6243057250977
+      ],
+      "s": 1.0,
+      "d": 18.5056,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        568.8803186416626,
+        0.699999988079071,
+        1286.0847930908203
+      ],
+      "s": 12,
+      "d": 12.6416,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        571.0524835586548,
+        0.699999988079071,
+        1284.847173690796
+      ],
+      "s": 12,
+      "d": 15.1416,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        573.8415451049805,
+        0.699999988079071,
+        1283.258071899414
+      ],
+      "s": 12,
+      "d": 18.3516,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        575.1578025817871,
+        0.635185182094574,
+        1297.4701480865479
+      ],
+      "s": 25,
+      "d": 12.4596,
+      "expected": 0.6351851851851852
+    },
+    {
+      "world": [
+        577.3299674987793,
+        0.635185182094574,
+        1296.2325286865234
+      ],
+      "s": 25,
+      "d": 14.959599999999998,
+      "expected": 0.6351851851851852
+    },
+    {
+      "world": [
+        580.119026184082,
+        0.635185182094574,
+        1294.6434288024902
+      ],
+      "s": 25,
+      "d": 18.1696,
+      "expected": 0.6351851851851852
+    },
+    {
+      "world": [
+        580.6626739501953,
+        0.529629647731781,
+        1307.4542307853699
+      ],
+      "s": 36.4,
+      "d": 12.3,
+      "expected": 0.5296296296296296
+    },
+    {
+      "world": [
+        582.8348388671875,
+        0.529629647731781,
+        1306.2166118621826
+      ],
+      "s": 36.4,
+      "d": 14.8,
+      "expected": 0.5296296296296296
+    },
+    {
+      "world": [
+        585.6238975524902,
+        0.529629647731781,
+        1304.6275100708008
+      ],
+      "s": 36.4,
+      "d": 18.01,
+      "expected": 0.5296296296296296
+    },
+    {
+      "world": [
+        585.7812347412109,
+        0.44999998807907104,
+        1316.737675666809
+      ],
+      "s": 47,
+      "d": 12.1516,
+      "expected": 0.44999999999999996
+    },
+    {
+      "world": [
+        587.9533996582031,
+        0.44999998807907104,
+        1315.500057220459
+      ],
+      "s": 47,
+      "d": 14.651599999999998,
+      "expected": 0.44999999999999996
+    },
+    {
+      "world": [
+        590.7424621582031,
+        0.44999998807907104,
+        1313.9109544754028
+      ],
+      "s": 47,
+      "d": 17.8616,
+      "expected": 0.44999999999999996
+    },
+    {
+      "world": [
+        591.5758361816406,
+        0.44999998807907104,
+        1327.2472352981567
+      ],
+      "s": 59,
+      "d": 11.983600000000001,
+      "expected": 0.44999999999999996
+    },
+    {
+      "world": [
+        593.7480010986328,
+        0.44999998807907104,
+        1326.0096168518066
+      ],
+      "s": 59,
+      "d": 14.4836,
+      "expected": 0.44999999999999996
+    },
+    {
+      "world": [
+        596.5370597839355,
+        0.44999998807907104,
+        1324.4205150604248
+      ],
+      "s": 59,
+      "d": 17.6936,
+      "expected": 0.44999999999999996
+    },
+    {
+      "world": [
+        595.0647163391113,
+        0.44999998807907104,
+        1333.574951171875
+      ],
+      "s": 66.22510030731173,
+      "d": 11.882448595697637,
+      "expected": 0.44999999999999996
+    },
+    {
+      "world": [
+        597.2368812561035,
+        0.44999998807907104,
+        1332.3373336791992
+      ],
+      "s": 66.22510030731173,
+      "d": 14.382448595697635,
+      "expected": 0.44999999999999996
+    },
+    {
+      "world": [
+        600.0259399414062,
+        0.44999998807907104,
+        1330.7482299804688
+      ],
+      "s": 66.22510030731173,
+      "d": 17.592448595697636,
+      "expected": 0.44999999999999996
+    },
+    {
+      "world": [
+        574.0270128250122,
+        0.699999988079071,
+        1290.0349292755127
+      ],
+      "s": 17.98,
+      "d": 15.15788,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        574.0463285446167,
+        0.6998147964477539,
+        1290.0699634552002
+      ],
+      "s": 18.02,
+      "d": 15.15732,
+      "expected": 0.6998148148148148
+    },
+    {
+      "world": [
+        587.0648612976074,
+        0.4501851797103882,
+        1313.6814408302307
+      ],
+      "s": 44.98,
+      "d": 14.77988,
+      "expected": 0.45018518518518513
+    },
+    {
+      "world": [
+        587.0841770172119,
+        0.44999998807907104,
+        1313.716474056244
+      ],
+      "s": 45.02,
+      "d": 14.77932,
+      "expected": 0.44999999999999996
+    },
+    {
+      "world": [
+        564.0999374389648,
+        0.699999988079071,
+        1278.4501419067383
+      ],
+      "s": 3.0,
+      "d": 12.267600000000002,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        569.8945355415344,
+        0.699999988079071,
+        1288.9597053527832
+      ],
+      "s": 15.0,
+      "d": 12.0996,
+      "expected": 0.7
+    },
+    {
+      "world": [
+        579.4556245803833,
+        0.5444444417953491,
+        1306.3004789352417
+      ],
+      "s": 34.8,
+      "d": 11.8224,
+      "expected": 0.5444444444444444
+    },
+    {
+      "world": [
+        589.2098693847656,
+        0.44999998807907104,
+        1323.991572380066
+      ],
+      "s": 55.0,
+      "d": 11.5396,
+      "expected": 0.44999999999999996
+    },
+    {
+      "world": [
+        593.821403503418,
+        0.44999998807907104,
+        1332.355432510376
+      ],
+      "s": 64.55,
+      "d": 11.4059,
+      "expected": 0.44999999999999996
+    },
+    {
+      "world": [
+        561.8688220977783,
+        0.699999988079071,
+        1273.161075592041
+      ],
+      "s": -2.7,
+      "d": 12.9474,
+      "expected": 0.7
+    }
+  ],
+  "stepSamples": [
+    {
+      "world": [
+        569.3853855133057,
+        0.5724999904632568,
+        1274.4719161987305
+      ],
+      "s": 2.16,
+      "d": 18.82936,
+      "expected": 0.5725
+    },
+    {
+      "world": [
+        569.6634254455566,
+        0.4449999928474426,
+        1274.3134994506836
+      ],
+      "s": 2.16,
+      "d": 19.14936,
+      "expected": 0.44499999999999995
+    },
+    {
+      "world": [
+        569.9414615631104,
+        0.3174999952316284,
+        1274.1550827026367
+      ],
+      "s": 2.16,
+      "d": 19.46936,
+      "expected": 0.31749999999999995
+    },
+    {
+      "world": [
+        570.2194995880127,
+        0.1899999976158142,
+        1273.996669769287
+      ],
+      "s": 2.16,
+      "d": 19.789360000000002,
+      "expected": 0.18999999999999995
+    },
+    {
+      "world": [
+        569.7910099029541,
+        0.5724999904632568,
+        1275.2075843811035
+      ],
+      "s": 3.0,
+      "d": 18.817600000000002,
+      "expected": 0.5725
+    },
+    {
+      "world": [
+        570.0690460205078,
+        0.4449999928474426,
+        1275.0491676330566
+      ],
+      "s": 3.0,
+      "d": 19.137600000000003,
+      "expected": 0.44499999999999995
+    },
+    {
+      "world": [
+        570.3470840454102,
+        0.3174999952316284,
+        1274.890754699707
+      ],
+      "s": 3.0,
+      "d": 19.457600000000003,
+      "expected": 0.31749999999999995
+    },
+    {
+      "world": [
+        570.6251201629639,
+        0.1899999976158142,
+        1274.7323379516602
+      ],
+      "s": 3.0,
+      "d": 19.777600000000003,
+      "expected": 0.18999999999999995
+    },
+    {
+      "world": [
+        570.1966314315796,
+        0.5724999904632568,
+        1275.9432525634766
+      ],
+      "s": 3.8400000000000003,
+      "d": 18.80584,
+      "expected": 0.5725
+    },
+    {
+      "world": [
+        570.4746675491333,
+        0.4449999928474426,
+        1275.7848358154297
+      ],
+      "s": 3.8400000000000003,
+      "d": 19.12584,
+      "expected": 0.44499999999999995
+    },
+    {
+      "world": [
+        570.7527055740356,
+        0.3174999952316284,
+        1275.6264190673828
+      ],
+      "s": 3.8400000000000003,
+      "d": 19.44584,
+      "expected": 0.31749999999999995
+    },
+    {
+      "world": [
+        571.030743598938,
+        0.1899999976158142,
+        1275.4680061340332
+      ],
+      "s": 3.8400000000000003,
+      "d": 19.76584,
+      "expected": 0.18999999999999995
+    },
+    {
+      "world": [
+        575.2978115081787,
+        0.5724999904632568,
+        1285.1951694488525
+      ],
+      "s": 14.404,
+      "d": 18.657944,
+      "expected": 0.5725
+    },
+    {
+      "world": [
+        575.5758476257324,
+        0.4449999928474426,
+        1285.0367546081543
+      ],
+      "s": 14.404,
+      "d": 18.977944,
+      "expected": 0.44499999999999995
+    },
+    {
+      "world": [
+        575.8538837432861,
+        0.3174999952316284,
+        1284.8783378601074
+      ],
+      "s": 14.404,
+      "d": 19.297944,
+      "expected": 0.31749999999999995
+    },
+    {
+      "world": [
+        576.1319236755371,
+        0.1899999976158142,
+        1284.7199230194092
+      ],
+      "s": 14.404,
+      "d": 19.617944,
+      "expected": 0.18999999999999995
+    },
+    {
+      "world": [
+        575.7497901916504,
+        0.5724999904632568,
+        1286.0149154663086
+      ],
+      "s": 15.34,
+      "d": 18.644840000000002,
+      "expected": 0.5725
+    },
+    {
+      "world": [
+        576.0278263092041,
+        0.4449999928474426,
+        1285.8564987182617
+      ],
+      "s": 15.34,
+      "d": 18.964840000000002,
+      "expected": 0.44499999999999995
+    },
+    {
+      "world": [
+        576.3058624267578,
+        0.3174999952316284,
+        1285.698085784912
+      ],
+      "s": 15.34,
+      "d": 19.284840000000003,
+      "expected": 0.31749999999999995
+    },
+    {
+      "world": [
+        576.5839004516602,
+        0.1899999976158142,
+        1285.5396690368652
+      ],
+      "s": 15.34,
+      "d": 19.604840000000003,
+      "expected": 0.18999999999999995
+    },
+    {
+      "world": [
+        576.2017669677734,
+        0.5724999904632568,
+        1286.834659576416
+      ],
+      "s": 16.276,
+      "d": 18.631736,
+      "expected": 0.5725
+    },
+    {
+      "world": [
+        576.4798049926758,
+        0.4449999928474426,
+        1286.6762428283691
+      ],
+      "s": 16.276,
+      "d": 18.951736,
+      "expected": 0.44499999999999995
+    },
+    {
+      "world": [
+        576.7578411102295,
+        0.3174999952316284,
+        1286.5178298950195
+      ],
+      "s": 16.276,
+      "d": 19.271736,
+      "expected": 0.31749999999999995
+    },
+    {
+      "world": [
+        577.0358791351318,
+        0.1899999976158142,
+        1286.3594131469727
+      ],
+      "s": 16.276,
+      "d": 19.591736,
+      "expected": 0.18999999999999995
+    },
+    {
+      "world": [
+        584.6541576385498,
+        0.43259260058403015,
+        1302.164605140686
+      ],
+      "s": 33.779999999999994,
+      "d": 18.386680000000002,
+      "expected": 0.4325925925925926
+    },
+    {
+      "world": [
+        584.9321937561035,
+        0.311296284198761,
+        1302.0061902999878
+      ],
+      "s": 33.779999999999994,
+      "d": 18.706680000000002,
+      "expected": 0.3112962962962963
+    },
+    {
+      "world": [
+        585.2102317810059,
+        0.1899999976158142,
+        1301.8477754592896
+      ],
+      "s": 33.779999999999994,
+      "d": 19.026680000000002,
+      "expected": 0.19
+    },
+    {
+      "world": [
+        585.1466979980469,
+        0.42629629373550415,
+        1303.057918548584
+      ],
+      "s": 34.8,
+      "d": 18.3724,
+      "expected": 0.4262962962962963
+    },
+    {
+      "world": [
+        585.4247360229492,
+        0.3081481456756592,
+        1302.8995037078857
+      ],
+      "s": 34.8,
+      "d": 18.6924,
+      "expected": 0.30814814814814817
+    },
+    {
+      "world": [
+        585.7027702331543,
+        0.1899999976158142,
+        1302.7410879135132
+      ],
+      "s": 34.8,
+      "d": 19.0124,
+      "expected": 0.19
+    },
+    {
+      "world": [
+        585.6392402648926,
+        0.41999998688697815,
+        1303.951231956482
+      ],
+      "s": 35.82,
+      "d": 18.35812,
+      "expected": 0.41999999999999993
+    },
+    {
+      "world": [
+        585.9172782897949,
+        0.3050000071525574,
+        1303.7928161621094
+      ],
+      "s": 35.82,
+      "d": 18.67812,
+      "expected": 0.30499999999999994
+    },
+    {
+      "world": [
+        586.1953125,
+        0.1899999976158142,
+        1303.6344013214111
+      ],
+      "s": 35.82,
+      "d": 18.99812,
+      "expected": 0.19
+    },
+    {
+      "world": [
+        594.479362487793,
+        0.3199999928474426,
+        1319.8497924804688
+      ],
+      "s": 54.01,
+      "d": 18.168460000000003,
+      "expected": 0.31999999999999995
+    },
+    {
+      "world": [
+        594.8703498840332,
+        0.1899999976158142,
+        1319.6270217895508
+      ],
+      "s": 54.01,
+      "d": 18.618460000000002,
+      "expected": 0.19
+    },
+    {
+      "world": [
+        594.9574165344238,
+        0.3199999928474426,
+        1320.7168340682983
+      ],
+      "s": 55.0,
+      "d": 18.154600000000002,
+      "expected": 0.31999999999999995
+    },
+    {
+      "world": [
+        595.3484077453613,
+        0.1899999976158142,
+        1320.494062423706
+      ],
+      "s": 55.0,
+      "d": 18.6046,
+      "expected": 0.19
+    },
+    {
+      "world": [
+        595.4354724884033,
+        0.3199999928474426,
+        1321.583875656128
+      ],
+      "s": 55.99,
+      "d": 18.14074,
+      "expected": 0.31999999999999995
+    },
+    {
+      "world": [
+        595.8264617919922,
+        0.1899999976158142,
+        1321.3611040115356
+      ],
+      "s": 55.99,
+      "d": 18.59074,
+      "expected": 0.19
+    },
+    {
+      "world": [
+        599.0619239807129,
+        0.3199999928474426,
+        1328.1611051559448
+      ],
+      "s": 63.5,
+      "d": 18.035600000000002,
+      "expected": 0.31999999999999995
+    },
+    {
+      "world": [
+        599.4529113769531,
+        0.1899999976158142,
+        1327.9383344650269
+      ],
+      "s": 63.5,
+      "d": 18.4856,
+      "expected": 0.19
+    },
+    {
+      "world": [
+        599.5689544677734,
+        0.3199999928474426,
+        1329.080693244934
+      ],
+      "s": 64.55,
+      "d": 18.0209,
+      "expected": 0.31999999999999995
+    },
+    {
+      "world": [
+        599.9599418640137,
+        0.1899999976158142,
+        1328.857922554016
+      ],
+      "s": 64.55,
+      "d": 18.4709,
+      "expected": 0.19
+    },
+    {
+      "world": [
+        600.0759811401367,
+        0.3199999928474426,
+        1330.0002746582031
+      ],
+      "s": 65.6,
+      "d": 18.006200000000003,
+      "expected": 0.31999999999999995
+    },
+    {
+      "world": [
+        600.466968536377,
+        0.1899999976158142,
+        1329.7775039672852
+      ],
+      "s": 65.6,
+      "d": 18.456200000000003,
+      "expected": 0.19
+    },
+    {
+      "world": [
+        567.3455972671509,
+        0.5724999904632568,
+        1269.267189025879
+      ],
+      "s": -3.3720000000000003,
+      "d": 19.633641333333333,
+      "expected": 0.5725
+    },
+    {
+      "world": [
+        567.5845365524292,
+        0.4449999928474426,
+        1269.1310539245605
+      ],
+      "s": -3.3720000000000003,
+      "d": 19.908641333333335,
+      "expected": 0.44499999999999995
+    },
+    {
+      "world": [
+        567.8234739303589,
+        0.3174999952316284,
+        1268.994915008545
+      ],
+      "s": -3.3720000000000003,
+      "d": 20.183641333333334,
+      "expected": 0.31749999999999995
+    },
+    {
+      "world": [
+        568.0624113082886,
+        0.1899999976158142,
+        1268.8587760925293
+      ],
+      "s": -3.3720000000000003,
+      "d": 20.458641333333333,
+      "expected": 0.18999999999999995
+    },
+    {
+      "world": [
+        567.5403432846069,
+        0.5724999904632568,
+        1269.9296531677246
+      ],
+      "s": -2.7,
+      "d": 19.474899999999998,
+      "expected": 0.5725
+    },
+    {
+      "world": [
+        567.7792825698853,
+        0.4449999928474426,
+        1269.793514251709
+      ],
+      "s": -2.7,
+      "d": 19.7499,
+      "expected": 0.44499999999999995
+    },
+    {
+      "world": [
+        568.0182218551636,
+        0.3174999952316284,
+        1269.6573753356934
+      ],
+      "s": -2.7,
+      "d": 20.0249,
+      "expected": 0.31749999999999995
+    },
+    {
+      "world": [
+        568.2571592330933,
+        0.1899999976158142,
+        1269.521240234375
+      ],
+      "s": -2.7,
+      "d": 20.299899999999997,
+      "expected": 0.18999999999999995
+    },
+    {
+      "world": [
+        567.7350912094116,
+        0.5724999904632568,
+        1270.5921173095703
+      ],
+      "s": -2.028,
+      "d": 19.316158666666666,
+      "expected": 0.5725
+    },
+    {
+      "world": [
+        567.9740285873413,
+        0.4449999928474426,
+        1270.4559783935547
+      ],
+      "s": -2.028,
+      "d": 19.59115866666667,
+      "expected": 0.44499999999999995
+    },
+    {
+      "world": [
+        568.2129678726196,
+        0.3174999952316284,
+        1270.319839477539
+      ],
+      "s": -2.028,
+      "d": 19.866158666666667,
+      "expected": 0.31749999999999995
+    },
+    {
+      "world": [
+        568.451907157898,
+        0.1899999976158142,
+        1270.1837005615234
+      ],
+      "s": -2.028,
+      "d": 20.141158666666666,
+      "expected": 0.18999999999999995
+    },
+    {
+      "world": [
+        574.8601150512695,
+        0.6234999895095825,
+        1284.335060119629
+      ],
+      "s": 13.44,
+      "d": 18.70344,
+      "expected": 0.6234999999999999
+    },
+    {
+      "world": [
+        575.1937599182129,
+        0.47049999237060547,
+        1284.1449604034424
+      ],
+      "s": 13.44,
+      "d": 19.08744,
+      "expected": 0.4704999999999999
+    },
+    {
+      "world": [
+        575.5274028778076,
+        0.3174999952316284,
+        1283.9548625946045
+      ],
+      "s": 13.44,
+      "d": 19.47144,
+      "expected": 0.31749999999999995
+    },
+    {
+      "world": [
+        575.749834060669,
+        0.21549999713897705,
+        1283.828130722046
+      ],
+      "s": 13.44,
+      "d": 19.72744,
+      "expected": 0.21549999999999997
+    }
+  ],
+  "outsideSamples": [
+    {
+      "world": [
+        568.2894716262817,
+        0.1899999976158142,
+        1267.776439666748
+      ]
+    },
+    {
+      "world": [
+        568.7821350097656,
+        0.1899999976158142,
+        1269.4523086547852
+      ]
+    },
+    {
+      "world": [
+        569.98952293396,
+        0.1899999976158142,
+        1272.792625427246
+      ]
+    },
+    {
+      "world": [
+        575.3012399673462,
+        0.1899999976158142,
+        1282.4263916015625
+      ]
+    },
+    {
+      "world": [
+        581.5787220001221,
+        0.1899999976158142,
+        1293.8117485046387
+      ]
+    },
+    {
+      "world": [
+        587.0835952758789,
+        0.1899999976158142,
+        1303.7958297729492
+      ]
+    },
+    {
+      "world": [
+        592.2021560668945,
+        0.1899999976158142,
+        1313.0792760849
+      ]
+    },
+    {
+      "world": [
+        597.9967575073242,
+        0.1899999976158142,
+        1323.5888347625732
+      ]
+    },
+    {
+      "world": [
+        601.4856338500977,
+        0.1899999976158142,
+        1329.9165496826172
+      ]
+    }
+  ],
+  "wallSamples": [
+    {
+      "origin": [
+        562.2160987854004,
+        2.200000047683716,
+        1271.2368202209473
+      ],
+      "direction": [
+        -0.8688660264015198,
+        0,
+        0.4950474202632904
+      ],
+      "expectedDistance": 1.277
+    },
+    {
+      "origin": [
+        562.70876121521,
+        2.200000047683716,
+        1272.9126930236816
+      ],
+      "direction": [
+        -0.8688660264015198,
+        0,
+        0.4950474202632904
+      ],
+      "expectedDistance": 1.277
+    },
+    {
+      "origin": [
+        563.9161491394043,
+        2.200000047683716,
+        1276.2530097961426
+      ],
+      "direction": [
+        -0.8688660264015198,
+        0,
+        0.4950474202632904
+      ],
+      "expectedDistance": 1.277
+    },
+    {
+      "origin": [
+        569.2278661727905,
+        2.200000047683716,
+        1285.8867721557617
+      ],
+      "direction": [
+        -0.8688660264015198,
+        0,
+        0.4950474202632904
+      ],
+      "expectedDistance": 1.277
+    },
+    {
+      "origin": [
+        575.5053482055664,
+        2.200000047683716,
+        1297.272129058838
+      ],
+      "direction": [
+        -0.8688660264015198,
+        0,
+        0.4950474202632904
+      ],
+      "expectedDistance": 1.277
+    },
+    {
+      "origin": [
+        581.0102195739746,
+        2.200000047683716,
+        1307.25621175766
+      ],
+      "direction": [
+        -0.8688660264015198,
+        0,
+        0.4950474202632904
+      ],
+      "expectedDistance": 1.277
+    },
+    {
+      "origin": [
+        586.1287822723389,
+        2.200000047683716,
+        1316.5396566390991
+      ],
+      "direction": [
+        -0.8688660264015198,
+        0,
+        0.4950474202632904
+      ],
+      "expectedDistance": 1.277
+    },
+    {
+      "origin": [
+        591.9233818054199,
+        2.200000047683716,
+        1327.0492162704468
+      ],
+      "direction": [
+        -0.8688660264015198,
+        0,
+        0.4950474202632904
+      ],
+      "expectedDistance": 1.277
+    },
+    {
+      "origin": [
+        595.4122619628906,
+        2.200000047683716,
+        1333.376932144165
+      ],
+      "direction": [
+        -0.8688660264015198,
+        0,
+        0.4950474202632904
+      ],
+      "expectedDistance": 1.277
+    }
+  ]
+}

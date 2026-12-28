@@ -1,0 +1,47 @@
+{
+  "previousPayloadSHA256": "1daa683bf8414b40ed0062a13cb6597a359c819b2bdbf85ee8b03e941ea15109",
+  "newPayloadSHA256": "2c0c778b8f113b42db3b7c1b473d254b942fa4e2e6390cb193010df06e06b612",
+  "allPriorProbesPassed": 472,
+  "newSeamProbes": 181,
+  "changedGroups": [
+    "west_parking_apron_reconstruction_Road",
+    "asphalt_footways_Walk",
+    "photo_stone_curb_PhotoCurb",
+    "photo_stone_curb_faces_PhotoCurb",
+    "photo_stone_curb_faces_PhotoCurb.001"
+  ],
+  "addedGroups": [
+    "photo_83_apron_step_faces_Walk"
+  ],
+  "unchangedGroups": 45,
+  "seam": {
+    "roadRemovedM2": 0.16263131698262603,
+    "newWalkM2": 0.15518753000000096,
+    "newCurbM2": 0.007526190000000012,
+    "roadFacesAffected": 11,
+    "closedVerticalM": 7.239329630668653,
+    "sourceCoordinates": [
+      [
+        -22.3313,
+        -11.1719
+      ],
+      [
+        -14.2493,
+        -7.3995
+      ],
+      [
+        -14.25015,
+        -7.4383
+      ],
+      [
+        -14.0564,
+        -7.3488
+      ],
+      [
+        -14.05585,
+        -7.3092
+      ]
+    ],
+    "heightM": 0.19
+  }
+}

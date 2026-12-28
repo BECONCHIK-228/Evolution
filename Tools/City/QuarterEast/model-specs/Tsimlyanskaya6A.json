@@ -1,0 +1,460 @@
+{
+  "address": "Цимлянская улица 6А",
+  "id": "100378354688",
+  "name": "Tsimlyanskaya6A",
+  "pivot": {
+    "x": 397.42669677734375,
+    "y": 0,
+    "z": 1394.839599609375
+  },
+  "height": 10.95,
+  "worldConvention": "Blender X=x,Y=-world z,Z=h; prefab blenderModel=true, yaw0; no scale",
+  "footprint": [
+    {
+      "x": -10.079364776611328,
+      "y": -32.761474609375
+    },
+    {
+      "x": 22.296010971069336,
+      "y": 26.037748336791992
+    },
+    {
+      "x": 10.085688591003418,
+      "y": 32.761474609375
+    },
+    {
+      "x": -22.296010971069336,
+      "y": -26.037748336791992
+    }
+  ],
+  "entrances": [
+    {
+      "edge": 2,
+      "s": 30.9375,
+      "kind": "public vestibule",
+      "toeWorld": [
+        389.9339895248413,
+        0.075,
+        1401.9630198478699
+      ],
+      "thresholdWorld": [
+        390.7486238479614,
+        0.26,
+        1401.5143876075745
+      ],
+      "width": 6.37,
+      "landingRayDepth": 2.3000000000000003
+    },
+    {
+      "edge": 2,
+      "s": 34.2625,
+      "kind": "public vestibule",
+      "toeWorld": [
+        388.3300085067749,
+        0.075,
+        1399.0504813194275
+      ],
+      "thresholdWorld": [
+        389.144642829895,
+        0.26,
+        1398.601849079132
+      ],
+      "width": 6.37,
+      "landingRayDepth": 2.3000000000000003
+    }
+  ],
+  "approaches": [],
+  "roofParts": [
+    {
+      "poly": [
+        [
+          -10.079364776611328,
+          32.761474609375
+        ],
+        [
+          22.296010971069336,
+          -26.037748336791992
+        ],
+        [
+          10.085688591003418,
+          -32.761474609375
+        ],
+        [
+          -22.296010971069336,
+          26.037748336791992
+        ]
+      ],
+      "origin": [
+        0.0015807151794433594,
+        0.0
+      ],
+      "cross": [
+        0.8759905695915222,
+        0.4823281764984131
+      ],
+      "mid": -0.001384735107421875,
+      "half": 6.972355842590332,
+      "eave": 10.95,
+      "rise": 0.55
+    }
+  ],
+  "roofSamples": [
+    {
+      "world": [
+        400.7885929743449,
+        11.316812403356838,
+        1405.7600911458333
+      ],
+      "sourceTriangle": 0
+    },
+    {
+      "world": [
+        394.0669085184733,
+        11.316666723088149,
+        1383.9191080729167
+      ],
+      "sourceTriangle": 1
+    }
+  ],
+  "boundsLocalBlender": [
+    [
+      -22.33542823791504,
+      22.335430145263672
+    ],
+    [
+      -32.8008918762207,
+      32.800899505615234
+    ],
+    [
+      -0.07999999821186066,
+      12.039999961853027
+    ]
+  ],
+  "meshStats": {
+    "Tsimlyanskaya6A_Shell": {
+      "polygonCount": 950,
+      "triangles": 1900,
+      "vertices": 1541,
+      "materials": [
+        "QE_Taupe",
+        "QE_Concrete",
+        "QE_Shadow",
+        "QE_Basement"
+      ]
+    },
+    "Tsimlyanskaya6A_Fixtures": {
+      "polygonCount": 768,
+      "triangles": 1728,
+      "vertices": 1088,
+      "materials": [
+        "QE_VentDark",
+        "QE_MetalDark",
+        "QE_Metal"
+      ]
+    },
+    "Tsimlyanskaya6A_Frames": {
+      "polygonCount": 6624,
+      "triangles": 13248,
+      "vertices": 7360,
+      "materials": [
+        "QE_Shadow",
+        "QE_FrameIvory"
+      ]
+    },
+    "Tsimlyanskaya6A_Glazing": {
+      "polygonCount": 368,
+      "triangles": 736,
+      "vertices": 1472,
+      "materials": [
+        "QE_Glass"
+      ]
+    },
+    "Tsimlyanskaya6A_Trim": {
+      "polygonCount": 1092,
+      "triangles": 2184,
+      "vertices": 1456,
+      "materials": [
+        "QE_PaleGrey"
+      ]
+    },
+    "Tsimlyanskaya6A_Weathering": {
+      "polygonCount": 68,
+      "triangles": 95,
+      "vertices": 86,
+      "materials": [
+        "QE_RedBrick"
+      ]
+    },
+    "Tsimlyanskaya6A_Entrances": {
+      "polygonCount": 58,
+      "triangles": 124,
+      "vertices": 74,
+      "materials": [
+        "QE_OldWhite",
+        "QE_Concrete",
+        "QE_IvorySheet",
+        "QE_MetalDark"
+      ]
+    },
+    "Tsimlyanskaya6A_Collision": {
+      "polygonCount": 42,
+      "triangles": 78,
+      "vertices": 46,
+      "materials": [
+        "QE_Collision"
+      ]
+    },
+    "Tsimlyanskaya6A_Roof": {
+      "polygonCount": 93,
+      "triangles": 179,
+      "vertices": 137,
+      "materials": [
+        "QE_RoofFiber",
+        "QE_Roof",
+        "QE_MetalDark",
+        "QE_Taupe",
+        "QE_SheetSilver",
+        "QE_PaleBrick",
+        "QE_MetalLight",
+        "QE_VentDark"
+      ]
+    }
+  },
+  "materials": {
+    "QE_PaleBrick": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_brick_pale.png",
+      "normalPath": "Textures/QuarterEast/QE_brick_pale_normal.png",
+      "metallic": 0,
+      "smoothness": 0.08,
+      "normalStrength": 0.6
+    },
+    "QE_RedBrick": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_brick_red.png",
+      "normalPath": "Textures/QuarterEast/QE_brick_red_normal.png",
+      "metallic": 0,
+      "smoothness": 0.08,
+      "normalStrength": 0.6
+    },
+    "QE_Concrete": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_concrete.png",
+      "normalPath": "Textures/QuarterEast/QE_concrete_normal.png",
+      "metallic": 0,
+      "smoothness": 0.1,
+      "normalStrength": 0.6
+    },
+    "QE_Roof": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_roof.png",
+      "normalPath": "Textures/QuarterEast/QE_roof_normal.png",
+      "metallic": 0,
+      "smoothness": 0.07,
+      "normalStrength": 0.6
+    },
+    "QE_Glass": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_glazing.png",
+      "normalPath": null,
+      "metallic": 0.04,
+      "smoothness": 0.52
+    },
+    "QE_FrameIvory": {
+      "baseColor": [
+        0.8823529411764706,
+        0.8745098039215686,
+        0.8352941176470589,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.03,
+      "smoothness": 0.35
+    },
+    "QE_Shadow": {
+      "baseColor": [
+        0.33725490196078434,
+        0.3254901960784314,
+        0.28627450980392155,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.03
+    },
+    "QE_Metal": {
+      "baseColor": [
+        0.43529411764705883,
+        0.44313725490196076,
+        0.42745098039215684,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.42,
+      "smoothness": 0.42
+    },
+    "QE_MetalDark": {
+      "baseColor": [
+        0.27058823529411763,
+        0.27450980392156865,
+        0.25882352941176473,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.38,
+      "smoothness": 0.35
+    },
+    "QE_MetalLight": {
+      "baseColor": [
+        0.7254901960784313,
+        0.7254901960784313,
+        0.6784313725490196,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.25,
+      "smoothness": 0.35
+    },
+    "QE_IvorySheet": {
+      "baseColor": [
+        0.803921568627451,
+        0.788235294117647,
+        0.7333333333333333,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.1,
+      "smoothness": 0.28
+    },
+    "QE_PaleGrey": {
+      "baseColor": [
+        0.6666666666666666,
+        0.6627450980392157,
+        0.6235294117647059,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.05,
+      "smoothness": 0.22
+    },
+    "QE_VentDark": {
+      "baseColor": [
+        0.23529411764705882,
+        0.22745098039215686,
+        0.19607843137254902,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.1
+    },
+    "QE_Collision": {
+      "baseColor": [
+        0.3137254901960784,
+        0.35294117647058826,
+        0.39215686274509803,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.09
+    },
+    "QE_Taupe": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_roughcast_taupe.png",
+      "normalPath": "Textures/QuarterEast/QE_roughcast_taupe_normal.png",
+      "metallic": 0,
+      "smoothness": 0.08,
+      "normalStrength": 0.6
+    },
+    "QE_Basement": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_basement.png",
+      "normalPath": "Textures/QuarterEast/QE_basement_normal.png",
+      "metallic": 0,
+      "smoothness": 0.1,
+      "normalStrength": 0.6
+    },
+    "QE_RoofFiber": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_roof_fiber.png",
+      "normalPath": "Textures/QuarterEast/QE_roof_fiber_normal.png",
+      "metallic": 0.02,
+      "smoothness": 0.16,
+      "normalStrength": 0.6
+    },
+    "QE_SheetSilver": {
+      "baseColor": [
+        0.6901960784313725,
+        0.6980392156862745,
+        0.6823529411764706,
+        1.0
+      ],
+      "albedoPath": null,
+      "normalPath": null,
+      "metallic": 0.13,
+      "smoothness": 0.35
+    },
+    "QE_OldWhite": {
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "albedoPath": "Textures/QuarterEast/QE_facade_cream.png",
+      "normalPath": null,
+      "metallic": 0,
+      "smoothness": 0.1
+    }
+  }
+}
