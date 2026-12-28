@@ -10,8 +10,8 @@ namespace Panos.CityEditor
 {
     internal sealed partial class CityEditorWindow : EditorWindow
     {
-        private enum Mode { Navigate, House, Road, AddRoad, Brush, Rectangle, Objects, Plants, NewHouse, PaintArt, EnvironmentView, Inspect }
-        private static readonly string[] Modes = { "Обзор", "Дом", "Дорога", "Новая дорога", "Кисть", "Прямоугольник", "Объекты", "Зелень", "Новый дом", "Декали", "Атмосфера", "Проверка" };
+        private enum Mode { Navigate, House, Road, AddRoad, Brush, Rectangle, Objects, Plants, NewHouse, PaintArt, EnvironmentView, Inspect, Tram }
+        private static readonly string[] Modes = { "Обзор", "Дом", "Дорога", "Новая дорога", "Кисть", "Прямоугольник", "Объекты", "Зелень", "Новый дом", "Декали", "Атмосфера", "Проверка", "Трамвай" };
         private static readonly string[] Surfaces = { "Трава", "Грунт", "Асфальт", "Гравий" };
 
         private CityWorld world;
@@ -101,6 +101,7 @@ namespace Panos.CityEditor
             UnityEditor.SceneManagement.EditorSceneManager.sceneSaving -= BeforeSave;
             EditorApplication.projectChanged -= RefreshCatalogIcons;
             ClearCatalogIcons();
+            DropRailPreview();
             EditorApplication.playModeStateChanged -= BeforePlay;
             SceneView.beforeSceneGui -= SceneClipboard;
             SceneView.duringSceneGui -= SceneGui;
@@ -115,6 +116,9 @@ namespace Panos.CityEditor
 
         private void Refresh()
         {
+            DropRailPreview();
+            CancelRails();
+            if (tracks) AssetDatabase.SaveAssetIfDirty(tracks);
             if (world && !EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 SaveStreet();
@@ -169,6 +173,7 @@ namespace Panos.CityEditor
             {
                 FinishHouseMove();
                 ResetPropTool();
+                CancelRails();
                 roadPath.Clear();
                 plan.Clear();
                 outlineMode=false;
@@ -203,6 +208,7 @@ namespace Panos.CityEditor
                 case Mode.PaintArt: DrawArt(); break;
                 case Mode.EnvironmentView: DrawAtmosphere(); break;
                 case Mode.Inspect: DrawInspection(); break;
+                case Mode.Tram: TrackPanel(); break;
                 case Mode.Objects:
                     DrawProps();
                     break;
@@ -481,6 +487,15 @@ namespace Panos.CityEditor
                 return;
             }
             GUILayout.Label($"Дорога   {road.Id}", EditorStyles.boldLabel);
+            if (GUILayout.Button("Проложить трамвайные пути"))
+            {
+                CancelRails();
+                mode = Mode.Tram;
+                railTool = 2;
+                scroll = Vector2.zero;
+                Repaint();
+                return;
+            }
             EditorGUI.BeginChangeCheck();
             float width = EditorGUILayout.Slider("Ширина, м", road.Width, 1, 32);
             var profile=road.Profile;
@@ -555,6 +570,8 @@ namespace Panos.CityEditor
             if (input.rawType == EventType.MouseDown || input.rawType == EventType.MouseUp) scaleGizmo = Vector3.one;
             if (input.type == EventType.Repaint)
             {
+                ReadRails();
+                trackPreview?.Draw(view.camera);
                 int previous = world.LoadedCount;
                 world.ShowArea(view.camera.transform.position, 2, 3);
                 if (world.LoadedCount != previous) view.Repaint();
@@ -566,6 +583,7 @@ namespace Panos.CityEditor
             if (mode == Mode.Navigate || (input.alt && mode!=Mode.Objects)) return;
 
             var ray = HandleUtility.GUIPointToWorldRay(input.mousePosition);
+            if (mode == Mode.Tram) { TracksScene(view, ray); return; }
             if(mode==Mode.PaintArt){ArtScene(view,ray);return;}
             if (mode is Mode.Objects or Mode.Plants) { PropsScene(view, ray); return; }
             if (mode == Mode.NewHouse) { HouseSketch(view, ray); return; }

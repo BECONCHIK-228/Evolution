@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0109d679b14504ba1a72ec333f416ef4, type: 3}
+  m_Name: TramNetwork
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.TramNetwork
+  nodes:
+  - point: {x: 1000.69226, y: 0.10000004, z: 2013.4222}
+    second: 0
+  - point: {x: 992.915, y: 0.10000067, z: 2000.0138}
+    second: 0
+  - point: {x: 966.85443, y: 0.100001924, z: 1952.2826}
+    second: 0
+  - point: {x: 875.55414, y: 0.10000203, z: 1784.6835}
+    second: 0
+  edges:
+  - a: 0
+    b: 1
+    from: {x: -2.5924275, y: 0.00000021109979, z: -4.4694824}
+    to: {x: 2.5924275, y: -0.00000021109979, z: 4.4694824}
+    bed: 0
+    limit: 40
+    width: 0.07
+    groove: 0.035
+    spacing: 0.65
+    rust: 0.55
+  - a: 1
+    b: 2
+    from: {x: -9.095174, y: 0.0000007406144, z: -15.680561}
+    to: {x: 8.675093, y: -0.00000010023339, z: 15.916814}
+    bed: 0
+    limit: 40
+    width: 0.07
+    groove: 0.035
+    spacing: 0.65
+    rust: 0.55
+  - a: 2
+    b: 3
+    from: {x: -30.44519, y: 0.00000035176853, z: -55.85997}
+    to: {x: 30.433432, y: -0.000000034769375, z: 55.866375}
+    bed: 0
+    limit: 40
+    width: 0.07
+    groove: 0.035
+    spacing: 0.65
+    rust: 0.55
+  start: 0
