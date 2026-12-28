@@ -33,6 +33,11 @@ namespace Panos.CityEditor
                     point = OnSurface(point);
                 string kind = randomKind && pool.Length > 0 ? pool[random.Next(pool.Length)].kind : propKind;
                 var item = new Prop { kind = PickWeighted(kind), position = point, layer = activeLayer, scale = Mathf.Clamp(stampScale * (1 + (Rand() - .5f) * scatter), .1f, 10), yaw = Rand() * 360 };
+                if (CityRoadKit.IsProp(item.kind))
+                {
+                    item.elevation = DefaultElevation(item.kind);
+                    item.position = OnSurface(point, item.kind) + Vector3.up * item.elevation;
+                }
                 BeginProps("Кисть объектов");
                 AddProp(item);
                 nearby.Add(item);
@@ -129,9 +134,10 @@ namespace Panos.CityEditor
                             {
                                 kind = propKind,
                                 group = group,
-                                position = OnSurface(start + delta.normalized * remaining),
+                                position = OnSurface(start + delta.normalized * remaining, propKind) + Vector3.up * DefaultElevation(propKind),
+                                elevation = DefaultElevation(propKind),
                                 scale = stampScale,
-                                yaw = stampYaw + Mathf.Atan2(-delta.z, delta.x) * Mathf.Rad2Deg
+                                yaw = stampYaw + LineYaw(propKind, delta)
                             });
                         }
                         remaining -= length;

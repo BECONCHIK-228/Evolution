@@ -1,0 +1,2188 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59e344ebe01a4d97b4f406589a76b25, type: 3}
+  m_Name: 9d4372e10d8f487aa5d91fed11f8eba0
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.StreetRevision
+  author: "\u0410\u0432\u0442\u043E\u0440 bdf985"
+  created: 639339886679581600
+  changes:
+  - id: de083d632ebf4ad3b452b198d2fc994b
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: de083d632ebf4ad3b452b198d2fc994b
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 751.57263, y: 0.00000032954392, z: 1750.2421}
+      yaw: 81.39679
+      scale: 1.119351
+      locked: 0
+  - id: 4d9d472dd1444bd6bfb10ffd90bb6e42
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 4d9d472dd1444bd6bfb10ffd90bb6e42
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 756.93134, y: 0.00000032954392, z: 1758.0858}
+      yaw: 17.31974
+      scale: 1.2607559
+      locked: 0
+  - id: 4698d9f4ce30460badb3b9d1f00b1168
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 4698d9f4ce30460badb3b9d1f00b1168
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 750.5077, y: 0.00000032954392, z: 1757.6401}
+      yaw: 276.73126
+      scale: 1.0759486
+      locked: 0
+  - id: 7cd92bdcb9834a8eaaa9aab440d3aa80
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 7cd92bdcb9834a8eaaa9aab440d3aa80
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 748.8708, y: 0.00000032954392, z: 1757.9141}
+      yaw: 18.347792
+      scale: 1.0090511
+      locked: 0
+  - id: aadec577225a4a209606469ff25c6573
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: aadec577225a4a209606469ff25c6573
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 749.33386, y: 0.00000032954392, z: 1752.6792}
+      yaw: 319.45276
+      scale: 0.7903214
+      locked: 0
+  - id: 6a0c43fcab3b4fdf97d6092c5b2e19b1
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 6a0c43fcab3b4fdf97d6092c5b2e19b1
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 745.28644, y: 0.00000032954392, z: 1761.1486}
+      yaw: 182.96262
+      scale: 1.0519233
+      locked: 0
+  - id: eeb794cad4a045d4a8020c4eb53d53c5
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: eeb794cad4a045d4a8020c4eb53d53c5
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 755.207, y: 0.00000032954392, z: 1752.2416}
+      yaw: 243.84862
+      scale: 1.1028445
+      locked: 0
+  - id: 2d92022775f2473e98b92e639add1985
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 2d92022775f2473e98b92e639add1985
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 754.0272, y: 0.00000032954392, z: 1761.5682}
+      yaw: 326.25494
+      scale: 0.8415477
+      locked: 0
+  - id: 575182eaf9ee4c09b7fc1bb9746a0cc5
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 575182eaf9ee4c09b7fc1bb9746a0cc5
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 748.86865, y: 0.00000032954392, z: 1760.3704}
+      yaw: 348.37933
+      scale: 1.2857072
+      locked: 0
+  - id: d7171ee61fba43e6a62929f297faad85
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: d7171ee61fba43e6a62929f297faad85
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 746.2496, y: 0.00000032954392, z: 1752.9022}
+      yaw: 89.48788
+      scale: 0.7897591
+      locked: 0
+  - id: d8e34ce9f328471bbb7554a3ffa7310e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: d8e34ce9f328471bbb7554a3ffa7310e
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 745.26044, y: 0.00000032954392, z: 1757.9595}
+      yaw: 122.83262
+      scale: 1.0439922
+      locked: 0
+  - id: 0fcd5c738877475686626fa55974e2c6
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 0fcd5c738877475686626fa55974e2c6
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 747.8552, y: 0.00000032954392, z: 1756.7699}
+      yaw: 173.55061
+      scale: 1.005977
+      locked: 0
+  - id: 326223b16253415281ec0e45600e1d58
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 326223b16253415281ec0e45600e1d58
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 741.1346, y: 0.00000003348009, z: 1750.2535}
+      yaw: 326.42337
+      scale: 1.060606
+      locked: 0
+  - id: 2a2b6363868544329a0fb866e7676206
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 2a2b6363868544329a0fb866e7676206
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 755.74097, y: 0, z: 1749.1416}
+      yaw: 260.43588
+      scale: 1.2328733
+      locked: 0
+  - id: b833c2decb134c0fa36fb3c98c9fa7ae
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: b833c2decb134c0fa36fb3c98c9fa7ae
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 741.6536, y: 0, z: 1745.4216}
+      yaw: 83.06006
+      scale: 0.8125036
+      locked: 0
+  - id: 6937c5b6e8c044e38afb025901e9fbd7
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 6937c5b6e8c044e38afb025901e9fbd7
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 741.7433, y: 0, z: 1744.2188}
+      yaw: 107.67045
+      scale: 0.9635913
+      locked: 0
+  - id: e1a47155aed24703b45d2f967a8798d4
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e1a47155aed24703b45d2f967a8798d4
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 750.3236, y: 0, z: 1742.4276}
+      yaw: 227.8528
+      scale: 0.85933185
+      locked: 0
+  - id: 007baa076bda4194b01b4e557f0e724e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 007baa076bda4194b01b4e557f0e724e
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 752.04663, y: 0, z: 1742.2217}
+      yaw: 340.3889
+      scale: 0.9888839
+      locked: 0
+  - id: 2525a42d8e2043d1b5d9b078e651f2fb
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 2525a42d8e2043d1b5d9b078e651f2fb
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 746.86273, y: 0.00000034522577, z: 1735.6777}
+      yaw: 197.99586
+      scale: 0.9460253
+      locked: 0
+  - id: 4344776ebb4640f4bd7198c404926ce7
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 4344776ebb4640f4bd7198c404926ce7
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 747.1437, y: 0.00000034522577, z: 1738.4669}
+      yaw: 135.63194
+      scale: 0.86204976
+      locked: 0
+  - id: 86f49d27cede49199d21406165453285
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 86f49d27cede49199d21406165453285
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 754.02637, y: 0.00000026821186, z: 1734.0756}
+      yaw: 4.3024373
+      scale: 0.87564045
+      locked: 0
+  - id: d1688a3d88474533a66a7c524723af59
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: d1688a3d88474533a66a7c524723af59
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 750.04956, y: 0.00000026821186, z: 1733.5137}
+      yaw: 49.9565
+      scale: 0.81976366
+      locked: 0
+  - id: 5bb1ee14ce4040b7b799cd977a50324f
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 5bb1ee14ce4040b7b799cd977a50324f
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 759.26434, y: 0, z: 1730.0812}
+      yaw: 181.88289
+      scale: 0.97651684
+      locked: 0
+  - id: a5057727c80c43c18391918293fb0f8f
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: a5057727c80c43c18391918293fb0f8f
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 760.0297, y: 0, z: 1742.74}
+      yaw: 55.45232
+      scale: 1.0021611
+      locked: 0
+  - id: 9b29baef9f064055bcdff0e2a91b7f1f
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 9b29baef9f064055bcdff0e2a91b7f1f
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 759.7535, y: 0, z: 1729.7544}
+      yaw: 131.3295
+      scale: 1.2864093
+      locked: 0
+  - id: 4802d6a4ca29456482091c1182fddc9c
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 4802d6a4ca29456482091c1182fddc9c
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 765.69324, y: 0.00000035003887, z: 1731.8308}
+      yaw: 216.03685
+      scale: 0.8054755
+      locked: 0
+  - id: a07dfc648a3942208077e4fe528be63b
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: a07dfc648a3942208077e4fe528be63b
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 762.4321, y: 0.00000035003887, z: 1728.7942}
+      yaw: 203.22072
+      scale: 1.2118943
+      locked: 0
+  - id: 695255675fe842ef8733dbc28c242bc2
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 695255675fe842ef8733dbc28c242bc2
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 767.13495, y: 0.00000035003887, z: 1734.4716}
+      yaw: 77.9079
+      scale: 0.80818975
+      locked: 0
+  - id: 530c46a8313340e399dabea748d53e4d
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 530c46a8313340e399dabea748d53e4d
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 765.7504, y: 0.00000032514453, z: 1726.2467}
+      yaw: 224.42212
+      scale: 0.774545
+      locked: 0
+  - id: e2cccfbc3e4340469d71b37796bf3b76
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e2cccfbc3e4340469d71b37796bf3b76
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 767.6594, y: 0.00000032514453, z: 1723.8014}
+      yaw: 250.22806
+      scale: 1.1864487
+      locked: 0
+  - id: c458ae0ed0e541dd954550fbe08db2c0
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: c458ae0ed0e541dd954550fbe08db2c0
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 767.56824, y: 0.00000032514453, z: 1727.0962}
+      yaw: 21.441687
+      scale: 1.006603
+      locked: 0
+  - id: 463d236be9304331a415ad6958c04e07
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 463d236be9304331a415ad6958c04e07
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 770.8244, y: 0.00000032514453, z: 1733.6914}
+      yaw: 67.46499
+      scale: 1.0398868
+      locked: 0
+  - id: abf1e9a090b64cebab15cf12b664b413
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: abf1e9a090b64cebab15cf12b664b413
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 773.8013, y: 0.00000009898008, z: 1730.8792}
+      yaw: 272.44754
+      scale: 1.0807
+      locked: 0
+  - id: a1d45df4a0124a3b8be9dc3341a17513
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: a1d45df4a0124a3b8be9dc3341a17513
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 771.71204, y: 0.00000009898008, z: 1736.472}
+      yaw: 214.06277
+      scale: 0.9577488
+      locked: 0
+  - id: 2282e3a9d63f4515902965ce54d2abdc
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 2282e3a9d63f4515902965ce54d2abdc
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 772.5059, y: 0.00000009898008, z: 1734.4445}
+      yaw: 270.01993
+      scale: 1.1036195
+      locked: 0
+  - id: 0dc40bbbe6894abcb7dd9e933b1d1d50
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 0dc40bbbe6894abcb7dd9e933b1d1d50
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 775.5847, y: 0, z: 1734.075}
+      yaw: 157.93521
+      scale: 0.83240247
+      locked: 0
+  - id: ee1427a6943149768a066dada533926d
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: ee1427a6943149768a066dada533926d
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 776.6787, y: 0, z: 1731.6841}
+      yaw: 182.87889
+      scale: 1.0691915
+      locked: 0
+  - id: 5905f31df5a64ec18b03d18c02f8cdca
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 5905f31df5a64ec18b03d18c02f8cdca
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 776.3639, y: 0, z: 1721.6183}
+      yaw: 196.31407
+      scale: 1.2058871
+      locked: 0
+  - id: 9e2b1b9004fe4e2ebb75d2d1bb5fbe48
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 9e2b1b9004fe4e2ebb75d2d1bb5fbe48
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 784.2483, y: 0.00000012252895, z: 1722.7432}
+      yaw: 32.140507
+      scale: 0.97312135
+      locked: 0
+  - id: 1aa48f6c6bf4460b929d84c8964e03b9
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 1aa48f6c6bf4460b929d84c8964e03b9
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 782.57434, y: 0.00000012252895, z: 1720.4768}
+      yaw: 113.03791
+      scale: 1.0625566
+      locked: 0
+  - id: 471a72c254fc43cc9e4b3f1c04ab160b
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 471a72c254fc43cc9e4b3f1c04ab160b
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 785.36194, y: 0, z: 1729.731}
+      yaw: 152.07219
+      scale: 1.1378347
+      locked: 0
+  - id: c6670344cbe3456b9442ff9df60cfbc3
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: c6670344cbe3456b9442ff9df60cfbc3
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 783.75024, y: 0, z: 1718.1005}
+      yaw: 185.92607
+      scale: 0.96985704
+      locked: 0
+  - id: 80c0f5e1120b4d4aaa8fcb2b9726ea30
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 80c0f5e1120b4d4aaa8fcb2b9726ea30
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 788.13873, y: 0, z: 1729.4069}
+      yaw: 162.76735
+      scale: 1.0382318
+      locked: 0
+  - id: 6353901a9e2744d48ecaf16000b4517c
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 6353901a9e2744d48ecaf16000b4517c
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 787.4539, y: 0, z: 1729.8601}
+      yaw: 13.074287
+      scale: 1.258528
+      locked: 0
+  - id: f8f77ecb6bf44ab185873869801930eb
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: f8f77ecb6bf44ab185873869801930eb
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 791.2774, y: 0, z: 1723.4767}
+      yaw: 314.65405
+      scale: 0.83006966
+      locked: 0
+  - id: 3c6100c730384283930b838cdaefa1de
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 3c6100c730384283930b838cdaefa1de
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 790.0909, y: 0, z: 1722.1554}
+      yaw: 96.287926
+      scale: 0.9484564
+      locked: 0
+  - id: 4652c3c93de9409ca7df79a6f1fce5c0
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 4652c3c93de9409ca7df79a6f1fce5c0
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 788.2313, y: 0, z: 1727.3853}
+      yaw: 131.38023
+      scale: 0.92421913
+      locked: 0
+  - id: 7c29fa62cee44500a61203e9c75efad2
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 7c29fa62cee44500a61203e9c75efad2
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 794.5202, y: 0, z: 1718.6171}
+      yaw: 281.38593
+      scale: 0.9431153
+      locked: 0
+  - id: b3b6b4c389264900bb0f622ce2bfb98c
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: b3b6b4c389264900bb0f622ce2bfb98c
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 797.5679, y: 0, z: 1725.028}
+      yaw: 26.427126
+      scale: 1.2231793
+      locked: 0
+  - id: cac59e0cfd7e41eba81966090ebacf29
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: cac59e0cfd7e41eba81966090ebacf29
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 791.32526, y: 0.00000040513436, z: 1731.0369}
+      yaw: 203.69766
+      scale: 1.0590439
+      locked: 0
+  - id: 58e7c0165bae4f9898666a05226330dc
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 58e7c0165bae4f9898666a05226330dc
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 796.43195, y: 0, z: 1734.8657}
+      yaw: 215.91173
+      scale: 1.0875493
+      locked: 0
+  - id: b61a14e94c39493394cf1f1e410b9625
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: b61a14e94c39493394cf1f1e410b9625
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 786.89276, y: 0, z: 1732.6665}
+      yaw: 41.961765
+      scale: 0.7521156
+      locked: 0
+  - id: f786f819731444c2bfceaa53761716c8
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: f786f819731444c2bfceaa53761716c8
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 792.3769, y: 0, z: 1735.7328}
+      yaw: 300.69867
+      scale: 0.97206295
+      locked: 0
+  - id: a7ded15577624cf0b746608744a74f2e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: a7ded15577624cf0b746608744a74f2e
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 792.0857, y: 0, z: 1735.4442}
+      yaw: 124.26256
+      scale: 0.7952919
+      locked: 0
+  - id: 4c856ab705dc4c5bb94803175729a79e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 4c856ab705dc4c5bb94803175729a79e
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 794.9915, y: 0.000000040523048, z: 1737.8398}
+      yaw: 7.2689085
+      scale: 1.0562481
+      locked: 0
+  - id: 0b33ad7b41084a47aee0c806e5d019af
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 0b33ad7b41084a47aee0c806e5d019af
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 781.86053, y: 0.000000040523048, z: 1730.0702}
+      yaw: 133.15558
+      scale: 1.2037315
+      locked: 0
+  - id: aef5464fee3d41248ee472d53facb73f
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: aef5464fee3d41248ee472d53facb73f
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 781.6902, y: 0.000000040523048, z: 1733.3854}
+      yaw: 144.00096
+      scale: 1.2441891
+      locked: 0
+  - id: 1bf285815c4b4dbea5826455482f97d2
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 1bf285815c4b4dbea5826455482f97d2
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 785.54675, y: 0.000000040523048, z: 1734.6392}
+      yaw: 237.1222
+      scale: 1.1540989
+      locked: 0
+  - id: 6761229c114342ca8e15d7e6fa258b5f
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 6761229c114342ca8e15d7e6fa258b5f
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 779.6061, y: 0, z: 1727.9274}
+      yaw: 129.21954
+      scale: 1.2914104
+      locked: 0
+  - id: 0703382179f84f3b93394f74923aa343
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 0703382179f84f3b93394f74923aa343
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 780.03705, y: 0, z: 1740.7837}
+      yaw: 223.14912
+      scale: 0.8278096
+      locked: 0
+  - id: 482f572af8a241fd8ca33a0a52e9f019
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 482f572af8a241fd8ca33a0a52e9f019
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 779.8107, y: 0, z: 1736.0077}
+      yaw: 128.27942
+      scale: 0.8410501
+      locked: 0
+  - id: 1b9259d7660147fdb42e158886e00362
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 1b9259d7660147fdb42e158886e00362
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 773.5784, y: 0, z: 1733.4825}
+      yaw: 298.70087
+      scale: 0.8261559
+      locked: 0
+  - id: 27c83dee36924da6a3f922046525f56c
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 27c83dee36924da6a3f922046525f56c
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 774.0967, y: 0, z: 1733.129}
+      yaw: 34.552998
+      scale: 0.9498042
+      locked: 0
+  - id: a0914069ebbc4b26bb1efb9290526bcd
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: a0914069ebbc4b26bb1efb9290526bcd
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 773.9469, y: 0, z: 1739.5948}
+      yaw: 291.7952
+      scale: 1.2731727
+      locked: 0
+  - id: bd90c1382d6a44daae0efeabcf27f11a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: bd90c1382d6a44daae0efeabcf27f11a
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 773.4962, y: 0, z: 1735.5177}
+      yaw: 344.3443
+      scale: 0.92234874
+      locked: 0
+  - id: 3b38723baaf446f5b0d6d00cf58e9690
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 3b38723baaf446f5b0d6d00cf58e9690
+      kind: Grass
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 783.55865, y: 0, z: 1743.624}
+      yaw: 253.23872
+      scale: 1.2449487
+      locked: 0
+  - id: 68d618b16c654808b06d6317bdbf8e8c
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 68d618b16c654808b06d6317bdbf8e8c
+      kind: Birch
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 772.73914, y: 0, z: 1733.8442}
+      yaw: 200.49489
+      scale: 1.1932772
+      locked: 0
+  - id: cce4557fd63642cfaeed83980ab5d47e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: cce4557fd63642cfaeed83980ab5d47e
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 769.3659, y: 0, z: 1737.9329}
+      yaw: 40.282402
+      scale: 1.246496
+      locked: 0
+  - id: a8fa006be3ab4d98a7789ec728ecbf6d
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: a8fa006be3ab4d98a7789ec728ecbf6d
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 774.6309, y: 0, z: 1744.913}
+      yaw: 195.68906
+      scale: 0.9845376
+      locked: 0
+  - id: 0863a083f2894582922ca305e6eacb50
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 0863a083f2894582922ca305e6eacb50
+      kind: Bush
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 774.164, y: 0, z: 1742.1471}
+      yaw: 327.1131
+      scale: 1.2163097
+      locked: 0
+  models: []

@@ -43,6 +43,9 @@ namespace Panos.City
             public byte Kind;
             public Vector3[] Points;
             public CityOverrides.RoadProfile Profile;
+            // Rendering-only alignment of the two Raduga carriageways.
+            internal Vector3 joinCenter, joinForward;
+            internal float joinStation;
             public int LaneCount => Kind == 0 ? 0 : Profile?.lanes ?? (Kind == 1 ? 1 : 2);
 
             // Ordered lane centres in chunk coordinates, for drawing and future traffic.
@@ -51,7 +54,9 @@ namespace Panos.City
                 if (index < 0 || index >= LaneCount) throw new System.ArgumentOutOfRangeException(nameof(index));
                 var path = Route;
                 var result = new Vector3[path.Length];
-                float shift = Width * ((index + .5f) / LaneCount - .5f);
+                float median = Profile?.avenue == true ? Profile.BedWidth : 0;
+                float shift = (Width - median) * ((index + .5f) / LaneCount - .5f);
+                shift += (index < LaneCount / 2 ? -.5f : .5f) * median;
                 for (int i = 0; i < path.Length; i++)
                 {
                     var tangent = path[Mathf.Min(path.Length - 1, i + 1)] - path[Mathf.Max(0, i - 1)];
@@ -67,12 +72,44 @@ namespace Panos.City
         public Vector2Int Cell { get; private set; }
         public List<House> Houses { get; } = new();
         public List<Road> Roads { get; } = new();
+#if UNITY_EDITOR
+        // Kept separate from Roads: sliced and generated surfaces must never
+        // participate in junction detection or replace editable source records.
+        public List<(Road road, bool start)> SurfaceEnds { get; } = new();
+#endif
         private readonly List<Mesh> ownedMeshes = new();
+
+#if UNITY_EDITOR
+        // MeshCollider returns the source triangle index even after cooking.
+        private readonly Dictionary<Collider, List<(int first, int end, Road road, Vector3[] corners)>> roadFaces = new();
+
+        public bool TryRoadFace(RaycastHit hit, out Road road, out Vector3[] corners)
+        {
+            road = null;
+            corners = null;
+            if (hit.triangleIndex < 0 || !roadFaces.TryGetValue(hit.collider, out var faces)) return false;
+            int lo = 0, hi = faces.Count;
+            while (lo < hi)
+            {
+                int mid = (lo + hi) / 2;
+                if (faces[mid].end <= hit.triangleIndex) lo = mid + 1;
+                else hi = mid;
+            }
+            if (lo == faces.Count || hit.triangleIndex < faces[lo].first) return false;
+            road = faces[lo].road;
+            corners = faces[lo].corners;
+            return true;
+        }
+#endif
 
         private sealed class MeshBuffer
         {
             public readonly List<Vector3> Vertices = new();
             public readonly List<int> Triangles = new();
+#if UNITY_EDITOR
+            public Road source;
+            public readonly List<(int first, int end, Road road, Vector3[] corners)> faces = new();
+#endif
 
             public void Triangle(Vector3 a, Vector3 b, Vector3 c, bool upward = false)
             {
@@ -90,8 +127,19 @@ namespace Panos.City
 
             public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, bool upward = false)
             {
+#if UNITY_EDITOR
+                int start = Triangles.Count;
+#endif
                 Triangle(a, b, c, upward);
                 Triangle(a, c, d, upward);
+#if UNITY_EDITOR
+                if (source != null && Triangles.Count > start)
+                {
+                    var corners = Triangles.Count == start + 6 ? new[] { a, b, c, d }
+                        : new[] { Vertices[start], Vertices[start + 1], Vertices[start + 2] };
+                    faces.Add((start / 3, Triangles.Count / 3, source, corners));
+                }
+#endif
             }
         }
 
@@ -100,6 +148,7 @@ namespace Panos.City
         {
             Cell = cell;
             overrides = street ? street : edits;
+            logovoeSourceEdits = edits;
             // Keep the original elevations in the file; the editable city uses a common ground plane.
             reader.BaseStream.Position += (CityData.TerrainSteps + 1) * (CityData.TerrainSteps + 1) * sizeof(float);
             var ground = new MeshBuffer();
@@ -149,24 +198,39 @@ namespace Panos.City
                 var road = new Road { Id = changed.id, Width = changed.width, Kind = changed.footpath ? (byte)0 : (byte)2, Points = RoadPoints(changed), Profile = changed.profile };
                 Roads.Add(road);
             }
+            if (RadugaEnabled(edits))
+                AlignApproach(Roads.Find(r => r.Id == RadugaNorth), Roads.Find(r => r.Id == RadugaSouth), edits.raduga.start);
+            PrepareRadugaSouthStage(edits, materials, physics, collision);
+            PrepareTsimlyanskayaStage(edits, materials, physics, collision);
+            PrepareMinersSouthStage(edits, materials, physics, collision, data);
+            PrepareBarbarashaEastStage(edits, materials, physics, collision);
+            PrepareRadugaFrontSite(edits, materials, physics, collision);
+            PrepareRadugaMallRear(edits, materials, physics, collision);
+            var yard = YardPrefab();
             // Intersections need the complete list, including roads drawn after this one.
             foreach (var road in Roads)
             {
                 changedRoads.TryGetValue(road.Id, out var change);
+                if (yard && change == null && YardDrive(road.Id)) continue;
                 var walk = change?.walk ?? default;
                 var pavement = change?.pavement ?? default;
                 var walkMesh = walk.Active ? Styled(2, walk) : sidewalks;
                 var roadMesh = pavement.Active ? Styled(3, pavement) : streets;
+#if UNITY_EDITOR
+                if (!Application.isPlaying) walkMesh.source = roadMesh.source = curbs.source = road;
+#endif
                 if (!TryDetailedRoad(road, edits, walkMesh, roadMesh, lines))
                     RenderRoad(road, walkMesh, roadMesh, lines);
             }
-            AddMesh("Бордюры", curbs, materials[2], collision);
+            FinishAvenues(materials, collision, physics[2]);
+            AddMesh("Бордюры", curbs, materials[2], collision, tint: CityRoadKit.Tint(CityRoadKit.Style.Concrete));
             AddMesh("Тротуары и дорожки", sidewalks, materials[2], collision, physics[2]);
-            AddMesh("Дорожное полотно", streets, materials[3], collision, physics[2]);
-            AddMesh("Разметка", lines, materials[4], false);
+            AddMesh("Дорожное полотно", streets, materials[3], collision, physics[2], tint: CityRoadKit.Tint(CityRoadKit.Style.Asphalt));
+            AddMesh("Разметка", lines, materials[4], false, tint: CityRoadKit.Tint(CityRoadKit.Style.Paint));
             BuildRadugaDetails(edits, materials, physics, collision);
             BuildLongShakhterov(data, edits, materials, physics, collision);
             BuildRakitRoad(data, edits, materials, physics, collision);
+            BuildLogovoeDetails(edits, materials, physics, collision);
 
             var walls = new MeshBuffer();
             var roofs = new MeshBuffer();
@@ -200,6 +264,9 @@ namespace Panos.City
                 foreach (var ring in copy.rings) house.Rings.Add(ring.vertices);
                 RenderHouse(house, changed, walls, roofs);
             }
+            BuildShakhterovYard(yard, collision, physics[2], materials);
+            BuildMallSite(collision, physics[2], materials);
+            FinishRadugaMallRear(materials, physics, collision);
             AddMesh("Фасады", walls, materials[5], collision);
             AddMesh("Крыши", roofs, materials[6], collision);
             foreach (var (key, buffer) in styled)
@@ -275,6 +342,7 @@ namespace Panos.City
                             renderer.SetPropertyBlock(MaterialProperties(slots[slot]), slot);
                 }
                 CityFinish.ApplyModel(house.Model, changed.finishes);
+                if (house.Id == "350955214848") CityRadugaExteriorFinish.Apply(house.Model);
                 return;
             }
             if (changed != null)
@@ -344,11 +412,25 @@ namespace Panos.City
 
         private void RenderRoad(Road road, MeshBuffer sidewalks, MeshBuffer streets, MeshBuffer lines)
         {
+#if UNITY_EDITOR
+            if (road.Points.Length >= 2)
+            {
+                SurfaceEnds.Add((road, true));
+                SurfaceEnds.Add((road, false));
+            }
+#endif
+            if (TryRenderRadugaSouthStageRoad(road, sidewalks, streets, lines)) return;
+            if (TryRenderTsimlyanskayaRoad(road, sidewalks, streets, lines)) return;
+            if (TryRenderMinersSouthStageRoad(road, sidewalks, streets, lines)) return;
+            if (TryRenderBarbarashaEastStageRoad(road, sidewalks, streets, lines)) return;
+            if (TryRenderRadugaFrontSiteRoad(road, sidewalks, streets, lines)) return;
+            if (TryRenderRadugaMallRearRoad(road, sidewalks, streets, lines)) return;
             if (road.Profile != null)
             {
                 ProfileRoad(road, sidewalks, streets, lines);
                 return;
             }
+            if (TryRenderLogovoeRoad(road, sidewalks, streets, lines)) return;
             if (road.Kind == 0)
             {
                 Strip(sidewalks, road.Points, road.Width * .5f, .04f);
@@ -449,6 +531,9 @@ namespace Panos.City
             {
                 var collider = child.AddComponent<MeshCollider>();
                 collider.sharedMesh = mesh;
+#if UNITY_EDITOR
+                if (data.faces.Count > 0) roadFaces.Add(collider, data.faces);
+#endif
                 if (soil) Soil.Add(collider);
                 collider.sharedMaterial = physics;
             }
@@ -473,6 +558,7 @@ namespace Panos.City
 
         private void OnDestroy()
         {
+            ReleaseMinersGlass();
             foreach (var mesh in ownedMeshes)
                 if (Application.isPlaying) Destroy(mesh);
                 else DestroyImmediate(mesh);

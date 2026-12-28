@@ -51,17 +51,19 @@ namespace Panos.CityEditor
                 var house = city.LoadedChunk(Cell).Houses.Single(h => h.Id == HouseId);
                 if (!house.Model || Vector3.Distance(house.Model.position, Centre) > .3f)
                     throw new InvalidDataException("Модель Рио отсутствует или смещена.");
-                var renderers = house.Model.GetComponentsInChildren<MeshRenderer>();
+                var site = city.LoadedChunk(Cell).MallSite;
+                var renderers = house.Model.GetComponentsInChildren<MeshRenderer>(true);
                 var materials = renderers.SelectMany(r => r.sharedMaterials).Distinct().ToArray();
                 if (renderers.Length < 85 || materials.Length < 25 || materials.Any(m => !m || !m.shader || !m.shader.isSupported || !m.shader.name.StartsWith("Universal Render Pipeline/")))
                     throw new InvalidDataException("Не импортирован полный фасад или материалы.");
                 Physics.SyncTransforms();
+                VerifySite(city.LoadedChunk(Cell));
                 Vector3 Point(float x, float z) => house.Model.position + Quaternion.Euler(0, 28, 0) * new Vector3(x, 0, z);
                 foreach (var sample in new[] { Point(-15, 0), Point(20, 2) })
                     if (!Physics.RaycastAll(sample + Vector3.up * 25, Vector3.down, 26).Any(h => h.collider.transform.IsChildOf(house.Model) && h.point.y > 7))
                         throw new InvalidDataException($"Нет коллизии крыши Рио в {sample}.");
                 foreach (var sample in new[] { Point(0, 22), Point(39, 22), Point(40, -3.5f) })
-                    if (!Physics.RaycastAll(sample + Vector3.up * 2, Vector3.down, 3).Any(h => h.collider.transform.IsChildOf(house.Model) && h.point.y >= .08f && h.point.y <= .3f))
+                    if (!Physics.RaycastAll(sample + Vector3.up * 2, Vector3.down, 3).Any(h => (h.collider.transform.IsChildOf(house.Model) || (site && h.collider.transform.IsChildOf(site))) && h.point.y >= .08f && h.point.y <= .3f))
                         throw new InvalidDataException($"Нет покрытия подхода или парковки Рио в {sample}.");
                 // New Sever-facing entrance on the recessed facade: landing, ramp and the moved door.
                 foreach (var sample in new[] { (Point(8, -21.5f), .27f), (Point(8, -24.5f), .19f), (Point(4, -25.5f), .13f) })
@@ -77,6 +79,42 @@ namespace Panos.CityEditor
                 Debug.Log($"RIO_MALL_PASS: {renderers.Length} мешей, {materials.Length} материалов, привязка, крыша, парковка, подходы и новый вход со стороны Севера.");
             }
             finally { Object.DestroyImmediate(test); }
+        }
+
+        private static void VerifySite(CityChunk chunk)
+        {
+            var site = chunk.MallSite;
+            if (!site || chunk.GetComponentsInChildren<MeshFilter>().Any(m =>
+                m.name is "Sever_04" or "Sever_06" or "Sever_08" or "Domingo_Paving" or "COL_Parking"))
+                throw new InvalidDataException("Проверьте общую площадку, старую разметку и машины.");
+            var surface = site.GetComponentsInChildren<MeshCollider>().Single(c => c.name == "Surface");
+            int count = 0;
+            void Route(float x, float y, float endX, float endY)
+            {
+                var a = new Vector3(x, 0, y);
+                var b = new Vector3(endX, 0, endY);
+                int steps = Mathf.CeilToInt(Vector3.Distance(a, b) * 4);
+                float last = 0;
+                for (int i = 0; i <= steps; i++)
+                {
+                    var p = site.position + Quaternion.Euler(0, 28.36f, 0) * Vector3.Lerp(a, b, (float)i / steps);
+                    if (!surface.Raycast(new Ray(p + Vector3.up, Vector3.down), out var hit, 2) ||
+                        (i > 0 && Mathf.Abs(hit.point.y - last) > .005f))
+                        throw new InvalidDataException($"Разрыв покрытия или перепад у {p}");
+                    last = hit.point.y;
+                    count++;
+                }
+            }
+            Route(-62, 25, 52, 25);
+            Route(52, 67, 52, -96);
+            Route(76, 67, 76, 24);
+            Route(147, 67, 147, 31);
+            Route(71, 33, 146, 33);
+            Route(148, 32, 148, -102);
+            Route(81, -22, 144, -22);
+            Route(56, -106, 170, -106);
+            Route(49, 0, 70, 0);
+            Debug.Log($"MALL_SITE_PASS: {count} точек, 9 проездов, машины отключены.");
         }
     }
 }

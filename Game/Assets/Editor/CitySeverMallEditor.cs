@@ -50,7 +50,8 @@ namespace Panos.CityEditor
             if (!house.Model || Vector3.Distance(house.Model.position, Centre) > .5f ||
                 Quaternion.Angle(house.Model.rotation, Quaternion.Euler(0, 297.9f, 0)) > .1f)
                 throw new InvalidDataException("Привязка ТЦ Север не совпала с исходным контуром.");
-            var renderers = house.Model.GetComponentsInChildren<MeshRenderer>();
+            var site = city.LoadedChunk(Cell).MallSite;
+            var renderers = house.Model.GetComponentsInChildren<MeshRenderer>(true);
             var materials = renderers.SelectMany(r => r.sharedMaterials).Distinct().ToArray();
             if (renderers.Length < 8 || materials.Length < 20 || materials.Any(m => !m || !m.shader || !m.shader.isSupported ||
                     !m.shader.name.StartsWith("Universal Render Pipeline/")))
@@ -69,7 +70,7 @@ namespace Panos.CityEditor
             if (Vector3.Dot((parking - house.Model.position).normalized, new Vector3(.884f, 0, -.468f)) < .99f)
                 throw new InvalidDataException("Парковка не обращена к проспекту Шахтёров.");
             if (!Physics.RaycastAll(parking + Vector3.up * 3, Vector3.down, 4)
-                .Any(h => h.collider.transform.IsChildOf(house.Model) && h.point.y >= .08f))
+                .Any(h => (h.collider.transform.IsChildOf(house.Model) || (site && h.collider.transform.IsChildOf(site))) && h.point.y >= .08f))
                 throw new InvalidDataException("Нет коллизии парковки перед ТЦ Север.");
             var glass = materials.SingleOrDefault(m => m.name == "Sever_ReflectiveGlass");
             if (!glass || !glass.mainTexture || glass.GetFloat("_Smoothness") < .8f)
@@ -82,7 +83,7 @@ namespace Panos.CityEditor
             {
                 var world = house.Model.TransformPoint(sample);
                 if (!Physics.RaycastAll(world + Vector3.up * 1.5f, Vector3.down, 2)
-                    .Any(h => h.collider.transform.IsChildOf(house.Model) && h.point.y >= .08f))
+                    .Any(h => (h.collider.transform.IsChildOf(house.Model) || (site && h.collider.transform.IsChildOf(site))) && h.point.y >= .08f))
                     throw new InvalidDataException($"Нет коллизии покрытия: {sample}.");
             }
             // Verify the actual imported collider, not Blender's source coordinates.

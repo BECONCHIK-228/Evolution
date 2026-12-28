@@ -11,7 +11,15 @@ namespace Panos.CityEditor
     internal sealed partial class CityEditorWindow : EditorWindow
     {
         private enum Mode { Navigate, House, Road, AddRoad, Brush, Rectangle, Objects, Plants, NewHouse, PaintArt, EnvironmentView, Inspect }
-        private static readonly string[] Modes = { "Обзор", "Дом", "Дорога", "Новая дорога", "Кисть", "Прямоугольник", "Объекты", "Зелень", "Новый дом", "Декали", "Атмосфера", "Проверка" };
+        private static readonly (Mode mode, string label)[] CityTools =
+        {
+            (Mode.Navigate, "Обзор"), (Mode.House, "Дом"), (Mode.AddRoad, "Дорога"),
+            (Mode.Brush, "Кисть"), (Mode.Rectangle, "Прямоугольник"), (Mode.Objects, "Объекты"),
+            (Mode.Plants, "Зелень"), (Mode.NewHouse, "Новый дом"), (Mode.PaintArt, "Декали"),
+            (Mode.EnvironmentView, "Атмосфера"), (Mode.Inspect, "Проверка")
+        };
+        private static readonly string[] CityToolNames = CityTools.Select(tool => tool.label).ToArray();
+        private static readonly string[] RoadTabs = { "Строительство", "Правка дорог" };
         private static readonly string[] Surfaces = { "Трава", "Грунт", "Асфальт", "Гравий" };
 
         private CityWorld world;
@@ -97,10 +105,13 @@ namespace Panos.CityEditor
 
         private void OnDisable()
         {
+            CancelRoadDrag();
+            ResetSketch();
             RestoreAtmosphere();
             UnityEditor.SceneManagement.EditorSceneManager.sceneSaving -= BeforeSave;
             EditorApplication.projectChanged -= RefreshCatalogIcons;
             ClearCatalogIcons();
+            ClearRoadSamples();
             EditorApplication.playModeStateChanged -= BeforePlay;
             SceneView.beforeSceneGui -= SceneClipboard;
             SceneView.duringSceneGui -= SceneGui;
@@ -115,6 +126,7 @@ namespace Panos.CityEditor
 
         private void Refresh()
         {
+            CancelRoadDrag();
             if (world && !EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 SaveStreet();
@@ -128,16 +140,70 @@ namespace Panos.CityEditor
             Repaint();
         }
 
-        private void OnGUI()
+        private void SwitchCityMode(Mode next)
         {
-            world = FindFirstObjectByType<CityWorld>();
-            if (!world)
+            if (next != mode)
             {
-                if (GUILayout.Button("Открыть Кемерово")) CityProject.Open();
-                return;
+                CancelRoadDrag();
+                FinishHouseMove();
+                ResetPropTool();
+                ResetSketch();
+                plan.Clear();
+                outlineMode=false;
+                corner=-1;
+                RestoreAtmosphere();
+                if (mode == Mode.AddRoad) ClearRoadSamples();
+                selectedSurface = null;
+                mode = next;
+                if (mode == Mode.AddRoad) multiPointRoad = false;
+                scroll = Vector2.zero;
+                if (mode == Mode.Objects) AdoptUnitySelection();
+                rightClickView = null;
+                placingHouse = null;
+                sceneCursor = null;
+                cursorGround = null;
+                firstCorner = lastDab = null;
+                node = -1;
+                SceneView.RepaintAll();
             }
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
 
+        }
+
+        [MenuItem("pAnos/Кемерово/Дорога/Строительство")]
+        private static void OpenRoadBuilder() => OpenRoadSection(Mode.AddRoad);
+
+        [MenuItem("pAnos/Кемерово/Дорога/Правка дорог")]
+        private static void OpenRoadEditor() => OpenRoadSection(Mode.Road);
+
+        private static void OpenRoadSection(Mode target)
+        {
+            var window = GetWindow<CityEditorWindow>("Кемерово");
+            window.FinishProps();
+            window.SwitchCityMode(target);
+            window.Repaint();
+        }
+
+        private void DrawRoadNavigation()
+        {
+            using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
+            {
+                if (GUILayout.Button("‹ Кемерово", EditorStyles.toolbarButton, GUILayout.Width(100)))
+                {
+                    SwitchCityMode(Mode.Navigate);
+                    GUIUtility.ExitGUI();
+                }
+                GUILayout.Space(6);
+                GUILayout.Label("Дорога", EditorStyles.boldLabel);
+            }
+            int current = mode == Mode.AddRoad ? 0 : 1;
+            int tab = GUILayout.Toolbar(current, RoadTabs, GUILayout.Height(26));
+            if (tab == current) return;
+            SwitchCityMode(tab == 0 ? Mode.AddRoad : Mode.Road);
+            GUIUtility.ExitGUI();
+        }
+
+        private void DrawCityNavigation()
+        {
             if (GUILayout.Button("Карта города · Адреса и избранное")) CityAtlas.Open();
             var view = SceneView.lastActiveSceneView;
             if (view && GUILayout.Button("Перейти к стартовой точке"))
@@ -164,33 +230,44 @@ namespace Panos.CityEditor
                     SceneView.RepaintAll();
                 }
             }
-            var next = (Mode)GUILayout.SelectionGrid((int)mode, Modes, 3);
-            if (next != mode)
-            {
-                FinishHouseMove();
-                ResetPropTool();
-                roadPath.Clear();
-                plan.Clear();
-                outlineMode=false;
-                corner=-1;
-                RestoreAtmosphere();
-                mode = next;
-                scroll = Vector2.zero;
-                if (mode == Mode.Objects) AdoptUnitySelection();
-                rightClickView = null;
-                placingHouse = null;
-                sceneCursor = null;
-                cursorGround = null;
-                firstCorner = lastDab = null;
-                node = -1;
-                SceneView.RepaintAll();
-            }
+            int current = Array.FindIndex(CityTools, tool => tool.mode == mode);
+            int next = GUILayout.SelectionGrid(current, CityToolNames, 3);
+            if (next == current || next < 0 || next >= CityTools.Length) return;
+            SwitchCityMode(CityTools[next].mode);
+            GUIUtility.ExitGUI();
+        }
 
+        private void OnGUI()
+        {
+            world = FindFirstObjectByType<CityWorld>();
+            if (!world)
+            {
+                if (GUILayout.Button("Открыть Кемерово")) CityProject.Open();
+                return;
+            }
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+
+            if (mode is Mode.Road or Mode.AddRoad) DrawRoadNavigation();
+            else DrawCityNavigation();
             if (mode == Mode.Objects) DrawTransformToolbar();
+            if (mode == Mode.Road) RoadToolbar();
             scroll = EditorGUILayout.BeginScrollView(scroll);
             GUILayout.Label($"Участки в Scene   {world.LoadedCount} / {world.AvailableCount}");
             switch (mode)
             {
+                case Mode.Navigate:
+                    if (selectedSurface && selectedSurface.enabled && surfaceRoad != null)
+                    {
+                        GUILayout.Label(selectedSurface.name);
+                        if (GUILayout.Button("Править всю дорогу этого фрагмента"))
+                        {
+                            cell = selectedSurface.GetComponentInParent<CityChunk>().Cell;
+                            roadId = surfaceRoad.Id;
+                            SwitchCityMode(Mode.Road);
+                            GUIUtility.ExitGUI();
+                        }
+                    }
+                    break;
                 case Mode.House:
                     DrawHouse();
                     break;
@@ -474,29 +551,43 @@ namespace Panos.CityEditor
             var road = world.LoadedChunk(cell)?.Roads.Find(r => r.Id == roadId);
             if (road == null)
             {
-                GUILayout.Label("Щёлкни рядом с осью дороги в Scene.");
+                EditorGUILayout.HelpBox("Нажми на полотно. Повторный клик перебирает дороги на перекрёстке.", MessageType.Info);
                 return;
             }
-            GUILayout.Label($"Дорога   {road.Id}", EditorStyles.boldLabel);
-            EditorGUI.BeginChangeCheck();
-            float width = EditorGUILayout.Slider("Ширина, м", road.Width, 1, 32);
-            var profile=road.Profile;
-            if(road.Kind!=0)
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
             {
-                var defaults = new CityOverrides.RoadProfile();
-                if (road.Kind==1) { defaults.left=defaults.right=0; defaults.lanes=1; }
-                profile=RoadSettings(profile??defaults);
+                GUILayout.Label($"{(road.Kind == 0 ? "Дорожка" : "Дорога")}  ·  {road.Id}", EditorStyles.boldLabel);
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    GUILayout.Label(node < 0 ? $"Точек  {road.Points.Length}" : $"Точка  {node + 1} / {road.Points.Length}");
+                    using (new EditorGUI.DisabledScope(node <= 0 || node >= road.Points.Length - 1 || roadDrag != null))
+                        if (GUILayout.Button("Удалить точку"))
+                        {
+                            ChangeRoad(road, road.Width, road.Points.Where((_, i) => i != node).ToArray());
+                            node = -1;
+                            GUIUtility.ExitGUI();
+                        }
+                }
             }
-            if (EditorGUI.EndChangeCheck()) ChangeRoad(road, width, road.Points, profile);
-            if (road.Kind != 0)
+            using (new EditorGUI.DisabledScope(roadDrag != null))
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
             {
-                showLanes = EditorGUILayout.Toggle("Направления полос", showLanes);
-                if (GUI.changed) SceneView.RepaintAll();
-            }
-            if (node > 0 && node < road.Points.Length - 1 && GUILayout.Button("Удалить выбранную точку"))
-            {
-                ChangeRoad(road, width, road.Points.Where((_, i) => i != node).ToArray());
-                node = -1;
+                GUILayout.Label("Полотно", EditorStyles.boldLabel);
+                EditorGUI.BeginChangeCheck();
+                float width = RoadNumber("Ширина, м", road.Width, road.Profile?.MinimumWidth ?? .7f, 32);
+                var profile = road.Profile;
+                if (road.Kind != 0)
+                {
+                    var defaults = new CityOverrides.RoadProfile();
+                    if (road.Kind == 1) { defaults.left = defaults.right = 0; defaults.lanes = 1; }
+                    profile = RoadSettings(profile ?? defaults, ref roadExtras, editing: true);
+                }
+                if (EditorGUI.EndChangeCheck()) ChangeRoad(road, width, road.Points, profile);
+                if (road.Kind != 0)
+                {
+                    showLanes = EditorGUILayout.Toggle("Направления полос", showLanes);
+                    if (GUI.changed) SceneView.RepaintAll();
+                }
             }
             if (FinishPanel("road" + cell + road.Id))
             {
@@ -515,7 +606,6 @@ namespace Panos.CityEditor
                     Save(cell);
                 });
             }
-            GUILayout.Label("Щёлкни по узлу и перетащи его за стрелки.");
         }
 
         private void ChangeRoad(CityChunk.Road road, float width, Vector3[] points, CityOverrides.RoadProfile profile = null)
@@ -532,6 +622,8 @@ namespace Panos.CityEditor
             edit.flatCoordinates = true;
             edit.width = width;
             Save(cell);
+            foreach (var owner in CityChunk.RoadDetailOwners(cell, road, points, width, world.Edits))
+                if (owner != cell) world.Rebuild(owner);
         }
 
         private void Save(Vector2Int changed, Vector2Int? destination = null)
@@ -542,6 +634,56 @@ namespace Panos.CityEditor
             if (destination.HasValue && destination.Value != changed) world.Rebuild(destination.Value);
             SceneView.RepaintAll();
             Repaint();
+        }
+
+        private Collider selectedSurface;
+        private CityChunk.Road surfaceRoad;
+        private Vector3[] surfaceOutline;
+
+        private void NavigateSelection(Event input)
+        {
+            if (input.type == EventType.Repaint && selectedSurface && !Selection.activeObject)
+            {
+                using var scope = new Handles.DrawingScope(new Color(1f, .5f, .06f), selectedSurface.transform.localToWorldMatrix);
+                var depth = Handles.zTest;
+                try
+                {
+                    Handles.zTest = UnityEngine.Rendering.CompareFunction.LessEqual;
+                    Handles.DrawAAPolyLine(4f, surfaceOutline);
+                }
+                finally { Handles.zTest = depth; }
+            }
+            if (input.type == EventType.KeyDown && input.keyCode == KeyCode.Escape && selectedSurface)
+            {
+                selectedSurface = null;
+                input.Use();
+                SceneView.RepaintAll();
+                Repaint();
+                return;
+            }
+            if (input.type != EventType.MouseDown || input.alt || input.button != 0 || GUIUtility.hotControl != 0) return;
+            selectedSurface = null;
+            Repaint();
+            SceneView.RepaintAll();
+            var picked = HandleUtility.PickGameObject(input.mousePosition, false);
+            if (!picked || !picked.GetComponentInParent<CityChunk>()) return;
+            var ray = HandleUtility.GUIPointToWorldRay(input.mousePosition);
+            RaycastHit hit;
+            if (picked.TryGetComponent<MeshCollider>(out var mesh))
+            {
+                if (!mesh.Raycast(ray, out hit, 5500)) return;
+            }
+            else if (picked.name != "Разметка" || !Physics.Raycast(ray, out hit, 5500)) return;
+            var chunk = hit.collider.GetComponentInParent<CityChunk>();
+            if (!chunk || !chunk.TryRoadFace(hit, out surfaceRoad, out var corners)) return;
+
+            // Let Unity keep normal selection for props, houses and scene handles.
+            Selection.activeObject = null;
+            selectedSurface = hit.collider;
+            surfaceOutline = new Vector3[corners.Length + 1];
+            for (int i = 0; i <= corners.Length; i++)
+                surfaceOutline[i] = corners[i % corners.Length] + Vector3.up * .01f;
+            input.Use();
         }
 
         private void SceneGui(SceneView view)
@@ -560,7 +702,8 @@ namespace Panos.CityEditor
             if (input.type==EventType.Repaint)ApplyLayers();
             if(mode==Mode.EnvironmentView){AtmosphereScene(view);return;}
             if(mode==Mode.Inspect){InspectionScene();return;}
-            if (mode == Mode.Navigate || (input.alt && mode!=Mode.Objects)) return;
+            if (mode == Mode.Navigate) { NavigateSelection(input); return; }
+            if (input.alt && mode!=Mode.Objects && roadDrag == null && sketchControl == 0) return;
 
             var ray = HandleUtility.GUIPointToWorldRay(input.mousePosition);
             if(mode==Mode.PaintArt){ArtScene(view,ray);return;}
@@ -579,9 +722,9 @@ namespace Panos.CityEditor
                 input.Use();
                 return;
             }
+            if (mode == Mode.Road) { RoadScene(view, ray); return; }
             bool haveHit = Physics.Raycast(ray, out var hit, 5500);
             var chunk = haveHit ? hit.collider.GetComponentInParent<CityChunk>() : null;
-            if (mode == Mode.Road) RoadHandles();
             if (mode == Mode.House) HouseHandles(view.camera);
             if (input.type == EventType.Layout) HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
 
@@ -600,9 +743,6 @@ namespace Panos.CityEditor
             {
                 case Mode.House:
                     PickHouse(chunk, hit);
-                    break;
-                case Mode.Road:
-                    PickRoad(chunk, hit.point);
                     break;
                 case Mode.Brush:
                     if (!lastDab.HasValue || Vector3.Distance(lastDab.Value, hit.point) >= radius * .55f)
@@ -895,68 +1035,6 @@ namespace Panos.CityEditor
                 if (scale >= closest) continue;
                 closest = scale;
                 houseId = house.Id;
-            }
-        }
-
-        private void PickRoad(CityChunk chunk, Vector3 point)
-        {
-            cell = chunk.Cell;
-            roadId = null;
-            node = -1;
-            float closest = 16;
-            foreach (var road in chunk.Roads)
-            {
-                var route = road.Route;
-                for (int i = 0; i + 1 < route.Length; i++)
-                {
-                    float distance = HandleUtility.DistancePointToLineSegment(point,
-                        chunk.transform.position + route[i], chunk.transform.position + route[i + 1]);
-                    if (distance >= closest) continue;
-                    closest = distance;
-                    roadId = road.Id;
-                }
-            }
-        }
-
-        private void RoadHandles()
-        {
-            var chunk = world.LoadedChunk(cell);
-            var road = chunk?.Roads.Find(r => r.Id == roadId);
-            if (road == null) return;
-            Handles.color = Color.yellow;
-            var points = road.Points.Select(p => chunk.transform.position + p + Vector3.up * .35f).ToArray();
-            Handles.DrawAAPolyLine(4, road.Route.Select(p => chunk.transform.position + p + Vector3.up * .35f).ToArray());
-            if (showLanes && Event.current.type == EventType.Repaint)
-            {
-                using var scope = new Handles.DrawingScope(Color.cyan);
-                for (int lane = 0; lane < road.LaneCount; lane++)
-                {
-                    var route = road.LaneRoute(lane).Select(p => chunk.transform.position + p + Vector3.up * .4f).ToArray();
-                    Handles.DrawAAPolyLine(2, route);
-                    int mid = route.Length / 2;
-                    if (mid == 0) continue;
-                    var direction = route[mid] - route[mid - 1];
-                    if (direction.sqrMagnitude > .0001f)
-                        Handles.ArrowHandleCap(0, route[mid] - direction * .5f, Quaternion.LookRotation(direction), 2, EventType.Repaint);
-                }
-            }
-            for (int i = 0; i < points.Length; i++)
-            {
-                float size = HandleUtility.GetHandleSize(points[i]) * .09f;
-                if (i != node && Handles.Button(points[i], Quaternion.identity, size, size, Handles.DotHandleCap))
-                {
-                    node = i;
-                    Repaint();
-                }
-            }
-            if (node < 0 || node >= points.Length) return;
-            EditorGUI.BeginChangeCheck();
-            var moved = Handles.PositionHandle(points[node], Quaternion.identity);
-            if (EditorGUI.EndChangeCheck())
-            {
-                var updated = (Vector3[])road.Points.Clone();
-                updated[node] = moved - chunk.transform.position - Vector3.up * .35f;
-                ChangeRoad(road, road.Width, updated);
             }
         }
 

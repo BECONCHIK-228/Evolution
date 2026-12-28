@@ -326,44 +326,10 @@ for i in range(-128,39,2):
     if min(abs(i-x) for x in [-115,-83,-60,-44,-26,-4,5,14,32])<2.1 or abs(i+44)<8:continue
     shrub(i,30.81,.61,random.uniform(.44,.67),random.choice(['Leaf','Bud','Pine']))
 for x,d in [(-104,-10.4),(-86,-10.4),(-74,-10.4),(-25,-8.1),(-4,-5.7)]:
+    # User-requested cleanup: keep the original grass pockets, not their trees.
     rect(x-1.3,x+1.3,d-1.4,d+1.4,.19,'Grass')
-    rod((x,d,.16),(x,d,4),.15,'Wood')
-    for i in range(7):shrub(x+cos(i)*1.02,d+sin(i)*1.02,3.6+i*.31,1.6,random.choice(['Leaf','Bud','Pine']))
-# Static parked cars. Leave free spaces around the mouth and pedestrian links.
-m.group='Parking'
-def car(x,d,z,a):
-    k=random.choice(['Frame','Slate','White','Wine','Navy','Steel','Black'])
-    def v(u,y,h):return (x+u*cos(a)-y*sin(a),d+u*sin(a)+y*cos(a),z+h)
-    def part(u,y,h,w,t,b,c):box(*v(u,y,h),w,t,b,c,a)
-    part(0,0,.52,1.79,4.35,.49,k)
-    part(0,0,.78,1.75,4.24,.15,k)
-    part(0,-.24,1.425,1.51,1.95,.078,k)
-    for s in [-1,1]:
-        for j in [-1,1]:
-            rod(v(s*.74,j*1.41,.33),v(s*.94,j*1.41,.33),.33,'Rubber',12)
-            rod(v(s*.94,j*1.41,.33),v(s*.95,j*1.41,.33),.205,'Steel',10)
-            part(.58*j,s*2.186,.655,.51,.035,.15,'White' if s>0 else 'Red')
-        part(0,s*2.189,.443,.45,.036,.13,'Frame')
-        part(s*.99,.79,.991,.21,.19,.108,k)
-        part(0,s*2.189,.32,1.68,.041,.067,'Shadow')
-        for side in (-1,1):
-            rod(v(.85*side,-.17+s*1.56,.84),v(.75*side,-.24+s*.975,1.4),.048,k)
-        pts=[v(-.85,-.17+s*1.56,.84),v(.85,-.17+s*1.56,.84),v(.75,-.24+s*.975,1.4),v(-.75,-.24+s*.975,1.4)]
-        poly(pts if s>0 else pts[::-1],'Slate')
-        pts=[v(s*.85,1.39,.84),v(s*.85,-1.73,.84),v(s*.75,-1.215,1.4),v(s*.75,.735,1.4)]
-        poly(pts if s>0 else pts[::-1],'Slate')
-        rod(v(s*.86,-.24,.84),v(s*.76,-.24,1.4),.044,'Black')
-for x in [-125.5,-119.5,-110.5,-107.5,-98.5,-95.5,-89.5,-77.5,-71.5,-68.5,-56.5,
-          -36.5,-33.5,-30.5,-21.5,-18.5,-12.5,-9.5,-.5,8.5,11.5,20.5,26.5,29.5,35.5]:
-    car(x,25.32,.101,random.choice([0,pi]))
-for x in [-36.5,-30.5,-27.5,-24.5,-18.5,-15.5,-9.5,-6.5,-.5,2.5,5.5,11.5,14.5]:
-    car(x,-24.88,.096,pi)
-for x in [-14.5,-11.5,-8.5,-2.5,.5,6.5,9.5,15.5]:car(x,-9.5,.095,-.43)
-for x in [-109,-99,-95,-91,-80,-68,-58]:car(x,-13.7,.095,0)
+# User-requested cleanup: no baked parked cars in the shared 95/97 yard.
 
-# Angled view from the promenade toward the existing service lane.
-for d in [32.5,41.5,44.5,50.5,56.5,68.5,71.5,77.5,80.5,95.5,101.5]:
-    car(66.2,d-85.7,.123,random.choice([pi/2,-pi/2]))
 m.export('Shakhterov97','S97_')
 if 'preview' in sys.argv:
     # Neighbour for context only. Never include it in the new FBX.

@@ -21,6 +21,7 @@ namespace Panos.CityEditor
 
         private void RefreshCatalogIcons()
         {
+            plantBounds.Clear();
             // Saving a placement creates a history asset. Keep the icons unless their sources changed.
             if (iconVersions.Any(pair => !pair.Key || IconVersion(pair.Key) != pair.Value))
             {
@@ -81,6 +82,121 @@ namespace Panos.CityEditor
             icon.hideFlags = HideFlags.HideAndDontSave;
             return icon;
         }
+
+        private static void OpenPlantTool(string selection, bool brush)
+        {
+            var window = GetWindow<CityEditorWindow>("Кемерово");
+            window.FinishProps();
+            window.SwitchCityMode(Mode.Plants);
+            window.plantTool = brush ? 1 : 0;
+            window.erasePlants = false;
+            if (brush)
+            {
+                window.plant = System.Array.IndexOf(PlantNames, selection);
+                window.summerDensity = DefaultPlantDensity(PlantBrushes[window.plant].kinds[0]);
+            }
+            else window.singleKind = selection;
+            window.scroll = Vector2.zero;
+            window.Repaint();
+            SceneView.RepaintAll();
+        }
+
+        private const string BrushMenu = "pAnos/Кемерово/Зелень/Кисти/";
+        private static void OpenBrush(string path) => OpenPlantTool(path, true);
+
+        [MenuItem(BrushMenu + "Сосна/Смесь сосен", false, 0)]
+        private static void BrushPineForestMix() => OpenBrush("Сосна/Смесь сосен");
+        [MenuItem(BrushMenu + "Сосна/Сосна лесная", false, 1)]
+        private static void BrushPineForest() => OpenBrush("Сосна/Сосна лесная");
+        [MenuItem(BrushMenu + "Сосна/Сосна раскидистая", false, 2)]
+        private static void BrushPineWide() => OpenBrush("Сосна/Сосна раскидистая");
+        [MenuItem(BrushMenu + "Сосна/Сосна старая", false, 3)]
+        private static void BrushPineOld() => OpenBrush("Сосна/Сосна старая");
+        [MenuItem(BrushMenu + "Поле/Смесь полевых трав", false, 0)]
+        private static void BrushFieldFescueMix() => OpenBrush("Поле/Смесь полевых трав");
+        [MenuItem(BrushMenu + "Поле/Овсяница", false, 1)]
+        private static void BrushFieldFescue() => OpenBrush("Поле/Овсяница");
+        [MenuItem(BrushMenu + "Поле/Тимофеевка", false, 2)]
+        private static void BrushFieldTimothy() => OpenBrush("Поле/Тимофеевка");
+        [MenuItem(BrushMenu + "Поле/Вейник", false, 3)]
+        private static void BrushFieldReed() => OpenBrush("Поле/Вейник");
+        [MenuItem(BrushMenu + "Газон/Смесь газонных трав", false, 0)]
+        private static void BrushLawnBlueMix() => OpenBrush("Газон/Смесь газонных трав");
+        [MenuItem(BrushMenu + "Газон/Газон мятлик", false, 1)]
+        private static void BrushLawnBlue() => OpenBrush("Газон/Газон мятлик");
+        [MenuItem(BrushMenu + "Газон/Газон тонкий", false, 2)]
+        private static void BrushLawnFine() => OpenBrush("Газон/Газон тонкий");
+        [MenuItem(BrushMenu + "Газон/Газон сочный", false, 3)]
+        private static void BrushLawnFresh() => OpenBrush("Газон/Газон сочный");
+        [MenuItem(BrushMenu + "Лиственные/Смесь лиственных", false, 0)]
+        private static void BrushBirchMix() => OpenBrush("Лиственные/Смесь лиственных");
+        [MenuItem(BrushMenu + "Лиственные/Берёза", false, 1)]
+        private static void BrushBirch() => OpenBrush("Лиственные/Берёза");
+        [MenuItem(BrushMenu + "Лиственные/Дуб", false, 2)]
+        private static void BrushOak() => OpenBrush("Лиственные/Дуб");
+        [MenuItem(BrushMenu + "Лиственные/Липа", false, 3)]
+        private static void BrushLinden() => OpenBrush("Лиственные/Липа");
+        [MenuItem(BrushMenu + "Лиственные/Тополь", false, 4)]
+        private static void BrushPoplar() => OpenBrush("Лиственные/Тополь");
+        [MenuItem(BrushMenu + "Лиственные/Рябина", false, 5)]
+        private static void BrushRowan() => OpenBrush("Лиственные/Рябина");
+        [MenuItem(BrushMenu + "Лиственные/Ива", false, 6)]
+        private static void BrushWillow() => OpenBrush("Лиственные/Ива");
+        [MenuItem(BrushMenu + "Хвойные/Смесь хвойных", false, 0)]
+        private static void BrushPineMix() => OpenBrush("Хвойные/Смесь хвойных");
+        [MenuItem(BrushMenu + "Хвойные/Сосна обыкновенная", false, 1)]
+        private static void BrushPine() => OpenBrush("Хвойные/Сосна обыкновенная");
+        [MenuItem(BrushMenu + "Хвойные/Ель", false, 2)]
+        private static void BrushSpruce() => OpenBrush("Хвойные/Ель");
+        [MenuItem(BrushMenu + "Кустарники/Смесь кустарников", false, 0)]
+        private static void BrushBushMix() => OpenBrush("Кустарники/Смесь кустарников");
+        [MenuItem(BrushMenu + "Кустарники/Куст", false, 1)]
+        private static void BrushBush() => OpenBrush("Кустарники/Куст");
+        [MenuItem(BrushMenu + "Кустарники/Сирень", false, 2)]
+        private static void BrushLilac() => OpenBrush("Кустарники/Сирень");
+        [MenuItem(BrushMenu + "Кустарники/Изгородь", false, 3)]
+        private static void BrushHedge() => OpenBrush("Кустарники/Изгородь");
+        [MenuItem(BrushMenu + "Травы/Смесь трав", false, 0)]
+        private static void BrushGrassMix() => OpenBrush("Травы/Смесь трав");
+        [MenuItem(BrushMenu + "Травы/Трава", false, 1)]
+        private static void BrushGrass() => OpenBrush("Травы/Трава");
+        [MenuItem(BrushMenu + "Травы/Разнотравье", false, 2)]
+        private static void BrushMeadow() => OpenBrush("Травы/Разнотравье");
+        [MenuItem(BrushMenu + "Цветы/Смесь цветов", false, 0)]
+        private static void BrushDaisyMix() => OpenBrush("Цветы/Смесь цветов");
+        [MenuItem(BrushMenu + "Цветы/Ромашки", false, 1)]
+        private static void BrushDaisy() => OpenBrush("Цветы/Ромашки");
+        [MenuItem(BrushMenu + "Цветы/Иван-чай", false, 2)]
+        private static void BrushFireweed() => OpenBrush("Цветы/Иван-чай");
+        [MenuItem(BrushMenu + "Наборы/Двор", false, 0)]
+        private static void BrushYard() => OpenBrush("Наборы/Двор");
+        [MenuItem(BrushMenu + "Наборы/Лес", false, 1)]
+        private static void BrushForest() => OpenBrush("Наборы/Лес");
+        [MenuItem(BrushMenu + "Наборы/Парк", false, 2)]
+        private static void BrushPark() => OpenBrush("Наборы/Парк");
+        [MenuItem(BrushMenu + "Наборы/Пустырь", false, 3)]
+        private static void BrushLot() => OpenBrush("Наборы/Пустырь");
+        [MenuItem(BrushMenu + "Наборы/Обочина", false, 4)]
+        private static void BrushVerge() => OpenBrush("Наборы/Обочина");
+
+        [MenuItem("pAnos/Кемерово/Зелень/По одному/Поле/Овсяница")]
+        private static void SelectFieldFescue() => OpenPlantTool("FieldFescue", false);
+        [MenuItem("pAnos/Кемерово/Зелень/По одному/Поле/Тимофеевка")]
+        private static void SelectFieldTimothy() => OpenPlantTool("FieldTimothy", false);
+        [MenuItem("pAnos/Кемерово/Зелень/По одному/Поле/Вейник")]
+        private static void SelectFieldReed() => OpenPlantTool("FieldReed", false);
+        [MenuItem("pAnos/Кемерово/Зелень/По одному/Газон/Мятлик")]
+        private static void SelectLawnBlue() => OpenPlantTool("LawnBlue", false);
+        [MenuItem("pAnos/Кемерово/Зелень/По одному/Газон/Тонкий")]
+        private static void SelectLawnFine() => OpenPlantTool("LawnFine", false);
+        [MenuItem("pAnos/Кемерово/Зелень/По одному/Газон/Сочный")]
+        private static void SelectLawnFresh() => OpenPlantTool("LawnFresh", false);
+        [MenuItem("pAnos/Кемерово/Зелень/По одному/Сосны/Лесная")]
+        private static void SelectPineForest() => OpenPlantTool("PineForest", false);
+        [MenuItem("pAnos/Кемерово/Зелень/По одному/Сосны/Раскидистая")]
+        private static void SelectPineWide() => OpenPlantTool("PineWide", false);
+        [MenuItem("pAnos/Кемерово/Зелень/По одному/Сосны/Старая")]
+        private static void SelectPineOld() => OpenPlantTool("PineOld", false);
 
         private void SinglePlantPanel()
         {

@@ -20,6 +20,9 @@ namespace Panos.CityEditor
             ("Linden","Липа",3),("Poplar","Тополь",3),("Rowan","Рябина",3),
             ("Willow","Ива",3),("Lilac","Сирень",3),("Hedge","Изгородь",3),
             ("Meadow","Разнотравье",3),("Daisy","Ромашки",3),("Fireweed","Иван-чай",3),
+            ("FieldFescue","Овсяница",3),("FieldTimothy","Тимофеевка",3),("FieldReed","Вейник",3),
+            ("LawnBlue","Газон · мятлик",3),("LawnFine","Газон · тонкий",3),("LawnFresh","Газон · сочный",3),
+            ("PineForest","Сосна · лесная",3),("PineWide","Сосна · раскидистая",3),("PineOld","Сосна · старая",3),
             ("Pole","Опора",2),("Bollard","Столбик",2),("Cone","Конус",2),("Hydrant","Гидрант",2),
             ("Manhole","Люк",2),("Board","Вывеска",2),("Barrier","Блок",2),
             ("Garage","Гараж",1),("Kiosk","Киоск",1),("Box","Ящик",1),("Container","Контейнер",1),
@@ -32,29 +35,68 @@ namespace Panos.CityEditor
             ("TimberFence","Штакетник",1),("Ladder","Лестница",5),("Antenna","Антенна",5),
             ("Meter","Паркомат",2),("Notice","Стенд",1),("Gate","Ворота",1)
         };
-        private string[] Categories => new[] { "Все", "Двор", "Улица", "Зелень", "Машины", "Фасады" }.Concat(world.Street.library.Where(x => x.model).Select(x => x.category)).Distinct().ToArray();
+        private static readonly CityRoadKit.Kind[] RoadKinds = (CityRoadKit.Kind[])Enum.GetValues(typeof(CityRoadKit.Kind));
+        private static readonly string[] RoadSections = RoadKinds.Select(CityRoadLibrary.Section).Distinct().Prepend("Все дорожные элементы").ToArray();
+        private const int RoadCategory = 6;
+        private string[] Categories => new[] { "Все", "Двор", "Улица", "Зелень", "Машины", "Фасады" }.Concat(RoadSections).Concat(world.Street.library.Where(x => x.model).Select(x => x.category)).Distinct().ToArray();
         private IEnumerable<(string kind, string title, int category)> Catalog
         {
             get
             {
                 var names = Categories;
-                return Defaults.Concat(world.Street.library.Where(x => x.model).Select(x => (x.kind, x.title, Array.IndexOf(names, x.category))));
+                return Defaults.Concat(RoadKinds.Select(k => (CityRoadKit.PropPrefix + k, CityRoadKit.Label(k),
+                    Array.IndexOf(names, CityRoadLibrary.Section(k))))).Concat(world.Street.library.Where(x => x.model).Select(x => (x.kind, x.title, Array.IndexOf(names, x.category))));
             }
         }
-        private static readonly string[] PlantNames = new[] { "Двор", "Лес", "Парк", "Пустырь", "Обочина" }
-            .Concat(Defaults.Where(x => x.category == 3).Select(x => x.title)).ToArray();
-        private static readonly string[][] Plants = new[]
+        private static readonly (string path, string[] kinds)[] PlantBrushes =
         {
-            new[]{"Birch","Bush","Grass"},new[]{"Pine","Spruce","Bush"},new[]{"Oak","Birch","Bush"},
-            new[]{"Grass","Grass","Bush"},new[]{"Grass","Bush"}
-        }.Concat(Defaults.Where(x => x.category == 3).Select(x => new[] { x.kind })).ToArray();
+            ("Сосна/Смесь сосен", new[] { "PineForest", "PineWide", "PineOld" }),
+            ("Сосна/Сосна лесная", new[] { "PineForest" }),
+            ("Сосна/Сосна раскидистая", new[] { "PineWide" }),
+            ("Сосна/Сосна старая", new[] { "PineOld" }),
+            ("Поле/Смесь полевых трав", new[] { "FieldFescue", "FieldTimothy", "FieldReed" }),
+            ("Поле/Овсяница", new[] { "FieldFescue" }),
+            ("Поле/Тимофеевка", new[] { "FieldTimothy" }),
+            ("Поле/Вейник", new[] { "FieldReed" }),
+            ("Газон/Смесь газонных трав", new[] { "LawnBlue", "LawnFine", "LawnFresh" }),
+            ("Газон/Газон мятлик", new[] { "LawnBlue" }),
+            ("Газон/Газон тонкий", new[] { "LawnFine" }),
+            ("Газон/Газон сочный", new[] { "LawnFresh" }),
+            ("Лиственные/Смесь лиственных", new[] { "Birch", "Oak", "Linden", "Poplar", "Rowan", "Willow" }),
+            ("Лиственные/Берёза", new[] { "Birch" }),
+            ("Лиственные/Дуб", new[] { "Oak" }),
+            ("Лиственные/Липа", new[] { "Linden" }),
+            ("Лиственные/Тополь", new[] { "Poplar" }),
+            ("Лиственные/Рябина", new[] { "Rowan" }),
+            ("Лиственные/Ива", new[] { "Willow" }),
+            ("Хвойные/Смесь хвойных", new[] { "Pine", "Spruce" }),
+            ("Хвойные/Сосна обыкновенная", new[] { "Pine" }),
+            ("Хвойные/Ель", new[] { "Spruce" }),
+            ("Кустарники/Смесь кустарников", new[] { "Bush", "Lilac", "Hedge" }),
+            ("Кустарники/Куст", new[] { "Bush" }),
+            ("Кустарники/Сирень", new[] { "Lilac" }),
+            ("Кустарники/Изгородь", new[] { "Hedge" }),
+            ("Травы/Смесь трав", new[] { "Grass", "Meadow" }),
+            ("Травы/Трава", new[] { "Grass" }),
+            ("Травы/Разнотравье", new[] { "Meadow" }),
+            ("Цветы/Смесь цветов", new[] { "Daisy", "Fireweed" }),
+            ("Цветы/Ромашки", new[] { "Daisy" }),
+            ("Цветы/Иван-чай", new[] { "Fireweed" }),
+            ("Наборы/Двор", new[] { "Birch", "Bush", "Grass" }),
+            ("Наборы/Лес", new[] { "Pine", "Spruce", "Bush" }),
+            ("Наборы/Парк", new[] { "Oak", "Birch", "Bush" }),
+            ("Наборы/Пустырь", new[] { "Grass", "Grass", "Bush" }),
+            ("Наборы/Обочина", new[] { "Grass", "Bush" }),
+        };
+        private static readonly string[] PlantNames = PlantBrushes.Select(x => x.path).ToArray();
         private readonly HashSet<string> selectedProps = new();
         private readonly List<Prop> propClipboard = new();
         private readonly HashSet<Vector2Int> dirtyCells = new();
         private readonly System.Random random = new();
         private string query = "";
         [NonSerialized] private string propKind;
-        private int category, plant, propTool;
+        private int category, propTool;
+        private int plant = Array.IndexOf(PlantNames, "Наборы/Двор");
         private bool erasePlants, snapProps, snapNeighbors, randomKind, lineProps, propPaste;
         private float spacing = 2, vegetationRadius = 9, density = .05f;
         private Vector3? lineStart, lastPlant;
@@ -206,8 +248,23 @@ namespace Panos.CityEditor
                 propPaste = true;
             }
             DrawLayouts(selection);
+            bool roads = category >= RoadCategory && category < RoadCategory + RoadSections.Length;
+            bool nextRoads = GUILayout.Toolbar(roads ? 1 : 0, new[] { "Все объекты", "Дорога" }) == 1;
+            if (nextRoads != roads)
+            {
+                ResetPropTool();
+                category = nextRoads ? RoadCategory : 0;
+                query = "";
+                onlyStars = randomKind = lineProps = false;
+                roads = nextRoads;
+            }
             query = EditorGUILayout.TextField("Поиск", query);
-            category = EditorGUILayout.Popup("Раздел", Mathf.Clamp(category, 0, Categories.Length - 1), Categories);
+            if (roads)
+            {
+                category = RoadCategory + EditorGUILayout.Popup("Раздел", category - RoadCategory, RoadSections);
+                GUILayout.Label("Здесь ставятся отдельные модели. Для строительства по точкам открой верхнюю вкладку «Дорога».", EditorStyles.wordWrappedMiniLabel);
+            }
+            else category = EditorGUILayout.Popup("Раздел", Mathf.Clamp(category, 0, Categories.Length - 1), Categories);
             snapProps = EditorGUILayout.Toggle("Привязка к сетке 1 м", snapProps);
             snapNeighbors = EditorGUILayout.Toggle("Привязка к объектам", snapNeighbors);
             lineProps = EditorGUILayout.Toggle("Ряд по двум точкам", lineProps);
@@ -244,17 +301,24 @@ namespace Panos.CityEditor
                     }
                     else ModelButton(item, content, rect);
                     if (Event.current.type != EventType.Repaint) continue;
+                    bool kit = CityRoadKit.IsProp(item.kind);
                     var preview = CatalogIcon(model) ?? AssetPreview.GetAssetPreview(model);
                     if (!preview && AssetPreview.IsLoadingAssetPreview(model.GetInstanceID())) Repaint();
-                    GUI.DrawTexture(new Rect(rect.x + 4, rect.y + 3, rect.width - 8, height - 24),
+                    GUI.DrawTexture(new Rect(rect.x + 4, rect.y + 3, rect.width - 8, height - (kit ? 38 : 24)),
                         preview ? preview : AssetPreview.GetMiniThumbnail(model), ScaleMode.ScaleToFit);
-                    GUI.Label(new Rect(rect.x, rect.yMax - 21, rect.width, 19), item.title, label);
+                    if (kit)
+                    {
+                        label.wordWrap = true;
+                        GUI.Label(new Rect(rect.x, rect.yMax - 35, rect.width, 34), item.title, label);
+                        label.wordWrap = false;
+                    }
+                    else GUI.Label(new Rect(rect.x, rect.yMax - 21, rect.width, 19), item.title, label);
                 }
             }
         }
 
         private bool Matches((string kind, string title, int category) item) =>
-            (category == 0 || category == item.category) && (item.title + " " + item.kind + " " + world.Street.library.Find(m => m.kind == item.kind)?.tags).Replace('ё', 'е').Contains((query ?? "").Trim().Replace('ё', 'е'), StringComparison.OrdinalIgnoreCase);
+            (category == 0 || category == item.category || category == RoadCategory && CityRoadKit.IsProp(item.kind)) && (item.title + " " + item.kind + " " + world.Street.library.Find(m => m.kind == item.kind)?.tags).Replace('ё', 'е').Contains((query ?? "").Trim().Replace('ё', 'е'), StringComparison.OrdinalIgnoreCase);
 
         private void DrawLayouts(List<Prop> selection)
         {
@@ -291,16 +355,38 @@ namespace Panos.CityEditor
             }
         }
 
+        private float summerDensity;
+
+        private static float DefaultPlantDensity(string kind) =>
+            CityChunk.Lawn(kind) ? .52f : CityChunk.FieldGrass(kind) ? .135f : CityChunk.TallPine(kind) ? .014f : 0;
+
         private void DrawPlants()
         {
             plantTool = GUILayout.Toolbar(plantTool, new[] { "По одному", "Кисть", "Ластик" });
             erasePlants = plantTool == 2;
             if (plantTool == 0) { SinglePlantPanel(); return; }
             if (!erasePlants)
-                plant = EditorGUILayout.Popup("Набор", plant, PlantNames);
+            {
+                int next = EditorGUILayout.Popup("Кисть", plant, PlantNames);
+                if (next != plant)
+                {
+                    plant = next;
+                    summerDensity = DefaultPlantDensity(PlantBrushes[plant].kinds[0]);
+                }
+            }
             vegetationRadius = EditorGUILayout.Slider("Радиус, м", vegetationRadius, 1, 55);
             if (!erasePlants)
-                density = EditorGUILayout.Slider("Штук на 100 м²", density * 100, .5f, 25) / 100;
+            {
+                string kind = PlantBrushes[plant].kinds[0];
+                if (DefaultPlantDensity(kind) == 0)
+                    density = EditorGUILayout.Slider("Штук на 100 м²", density * 100, .5f, 25) / 100;
+                else if (CityChunk.Lawn(kind))
+                    summerDensity = EditorGUILayout.Slider("Пучков на 100 м²", summerDensity * 100, 38, 65) / 100;
+                else if (CityChunk.TallPine(kind))
+                    summerDensity = EditorGUILayout.Slider("Сосен на 100 м²", summerDensity * 100, .1f, 3f) / 100;
+                else
+                    summerDensity = EditorGUILayout.Slider("Пучков на 100 м²", summerDensity * 100, 1, 35) / 100;
+            }
             GUILayout.Label("Веди мышью с зажатой левой кнопкой. Один мазок отменяется целиком.", EditorStyles.wordWrappedMiniLabel);
         }
 
@@ -446,7 +532,7 @@ namespace Panos.CityEditor
             foreach (var p in items)
             {
                 var old = world.CellAt(p.position);
-                p.position = OnSurface(Target(p)) + Vector3.up * p.elevation;
+                p.position = OnSurface(Target(p), p.kind) + Vector3.up * p.elevation;
                 p.yaw += rotation;
                 p.scale *= factor;
                 var tile = world.CellAt(p.position);
@@ -507,11 +593,22 @@ namespace Panos.CityEditor
             return target;
         }
 
-        private static Vector3 OnSurface(Vector3 point)
+        private static float DefaultElevation(string kind) => kind switch
+        {
+            "RoadKit/ContactWire" or "RoadKit/ContactSpan" => 5.5f,
+            "RoadKit/TrafficLightHead" => 5f,
+            _ => 0
+        };
+
+        private static float LineYaw(string kind, Vector3 delta) =>
+            Mathf.Atan2(-delta.z, delta.x) * Mathf.Rad2Deg + (CityRoadKit.IsProp(kind) ? 90 : 0);
+
+        private static Vector3 OnSurface(Vector3 point, string kind = null)
         {
             point.y = CityChunk.GroundHeight;
             foreach (var hit in Physics.RaycastAll(point + Vector3.up, Vector3.down, 2))
-                if (hit.collider.name is "Дорожное полотно" or "Тротуары и дорожки" or "Ручное покрытие" or "Бордюры")
+                if ((hit.collider.name == "Поверхность" && !CityRoadKit.IsDeck(kind)) ||
+                    hit.collider.name is "Дорожное полотно" or "Тротуары и дорожки" or "Ручное покрытие" or "Бордюры")
                     point.y = Mathf.Max(point.y, hit.point.y);
             return point;
         }
@@ -560,11 +657,12 @@ namespace Panos.CityEditor
                     {
                         kind = kind,
                         position = start + delta.normalized * i * spacing,
+                        elevation = DefaultElevation(kind),
                         scale = stampScale,
                         layer = activeLayer,
                         caption = kind == "Board" ? caption : null,
                         tint = letterColor,
-                        yaw = stampYaw + (length > 0 ? Mathf.Atan2(-delta.z, delta.x) * Mathf.Rad2Deg : 0)
+                        yaw = stampYaw + (length > 0 ? LineYaw(kind, delta) : 0)
                     });
                 }
             }
@@ -575,7 +673,7 @@ namespace Panos.CityEditor
             Physics.SyncTransforms();
             foreach (var p in batch)
             {
-                p.position = OnSurface(p.position) + Vector3.up * p.elevation;
+                p.position = OnSurface(p.position, p.kind) + Vector3.up * p.elevation;
                 AddProp(p);
                 selectedProps.Add(p.id);
             }
@@ -588,20 +686,266 @@ namespace Panos.CityEditor
 
         private readonly RaycastHit[] plantingHits = new RaycastHit[16];
 
-        private bool TryPlant(ref Vector3 point)
+        private bool TryPlant(ref Vector3 point, bool overlapGrass = false)
         {
             // Check every layer. Painting grass over a road must not make it plantable.
             int hits = Physics.RaycastNonAlloc(point + Vector3.up * 1000, Vector3.down, plantingHits, 1001);
             if (hits == 0 || hits == plantingHits.Length)
                 return false;
+            bool soil = false;
             for (int i = 0; i < hits; i++)
             {
                 var hit = plantingHits[i];
+                if (overlapGrass && (CityChunk.Lawn(hit.collider.name) || CityChunk.FieldGrass(hit.collider.name)))
+                    continue;
                 if (!world.IsSoil(hit.collider))
                     return false;
+                soil = true;
                 point.y = Mathf.Max(point.y, hit.point.y);
             }
-            return true;
+            return soil;
+        }
+
+        private const int Directions = 16;
+        private const float AngleStep = 2 * Mathf.PI / Directions;
+        private static readonly Vector2[] PlantAxes = Enumerable.Range(0, Directions)
+            .Select(i => new Vector2(Mathf.Cos(i * AngleStep), Mathf.Sin(i * AngleStep))).ToArray();
+        private readonly Dictionary<GameObject, (float radius, float height, float[] profile)> plantBounds = new();
+
+        // Mesh data includes the FBX axis conversion and asymmetric crowns, unlike the trunk collider.
+        private (float radius, float height, float[] profile) MeasurePlant(GameObject model)
+        {
+            if (!model) return (0, 0, null);
+            if (plantBounds.TryGetValue(model, out var cached)) return cached;
+            float radiusSquared = 0, height = 0;
+            var profile = new float[Directions];
+            foreach (var filter in model.GetComponentsInChildren<MeshFilter>())
+            {
+                if (!filter.sharedMesh) continue;
+                using var data = MeshUtility.AcquireReadOnlyMeshData(filter.sharedMesh);
+                using var points = new Unity.Collections.NativeArray<Vector3>(data[0].vertexCount, Unity.Collections.Allocator.Temp);
+                data[0].GetVertices(points);
+                var matrix = filter.transform.localToWorldMatrix;
+                foreach (var point in points)
+                {
+                    var v = matrix.MultiplyPoint3x4(point);
+                    radiusSquared = Mathf.Max(radiusSquared, v.x*v.x + v.z*v.z);
+                    for (int i = 0; i < Directions; i++)
+                        profile[i] = Mathf.Max(profile[i], v.x * PlantAxes[i].x + v.z * PlantAxes[i].y);
+                    height = Mathf.Max(height, Mathf.Abs(v.y));
+                }
+            }
+            return plantBounds[model] = (Mathf.Sqrt(radiusSquared), height, profile);
+        }
+
+        // A circle is only the broad phase. Bound the actual reach towards the neighbour
+        // using the adjacent support planes of the rotated, scaled model.
+        private readonly struct Footprint
+        {
+            public readonly float radius;
+            private readonly float[] profile;
+            private readonly float yaw, width, depth;
+
+            public Footprint(float radius, float[] profile = null, float yaw = 0, float width = 1, float depth = 1)
+            {
+                this.radius = radius;
+                this.profile = profile;
+                this.yaw = yaw * Mathf.Deg2Rad;
+                this.width = width;
+                this.depth = depth;
+            }
+
+            public float Reach(Vector2 direction)
+            {
+                if (profile == null) return radius;
+                float c = Mathf.Cos(yaw), s = Mathf.Sin(yaw);
+                var axis = new Vector2((c*direction.x - s*direction.y)*width,
+                    (s*direction.x + c*direction.y)*depth);
+                float index = Mathf.Atan2(axis.y, axis.x) / AngleStep + Directions;
+                int i = Mathf.FloorToInt(index);
+                float a = (index-i) * AngleStep;
+                float bound = (profile[i % Directions] * Mathf.Sin(AngleStep-a)
+                    + profile[(i+1) % Directions] * Mathf.Sin(a)) / Mathf.Sin(AngleStep);
+                return Mathf.Min(radius, bound * axis.magnitude + .015f);
+            }
+        }
+
+        private sealed class PlantSpace
+        {
+            private const float CellSize = 5f;
+            private readonly Dictionary<Vector2Int, List<(Vector2 point, Footprint shape)>> cells = new();
+            private static int Cell(float value) => Mathf.FloorToInt(value / CellSize);
+
+            public bool Add(Vector3 position, Footprint shape, bool existing = false)
+            {
+                float radius = shape.radius;
+                var point = new Vector2(position.x, position.z);
+                int left = Cell(point.x-radius), right = Cell(point.x+radius);
+                int low = Cell(point.y-radius), high = Cell(point.y+radius);
+                if (!existing)
+                {
+                    for (int x = left; x <= right; x++)
+                    for (int z = low; z <= high; z++)
+                        if (cells.TryGetValue(new Vector2Int(x,z), out var nearby))
+                            foreach (var other in nearby)
+                            {
+                                var delta = other.point - point;
+                                float gap = radius + other.shape.radius;
+                                if (delta.sqrMagnitude >= gap*gap) continue;
+                                float distance = delta.magnitude;
+                                if (distance < .001f) return false;
+                                var direction = delta / distance;
+                                if (distance < shape.Reach(direction) + other.shape.Reach(-direction)) return false;
+                            }
+                }
+                for (int x = left; x <= right; x++)
+                for (int z = low; z <= high; z++)
+                {
+                    var key = new Vector2Int(x,z);
+                    if (!cells.TryGetValue(key, out var list))
+                        cells[key] = list = new List<(Vector2, Footprint)>();
+                    list.Add((point, shape));
+                }
+                return true;
+            }
+        }
+
+        private string[] shuffledPlants;
+        private int remainingPlants, previousBrush = -1;
+
+        private int PickPlant(string[] pool)
+        {
+            if (previousBrush != plant || remainingPlants == 0)
+            {
+                previousBrush = plant;
+                shuffledPlants = (string[])pool.Clone();
+                remainingPlants = pool.Length;
+            }
+            return random.Next(remainingPlants);
+        }
+
+        private string TakePlant(int pick)
+        {
+            string kind = shuffledPlants[pick];
+            shuffledPlants[pick] = shuffledPlants[--remainingPlants];
+            return kind;
+        }
+
+        // A lawn is continuous ground cover. Only the centres need clearance; the
+        // blades must meet, including underneath tree crowns and between strokes.
+        private void FillLawn(Vector3 center, string[] pool)
+        {
+            float radius = vegetationRadius;
+            float step = Mathf.Sqrt(1f / (.8660254f * summerDensity));
+            float row = step * .8660254f;
+            var space = new PlantSpace();
+            var core = new Footprint(step * .30f);
+            foreach (var prop in world.Street.props)
+            {
+                if (!CityChunk.Lawn(prop.kind)) continue;
+                if (Mathf.Abs(prop.position.x-center.x) <= radius+step && Mathf.Abs(prop.position.z-center.z) <= radius+step)
+                    space.Add(prop.position, core, true);
+            }
+
+            // Stable jitter in map coordinates keeps the same positions across chunk boundaries.
+            for (int z = Mathf.FloorToInt((center.z-radius)/row)-1; z <= (center.z+radius)/row+1; z++)
+            for (int x = Mathf.FloorToInt((center.x-radius)/step)-1; x <= (center.x+radius)/step+1; x++)
+            {
+                uint hash = unchecked((uint)x * 73856093u ^ (uint)z * 19349663u);
+                hash = unchecked((hash ^ (hash >> 16)) * 0x7feb352du);
+                float dx = ((hash & 255) / 255f - .5f) * .14f;
+                float dz = (((hash >> 16) & 255) / 255f - .5f) * .14f;
+                var p = new Vector3((x + (z & 1)*.5f + dx)*step, center.y, (z+dz)*row);
+                if ((p-center).sqrMagnitude > radius*radius || !world.LoadedChunk(world.CellAt(p))) continue;
+                if (!space.Add(p, core) || !TryPlant(ref p, true)) continue;
+                AddProp(new Prop
+                {
+                    kind = TakePlant(PickPlant(pool)), position = p, yaw = Rand() * 360, scale = .98f + Rand() * .06f
+                });
+            }
+        }
+
+        private void ScatterPlants(Vector3 center, string[] pool)
+        {
+            if (CityChunk.Lawn(pool[0]))
+            {
+                FillLawn(center, pool);
+                return;
+            }
+            var space = new PlantSpace();
+            var dimensions = new Dictionary<(string, string), (float radius, float height, float[] profile)>();
+            Footprint Shape(Prop prop)
+            {
+                var key = (prop.kind, prop.variant);
+                if (!dimensions.TryGetValue(key, out var size))
+                    dimensions[key] = size = MeasurePlant(world.Street.Resolve(prop.kind, prop.variant));
+                var scale = prop.Size;
+                float r = size.radius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z));
+                if (prop.tilt != 0 || prop.roll != 0)
+                {
+                    var up = prop.Rotation * Vector3.up;
+                    r += size.height * Mathf.Abs(scale.y) * new Vector2(up.x, up.z).magnitude;
+                    return new Footprint(r + .015f);
+                }
+                return new Footprint(r + .015f, size.profile, prop.yaw, scale.x, scale.z);
+            }
+
+            float reach = vegetationRadius + pool.Max(kind => Shape(new Prop { kind = kind }).radius) * 1.3f;
+            foreach (var prop in world.Street.props)
+            {
+                if (!CityChunk.Vegetation(prop.kind)) continue;
+                var shape = Shape(prop);
+                if (Mathf.Abs(prop.position.x-center.x) <= reach+shape.radius && Mathf.Abs(prop.position.z-center.z) <= reach+shape.radius)
+                    space.Add(prop.position, shape, true);
+            }
+
+            bool summer = DefaultPlantDensity(pool[0]) > 0;
+            float radius = vegetationRadius;
+            float target = Mathf.PI * radius * radius * (summer ? summerDensity : density);
+            // During a drag, only sample the newly exposed crescent of the brush.
+            if (lastPlant.HasValue)
+            {
+                float t = Mathf.Clamp01(Vector3.Distance(center, lastPlant.Value) / (2 * radius));
+                target *= 2 / Mathf.PI * (Mathf.Asin(t) + t * Mathf.Sqrt(1-t*t));
+            }
+            int count = Mathf.Max(1, Mathf.FloorToInt(target + Rand()));
+            int budget = count * 8;
+            Vector3? anchor = null;
+            float anchorRadius = 0;
+            var candidate = new Prop();
+            for (int attempt = 0; attempt < budget && count > 0; attempt++)
+            {
+                float angle = Rand() * 2 * Mathf.PI;
+                var direction = new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle));
+                // Alternate open ground and loose groups around a successful placement.
+                bool group = anchor.HasValue && Rand() < (summer ? .64f : .48f);
+                var p = group ? anchor.Value + direction * anchorRadius * (1.34f + Rand() * 1.4f)
+                    : center + direction * radius * Mathf.Sqrt(Rand());
+                if ((p-center).sqrMagnitude > radius*radius ||
+                    (lastPlant.HasValue && (p-lastPlant.Value).sqrMagnitude < radius*radius)) continue;
+                if (!world.LoadedChunk(world.CellAt(p)) || !TryPlant(ref p, summer)) continue;
+                int pick = PickPlant(pool);
+                candidate.kind = shuffledPlants[pick];
+                candidate.position = p;
+                candidate.yaw = Rand() * 360;
+                candidate.scale = summer ? .72f + Rand() * .42f : .75f + Rand() * .55f;
+                candidate.stretch = Vector3.one;
+                if (CityChunk.TallPine(candidate.kind))
+                {
+                    bool young = group && anchorRadius > 3 && Rand() < .38f;
+                    if (young) candidate.scale = .43f + Rand() * .24f;
+                    float width = .63f + Rand() * .37f;
+                    candidate.stretch = new Vector3(width, 1, width);
+                }
+                var shape = Shape(candidate);
+                if (!space.Add(p, shape)) continue;
+                TakePlant(pick);
+                AddProp(candidate);
+                candidate = new Prop();
+                count--;
+                anchor = p;
+                anchorRadius = shape.radius;
+            }
         }
 
         private void PaintPlants(Vector3 point)
@@ -626,26 +970,7 @@ namespace Panos.CityEditor
             else
             {
                 Physics.SyncTransforms();
-                var pool = Plants[plant];
-                int count = Mathf.Max(1, Mathf.RoundToInt(Mathf.PI * vegetationRadius * vegetationRadius * density));
-                for (int i = 0; i < count; i++)
-                {
-                    float angle = (float)random.NextDouble() * Mathf.PI * 2;
-                    var p = point + new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)) * vegetationRadius * Mathf.Sqrt((float)random.NextDouble());
-                    if (lastPlant.HasValue && Vector3.Distance(lastPlant.Value, p) < vegetationRadius)
-                        continue;
-                    if (!world.LoadedChunk(world.CellAt(p)))
-                        continue;
-                    if (!TryPlant(ref p))
-                        continue;
-                    AddProp(new Prop
-                    {
-                        kind = pool[random.Next(pool.Length)],
-                        position = p,
-                        yaw = (float)random.NextDouble() * 360,
-                        scale = .75f + (float)random.NextDouble() * .55f
-                    });
-                }
+                ScatterPlants(point, PlantBrushes[plant].kinds);
             }
             lastPlant = point;
             SceneView.RepaintAll();

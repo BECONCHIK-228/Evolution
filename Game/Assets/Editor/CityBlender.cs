@@ -46,7 +46,7 @@ namespace Panos.CityEditor
         {
             // Keep each base model in its own draft. Local revisions continue using their original .blend.
             string source = string.IsNullOrEmpty(prop.variant) ? prop.kind : prop.variant;
-            string key = "prop-" + prop.id + "-" + source;
+            string key = "prop-" + prop.id + "-" + source.Replace('/', '-');
             if (string.IsNullOrEmpty(prop.variant)) return key;
             return EditorPrefs.GetString("Panos.Draft."+Application.dataPath+prop.id+prop.variant,key);
         }
@@ -61,7 +61,7 @@ namespace Panos.CityEditor
             string blend = Path.Combine(folder, "House.blend");
             if (!File.Exists(blend))
             {
-                string source = string.IsNullOrEmpty(prop.variant) ? "Street/" + prop.kind : "StreetVariants/" + prop.variant;
+                string source = string.IsNullOrEmpty(prop.variant) ? (CityRoadKit.IsProp(prop.kind) ? prop.kind : "Street/" + prop.kind) : "StreetVariants/" + prop.variant;
                 var prefab = model ? model : Resources.Load<GameObject>(source);
                 string path = AssetDatabase.GetAssetPath(prefab);
                 if (prefab && !path.EndsWith(".fbx",StringComparison.OrdinalIgnoreCase))

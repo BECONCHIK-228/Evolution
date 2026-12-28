@@ -35,6 +35,37 @@ namespace Panos.City
             return result.ToArray();
         }
 
+        // A tram extension towards the mall covers two legacy OSM strips.
+        // Trim only their rendered overlap. Keep the underlying axes editable.
+        private float VisibleApproachEnd(Road source, float start)
+        {
+            float limit = Station(At(source, start, 0, 0));
+            foreach (var extension in Roads)
+            {
+                if (extension.Profile?.avenue != true || extension.Profile.measuredBed <= 0) continue;
+                var path = extension.Route;
+                int step = Station(path[0]) > Station(path[^1]) ? 1 : -1;
+                int first = step > 0 ? 0 : path.Length-1;
+                var a = path[first];
+                if (Mathf.Abs(Station(a)-limit) > 1.5f) continue;
+                for (int i = first + step; i >= 0 && i < path.Length; i += step)
+                {
+                    var b = path[i];
+                    var tangent = (a-b).normalized;
+                    if (Vector3.Dot(tangent, RadugaForward) < .85f) break;
+                    var side = Vector3.Cross(tangent, Vector3.up);
+                    float reach = extension.Width * .5f;
+                    if (Mathf.Abs(Vector3.Dot(Sample(source, Station(a))-a, side)) > reach ||
+                        Mathf.Abs(Vector3.Dot(Sample(source, Station(b))-b, side)) > reach) break;
+                    // Project the cut onto the end plane on each side independently.
+                    var end = Sample(source, Station(b));
+                    limit = Mathf.Min(limit, Station(end + tangent * Vector3.Dot(b-end, tangent)));
+                    a = b;
+                }
+            }
+            return limit;
+        }
+
         private bool TryDetailedRoad(Road road, CityOverrides edits, MeshBuffer sidewalks, MeshBuffer streets, MeshBuffer lines)
         {
             if (TryRakitRoad(road, edits, sidewalks, streets, lines)) return true;
@@ -53,7 +84,7 @@ namespace Panos.City
             if (profile.extensionEnabled && road.Id == JunctionMiddle) return true;
             if (!IsRaduga(road.Id) && !(profile.extensionEnabled && road.Id == RadugaSouthNext)) return false;
             float limit = LongRoadEnabled(edits) ? profile.longEnd : profile.extensionEnabled ? profile.extensionEnd : profile.end;
-            float begin = road.Id == RadugaSouthNext ? 367 : profile.start;
+            float begin = road.Id == RadugaSouthNext ? 367 : VisibleApproachEnd(road, profile.start);
             foreach (var piece in new[] { Slice(road.Points, -10000, begin), Slice(road.Points, limit, 10000) })
             {
                 if (piece.Length < 2) continue;
@@ -80,10 +111,109 @@ namespace Panos.City
             return new Vector3(tangent.z, 0, -tangent.x).normalized;
         }
 
+        // The station line cuts the two carriageways obliquely. Measure the
+        // longitudinal direction along their median, not across that cut.
+        private static void AlignApproach(Road north, Road south, float start)
+        {
+            if (north == null || south == null || north.Points.Length < 2 || south.Points.Length < 2) return;
+            Vector3 Median(float s) => (Sample(north,s) - Across(north,s) * (north.Width * .5f) +
+                                        Sample(south,s) + Across(south,s) * (south.Width * .5f)) * .5f;
+            var center = Median(start);
+            var heading = Vector3.zero;
+            for (int distance = 10; distance <= 200; distance += 10)
+            {
+                float s = start - distance;
+                if (Mathf.Abs(Station(Sample(north,s))-s) > .1f || Mathf.Abs(Station(Sample(south,s))-s) > .1f) break;
+                var delta = center - Median(s);
+                delta.y = 0;
+                // Stop at a turn rather than aiming across it.
+                if (heading != Vector3.zero && Vector3.Cross(delta, heading).magnitude > 1f) break;
+                heading = delta.normalized;
+            }
+            if (heading == Vector3.zero)
+            {
+                heading = Median(start + 5) - center;
+                heading.y = 0;
+                heading.Normalize();
+            }
+            north.joinStation = south.joinStation = start;
+            north.joinCenter = south.joinCenter = center;
+            north.joinForward = south.joinForward = heading;
+        }
+
         private static Vector3 At(Road road, float station, float offset, float y)
         {
-            return Sample(road, station) + Across(road, station) * offset + Vector3.up * y;
+            var point = Sample(road, station) + Across(road, station) * offset + Vector3.up * y;
+            if (road.joinForward == Vector3.zero) return point;
+            // Square the rail, road and curb ends together. Keep the centre
+            // of the existing track fixed and fade the adjustment over 5 m.
+            float distance = station - road.joinStation;
+            if (Mathf.Abs(distance) >= 5) return point;
+            float skew = Vector3.Dot(point - road.joinCenter, road.joinForward) - distance;
+            return point - road.joinForward * (skew * Mathf.SmoothStep(1, 0, Mathf.Abs(distance) / 5));
         }
+
+#if UNITY_EDITOR
+        // Both carriageways share one socket at the actual midpoint of the four rails.
+        private void TramEnd(Vector3 southEdge, Vector3 northEdge, bool start, float carriageWidth,
+            int lanes, CityOverrides.RadugaProfile style)
+        {
+            if (!style.tramTracks) return;
+            var across = northEdge - southEdge;
+            across.y = 0;
+            float bed = across.magnitude;
+            if (bed < 4.1f) return;
+            var tip = (southEdge + northEdge) * .5f + (CityData.Origin(ReferenceCell) - CityData.Origin(Cell));
+            var inside = tip + Vector3.Cross(across.normalized, Vector3.up) * (start ? 5 : -5);
+            var walk = style.sidewalks ? style.sidewalkWidth : 0;
+            var road = new Road
+            {
+                Id = "tram-end", Kind = 2, Width = 2 * carriageWidth + bed,
+                Points = start ? new[] { tip, inside } : new[] { inside, tip },
+                Profile = new CityOverrides.RoadProfile
+                {
+                    avenue = true, measuredBed = bed, lanes = lanes, left = walk, right = walk,
+                    verge = style.grassWidth, curbs = style.sidewalks, lamps = style.streetLights,
+                    guardrail = style.guardrails && lanes == 4, markings = style.markings, dashed = true
+                }
+            };
+            SurfaceEnds.Add((road, start));
+        }
+
+        // The detailed avenues widen outwards from a fixed inner edge. Derive
+        // the centre and tangent from the same cross-section as the ribbon.
+        private void AvenueEnd(Road source, float station, float width, bool outbound, bool low,
+            int lanes, CityOverrides.RadugaProfile style)
+        {
+            var profile = new CityOverrides.RoadProfile
+            {
+                carriageway = true, oneWay = true, lanes = lanes, left = 0,
+                right = style.sidewalks ? style.sidewalkWidth : 0, verge = style.grassWidth,
+                markings = style.markings, dashed = true, guardrail = style.guardrails,
+                lamps = style.streetLights, curbs = style.sidewalks
+            };
+            DetailEnd(source, station, width, low, low == outbound,
+                (width-source.Width) * (outbound ? .5f : -.5f), 0, profile);
+        }
+
+        private void DetailEnd(Road source, float station, float width, bool low, bool start,
+            float offset, float lift, CityOverrides.RoadProfile profile)
+        {
+            var across = Across(source, station);
+            if (across.sqrMagnitude < .5f) return;
+            var center = At(source, station, offset, lift)
+                + (CityData.Origin(ReferenceCell) - CityData.Origin(Cell));
+            var direction = source.joinForward != Vector3.zero && Mathf.Abs(station - source.joinStation) < 1
+                ? source.joinForward : Vector3.Cross(across, Vector3.up);
+            var inside = center + direction * (low ? 5 : -5);
+            var road = new Road
+            {
+                Id = source.Id, Width = width, Kind = 2, Profile = profile,
+                Points = start ? new[] { center, inside } : new[] { inside, center }
+            };
+            SurfaceEnds.Add((road, start));
+        }
+#endif
 
         private static void Band(MeshBuffer mesh, Road road, float start, float end, float a, float b, float ya, float yb, float fadeStart = float.NaN, float fadeEnd = float.NaN)
         {
@@ -142,7 +272,7 @@ namespace Panos.City
             float start = p.start, end = p.extensionEnabled ? Mathf.Min(p.end, p.wideningStart) : p.end;
             if (end <= start) return;
             var root = RadugaGroup(transform, $"Шахтёров · Радуга — {end - start:0} м · детальный участок");
-            Color asphalt = new(.34f, .34f, .32f), concrete = new(.55f, .53f, .48f);
+            Color asphalt = CityRoadKit.Tint(CityRoadKit.Style.Asphalt), concrete = new(.55f, .53f, .48f);
             Color steel = new(.52f, .55f, .56f), rail = new(.29f, .29f, .28f);
             Color white = new(.84f, .83f, .75f);
             // The city is deliberately flat for now. Crossfall and curb relief are local.
@@ -152,6 +282,10 @@ namespace Panos.City
                 float side = outbound ? 1 : -1;
                 float half = road.Width * .5f;
                 var group = RadugaGroup(root, outbound ? "01 · В сторону школы" : "02 · В сторону центра");
+#if UNITY_EDITOR
+                AvenueEnd(road, start, road.Width, outbound, true, 2, p);
+                AvenueEnd(road, end, road.Width, outbound, false, 2, p);
+#endif
                 var asphaltMesh = new MeshBuffer();
                 Band(asphaltMesh, road, start, end, -half, 0, .075f, .12f, start, end);
                 Band(asphaltMesh, road, start, end, 0, half, .12f, .075f, start, end);
@@ -197,6 +331,7 @@ namespace Panos.City
                     // Open the verge at mapped driveways, preserving the original access roads.
                     var breaks = outbound ? new[] { crossing, 179f } : new[] { 32f, crossing, 189f };
                     var cuts = new List<float> { start, end };
+                    if (outbound && radugaFrontActive) { cuts.Add(165f); cuts.Add(193f); }
                     foreach (float b in breaks)
                     {
                         cuts.Add(Mathf.Clamp(b - 4.5f, start, end));
@@ -208,6 +343,7 @@ namespace Panos.City
                         float a = cuts[i - 1], b = cuts[i], mid = (a + b) * .5f;
                         bool gap = Array.Exists(breaks, v => Mathf.Abs(mid - v) < 4.49f);
                         if (gap || b - a < .01f) continue;
+                        if (outbound && radugaFrontActive && mid > 165f && mid < 193f) continue;
                         float c = side * half, g = side * (half + .18f + p.grassWidth);
                         if (side > 0) Band(curb, road, a, b, c, c, .23f, .076f);
                         else Band(curb, road, a, b, c, c, .076f, .23f);
@@ -224,6 +360,7 @@ namespace Panos.City
                     foreach (float b in breaks)
                     {
                         if (Mathf.Abs(b - crossing) < 9 || b < start + 5 || b > end - 5) continue;
+                        if (outbound && radugaFrontActive && Mathf.Abs(b - 179f) < .01f) continue;
                         drives.Quad(At(road, b - 4.2f, inner, .085f), At(road, b + 4.2f, inner, .085f),
                             At(road, b + 1.8f, outer, .10f), At(road, b - 1.8f, outer, .10f), true);
                     }
@@ -271,6 +408,10 @@ namespace Panos.City
             var beams = new MeshBuffer(); var posts = new MeshBuffer();
             Vector3 Inner(Road r, float s) => At(r, s, (r == north ? -1 : 1) * r.Width * .5f, .074f);
             Vector3 Tram(float s, float u, float lift) => Vector3.Lerp(Inner(south, s), Inner(north, s), u) + Vector3.up * lift;
+#if UNITY_EDITOR
+            TramEnd(Tram(start, 0, -.074f), Tram(start, 1, -.074f), true, north.Width, 4, p);
+            TramEnd(Tram(end, 0, -.074f), Tram(end, 1, -.074f), false, north.Width, 4, p);
+#endif
             for (float s = start; s < end; s += 2)
             {
                 float t = Mathf.Min(end, s + 2);
@@ -278,12 +419,13 @@ namespace Panos.City
                 if (!p.tramTracks) continue;
                 // Rail gauge in metres; fraction adjusted to the measured space between carriageways.
                 float width = Vector3.Distance(Tram(s, 0, 0), Tram(s, 1, 0));
-                if (width < 3.6f) continue;
+                float endWidth = Vector3.Distance(Tram(t, 0, 0), Tram(t, 1, 0));
+                if (Mathf.Min(width, endWidth) < 3.6f) continue;
                 foreach (float offset in new[] { -2.0f, -.48f, .48f, 2.0f })
                 {
-                    float u = .5f + offset / width;
-                    Box(grooves, Tram(s, u, .005f), Tram(t, u, .005f), .20f, .006f);
-                    Box(rails, Tram(s, u, .013f), Tram(t, u, .013f), .065f, .02f);
+                    float u = .5f + offset / width, v = .5f + offset / endWidth;
+                    Box(grooves, Tram(s, u, .005f), Tram(t, v, .005f), .20f, .006f);
+                    Box(rails, Tram(s, u, .011f), Tram(t, v, .011f), .065f, .018f);
                 }
             }
             AddMesh("Бетонное основание трамвая", bed, m[2], collision, physics[2], concrete, median);

@@ -109,8 +109,66 @@ namespace Panos.CityEditor
             }
         }
 
+        private static void CheckRoadCurve()
+        {
+            var tip = new Vector3(762, 0, 915);
+            foreach (float sign in new[] { -1f, 1f })
+            foreach (float turn in new[] { -15f, 0f, 15f })
+            {
+                var direction = new Vector3(.45f, 0, .89f).normalized * sign;
+                var side = Vector3.Cross(direction, Vector3.up);
+                var target = tip + direction * 45 + side * turn;
+                var extension = ExtensionPath(new[] { tip, target }, direction, 12);
+                if (extension == null || extension[0] != tip || extension[^1] != target)
+                    throw new InvalidDataException("Стык продолжения дороги.");
+                var edge = Vector3.Cross((extension[1] - tip).normalized, Vector3.up);
+                if ((edge-side).magnitude * 6 > .001f)
+                    throw new InvalidDataException("Разрыв края полотна.");
+                for (int i = 2; i < extension.Length; i++)
+                    if (Vector3.Angle(extension[i-1]-extension[i-2], extension[i]-extension[i-1]) > 2.1f)
+                        throw new InvalidDataException("Излом продолжения.");
+            }
+            if (ExtensionPath(new[] { tip, tip - Vector3.right * 3 }, Vector3.right, 12) != null)
+                throw new InvalidDataException("Продолжение поверх исходной дороги.");
+            var points = new[] { Vector3.zero, Vector3.right * 60, Vector3.right * 120 };
+            var road = new CityChunk.Road { Points = points, Width = 12 };
+            var span = RoadDrag.OnSpan(road, new Vector3(30, .075f, 4), 20);
+            span.Follow(Vector3.forward * 2, false);
+            span.Follow(Vector3.forward * 3, true);
+            if (Mathf.Abs(span.preview.Points[span.anchor].z - 2.1f) > .0001f)
+                throw new InvalidDataException("Shift изменил предыдущее смещение.");
+            span.Follow(Vector3.forward * 4, false);
+            if (span.source[span.anchor].x != 30 || Mathf.Abs(span.delta.z - 3.1f) > .0001f ||
+                span.preview.Points.Any(p => (p.x <= 10 || p.x >= 50) && p.z != 0) ||
+                road.Points.Length != 3 || road.Points.Any(p => p.z != 0))
+                throw new InvalidDataException("Сдвиг участка между точками.");
+            var bend = new RoadDrag(road, 1, 40);
+            bend.Move(Vector3.forward * 3);
+            var path = bend.preview.Points;
+            if (path.Length < 20 || path[0] != points[0] || path[^1] != points[^1] ||
+                path[bend.anchor].z != 3 || points[1].z != 0)
+                throw new InvalidDataException("Изгиб дороги изменил исходник или концы.");
+            for (int i = 1; i < path.Length; i++)
+                if (path[i].x <= path[i-1].x || (i <= bend.anchor ? path[i].z < path[i-1].z : path[i].z > path[i-1].z))
+                    throw new InvalidDataException("Нарушена плавность изгиба.");
+            bend.Move(Vector3.forward * .01f);
+            if (Mathf.Abs(path[bend.anchor].z - .01f) > .00001f)
+                throw new InvalidDataException("Потерян сантиметровый сдвиг.");
+            bend.Move(Vector3.zero);
+            if (path.Any(p => p.z != 0)) throw new InvalidDataException("Остаточный сдвиг.");
+            var single = new RoadDrag(road, 1, 0);
+            single.Move(Vector3.up);
+            if (single.preview.Points.Length != 3 || single.preview.Points[1].y != 1 ||
+                single.preview.Points[0] != points[0] || single.preview.Points[2] != points[2])
+                throw new InvalidDataException("Сдвиг одной точки.");
+            float distance = ProjectRoad(new Vector3(75, 4, 5), points, out int segment, out Vector3 nearest);
+            if (segment != 2 || nearest.x != 75 || distance != 5)
+                throw new InvalidDataException("Выбор у края полотна.");
+        }
+
         private void CheckTools()
         {
+            CheckRoadCurve();
             static void Require(bool ok, string step)
             {
                 if (!ok)
@@ -119,6 +177,20 @@ namespace Panos.CityEditor
             static Vector3 Point(float x, float z = 512) => new(x, 0, z);
             var edits = world.Edits;
             world.ShowArea(Point(920), 1);
+            var raduga = world.LoadedChunk(new Vector2Int(0, 1));
+            var tram = raduga.SurfaceEnds.First(e => e.road.Profile?.avenue == true && e.start).road;
+            var center = raduga.transform.localPosition + tram.Points[0];
+            var lateral = Vector3.Cross(EndDirection(tram, true), Vector3.up).normalized;
+            var savedProfile = newProfile;
+            newProfile = new CityOverrides.RoadProfile { avenue = true, lanes = 4 };
+            foreach (float offset in new[] { -7f, 0f, 7f })
+            {
+                var hit = NearbyEnd(center + lateral * offset);
+                Require(hit.road == tram && hit.start, "привязка проспекта по рельсам");
+            }
+            Require(Mathf.Abs(tram.Width - tram.Profile.BedWidth - 18) < .001f, "ширина двух полотен Радуги");
+            newProfile = savedProfile;
+            joinChoices.Clear();
             foreach (var item in Defaults)
             {
                 var prefab = Resources.Load<GameObject>("Street/" + item.kind);
@@ -127,6 +199,56 @@ namespace Panos.CityEditor
                 var dimensions = ModelSize(prefab);
                 Require(dimensions.sqrMagnitude > 0 && float.IsFinite(dimensions.sqrMagnitude), "размер " + item.kind);
             }
+
+            foreach (var kind in RoadKinds)
+            {
+                string key = CityRoadKit.PropPrefix + kind;
+                var model = world.Street.Resolve(key);
+                Require(Catalog.Count(x => x.kind == key) == 1 && model &&
+                    model == Resources.Load<GameObject>(key) && ModelSize(model).sqrMagnitude > 0, key);
+            }
+
+            foreach (var model in RoadModels)
+            {
+                var road = new CityChunk.Road
+                {
+                    Kind = model.profile == null ? (byte)0 : (byte)2,
+                    Profile = model.profile, Width = model.width, Points = new[] { Point(0), Point(36) }
+                };
+                if (road.Profile == null) continue;
+                Require(road.Width >= road.Profile.MinimumWidth, model.title);
+                for (int i = 0; i < road.LaneCount; i++)
+                {
+                    float distance = Mathf.Abs(road.LaneRoute(i)[0].z - 512);
+                    Require(distance < road.Width / 2 && (!road.Profile.avenue ||
+                        distance > CityOverrides.RoadProfile.TrackWidth / 2), "ось полосы " + model.title);
+                }
+            }
+
+            Require(PlantNames.Distinct().Count() == PlantNames.Length, "повтор названия кисти");
+            foreach (var group in PlantBrushes.GroupBy(b => b.path.Split('/')[0]))
+            {
+                if (group.Key == "Наборы") continue;
+                var mixture = group.First().kinds;
+                Require(mixture.Length > 1 && mixture.SequenceEqual(group.Skip(1).Select(b => b.kinds.Single())),
+                    "состав смеси " + group.Key);
+                foreach (var kind in mixture)
+                {
+                    var model = world.Street.Resolve(kind);
+                    Require(CityChunk.Vegetation(kind) && MeasurePlant(model).radius > 0, "радиус " + kind);
+                }
+            }
+            var space = new PlantSpace();
+            space.Add(Point(1021), new Footprint(6), true);
+            Require(!space.Add(Point(1029), new Footprint(4)) && space.Add(Point(1032), new Footprint(4)) && !space.Add(Point(1032), new Footprint(1)),
+                "перекрытие крон на границе участков и повторный мазок");
+
+            var profile = Enumerable.Repeat(5f, Directions).ToArray();
+            profile[0] = 2f;
+            var narrow = new Footprint(5, profile);
+            var rotated = new Footprint(5, profile, 90);
+            Require(narrow.Reach(Vector2.right) < 2.1f && rotated.Reach(Vector2.right) > 4.9f,
+                "расстояние с учётом поворота кроны");
 
             propKind = "Bench";
             lineProps = true;
@@ -168,6 +290,8 @@ namespace Panos.CityEditor
             {
                 var chunk = world.LoadedChunk(road.cell);
                 var section = chunk.Roads.Single(r => r.Id == road.id);
+                Require(chunk.SurfaceEnds.Any(e => e.road == section && e.start) &&
+                        chunk.SurfaceEnds.Any(e => e.road == section && !e.start), "оба торца после разделения дороги");
                 Require(section.LaneCount == 4, "полосы");
                 var first = section.LaneRoute(0);
                 var last = section.LaneRoute(3);

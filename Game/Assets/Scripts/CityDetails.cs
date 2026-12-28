@@ -13,7 +13,11 @@ namespace Panos.City
             new(191, 110, 82, 255), new(208, 206, 194, 255), new(214, 181, 124, 255), new(147, 177, 190, 255)
         };
 
-        public static bool Vegetation(string kind) => kind is "Oak" or "Birch" or "Spruce" or "Pine" or "Grass" or "Bush" or "Linden" or "Poplar" or "Rowan" or "Willow" or "Lilac" or "Hedge" or "Meadow" or "Daisy" or "Fireweed";
+        public static bool Lawn(string kind) => kind is "LawnBlue" or "LawnFine" or "LawnFresh";
+        public static bool FieldGrass(string kind) => kind is "FieldFescue" or "FieldTimothy" or "FieldReed";
+        public static bool TallPine(string kind) => kind is "PineForest" or "PineWide" or "PineOld";
+        public static bool Vegetation(string kind) => Lawn(kind) || FieldGrass(kind) || TallPine(kind) ||
+            kind is "Oak" or "Birch" or "Spruce" or "Pine" or "Grass" or "Bush" or "Linden" or "Poplar" or "Rowan" or "Willow" or "Lilac" or "Hedge" or "Meadow" or "Daisy" or "Fireweed";
 
         private CityOverrides overrides;
         public readonly Dictionary<Transform, string> Fixtures = new();
@@ -71,7 +75,7 @@ namespace Panos.City
 
         private Transform Place(string kind, Vector3 local, float yaw, float size = 1, string variant = null)
         {
-            var prefab = overrides ? overrides.Resolve(kind, variant) : null;
+            var prefab = overrides ? overrides.Resolve(kind, variant) : CityRoadKit.IsProp(kind) ? Resources.Load<GameObject>(kind) : null;
             if (!prefab && !string.IsNullOrEmpty(variant))
                 prefab = Resources.Load<GameObject>("StreetVariants/" + variant);
             if (!prefab)
@@ -83,6 +87,16 @@ namespace Panos.City
             root.SetLocalPositionAndRotation(local, Quaternion.Euler(0, yaw, 0));
             root.localScale = Vector3.one * size;
             var visual = Instantiate(prefab, root, false);
+            // RoadKit surfaces extend below their pivot. Preserve prefab colliders,
+            // including deliberately non-solid paint and overhead wires.
+            if (CityRoadKit.IsProp(kind) && string.IsNullOrEmpty(variant))
+            {
+                if (CityRoadKit.IsDeck(kind))
+                    visual.transform.localPosition += Vector3.up * .08f;
+                else if (kind is "RoadKit/Gutter" or "RoadKit/RailGroove")
+                    visual.transform.localPosition += Vector3.up * .004f;
+                return root;
+            }
             var renderers = visual.GetComponentsInChildren<Renderer>();
             if (renderers.Length == 0)
                 return root;
@@ -90,7 +104,7 @@ namespace Panos.City
             foreach (var renderer in renderers)
                 bounds.Encapsulate(renderer.bounds);
             visual.transform.position += Vector3.up * (root.position.y - bounds.min.y);
-            if ((!Application.isPlaying || kind is not ("Grass" or "Bush" or "Meadow" or "Daisy" or "Fireweed" or "Lilac")) && !visual.GetComponentInChildren<Collider>())
+            if ((!Application.isPlaying || (!Lawn(kind) && !FieldGrass(kind) && kind is not ("Grass" or "Bush" or "Meadow" or "Daisy" or "Fireweed" or "Lilac"))) && !visual.GetComponentInChildren<Collider>())
             {
                 var collider = root.gameObject.AddComponent<BoxCollider>();
                 var box = new Bounds();
@@ -110,16 +124,17 @@ namespace Panos.City
                 }
                 collider.center = box.center;
                 collider.size = Vector3.Max(box.size, Vector3.one * .015f);
-                if (string.IsNullOrEmpty(variant) && (kind is "Oak" or "Birch" or "Spruce" or "Pine" or "Linden" or "Poplar" or "Rowan" or "Willow" or "Lamp"))
+                if (string.IsNullOrEmpty(variant) && (TallPine(kind) || kind is "Oak" or "Birch" or "Spruce" or "Pine" or "Linden" or "Poplar" or "Rowan" or "Willow" or "Lamp"))
                 {
                     collider.center = new Vector3(0, collider.size.y * .5f, 0);
-                    collider.size = new Vector3(.35f, collider.size.y, .35f);
+                    float width = TallPine(kind) ? .55f : .35f;
+                    collider.size = new Vector3(width, collider.size.y, width);
                 }
             }
             if (Vegetation(kind))
             {
                 var lod = root.gameObject.AddComponent<LODGroup>();
-                lod.SetLODs(new[] { new LOD(kind == "Grass" ? .012f : .009f, renderers) });
+                lod.SetLODs(new[] { new LOD(Lawn(kind) ? .055f : FieldGrass(kind) ? .04f : kind == "Grass" ? .012f : .009f, renderers) });
                 lod.RecalculateBounds();
             }
             return root;
@@ -258,6 +273,9 @@ namespace Panos.City
         private List<(float start, float end)> Junctions(Road road, Vector3[] path)
         {
             static float Cross(Vector3 a, Vector3 b) => a.x * b.z - a.z * b.x;
+            static bool AtEnd(Vector3[] route, int segment, Vector3 hit) =>
+                (segment == 1 && (hit-route[0]).sqrMagnitude < .000001f) ||
+                (segment == route.Length-1 && (hit-route[^1]).sqrMagnitude < .000001f);
             var gaps = new List<(float start, float end)>();
             float at = 0;
             for (int i = 1; i < path.Length; i++)
@@ -283,6 +301,8 @@ namespace Panos.City
                         if (Mathf.Abs((a + t * v - b - u * w).y) > .3f)
                             continue;
                         float sin = Mathf.Abs(det) / (length * w.magnitude);
+                        // Rounding at a tangent seam must not cut a gap in the curbs.
+                        if (sin < .014f && AtEnd(path, i, a + t*v) && AtEnd(route, j, b + u*w)) continue;
                         float radius = (other.Width * .5f + .35f) / Mathf.Max(.35f, sin);
                         float center = at + t * length;
                         gaps.Add((center - radius, center + radius));
@@ -331,32 +351,153 @@ namespace Panos.City
             }
         }
 
+        // A portable cross-section of Shakhterov. The surveyed junctions stay in their source cells.
+        private readonly MeshBuffer avenueGrass = new(), avenueGrooves = new(), avenueSteel = new(), avenueWires = new();
+        private readonly MeshBuffer avenueBeam = new(), avenueBed = new(), avenueGutter = new();
+
+        private void FinishAvenues(Material[] palette, bool collision, PhysicsMaterial asphalt)
+        {
+            AddMesh("Ограждение проспекта", avenueBeam, palette[4], collision, asphalt, CityRoadKit.Tint(CityRoadKit.Style.Steel), transform);
+            AddMesh("Трамвайное основание", avenueBed, palette[2], collision, asphalt, CityRoadKit.Tint(CityRoadKit.Style.Concrete), transform);
+            AddMesh("Водоотводная кромка", avenueGutter, palette[2], false, null, CityRoadKit.Tint(CityRoadKit.Style.Concrete) * .75f, transform);
+            AddMesh("Газон проспекта", avenueGrass, palette[0], collision);
+            AddMesh("Канавки рельсов", avenueGrooves, palette[3], false, null, new Color(.22f,.22f,.21f), transform);
+            AddMesh("Рельсы", avenueSteel, palette[4], false, null, new Color(.55f,.57f,.59f), transform);
+            AddMesh("Контактная сеть", avenueWires, palette[3], false, null, new Color(.17f,.18f,.18f), transform);
+        }
+
+#if UNITY_EDITOR
+        internal void BuildRoadSample(Road road, Material[] palette)
+        {
+            var walks = new MeshBuffer();
+            var asphalt = new MeshBuffer();
+            var paint = new MeshBuffer();
+            RenderRoad(road, walks, asphalt, paint);
+            FinishAvenues(palette, false, null);
+            AddMesh("Бордюры", curbs, palette[2], false, tint: CityRoadKit.Tint(CityRoadKit.Style.Concrete));
+            AddMesh("Тротуары и дорожки", walks, palette[2], false);
+            AddMesh("Дорожное полотно", asphalt, palette[3], false, tint: CityRoadKit.Tint(CityRoadKit.Style.Asphalt));
+            AddMesh("Разметка", paint, palette[4], false, tint: CityRoadKit.Tint(CityRoadKit.Style.Paint));
+        }
+#endif
+
+        private void AvenueSurface(Vector3[] path, float half, float edge, MeshBuffer streets)
+        {
+            Strip(avenueBed, path, edge, .068f);
+            foreach (int side in new[] { -1, 1 })
+            {
+                Strip(streets, path, (half - edge) / 2, .075f, side * (half + edge) / 2);
+                foreach (float offset in new[] { .48f, 2f })
+                {
+                    Strip(avenueGrooves, path, .09f, .08f, side * offset);
+                    Strip(avenueSteel, path, .0325f, .103f, side * offset);
+                }
+                for (int i = 1; i < path.Length; i++)
+                {
+                    var offset = Vector3.Cross(path[i] - path[i-1], Vector3.up).normalized * (1.24f * side) + Vector3.up * 5.8f;
+                    Tube(avenueWires, path[i-1] + offset, path[i] + offset, .017f, 5);
+                }
+            }
+        }
+
+        private static void LaneDivider(MeshBuffer lines, Vector3[] path, float offset, bool dashed)
+        {
+            if (!dashed) { Strip(lines, path, .055f, .095f, offset); return; }
+            float travelled = 0;
+            for (int i = 1; i < path.Length; i++)
+            {
+                var delta = path[i] - path[i-1];
+                var forward = delta.normalized;
+                var side = Vector3.Cross(forward, Vector3.up);
+                float end = travelled + delta.magnitude;
+                for (float at = Mathf.Floor(travelled / 9) * 9; at < end; at += 9)
+                {
+                    float from = Mathf.Max(at, travelled), to = Mathf.Min(at + 3, end);
+                    if (to <= from) continue;
+                    var a = path[i-1] + forward * (from - travelled) + side * offset + Vector3.up * .095f;
+                    var b = a + forward * (to - from);
+                    var w = side * .07f;
+                    lines.Quad(a-w, a+w, b+w, b-w, true);
+                }
+                travelled = end;
+            }
+        }
+
+        private void AvenueGuard(Vector3[] path, float offset)
+        {
+            float post = 0;
+            for (int i = 1; i < path.Length; i++)
+            {
+                var delta = path[i] - path[i-1];
+                var forward = delta.normalized;
+                var start = path[i-1] + Vector3.Cross(forward, Vector3.up) * offset;
+                var beam = start + Vector3.up * .62f;
+                Box(avenueBeam, beam, beam + delta, .12f, .22f);
+                for (; post < delta.magnitude; post += 2)
+                {
+                    var center = start + forward * post;
+                    Box(avenueBeam, center - forward * .055f, center + forward * .055f, .1f, .65f);
+                }
+                post -= delta.magnitude;
+            }
+        }
+
         private void RoadEdges(Road road, Vector3[] path, MeshBuffer walks, MeshBuffer lines)
         {
             var style = road.Profile;
             float half = road.Width * .5f;
             float left = style.left, right = style.right;
+            float verge = style.Boulevard ? style.verge : 0;
+            float lip = style.Boulevard && style.curbs ? .18f : 0;
+            float curbHeight = style.Boulevard ? .23f : .19f;
+            if (verge > 0)
+                foreach (int sign in new[] { -1, 1 })
+                {
+                    if (style.carriageway && sign > 0) continue;
+                    Strip(avenueGrass, path, verge / 2, .19f, sign * (half + lip + verge / 2));
+                    Strip(avenueGutter, path, .14f, .081f, sign * (half - .14f));
+                }
             if (left > 0)
-                Strip(walks, path, left / 2, .055f, half + left / 2);
+                Strip(walks, path, left / 2, style.Boulevard ? .2f : .055f, half + (style.carriageway ? 0 : lip + verge) + left / 2);
             if (right > 0)
-                Strip(walks, path, right / 2, .055f, -half - right / 2);
+                Strip(walks, path, right / 2, style.Boulevard ? .2f : .055f, -half - lip - verge - right / 2);
             if (style.curbs)
                 foreach (int side in new[] { -1, 1 })
                 {
-                    float edge = side * half;
-                    Strip(curbs, path, .09f, .19f, edge);
+                    if (style.carriageway && side > 0) continue;
+                    float edge = side * (half + lip * .5f);
+                    Strip(curbs, path, .09f, curbHeight, edge);
                     for (int i = 1; i < path.Length; i++)
                     {
                         var v = Vector3.Cross(path[i] - path[i - 1], Vector3.up).normalized;
                         var a = path[i - 1] + v * (edge - side * .09f);
                         var b = path[i] + v * (edge - side * .09f);
-                        curbs.Quad(a, b, b + Vector3.up * .19f, a + Vector3.up * .19f);
-                        curbs.Quad(b, a, a + Vector3.up * .19f, b + Vector3.up * .19f);
+                        curbs.Quad(a, b, b + Vector3.up * curbHeight, a + Vector3.up * curbHeight);
+                        curbs.Quad(b, a, a + Vector3.up * curbHeight, b + Vector3.up * curbHeight);
                     }
                 }
-            if (style.markings)
-                for (int lane = 1; lane < style.lanes; lane++)
-                    Strip(lines, path, .055f, .095f, road.Width * lane / style.lanes - half);
+            if (style.guardrail && style.Boulevard)
+            {
+                if (style.carriageway) AvenueGuard(path, half + .2f);
+                else
+                {
+                    AvenueGuard(path, style.BedWidth / 2 - .2f);
+                    AvenueGuard(path, -style.BedWidth / 2 + .2f);
+                }
+            }
+            if (!style.markings) return;
+            if (style.carriageway) Strip(lines, path, .07f, .095f, half - .22f);
+            float median = style.avenue ? style.BedWidth : 0;
+            if (style.avenue)
+                foreach (int sign in new[] { -1, 1 })
+                    Strip(lines, path, .07f, .095f, sign * (median / 2 + .22f));
+            for (int lane = 1; lane < style.lanes; lane++)
+            {
+                if (style.avenue && lane * 2 == style.lanes) continue;
+                float offset = (road.Width - median) * lane / style.lanes - half;
+                if (lane * 2 > style.lanes) offset += median;
+                LaneDivider(lines, path, offset, style.dashed);
+            }
         }
 
         private void ProfileRoad(Road road, MeshBuffer walks, MeshBuffer streets, MeshBuffer lines)
@@ -381,9 +522,18 @@ namespace Panos.City
                 Strip(walks, path, half, .04f);
                 return;
             }
-            Strip(streets, path, half, .075f);
+            if (style.avenue) AvenueSurface(path, half, style.BedWidth * .5f, streets);
+            else Strip(streets, path, half, .075f);
             float left = style.left, right = style.right;
             var gaps = Junctions(road, path);
+            if (style.guardrail && style.crossing)
+            {
+                float distance = 0;
+                for (int i = 1; i < path.Length; i++) distance += Vector3.Distance(path[i-1], path[i]);
+                distance *= style.crossingAt;
+                gaps.Add((distance - 4, distance + 4));
+                gaps.Sort((a,b) => a.start.CompareTo(b.start));
+            }
             foreach (var span in OpenSpans(path, gaps))
                 RoadEdges(road, span, walks, lines);
             bool AtJunction(float distance) => gaps.Exists(g => distance >= g.start && distance <= g.end);
@@ -404,9 +554,20 @@ namespace Panos.City
                 float end = travelled + delta.magnitude;
                 Vector3 Point(float distance, float offset) => start + forward * (distance - travelled) + side * offset;
                 if (style.lamps)
-                    for (; nextLamp < end; nextLamp += 28)
+                    for (; nextLamp < end; nextLamp += style.Boulevard ? 40 : 28)
                         if (!AtJunction(nextLamp))
-                            Fixture("Lamp", Point(nextLamp, half + Mathf.Max(.45f, left * .55f)), yaw - 90);
+                        {
+                            if (style.avenue)
+                            {
+                                var a = Point(nextLamp, half + .8f);
+                                var b = Point(nextLamp, -half - .8f);
+                                Fixture("RoadKit/Lamp", a, yaw);
+                                Fixture("RoadKit/Lamp", b, yaw + 180);
+                                Tube(avenueWires, a + Vector3.up * 5.8f, b + Vector3.up * 5.8f, .018f, 5);
+                            }
+                            else if (style.carriageway) Fixture("RoadKit/Lamp", Point(nextLamp, -half - .8f), yaw);
+                            else Fixture("Lamp", Point(nextLamp, half + Mathf.Max(.45f, left * .55f)), yaw - 90);
+                        }
                 if (style.fences)
                     for (; nextFence < end; nextFence += 2)
                         if (!AtJunction(nextFence) && (!style.crossing || Mathf.Abs(nextFence - crossing) > 2.6f))

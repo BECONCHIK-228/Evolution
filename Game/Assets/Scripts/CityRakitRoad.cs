@@ -61,7 +61,7 @@ namespace Panos.City
                 throw new InvalidOperationException("Не хватает осей Ракитянского.");
             var root = RadugaGroup(transform, $"Ракитянского · {a:0}–{b:0} м");
             root.localPosition = CityData.Origin(ReferenceCell)-CityData.Origin(Cell);
-            var asphalt = new Color(.34f,.34f,.32f); var white = new Color(.84f,.83f,.75f);
+            var asphalt = CityRoadKit.Tint(CityRoadKit.Style.Asphalt); var white = new Color(.84f,.83f,.75f);
             var concrete = new Color(.55f,.53f,.48f); var steel = new Color(.52f,.55f,.56f);
             var gravel = new Color(.44f,.42f,.37f); var dark = new Color(.26f,.26f,.24f);
             bool Own(float s) => s >= a && s < b;
@@ -100,6 +100,10 @@ namespace Panos.City
                 float W(float s)=>Width(r,s);
                 float D1(float s)=>Mathf.Lerp(Mathf.Max(r.Width,3*p.threeLaneWidth)/3,r.Width/2,Mix(s));
                 float D2(float s)=>Mathf.Lerp(2*Mathf.Max(r.Width,3*p.threeLaneWidth)/3,r.Width,Mix(s));
+#if UNITY_EDITOR
+                AvenueEnd(r, a, W(a), outbound, true, Mix(a) < .5f ? 3 : 2, p);
+                AvenueEnd(r, b, W(b), outbound, false, Mix(b) < .5f ? 3 : 2, p);
+#endif
                 var road=new MeshBuffer();Ribbon(road,r,a,b,_=>0,W,.075f,.075f);
                 AddMesh("Асфальт · Ракитянского",road,m[3],collision,physics[2],asphalt,group);
 
@@ -217,6 +221,10 @@ namespace Panos.City
             }
 
             var median=RadugaGroup(root,"Трамвайная зона · поворот и остановки");
+#if UNITY_EDITOR
+            TramEnd(T(a,0,0), T(a,1,0), true, Width(north,a), Mix(a) < .5f ? 6 : 4, p);
+            TramEnd(T(b,0,0), T(b,1,0), false, Width(north,b), Mix(b) < .5f ? 6 : 4, p);
+#endif
             var junction=new MeshBuffer();var bed=new MeshBuffer();var rail=new MeshBuffer();var grooves=new MeshBuffer();var wire=new MeshBuffer();
             bool Paved(float s)=>Junction(s)||LineCross(s)||s>2078;
             for(float s=a;s<b;s+=1.2f)
@@ -292,6 +300,19 @@ namespace Panos.City
                     float lo=Station(r.Points[0]),hi=Mathf.Min(ForkEnd,Station(r.Points[^1]));
                     var surf=new MeshBuffer();var stripe=new MeshBuffer();var curb=new MeshBuffer();var walk=new MeshBuffer();
                     float Half(float s)=>r.Width*.5f+(id==ForkEast?1.5f*Mathf.Clamp01((hi-s)/(hi-lo)):0);
+#if UNITY_EDITOR
+                    if (hi > lo)
+                    {
+                        float walkWidth = id == ForkEast && p.sidewalks ? 1.4f : 0;
+                        var forkProfile = new CityOverrides.RoadProfile
+                        {
+                            lanes = 2, left = walkWidth, right = walkWidth, curbs = walkWidth > 0,
+                            markings = p.markings && id == ForkEast
+                        };
+                        DetailEnd(r, lo, Half(lo)*2, true, true, 0, .006f, forkProfile);
+                        DetailEnd(r, hi, Half(hi)*2, false, false, 0, .006f, forkProfile);
+                    }
+#endif
                     for(float s=lo;s<hi;s+=.9f)
                     {
                         float t=Mathf.Min(hi,s+.9f);

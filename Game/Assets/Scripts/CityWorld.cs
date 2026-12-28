@@ -19,6 +19,10 @@ namespace Panos.City
         private readonly List<Vector2Int> unloading = new();
 
         public CityOverrides Edits => edits;
+#if UNITY_EDITOR
+        public void BuildRoadSample(CityChunk sample, CityChunk.Road road) =>
+            sample.BuildRoadSample(road, materials);
+#endif
         private CityOverrides street, streetSource;
         public StreetRevision.Index History {get; private set;}
         public CityOverrides Street
@@ -82,7 +86,9 @@ namespace Panos.City
 
         public bool IsSoil(Collider surface)
         {
-            if (!surface.transform.parent || !surface.transform.parent.TryGetComponent<CityChunk>(out var chunk)) return false;
+            var chunk = surface.transform.parent ? surface.transform.parent.GetComponent<CityChunk>() : null;
+            if (!chunk && surface.name == "Ручное покрытие") chunk = surface.GetComponentInParent<CityChunk>();
+            if (!chunk) return false;
             if (surface.name == "Рельеф") return true;
             if (surface.name != "Ручное покрытие") return false;
             return chunk.Soil.Contains(surface);

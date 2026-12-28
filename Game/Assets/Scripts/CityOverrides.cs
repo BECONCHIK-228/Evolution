@@ -60,6 +60,14 @@ namespace Panos.City
         public sealed class RoadProfile
         {
             public int lanes = 2;
+            public bool avenue, dashed, carriageway, guardrail;
+            public bool Boulevard => avenue || carriageway;
+            public float verge;
+            public const float TrackWidth = 5f;
+            // Older saves and freestanding templates use the nominal five-metre bed.
+            public float measuredBed;
+            public float BedWidth => measuredBed >= 4.1f ? measuredBed : TrackWidth;
+            public float MinimumWidth => avenue ? BedWidth + lanes * 2.5f : .7f;
             public float left = 1.4f, right = 1.4f;
             public bool markings = true;
             public bool oneWay;
@@ -159,6 +167,7 @@ namespace Panos.City
                 if (revision)
                     return revision;
             }
+            if (CityRoadKit.IsProp(kind)) return Resources.Load<GameObject>(kind);
             return library.Find(x => x.kind == kind)?.model ?? Resources.Load<GameObject>("Street/" + kind);
         }
 

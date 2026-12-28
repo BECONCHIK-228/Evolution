@@ -25,7 +25,7 @@ namespace Panos.City
             float end = Mathf.Min(p.extensionEnd, 640);
             if (end <= start + WidenLength) return;
             var root = RadugaGroup(transform, $"Шахтёров · к школе — {start:0}–{end:0} м");
-            Color asphalt = new(.34f, .34f, .32f), concrete = new(.55f, .53f, .48f);
+            Color asphalt = CityRoadKit.Tint(CityRoadKit.Style.Asphalt), concrete = new(.55f, .53f, .48f);
             Color steel = new(.52f, .55f, .56f), rail = new(.29f, .29f, .28f), white = new(.84f, .83f, .75f);
             float Width(Road r, float s)
             {
@@ -68,6 +68,10 @@ namespace Panos.City
                 bool outbound = road == north;
                 var group = RadugaGroup(root,outbound ? "01 · К школе · 2 → 3 полосы" : "02 · К центру · 3 → 2 полосы");
                 var surface = new MeshBuffer();
+#if UNITY_EDITOR
+                AvenueEnd(road, start, Width(road,start), outbound, true, 2, p);
+                AvenueEnd(road, end, Width(road,end), outbound, false, 3, p);
+#endif
                 Ribbon(surface,road,start,end,s=>0,s=>Outer(road,s),Flat,Flat);
                 AddMesh("Асфальт · расширение до трёх полос",surface,m[3],collision,physics[2],asphalt,group);
 
@@ -140,18 +144,21 @@ namespace Panos.City
                 if (p.sidewalks)
                 {
                     var curbs=new MeshBuffer(); var grass=new MeshBuffer(); var walks=new MeshBuffer();var ramps=new MeshBuffer(); var access=new MeshBuffer();
-                    float[] gaps=outbound?new[]{331f,Intersection,392f,482f}:new[]{344f,Intersection,392f,482f};
+                    // South-east kerb returns earlier on the split side street.
+                    float junctionStart = Intersection - (outbound ? 18.3f : 12f);
+                    float[] gaps={Intersection,CrossNorth,482f};
                     var cuts=new List<float>{start,end};
                     foreach(float g in gaps.Concat(new[]{CrossSouth,CrossNorth}))
                     {
                         float span=Mathf.Abs(g-Intersection)<1?12:4;
-                        cuts.Add(Mathf.Clamp(g-span,start,end));cuts.Add(Mathf.Clamp(g+span,start,end));
+                        cuts.Add(Mathf.Clamp(g==Intersection?junctionStart:g-span,start,end));cuts.Add(Mathf.Clamp(g+span,start,end));
                     }
                     cuts.Sort();
                     for(int i=1;i<cuts.Count;i++)
                     {
                         float a=cuts[i-1],b=cuts[i],mid=(a+b)*.5f;
-                        if(b-a<.001f || IsIntersection(mid) || gaps.Any(g=>Mathf.Abs(mid-g)<(g==Intersection?12:3.99f)) || CrossGap(mid))continue;
+                        if(b-a<.001f || (mid>junctionStart && mid<Intersection+12) ||
+                            gaps.Any(g=>Mathf.Abs(mid-g)<3.99f) || CrossGap(mid))continue;
                         Ribbon(curbs,road,a,b,s=>Outer(road,s),s=>Outer(road,s),s=>.23f,Flat,true);
                         Ribbon(curbs,road,a,b,s=>Outer(road,s),s=>Outer(road,s)+.18f,s=>.23f,s=>.23f);
                         Ribbon(grass,road,a,b,s=>Outer(road,s)+.18f,s=>Outer(road,s)+.18f+p.grassWidth,Verge,Verge);
@@ -196,6 +203,10 @@ namespace Panos.City
 
             var median=RadugaGroup(root,"03 · Трамвай · перекрёсток и платформы");
             Vector3 T(float s,float u,float y)=>Vector3.Lerp(P(joined,s,0,y),P(north,s,0,y),u);
+#if UNITY_EDITOR
+            TramEnd(T(start,0,0), T(start,1,0), true, Width(north,start), 4, p);
+            TramEnd(T(end,0,0), T(end,1,0), false, Width(north,end), 6, p);
+#endif
             var bed=new MeshBuffer();var rails=new MeshBuffer();var grooves=new MeshBuffer(); var junction=new MeshBuffer();
             for(float s=start;s<end;s+=1.5f)
             {
@@ -203,12 +214,13 @@ namespace Panos.City
                 bed.Quad(T(s,0,.068f),T(s,1,.068f),T(t,1,.068f),T(t,0,.068f),true);
                 if(!p.tramTracks)continue;
                 float width=Vector3.Distance(T(s,0,0),T(s,1,0));
-                if(width<4.2f)continue;
+                float endWidth=Vector3.Distance(T(t,0,0),T(t,1,0));
+                if(Mathf.Min(width,endWidth)<4.2f)continue;
                 foreach(float d in new[]{-2f,-.48f,.48f,2f})
                 {
                     float u=.5f+d/width;
-                    Box(grooves,T(s,u,.076f),T(t,u,.076f),.18f,.008f);
-                    Box(rails,T(s,u,.085f),T(t,u,.085f),.065f,.018f);
+                    Box(grooves,T(s,u,.076f),T(t,.5f+d/endWidth,.076f),.18f,.008f);
+                    Box(rails,T(s,u,.085f),T(t,.5f+d/endWidth,.085f),.065f,.018f);
                 }
             }
             AddMesh("Трамвайное основание",bed,m[2],collision,physics[2],concrete,median);

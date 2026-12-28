@@ -40,18 +40,52 @@ MonoBehaviour:
     rakitEnabled: 1
     roadsideGreenery: 0
     roadsideFences: 1
+  library: []
   props: []
   buildings:
-  - id: 250540818432
-    model: {fileID: 919132149155446097, guid: 103d3cb388b3149ee854646a56d42390, type: 3}
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 250541773824
+    model: {fileID: 919132149155446097, guid: 8c80d7ea05cc43018ca03f42d93c0d2d, type: 3}
     blenderModel: 1
-    deleted: 1
+    deleted: 0
     offset: {x: 0, y: 0, z: 0}
     rotationY: 0
     height: 0
     modelHeight: 0
+    modelScale: {x: 1, y: 1}
     floors: 0
     facade: 0
+    wallColors: 
     windows: 0
     balconies: 0
     entrances: 0
@@ -60,7 +94,140 @@ MonoBehaviour:
     roof: []
     copy:
       rid: -2
-  - id: 194199482368
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 250541772800
+    model: {fileID: 919132149155446097, guid: 5634180fd83243738993ff78180e61cd, type: 3}
+    blenderModel: 1
+    deleted: 0
+    offset: {x: 0, y: 0, z: 0}
+    rotationY: 0
+    height: 0
+    modelHeight: 0
+    modelScale: {x: 1, y: 1}
+    floors: 0
+    facade: 0
+    wallColors: 
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 250540818432
+    model: {fileID: 919132149155446097, guid: c5ac3f5d8ca24d358e81c003de711bd9, type: 3}
+    blenderModel: 1
+    deleted: 0
+    offset: {x: 0, y: 0, z: 0}
+    rotationY: 0
+    height: 0
+    modelHeight: 0
+    modelScale: {x: 1, y: 1}
+    floors: 0
+    facade: 0
+    wallColors: 
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 194199482368
     model: {fileID: 0}
     blenderModel: 0
     deleted: 0
@@ -68,8 +235,10 @@ MonoBehaviour:
     rotationY: 0
     height: 0
     modelHeight: 0
+    modelScale: {x: 1, y: 1}
     floors: 0
     facade: 0
+    wallColors: 
     windows: 0
     balconies: 0
     entrances: 0
@@ -78,16 +247,49 @@ MonoBehaviour:
     roof: []
     copy:
       rid: -2
-  - id: manual-4dd6bbe77637422c98e9f48359c65ae5
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: manual-4dd6bbe77637422c98e9f48359c65ae5
     model: {fileID: 0}
     blenderModel: 0
-    deleted: 0
+    deleted: 1
     offset: {x: 132.47241, y: 0, z: -26.023071}
     rotationY: 90
     height: 35
     modelHeight: 0
+    modelScale: {x: 1, y: 1}
     floors: 0
     facade: 0
+    wallColors: 
     windows: 0
     balconies: 0
     entrances: 0
@@ -96,7 +298,38 @@ MonoBehaviour:
     roof: []
     copy:
       rid: 4051544825451249684
-  - id: 191090321408
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 191090321408
     model: {fileID: 919132149155446097, guid: f83c07e115e3643bd8cc3b4d7d8bdad3, type: 3}
     blenderModel: 1
     deleted: 0
@@ -104,8 +337,10 @@ MonoBehaviour:
     rotationY: 4.4857144
     height: 0
     modelHeight: 38
+    modelScale: {x: 1, y: 1}
     floors: 0
     facade: 0
+    wallColors: 
     windows: 0
     balconies: 0
     entrances: 0
@@ -114,16 +349,49 @@ MonoBehaviour:
     roof: []
     copy:
       rid: -2
-  - id: 191090311168
-    model: {fileID: 0}
-    blenderModel: 0
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 191090311168
+    model: {fileID: 919132149155446097, guid: 34c09b679f314062ae02789e68f3a716, type: 3}
+    blenderModel: 1
     deleted: 0
     offset: {x: 0, y: 0, z: 0}
     rotationY: 0
     height: 33
     modelHeight: 0
+    modelScale: {x: 1, y: 1}
     floors: 0
     facade: 0
+    wallColors: 
     windows: 0
     balconies: 0
     entrances: 0
@@ -132,16 +400,49 @@ MonoBehaviour:
     roof: []
     copy:
       rid: -2
-  - id: 101244542976
-    model: {fileID: 0}
-    blenderModel: 0
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 101244542976
+    model: {fileID: 919132149155446097, guid: eed73b83db4947d5903eb0bb4e974fbc, type: 3}
+    blenderModel: 1
     deleted: 0
     offset: {x: 0, y: 0, z: 0}
     rotationY: 0
     height: 50
     modelHeight: 0
+    modelScale: {x: 1, y: 1}
     floors: 0
     facade: 0
+    wallColors: 
     windows: 0
     balconies: 0
     entrances: 0
@@ -150,43 +451,848 @@ MonoBehaviour:
     roof: []
     copy:
       rid: -2
-  - id: 350955214848
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 350955214848
     model: {fileID: 919132149155446097, guid: 258c9ed36ac04531ad66eb5cc1dc6b1a, type: 3}
     blenderModel: 0
+    deleted: 0
     offset: {x: -34.74788, y: 0, z: 30.40486}
     rotationY: 117.96887
     height: 0
-  - id: 558412733440
+    modelHeight: 0
+    modelScale: {x: 1, y: 1}
+    floors: 0
+    facade: 0
+    wallColors: 
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 558412733440
     model: {fileID: 919132149155446097, guid: 9aa33a88c56b44abb9ff1608d20ed1d4, type: 3}
     blenderModel: 1
+    deleted: 0
     offset: {x: 0, y: 0, z: 0}
     rotationY: 0
     height: 0
-  - id: 100378260480
+    modelHeight: 0
+    modelScale: {x: 1, y: 1}
+    floors: 0
+    facade: 0
+    wallColors: 
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 370604470272
+    model: {fileID: 919132149155446097, guid: 3a6fd276a9bb4f2f8e68525e9ff17b16, type: 3}
+    blenderModel: 1
+    deleted: 0
+    offset: {x: 0, y: 0, z: 0}
+    rotationY: 0
+    height: 0
+    modelHeight: 0
+    modelScale: {x: 1, y: 1}
+    floors: 0
+    facade: 0
+    wallColors: 
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 100378260480
     model: {fileID: 919132149155446097, guid: 8266c864d01f24cebb5841e87a71f5ac, type: 3}
     blenderModel: 0
+    deleted: 0
     offset: {x: 0, y: 0, z: 0}
     rotationY: 297.9
     height: 0
-  - id: 89918258176
+    modelHeight: 0
+    modelScale: {x: 1, y: 1}
+    floors: 0
+    facade: 0
+    wallColors: 
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 89918258176
     model: {fileID: 919132149155446097, guid: 4c6c71ccbfe94465b2c7c4f6b9745665, type: 3}
     blenderModel: 0
+    deleted: 0
     offset: {x: 0, y: 0, z: 0}
     rotationY: 298.02
     height: 0
-  - id: 89918229504
+    modelHeight: 0
+    modelScale: {x: 1, y: 1}
+    floors: 0
+    facade: 0
+    wallColors: 
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 89918229504
     model: {fileID: 919132149155446097, guid: 79745284ecbd4a64b2ab31590d8620f1, type: 3}
     blenderModel: 0
+    deleted: 0
     offset: {x: 0, y: 0, z: 0}
     rotationY: 298.02
     height: 0
-  - id: -1335532544
+    modelHeight: 0
+    modelScale: {x: 1, y: 1}
+    floors: 0
+    facade: 0
+    wallColors: 
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: -1335532544
     model: {fileID: 919132149155446097, guid: 8a92b376efa94051a51763a77496bd4a, type: 3}
     blenderModel: 0
+    deleted: 0
     offset: {x: 0, y: 0, z: 0}
     rotationY: 298.02
     height: 0
-  roads: []
+    modelHeight: 0
+    modelScale: {x: 1, y: 1}
+    floors: 0
+    facade: 0
+    wallColors: 
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
+  roads:
+  - pavement:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    walk:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 101240769536
+    cell: {x: 0, y: 1}
+    points:
+    - {x: 1008.31177, y: 0, z: 1024}
+    - {x: 1004.057, y: 0, z: 1016.2118}
+    - {x: 999.80225, y: 0, z: 1008.4235}
+    - {x: 995.5475, y: 0, z: 1000.6353}
+    - {x: 991.2927, y: 0, z: 992.84705}
+    - {x: 987.0379, y: 0, z: 985.05884}
+    - {x: 982.3165, y: 0, z: 976.38434}
+    - {x: 977.5951, y: 0, z: 967.7099}
+    - {x: 972.8737, y: 0, z: 959.0354}
+    - {x: 968.1523, y: 0, z: 950.3609}
+    - {x: 963.4309, y: 0, z: 941.68646}
+    - {x: 958.7095, y: 0, z: 933.01196}
+    - {x: 953.98804, y: 0, z: 924.33746}
+    - {x: 949.26666, y: 0, z: 915.663}
+    - {x: 944.5452, y: 0, z: 906.9885}
+    - {x: 939.82385, y: 0, z: 898.314}
+    - {x: 935.1024, y: 0, z: 889.6396}
+    - {x: 930.38104, y: 0, z: 880.9651}
+    - {x: 925.6596, y: 0, z: 872.2906}
+    - {x: 920.93823, y: 0, z: 863.61615}
+    - {x: 916.2168, y: 0, z: 854.94165}
+    - {x: 911.49536, y: 0, z: 846.26715}
+    - {x: 906.774, y: 0, z: 837.5927}
+    - {x: 902.05255, y: 0, z: 828.9182}
+    - {x: 897.3312, y: 0, z: 820.2437}
+    - {x: 892.60974, y: 0, z: 811.5693}
+    - {x: 887.88837, y: 0, z: 802.8948}
+    - {x: 883.1304, y: 0, z: 794.1401}
+    - {x: 878.37244, y: 0, z: 785.3854}
+    - {x: 873.6145, y: 0, z: 776.6307}
+    - {x: 871.3127, y: 0, z: 772.3953}
+    - {x: 868.8598, y: -0.000000037543245, z: 767.8743}
+    - {x: 866.48975, y: -0.00000014104238, z: 763.49243}
+    - {x: 864.12427, y: -0.00000029813978, z: 759.1081}
+    - {x: 861.7618, y: -0.0000004900218, z: 754.7222}
+    - {x: 859.4003, y: -0.000000693709, z: 750.33594}
+    - {x: 857.0378, y: -0.000000884808, z: 745.9502}
+    - {x: 854.6722, y: -0.000001040433, z: 741.5659}
+    - {x: 852.3019, y: -0.0000011419468, z: 737.1841}
+    - {x: 849.92596, y: -0.0000011771917, z: 732.8052}
+    - {x: 848.33777, y: -0.0000011519105, z: 729.88806}
+    - {x: 846.74554, y: -0.0000010782384, z: 726.9731}
+    - {x: 845.1496, y: -0.0000009625041, z: 724.05994}
+    - {x: 843.2296, y: -0.00000076916956, z: 720.2669}
+    - {x: 841.3075, y: -0.00000055053624, z: 716.47504}
+    - {x: 839.38586, y: -0.00000033723524, z: 712.68286}
+    - {x: 837.4672, y: -0.00000015915039, z: 708.88916}
+    - {x: 835.5538, y: -0.00000004123177, z: 705.0928}
+    - {x: 833.6469, y: 0, z: 701.293}
+    flatCoordinates: 1
+    footpath: 0
+    width: 9
+    profile:
+      rid: -2
+  - pavement:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    walk:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 258312743936
+    cell: {x: 0, y: 1}
+    points:
+    - {x: 545.4871, y: 0, z: 135.09723}
+    - {x: 550.15424, y: 0, z: 143.6564}
+    - {x: 554.82135, y: 0, z: 152.21558}
+    - {x: 559.48846, y: 0, z: 160.77475}
+    - {x: 564.1556, y: 0, z: 169.33392}
+    - {x: 568.8227, y: 0, z: 177.8931}
+    - {x: 573.4898, y: 0, z: 186.45227}
+    - {x: 578.1569, y: 0, z: 195.01144}
+    - {x: 582.82404, y: 0, z: 203.57062}
+    - {x: 587.49115, y: 0, z: 212.12979}
+    - {x: 592.15826, y: 0, z: 220.68896}
+    - {x: 596.8254, y: 0, z: 229.24812}
+    - {x: 601.4925, y: 0, z: 237.8073}
+    - {x: 606.1596, y: 0, z: 246.36647}
+    - {x: 610.8267, y: 0, z: 254.92564}
+    - {x: 615.49384, y: 0, z: 263.48483}
+    - {x: 620.16095, y: 0, z: 272.04398}
+    - {x: 624.82806, y: 0, z: 280.60315}
+    - {x: 629.4952, y: 0, z: 289.16232}
+    - {x: 634.1623, y: 0, z: 297.7215}
+    - {x: 638.8294, y: 0, z: 306.28067}
+    - {x: 643.4965, y: 0, z: 314.83984}
+    - {x: 648.16364, y: 0, z: 323.39902}
+    - {x: 652.83075, y: 0, z: 331.9582}
+    - {x: 657.49786, y: 0, z: 340.51736}
+    - {x: 662.165, y: 0, z: 349.07654}
+    - {x: 666.559, y: 0, z: 357.2177}
+    - {x: 670.5623, y: 0, z: 364.82275}
+    - {x: 674.761, y: 0, z: 372.69586}
+    - {x: 678.95966, y: 0, z: 380.56897}
+    - {x: 683.1584, y: 0, z: 388.44208}
+    - {x: 687.35706, y: 0, z: 396.3152}
+    - {x: 691.5557, y: 0, z: 404.1883}
+    - {x: 695.7544, y: 0, z: 412.0614}
+    - {x: 700.3717, y: 0, z: 420.67532}
+    - {x: 704.98895, y: 0, z: 429.28928}
+    - {x: 709.60626, y: 0, z: 437.90323}
+    - {x: 714.2235, y: 0, z: 446.51715}
+    - {x: 718.8408, y: 0, z: 455.1311}
+    - {x: 723.2538, y: 0, z: 463.28467}
+    - {x: 727.66675, y: 0, z: 471.43823}
+    - {x: 732.0797, y: 0, z: 479.59183}
+    - {x: 736.49274, y: 0, z: 487.7454}
+    - {x: 740.9057, y: 0, z: 495.89896}
+    - {x: 745.31866, y: 0, z: 504.05252}
+    - {x: 749.7316, y: 0, z: 512.2061}
+    - {x: 754.1446, y: 0, z: 520.3597}
+    - {x: 758.55756, y: 0, z: 528.51324}
+    - {x: 763.1595, y: 0, z: 537.041}
+    - {x: 767.76135, y: 0, z: 545.5688}
+    - {x: 772.3632, y: 0, z: 554.09656}
+    - {x: 776.9651, y: 0, z: 562.6243}
+    - {x: 781.567, y: 0, z: 571.1521}
+    - {x: 786.1689, y: 0, z: 579.6799}
+    - {x: 790.77075, y: 0, z: 588.20764}
+    - {x: 795.3727, y: 0, z: 596.7354}
+    - {x: 799.97455, y: 0, z: 605.2631}
+    - {x: 804.5764, y: 0, z: 613.7909}
+    - {x: 809.1783, y: 0, z: 622.31866}
+    - {x: 813.7802, y: 0, z: 630.84644}
+    - {x: 818.3821, y: 0, z: 639.3742}
+    - {x: 822.98395, y: 0, z: 647.902}
+    - {x: 827.5859, y: 0, z: 656.42975}
+    - {x: 832.18774, y: 0, z: 664.9575}
+    - {x: 836.7896, y: 0, z: 673.4853}
+    - {x: 840.2042, y: 0, z: 680.3129}
+    - {x: 843.61884, y: 0, z: 687.14056}
+    - {x: 847.0334, y: 0, z: 693.96814}
+    - {x: 851.1583, y: 0, z: 701.54535}
+    - {x: 855.2832, y: 0, z: 709.1225}
+    - {x: 859.40814, y: 0, z: 716.6997}
+    - {x: 863.44495, y: 0, z: 724.11365}
+    - {x: 867.48175, y: 0, z: 731.5275}
+    - {x: 871.51855, y: 0, z: 738.94147}
+    - {x: 875.55536, y: 0, z: 746.35535}
+    - {x: 879.59216, y: 0, z: 753.7693}
+    - {x: 884.2813, y: 0, z: 762.3801}
+    - {x: 888.9705, y: 0, z: 770.991}
+    - {x: 893.6597, y: 0, z: 779.60187}
+    - {x: 898.34894, y: 0, z: 788.2127}
+    - {x: 903.0381, y: 0, z: 796.8236}
+    - {x: 907.7273, y: 0, z: 805.43445}
+    - {x: 912.4165, y: 0, z: 814.04535}
+    - {x: 917.10565, y: 0, z: 822.6562}
+    - {x: 921.79486, y: 0, z: 831.2671}
+    - {x: 926.4841, y: 0, z: 839.8779}
+    - {x: 931.1732, y: 0, z: 848.48883}
+    - {x: 935.8624, y: 0, z: 857.0997}
+    - {x: 940.55164, y: 0, z: 865.7105}
+    - {x: 945.2408, y: 0, z: 874.3214}
+    - {x: 949.93, y: 0, z: 882.93225}
+    - {x: 954.6192, y: 0, z: 891.54315}
+    - {x: 959.3084, y: 0, z: 900.154}
+    - {x: 963.99756, y: 0, z: 908.7649}
+    - {x: 968.68677, y: 0, z: 917.37573}
+    - {x: 973.376, y: 0, z: 925.98663}
+    - {x: 978.0651, y: 0, z: 934.5975}
+    - {x: 982.6586, y: 0, z: 942.7617}
+    - {x: 987.25214, y: 0, z: 950.9259}
+    - {x: 991.8456, y: 0, z: 959.09015}
+    - {x: 996.4391, y: 0, z: 967.2544}
+    - {x: 1001.0326, y: 0, z: 975.4186}
+    - {x: 1005.62604, y: 0, z: 983.5828}
+    - {x: 1010.21954, y: 0, z: 991.747}
+    - {x: 1014.81305, y: 0, z: 999.91125}
+    - {x: 1019.4065, y: 0, z: 1008.0755}
+    - {x: 1024, y: 0, z: 1016.2397}
+    flatCoordinates: 1
+    footpath: 0
+    width: 9
+    profile:
+      rid: -2
+  - pavement:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    walk:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 1363121982464
+    cell: {x: 0, y: 1}
+    points:
+    - {x: 833.6469, y: 0, z: 701.293}
+    - {x: 830.12695, y: 0, z: 694.3578}
+    - {x: 826.607, y: 0, z: 687.42255}
+    - {x: 823.087, y: 0, z: 680.4873}
+    - {x: 819.11804, y: 0, z: 673.0678}
+    - {x: 815.1491, y: 0, z: 665.6484}
+    - {x: 811.1802, y: 0, z: 658.2289}
+    - {x: 807.21124, y: 0, z: 650.8094}
+    - {x: 803.2423, y: 0, z: 643.3899}
+    - {x: 799.2734, y: 0, z: 635.97046}
+    - {x: 794.81836, y: 0, z: 627.64374}
+    - {x: 790.3633, y: 0, z: 619.31696}
+    - {x: 785.9082, y: 0, z: 610.99023}
+    - {x: 781.4531, y: 0, z: 602.6635}
+    - {x: 776.9981, y: 0, z: 594.3368}
+    - {x: 772.543, y: 0, z: 586.01}
+    - {x: 768.08795, y: 0, z: 577.6833}
+    - {x: 763.6329, y: 0, z: 569.35657}
+    - {x: 759.17786, y: 0, z: 561.02985}
+    - {x: 754.7228, y: 0, z: 552.70306}
+    - {x: 750.2677, y: 0, z: 544.37634}
+    - {x: 745.959, y: 0, z: 536.575}
+    - {x: 741.65027, y: 0, z: 528.77374}
+    - {x: 737.34155, y: 0, z: 520.9724}
+    - {x: 733.0329, y: 0, z: 513.17114}
+    - {x: 728.7242, y: 0, z: 505.3698}
+    - {x: 724.236, y: 0, z: 496.9466}
+    - {x: 719.74786, y: 0, z: 488.5234}
+    - {x: 715.2597, y: 0, z: 480.1002}
+    - {x: 710.77155, y: 0, z: 471.67697}
+    - {x: 706.28345, y: 0, z: 463.25375}
+    - {x: 701.7953, y: 0, z: 454.83054}
+    - {x: 697.3071, y: 0, z: 446.40732}
+    - {x: 692.819, y: 0, z: 437.9841}
+    - {x: 688.3308, y: 0, z: 429.5609}
+    - {x: 684.3366, y: 0, z: 421.5236}
+    - {x: 680.34235, y: 0, z: 413.4863}
+    - {x: 676.34814, y: 0, z: 405.44897}
+    - {x: 673.774, y: 0, z: 400.68326}
+    - {x: 671.64874, y: 0.000000014562519, z: 396.753}
+    - {x: 669.29395, y: 0.000000062812774, z: 392.4081}
+    - {x: 666.9358, y: 0.00000013922839, z: 388.0654}
+    - {x: 664.57526, y: 0.00000023480106, z: 383.72418}
+    - {x: 662.21375, y: 0.0000003382652, z: 379.38354}
+    - {x: 659.8528, y: 0.00000043742523, z: 375.04257}
+    - {x: 657.4938, y: 0.000000520592, z: 370.70038}
+    - {x: 655.13794, y: 0.0000005779618, z: 366.3562}
+    - {x: 652.7861, y: 0.00000060277245, z: 362.00955}
+    - {x: 652.31415, y: 0.000000603497, z: 361.13605}
+    - {x: 650.203, y: 0.0000005890782, z: 357.22314}
+    - {x: 648.0952, y: 0.0000005471997, z: 353.30817}
+    - {x: 645.75543, y: 0.00000047336738, z: 348.95395}
+    - {x: 643.41815, y: 0.00000037930513, z: 344.59818}
+    - {x: 641.082, y: 0.00000027610074, z: 340.2417}
+    - {x: 638.7454, y: 0.00000017591965, z: 335.88547}
+    - {x: 636.40704, y: 0.00000009057071, z: 331.53036}
+    - {x: 634.0657, y: 0.000000030114894, z: 327.17715}
+    - {x: 631.00214, y: 0, z: 321.4963}
+    - {x: 629.37164, y: 0, z: 318.47772}
+    - {x: 624.674, y: 0, z: 309.78058}
+    - {x: 620.2768, y: 0, z: 301.86572}
+    - {x: 615.8795, y: 0, z: 293.95087}
+    - {x: 611.4823, y: 0, z: 286.036}
+    - {x: 607.0851, y: 0, z: 278.1212}
+    - {x: 602.68787, y: 0, z: 270.20633}
+    - {x: 598.2906, y: 0, z: 262.29147}
+    - {x: 593.8934, y: 0, z: 254.37662}
+    - {x: 589.49615, y: 0, z: 246.46176}
+    - {x: 585.09894, y: 0, z: 238.5469}
+    - {x: 580.70166, y: 0, z: 230.63206}
+    - {x: 576.2753, y: 0, z: 222.58362}
+    - {x: 571.84906, y: 0, z: 214.53519}
+    - {x: 567.4227, y: 0, z: 206.48676}
+    - {x: 562.9964, y: 0, z: 198.43831}
+    - {x: 558.57007, y: 0, z: 190.38988}
+    - {x: 554.14374, y: 0, z: 182.34145}
+    - {x: 549.7174, y: 0, z: 174.29301}
+    - {x: 545.29114, y: 0, z: 166.24457}
+    - {x: 540.8648, y: 0, z: 158.19614}
+    - {x: 536.4385, y: 0, z: 150.1477}
+    - {x: 532.01215, y: 0, z: 142.09926}
+    - {x: 527.5858, y: 0, z: 134.05083}
+    flatCoordinates: 1
+    footpath: 0
+    width: 9
+    profile:
+      rid: -2
+  - pavement:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    walk:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: manual-4067670d53f44dcda484b83d687f7184
+    cell: {x: 0, y: 1}
+    points:
+    - {x: 595.3539, y: 0.0000001937151, z: 242.08752}
+    - {x: 619.36774, y: 0.0000001937151, z: 286.06287}
+    - {x: 643.38153, y: 0.0000001937151, z: 330.0381}
+    - {x: 667.3954, y: 0.0000001937151, z: 374.01343}
+    flatCoordinates: 1
+    footpath: 0
+    width: 23.234806
+    profile:
+      rid: 4305872891861794860
+  - pavement:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    walk:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: manual-d85f80352cfe49448618ece47bcdb5a2
+    cell: {x: 0, y: 1}
+    points:
+    - {x: 550.74084, y: -0.0000010430813, z: 160.59485}
+    - {x: 553.15344, y: -0.0000010125272, z: 165.00786}
+    - {x: 556.0329, y: -0.0000009238843, z: 170.26624}
+    - {x: 559.3089, y: -0.0000007859119, z: 176.24248}
+    - {x: 562.8718, y: -0.00000061224404, z: 182.73819}
+    - {x: 566.5836, y: -0.00000042004189, z: 189.50362}
+    - {x: 570.29175, y: -0.00000022829846, z: 196.26239}
+    - {x: 573.8439, y: -0.00000005596118, z: 202.73874}
+    - {x: 577.1033, y: 0.000000079940214, z: 208.68484}
+    - {x: 579.89905, y: 0.00000016458529, z: 213.79068}
+    - {x: 582.2487, y: 0.0000001937151, z: 218.08862}
+    - {x: 595.3539, y: 0.0000001937151, z: 242.08752}
+    flatCoordinates: 1
+    footpath: 0
+    width: 23.234806
+    profile:
+      rid: 4305872891861794861
+  - pavement:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    walk:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: manual-91b37dae3c414e4788905f4fb31ae4ec
+    cell: {x: 0, y: 1}
+    points:
+    - {x: 746.2118, y: 0, z: 545.4082}
+    - {x: 738.0114, y: 0, z: 551.1323}
+    flatCoordinates: 1
+    footpath: 0
+    width: 6
+    profile:
+      rid: 4305872891861794864
   surfaces: []
   references:
     version: 2
@@ -218,3 +1324,75 @@ MonoBehaviour:
         - {x: 8.615518, y: 1.831214}
         - {x: -28.723661, y: 4.380442}
         - {x: 13.996658, y: -17.516203}
+    - rid: 4305872891861794860
+      type: {class: CityOverrides/RoadProfile, ns: Panos.City, asm: Assembly-CSharp}
+      data:
+        lanes: 4
+        avenue: 1
+        dashed: 1
+        carriageway: 0
+        guardrail: 1
+        verge: 2.2
+        measuredBed: 5.2348056
+        left: 3.2
+        right: 3.2
+        markings: 1
+        oneWay: 0
+        curbs: 1
+        lamps: 1
+        fences: 0
+        crossing: 0
+        parking: 0
+        stop: 0
+        signal: 0
+        sign: 0
+        smooth: 0
+        crossingAt: 0.5
+    - rid: 4305872891861794861
+      type: {class: CityOverrides/RoadProfile, ns: Panos.City, asm: Assembly-CSharp}
+      data:
+        lanes: 4
+        avenue: 1
+        dashed: 1
+        carriageway: 0
+        guardrail: 1
+        verge: 2.2
+        measuredBed: 5.2348056
+        left: 3.2
+        right: 3.2
+        markings: 1
+        oneWay: 0
+        curbs: 1
+        lamps: 1
+        fences: 0
+        crossing: 0
+        parking: 0
+        stop: 0
+        signal: 0
+        sign: 0
+        smooth: 0
+        crossingAt: 0.5
+    - rid: 4305872891861794864
+      type: {class: CityOverrides/RoadProfile, ns: Panos.City, asm: Assembly-CSharp}
+      data:
+        lanes: 1
+        avenue: 0
+        dashed: 0
+        carriageway: 0
+        guardrail: 0
+        verge: 0
+        measuredBed: 0
+        left: 0
+        right: 0
+        markings: 0
+        oneWay: 1
+        curbs: 0
+        lamps: 0
+        fences: 0
+        crossing: 0
+        parking: 0
+        stop: 0
+        signal: 0
+        sign: 0
+        smooth: 0
+        crossingAt: 0.5

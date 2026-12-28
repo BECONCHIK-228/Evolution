@@ -10,6 +10,19 @@ sys.city_export_name='School34'
 import shakhterov95 as m
 from shakhterov95 import box,poly,text,plane,bpy
 random.seed(34)
+# User-requested cleanup, 2026-12-28: only the four sports-side benches and
+# trees/hedges WITHIN the fenced campus. Preserve bins, sport props, stone
+# planters, flowers and the exterior public approach alley (depth >20m).
+_school34_removed=[]
+def _school34_face_count():
+    g=m.groups.get(m.group)
+    return len(g[1]) if g else 0
+def _school34_mark(first,kind,x,d):
+    end=_school34_face_count()
+    if end>first:_school34_removed.append({'group':m.group,'first':first,'end':end,'kind':kind,'x':x,'depth':d})
+def _school34_campus(x,d):
+    return -115<=x<=76 and -99<=d<=20
+
 for k,c in dict(Grass='708943',Leaf='3e692e',Bud='91ab48',Pine='234c37',Wood='91502d',Road='5c5b5c',
     Meadow='658449',Fence='195b48',Court='315e61',Track='a46a56',Bark='624733',
     Lime='749442',Birch='a7ba61',Zinc='a5b2bf',Maroon='842d37',ClayCourt='843e45').items():
@@ -426,7 +439,9 @@ for j in range(5):
     for d in [-86,-84]:rod((x,d,.15),(x,d,h),.055,'Navy')
     rod((x,-86,h),(x,-84,h),.044,'Yellow')
 for d in [-78,-71,-64,-57]:
+    _first_bench=_school34_face_count()
     bench(-57,d,.14)
+    _school34_mark(_first_bench,'bench',-57,d)
     bin(-55.63,d,.14)
 m.group='Fence'
 def fence(x,d,u,v,h=1.96):
@@ -456,6 +471,7 @@ for a,b in [(-46,-27),(-12,-4),(0,9)]:
 rect(11,24,-52.46,-47,.154,'Paving')
 m.group='Park'
 def crown(x,d,z,r,h,k):
+    _first_crown=_school34_face_count()
     rings=[]
     for j in range(3):
         ring=[]
@@ -470,9 +486,12 @@ def crown(x,d,z,r,h,k):
         for a,b in zip(rings,rings[1:]):
             poly([a[i],a[i-1],b[i-1]],k)
             poly([a[i],b[i-1],b[i]],k)
+    # Low hedge/bush crowns only; tree crowns belong to tree() as a single piece.
+    if z<1.6 and _school34_campus(x,d):_school34_mark(_first_crown,'bush',x,d)
 for a,b in [(-46,-27),(-12,-4),(0,9)]:
     for x in range(a+1,b):crown(x,-52.5,.7,.76,.62,'Leaf')
 def tree(x,d,r=2.2):
+    _first_tree=_school34_face_count()
     k=random.choice(['Leaf','Lime','Pine'])
     z=random.uniform(4.5,6.1)
     rod((x,d,.09),(x,d,z),.14,'Bark',7)
@@ -482,6 +501,7 @@ def tree(x,d,r=2.2):
         rod((x,d,2.1),(u,v,z),.077,'Bark',5)
         crown(u,v,z,r*.77,r*1.16,k)
     crown(x,d,z+r*.84,r*.83,r,random.choice(['Lime','Leaf','Birch']))
+    if _school34_campus(x,d):_school34_mark(_first_tree,'tree',x,d)
 for x,d in [(-7,24),(-4,28),(-8,45),(-6,49),(-7,55),(-5,73),(-7,78),(-5,82),(-6,101),
             (-22,26),(-23,32),(-23,45),(-22,51),(-23,56),(-20.87,70),(-20.87,79),(-20.87,93),(-20.87,97)]:
     tree(x,d,random.uniform(1.7,2.52))
@@ -537,6 +557,31 @@ shift=Vector((8.7,-37.3,0))
 for verts,faces,colors in m.groups.values():
     verts[:]=[tuple(Vector(p)+shift) for p in verts]
 for o in m.scene.objects:o.location+=shift
+# Optional audit mode yields exact original face digests + target ranges for
+# verifying selective edits on the existing editable .blend without rebuilding it.
+if 'school34-cleanup-manifest' in sys.argv:
+    import hashlib,struct,json
+    def baseline_digest(verts,faces,colors):
+        h=hashlib.sha256()
+        for face,k in zip(faces,colors):
+            mat=('S95_'+k).encode('utf-8');h.update(struct.pack('<II',len(face),len(mat)));h.update(mat)
+            for i in face:h.update(struct.pack('<3f',*verts[i]))
+        return h.hexdigest()
+    output={'groups':{key:{'faces':len(faces),'vertices':len(verts),'digest':baseline_digest(verts,faces,colors)}for key,(verts,faces,colors)in m.groups.items()},'removed':_school34_removed}
+    (m.out/'school34-cleanup-manifest.json').write_text(json.dumps(output,indent=2,ensure_ascii=False))
+    print('SCHOOL34_CLEANUP_MANIFEST',len(_school34_removed),flush=True)
+    sys.exit(0)
+# Compact only the two altered generated meshes, preserving every other face,
+# material assignment, planter and source random sample exactly.
+for key in {r['group'] for r in _school34_removed}:
+    verts,faces,colors=m.groups[key]
+    removed={i for r in _school34_removed if r['group']==key for i in range(r['first'],r['end'])}
+    new_v=[];new_f=[];new_c=[]
+    for i,(face,k) in enumerate(zip(faces,colors)):
+        if i in removed:continue
+        new_f.append(tuple(range(len(new_v),len(new_v)+len(face))))
+        new_v.extend(verts[j] for j in face);new_c.append(k)
+    m.groups[key]=(new_v,new_f,new_c)
 m.palette[:]=[item for item in m.palette if item[0][4:] in {k for _,_,keys in m.groups.values() for k in keys} or item[0][4:] in ['Navy','White','Maroon','Gold']]
 m.export('School34','S34_')
 if 'preview' in sys.argv:

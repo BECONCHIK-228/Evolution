@@ -46,7 +46,7 @@ namespace Panos.CityEditor
             Physics.SyncTransforms();
             var meshes = model.GetComponentsInChildren<MeshRenderer>();
             var materials = meshes.SelectMany(m => m.sharedMaterials).Distinct().ToArray();
-            if (meshes.Length != 12 || materials.Any(m => !m || !m.shader.name.StartsWith("Universal Render Pipeline/")) ||
+            if (meshes.Length != 11 || meshes.Any(m => m.name == "S97_Parking") || materials.Any(m => !m || !m.shader.name.StartsWith("Universal Render Pipeline/")) ||
                 materials.Count(m => m.mainTexture) < 5)
                 throw new InvalidDataException("Проверьте меши, текстуры и материалы дома 97.");
             var bank = model.InverseTransformPoint(meshes.Single(m => m.name == "S97_Sber").bounds.center);
@@ -74,7 +74,28 @@ namespace Panos.CityEditor
             Surface(-10, -5, .135f);
             Surface(10, -5, .135f);
             Surface(28.6f, -16.8f, .135f);
-            Debug.Log("SHAKHTEROV_97_PASS");
+            // The shared Garden keeps all low hedges and grass rectangles, but
+            // no tree geometry/physical obstruction may remain in the five pockets.
+            var garden = meshes.Single(m => m.name == "S97_Garden");
+            var gardenMesh = garden.GetComponent<MeshFilter>().sharedMesh;
+            var gardenTriangles = Enumerable.Range(0, gardenMesh.subMeshCount)
+                .Sum(i => (long)gardenMesh.GetIndexCount(i) / 3);
+            if (gardenTriangles != 3196)
+                throw new InvalidDataException($"Ожидалось 3196 сохранённых треугольников газона и кустов: {gardenTriangles}.");
+            bool HasGardenSurface(float x, float depth, float min, float max)
+            {
+                return Physics.RaycastAll(model.TransformPoint(x, 8.5f, -depth), Vector3.down, 9f)
+                    .Any(h => h.collider.transform == garden.transform && h.point.y >= min && h.point.y <= max);
+            }
+            foreach (var t in new[] {new Vector2(-104,-10.4f),new Vector2(-86,-10.4f),
+                new Vector2(-74,-10.4f),new Vector2(-25,-8.1f),new Vector2(-4,-5.7f)})
+            {
+                if (!HasGardenSurface(t.x,t.y,.14f,.24f) || HasGardenSurface(t.x,t.y,.3f,8.5f))
+                    throw new InvalidDataException($"Не сохранён свободный газон: {t.x}, {t.y}.");
+            }
+            if (!HasGardenSurface(-128,30.81f,.42f,1.6f))
+                throw new InvalidDataException("Удалена существующая низкая живая изгородь.");
+            Debug.Log("SHAKHTEROV_97_PASS: 11 meshes, parking removed, 5 lawn pockets and hedge retained.");
         }
     }
 }

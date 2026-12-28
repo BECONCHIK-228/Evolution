@@ -138,7 +138,9 @@ namespace Panos.CityEditor
             {
                 DragAndDrop.AcceptDrag();
                 ResetPropTool();
-                PlaceBatch(new(){new CityOverrides.Prop{kind=key,position=OnSurface(SnapPoint(point.Value,false)),scale=stampScale,yaw=stampYaw,
+                float elevation = DefaultElevation(key);
+                var position = OnSurface(SnapPoint(point.Value, false), key) + Vector3.up * elevation;
+                PlaceBatch(new(){new CityOverrides.Prop{kind=key,position=position,elevation=elevation,scale=stampScale,yaw=stampYaw,
                     caption=key=="Board"?caption:null,tint=letterColor}});
             }
             input.Use();

@@ -1,0 +1,5412 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59e344ebe01a4d97b4f406589a76b25, type: 3}
+  m_Name: 70341feb4357438a8e4f30dcc568c250
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.StreetRevision
+  author: "\u0410\u0432\u0442\u043E\u0440 bdf985"
+  created: 639340465518210280
+  changes:
+  - id: aa3a8aebbda7473c99082abd08a87cd5
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: aa3a8aebbda7473c99082abd08a87cd5
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.82237154, y: 1, z: 0.82237154}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1085.2264, y: 0.0000014398379, z: 1553.7122}
+      yaw: 29.754917
+      scale: 0.74297607
+      locked: 0
+  - id: 99da862e42ab4cf2908ce61253addf81
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 99da862e42ab4cf2908ce61253addf81
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.86098605, y: 1, z: 0.86098605}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1090.5159, y: 0.0000014398379, z: 1559.7551}
+      yaw: 301.3738
+      scale: 0.49106118
+      locked: 0
+  - id: cf8cb310b7a34b9781a72bafa608284a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: cf8cb310b7a34b9781a72bafa608284a
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.672813, y: 1, z: 0.672813}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1092.4028, y: 0.0000014398379, z: 1543.5177}
+      yaw: 305.8464
+      scale: 0.9475009
+      locked: 0
+  - id: fa1758d169dc4376ab1bee7a64929e56
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: fa1758d169dc4376ab1bee7a64929e56
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7486727, y: 1, z: 0.7486727}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1099.01, y: 0.0000023614666, z: 1550.5015}
+      yaw: 21.845695
+      scale: 1.0792993
+      locked: 0
+  - id: 8fc62d70bd2c4d06ada6be00adca0237
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 8fc62d70bd2c4d06ada6be00adca0237
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7829484, y: 1, z: 0.7829484}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1107.714, y: 0.0000023211905, z: 1543.3744}
+      yaw: 103.411
+      scale: 1.0675206
+      locked: 0
+  - id: 3f8a3d493dad424f81ab7b5698de0744
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 3f8a3d493dad424f81ab7b5698de0744
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.72659826, y: 1, z: 0.72659826}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1119.9493, y: 0.0000009228552, z: 1540.943}
+      yaw: 356.8166
+      scale: 0.79109937
+      locked: 0
+  - id: 7b0369daeed947d28ea67c213046cd7a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 7b0369daeed947d28ea67c213046cd7a
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9863674, y: 1, z: 0.9863674}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1118.1288, y: 0.0000010399444, z: 1531.0354}
+      yaw: 356.18372
+      scale: 1.0861394
+      locked: 0
+  - id: cd79980abd9c451da77c06f48f256203
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: cd79980abd9c451da77c06f48f256203
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9997288, y: 1, z: 0.9997288}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1132.1533, y: 0.000004402311, z: 1530.5924}
+      yaw: 353.41293
+      scale: 0.7692507
+      locked: 0
+  - id: c238fdba658f4ca98d9584ad36136dc2
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: c238fdba658f4ca98d9584ad36136dc2
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9522875, y: 1, z: 0.9522875}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1128.4796, y: 0.000004402311, z: 1538.0596}
+      yaw: 88.07176
+      scale: 0.57486
+      locked: 0
+  - id: 3e18dae1b0114c27bccb3c10a20b1e8a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 3e18dae1b0114c27bccb3c10a20b1e8a
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.84189993, y: 1, z: 0.84189993}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1128.0532, y: 0, z: 1521.8065}
+      yaw: 184.92488
+      scale: 0.7738523
+      locked: 0
+  - id: 1a1e134daadf4b3abd5ab3d4ff217471
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 1a1e134daadf4b3abd5ab3d4ff217471
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9333535, y: 1, z: 0.9333535}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1141.4707, y: 0.0000021580745, z: 1528.9177}
+      yaw: 67.85546
+      scale: 0.7969762
+      locked: 0
+  - id: 5f8619d5a36649fd8eb6e2ae7302f4d2
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 5f8619d5a36649fd8eb6e2ae7302f4d2
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6764452, y: 1, z: 0.6764452}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1137.6688, y: 0, z: 1513.9901}
+      yaw: 65.273964
+      scale: 1.1360002
+      locked: 0
+  - id: 23112ca712b242aeb9048a725c5b3b84
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 23112ca712b242aeb9048a725c5b3b84
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7734647, y: 1, z: 0.7734647}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1150.9169, y: 0, z: 1524.7394}
+      yaw: 288.85266
+      scale: 0.82548887
+      locked: 0
+  - id: b2593c3ce9c04f20b42b6cf1c17be742
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: b2593c3ce9c04f20b42b6cf1c17be742
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7118762, y: 1, z: 0.7118762}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1149.0365, y: 0, z: 1516.0907}
+      yaw: 5.823546
+      scale: 0.7245675
+      locked: 0
+  - id: ac4c135e82294dbebd0428c064493cfe
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: ac4c135e82294dbebd0428c064493cfe
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.77771425, y: 1, z: 0.77771425}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1153.2593, y: 0, z: 1509.6355}
+      yaw: 41.234566
+      scale: 1.0812964
+      locked: 0
+  - id: 0f4b16ef6ee5419c9fff8b76c2c7007e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 0f4b16ef6ee5419c9fff8b76c2c7007e
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.74132824, y: 1, z: 0.74132824}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1168.7346, y: 0.0000020356047, z: 1507.6301}
+      yaw: 241.38295
+      scale: 1.0377905
+      locked: 0
+  - id: 4733531f0f2241a19d5a393996ced438
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 4733531f0f2241a19d5a393996ced438
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7220649, y: 1, z: 0.7220649}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1164.6338, y: 0, z: 1499.5713}
+      yaw: 261.19705
+      scale: 0.89545345
+      locked: 0
+  - id: 96ae8c00f4c840918bc0589b43d44bef
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 96ae8c00f4c840918bc0589b43d44bef
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9381578, y: 1, z: 0.9381578}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1175.0226, y: 0.0000031228392, z: 1498.8673}
+      yaw: 154.65189
+      scale: 0.7400954
+      locked: 0
+  - id: c7bf5e343bd34fafb5e905353a9b065e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: c7bf5e343bd34fafb5e905353a9b065e
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8110887, y: 1, z: 0.8110887}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1169.8488, y: 0, z: 1492.9006}
+      yaw: 179.62338
+      scale: 0.9330658
+      locked: 0
+  - id: 7c30d0cdde8c4ea09b371c769a18bdb2
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 7c30d0cdde8c4ea09b371c769a18bdb2
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.66173154, y: 1, z: 0.66173154}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1179.898, y: 0.0000030685878, z: 1492.3839}
+      yaw: 323.31598
+      scale: 0.8529141
+      locked: 0
+  - id: 9cf4451be905415eb880cc2f005c15d8
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 9cf4451be905415eb880cc2f005c15d8
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6482645, y: 1, z: 0.6482645}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1184.2422, y: 0, z: 1488.2982}
+      yaw: 142.05087
+      scale: 1.0712116
+      locked: 0
+  - id: aab99da3ffd04d81b5429406ba8ead64
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: aab99da3ffd04d81b5429406ba8ead64
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.79620755, y: 1, z: 0.79620755}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1176.202, y: 0, z: 1482.5751}
+      yaw: 31.427502
+      scale: 0.72086966
+      locked: 0
+  - id: 75660faf31314f13a58f49b20bdc2876
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 75660faf31314f13a58f49b20bdc2876
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6574017, y: 1, z: 0.6574017}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1175.6683, y: 0.0000010060612, z: 1474.4944}
+      yaw: 258.5376
+      scale: 0.9698548
+      locked: 0
+  - id: ccc70b61db6846009d335b0e9ed6e0b0
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: ccc70b61db6846009d335b0e9ed6e0b0
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8154943, y: 1, z: 0.8154943}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1183.2916, y: 0, z: 1467.9395}
+      yaw: 210.74065
+      scale: 0.801084
+      locked: 0
+  - id: 2a59c80d93904e53a42169311823b1ff
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 2a59c80d93904e53a42169311823b1ff
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7546446, y: 1, z: 0.7546446}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1177.9579, y: 0.0000024940514, z: 1457.8657}
+      yaw: 150.13202
+      scale: 0.74944353
+      locked: 0
+  - id: 2cfb331d6fd743fdb72525af82838945
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 2cfb331d6fd743fdb72525af82838945
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.86319536, y: 1, z: 0.86319536}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1182.2666, y: 0.0000025471359, z: 1451.7817}
+      yaw: 223.69406
+      scale: 1.0922681
+      locked: 0
+  - id: 726efeb401654a30ace3b7021b19344d
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 726efeb401654a30ace3b7021b19344d
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.99464244, y: 1, z: 0.99464244}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1172.0217, y: 0.0000020321122, z: 1449.2788}
+      yaw: 259.0691
+      scale: 1.1159308
+      locked: 0
+  - id: 8d5bf0da2cfa4fc09ca5c610a7185cc2
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 8d5bf0da2cfa4fc09ca5c610a7185cc2
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7508797, y: 1, z: 0.7508797}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1160.9043, y: 0, z: 1447.9202}
+      yaw: 192.62039
+      scale: 0.86321694
+      locked: 0
+  - id: 57672268d5634fa8a83104cb583f45ae
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 57672268d5634fa8a83104cb583f45ae
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9371251, y: 1, z: 0.9371251}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1162.2397, y: 0, z: 1440.0626}
+      yaw: 8.356275
+      scale: 0.75143796
+      locked: 0
+  - id: ae32a96071d147818cbab5417cf1c54c
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: ae32a96071d147818cbab5417cf1c54c
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7021894, y: 1, z: 0.7021894}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1155.82, y: 0, z: 1435.818}
+      yaw: 323.62308
+      scale: 0.9263837
+      locked: 0
+  - id: e17025b84c904a5ebfad294a665ef811
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e17025b84c904a5ebfad294a665ef811
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7991332, y: 1, z: 0.7991332}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1147.3938, y: 0, z: 1442.784}
+      yaw: 222.66437
+      scale: 1.074054
+      locked: 0
+  - id: 5ac9f07678bc4542bae19d3d8c00feb4
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 5ac9f07678bc4542bae19d3d8c00feb4
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9388433, y: 1, z: 0.9388433}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1144.2415, y: 0.0000022491035, z: 1432.5054}
+      yaw: 171.73378
+      scale: 0.88085586
+      locked: 0
+  - id: 9280d816dec44810bd177e9b6d7ef156
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 9280d816dec44810bd177e9b6d7ef156
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.95765823, y: 1, z: 0.95765823}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1136.7455, y: 0, z: 1418.7421}
+      yaw: 313.67023
+      scale: 0.8494982
+      locked: 0
+  - id: 1ec7ec717dd74ccabac01c8c695e3be4
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 1ec7ec717dd74ccabac01c8c695e3be4
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.94551957, y: 1, z: 0.94551957}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1145.5637, y: 0, z: 1419.4995}
+      yaw: 151.10944
+      scale: 0.6654246
+      locked: 0
+  - id: 4e2c6c61b4a545e18991a7cc980819e8
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 4e2c6c61b4a545e18991a7cc980819e8
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6356361, y: 1, z: 0.6356361}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1141.1018, y: 0, z: 1410.0658}
+      yaw: 208.38655
+      scale: 0.9626966
+      locked: 0
+  - id: 16393589b1ad474487a568c651d1dcd0
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 16393589b1ad474487a568c651d1dcd0
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.99618775, y: 1, z: 0.99618775}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1126.9016, y: 0.0000014038606, z: 1415.493}
+      yaw: 105.6416
+      scale: 1.0013317
+      locked: 0
+  - id: b0b8faeafab14c0cabca0d1444cfcdda
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: b0b8faeafab14c0cabca0d1444cfcdda
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9636498, y: 1, z: 0.9636498}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1127.4451, y: 0, z: 1403.6409}
+      yaw: 23.391047
+      scale: 0.898084
+      locked: 0
+  - id: f9be4ff3f23e4bdf8336f3fd7b10a2e1
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: f9be4ff3f23e4bdf8336f3fd7b10a2e1
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9560514, y: 1, z: 0.9560514}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1120.0746, y: 0, z: 1394.8812}
+      yaw: 162.30057
+      scale: 0.9320778
+      locked: 0
+  - id: 8363076106fc44e48091b4c5f81aca43
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 8363076106fc44e48091b4c5f81aca43
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7183958, y: 1, z: 0.7183958}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1112.7228, y: 0, z: 1394.52}
+      yaw: 61.906292
+      scale: 0.77834874
+      locked: 0
+  - id: b1b465ea9b57440ea4f35327538920fd
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: b1b465ea9b57440ea4f35327538920fd
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9392431, y: 1, z: 0.9392431}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1103.896, y: 0.0000022418744, z: 1391.476}
+      yaw: 327.24887
+      scale: 0.84381723
+      locked: 0
+  - id: 9e95b81813c6449a8baa537b5189472c
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 9e95b81813c6449a8baa537b5189472c
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.78363824, y: 1, z: 0.78363824}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1100.4601, y: 0, z: 1400.1396}
+      yaw: 88.08114
+      scale: 0.8969469
+      locked: 0
+  - id: c36d99013e204a81bf9098cac9086ae4
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: c36d99013e204a81bf9098cac9086ae4
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.63130087, y: 1, z: 0.63130087}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1091.9197, y: 0, z: 1397.1304}
+      yaw: 265.3588
+      scale: 1.091334
+      locked: 0
+  - id: 1b36e3678c024c1a8fd89ae1ab51316a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 1b36e3678c024c1a8fd89ae1ab51316a
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.73508525, y: 1, z: 0.73508525}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1092.0896, y: 0.0000014538882, z: 1413.9755}
+      yaw: 201.19463
+      scale: 1.1316342
+      locked: 0
+  - id: 9b49157e9b4d4811a3b38f2af808e5bf
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 9b49157e9b4d4811a3b38f2af808e5bf
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7378888, y: 1, z: 0.7378888}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1081.7603, y: 0.0000014538882, z: 1410.6836}
+      yaw: 213.28017
+      scale: 0.84039015
+      locked: 0
+  - id: 8b47d896ff1e4733a0ba35a3855893ed
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 8b47d896ff1e4733a0ba35a3855893ed
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7162712, y: 1, z: 0.7162712}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1076.2449, y: 0.0000028777622, z: 1416.3496}
+      yaw: 150.41283
+      scale: 0.7927486
+      locked: 0
+  - id: 1d81dba31fbf44faa7fbe3bedd7fd1f1
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 1d81dba31fbf44faa7fbe3bedd7fd1f1
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7058466, y: 1, z: 0.7058466}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1086.3373, y: 0.0000035808516, z: 1423.6147}
+      yaw: 51.20001
+      scale: 1.0072614
+      locked: 0
+  - id: 2415f92a89204c6eae06296c1dff1c10
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 2415f92a89204c6eae06296c1dff1c10
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7638507, y: 1, z: 0.7638507}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1069.4296, y: 0, z: 1422.2665}
+      yaw: 57.657913
+      scale: 0.91190225
+      locked: 0
+  - id: 1a1662c9fa9e44ada47955064c360d33
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 1a1662c9fa9e44ada47955064c360d33
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.85490173, y: 1, z: 0.85490173}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1071.5363, y: 0, z: 1432.9336}
+      yaw: 90.27991
+      scale: 0.81107414
+      locked: 0
+  - id: 77bcd93bf1f4455194385bc9bfce27c2
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 77bcd93bf1f4455194385bc9bfce27c2
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6757683, y: 1, z: 0.6757683}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1063.8705, y: 0.0000018505793, z: 1435.7404}
+      yaw: 244.44455
+      scale: 1.1180472
+      locked: 0
+  - id: bfd9442b593b4b9a9c7cab3193a57b6e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: bfd9442b593b4b9a9c7cab3193a57b6e
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8426815, y: 1, z: 0.8426815}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1060.3086, y: 0, z: 1446.1251}
+      yaw: 218.35419
+      scale: 0.772707
+      locked: 0
+  - id: e49c948f44774ee6a9c3d306a904b986
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e49c948f44774ee6a9c3d306a904b986
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.68840474, y: 1, z: 0.68840474}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1053.9762, y: 0, z: 1446.8619}
+      yaw: 104.14949
+      scale: 0.72776407
+      locked: 0
+  - id: dba38d5804bb4fdaa9443768cd4de64e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: dba38d5804bb4fdaa9443768cd4de64e
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7987253, y: 1, z: 0.7987253}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1044.5411, y: 0.0000017120037, z: 1451.7898}
+      yaw: 184.79881
+      scale: 1.0624362
+      locked: 0
+  - id: 297e8a968bcf4a6081b23daffb65389a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 297e8a968bcf4a6081b23daffb65389a
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.76137716, y: 1, z: 0.76137716}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1055.2163, y: 0, z: 1460.6506}
+      yaw: 197.45374
+      scale: 0.9180365
+      locked: 0
+  - id: aa74da931ead4d1f878028178c91316b
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: aa74da931ead4d1f878028178c91316b
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6308835, y: 1, z: 0.6308835}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1042.9984, y: 0, z: 1459.4427}
+      yaw: 263.44446
+      scale: 0.76267856
+      locked: 0
+  - id: 397e6d78a9b34743a6f12349eef2de7d
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 397e6d78a9b34743a6f12349eef2de7d
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8224203, y: 1, z: 0.8224203}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1050.2825, y: 0.00000267648, z: 1472.5188}
+      yaw: 53.405945
+      scale: 1.0204324
+      locked: 0
+  - id: 4213ed73cfbf4448ac8f989f9b2e8cd4
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 4213ed73cfbf4448ac8f989f9b2e8cd4
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.65381277, y: 1, z: 0.65381277}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1040.8928, y: 0.000002045279, z: 1478.4576}
+      yaw: 238.60445
+      scale: 0.92202246
+      locked: 0
+  - id: e96c18c623494b578610d489ae1e50ea
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e96c18c623494b578610d489ae1e50ea
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9539929, y: 1, z: 0.9539929}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1054.2745, y: 0.000001198408, z: 1487.6077}
+      yaw: 162.73782
+      scale: 0.7852882
+      locked: 0
+  - id: e6eb72469934429f81eb2f08b73ce9e0
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e6eb72469934429f81eb2f08b73ce9e0
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.929786, y: 1, z: 0.929786}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1049.0854, y: 0.00000082724046, z: 1494.0641}
+      yaw: 359.07855
+      scale: 0.9582175
+      locked: 0
+  - id: 273fb49bc0ed406d93c0afec2d7efd28
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 273fb49bc0ed406d93c0afec2d7efd28
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.789983, y: 1, z: 0.789983}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1056.8855, y: 0, z: 1500.3011}
+      yaw: 13.046542
+      scale: 0.754733
+      locked: 0
+  - id: d99f14ecff40404985a8ba7f07cf884c
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: d99f14ecff40404985a8ba7f07cf884c
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.88744885, y: 1, z: 0.88744885}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1065.7012, y: 0.0000027053616, z: 1499.2238}
+      yaw: 37.78272
+      scale: 0.79751176
+      locked: 0
+  - id: 06de17e3fdb04a80bba1ea22cb943082
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 06de17e3fdb04a80bba1ea22cb943082
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.87665796, y: 1, z: 0.87665796}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1060.5165, y: 0, z: 1507.4004}
+      yaw: 292.6538
+      scale: 0.973552
+      locked: 0
+  - id: 5280327a5edd40edadf114860fc7ffb3
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 5280327a5edd40edadf114860fc7ffb3
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9579264, y: 1, z: 0.9579264}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1068.8785, y: 0.0000006936698, z: 1520.6545}
+      yaw: 346.19727
+      scale: 0.9066628
+      locked: 0
+  - id: e8ef9f91186a45f9bd7a27c9f0e2576a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e8ef9f91186a45f9bd7a27c9f0e2576a
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.96104354, y: 1, z: 0.96104354}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1079.7168, y: 0.0000023923017, z: 1526.5143}
+      yaw: 78.85353
+      scale: 0.78538877
+      locked: 0
+  - id: 0b77a64541a94edeb95f898f80a7cc50
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 0b77a64541a94edeb95f898f80a7cc50
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8984054, y: 1, z: 0.8984054}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1079.9073, y: 0, z: 1537.3541}
+      yaw: 2.8674326
+      scale: 1.0485328
+      locked: 0
+  - id: 231fe8618aeb436995de9934a9d10748
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 231fe8618aeb436995de9934a9d10748
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.63685197, y: 1, z: 0.63685197}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1089.3484, y: 0, z: 1532.4124}
+      yaw: 38.452026
+      scale: 0.86066
+      locked: 0
+  - id: b75cc4a2362140d0ac764e318be9443b
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: b75cc4a2362140d0ac764e318be9443b
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7954699, y: 1, z: 0.7954699}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1097.7654, y: 0, z: 1534.3113}
+      yaw: 261.4358
+      scale: 1.004364
+      locked: 0
+  - id: 915b8e61e0464b88a852530bb6e07c8d
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 915b8e61e0464b88a852530bb6e07c8d
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.91638774, y: 1, z: 0.91638774}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1104.7914, y: 0.0000009145924, z: 1521.1029}
+      yaw: 200.16495
+      scale: 0.78653306
+      locked: 0
+  - id: 54d72e1fc23c419d9eb6de47a360d152
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 54d72e1fc23c419d9eb6de47a360d152
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7642247, y: 1, z: 0.7642247}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1096.4073, y: 0.0000009971436, z: 1514.298}
+      yaw: 51.748734
+      scale: 1.095057
+      locked: 0
+  - id: a82fce7ca9a8430a828f5b975ff9cb2f
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: a82fce7ca9a8430a828f5b975ff9cb2f
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.93197966, y: 1, z: 0.93197966}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1111.7933, y: 0, z: 1509.8573}
+      yaw: 290.24216
+      scale: 1.0006583
+      locked: 0
+  - id: 3ab1cea242794a41b4989506d3308bc6
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 3ab1cea242794a41b4989506d3308bc6
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7766245, y: 1, z: 0.7766245}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1120.3857, y: 0.0000002228553, z: 1514.3318}
+      yaw: 285.6836
+      scale: 1.0840776
+      locked: 0
+  - id: d5607ca1e03844ec8dcd29833590c32d
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: d5607ca1e03844ec8dcd29833590c32d
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6327399, y: 1, z: 0.6327399}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1123.7911, y: 0.00000005747006, z: 1506.5151}
+      yaw: 208.65176
+      scale: 1.0222135
+      locked: 0
+  - id: 1b1b0e2cce7a4074b8f8cfc55fe24ba1
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 1b1b0e2cce7a4074b8f8cfc55fe24ba1
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.69380575, y: 1, z: 0.69380575}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1121.3524, y: 0.0000007656636, z: 1497.4753}
+      yaw: 342.40393
+      scale: 0.8546043
+      locked: 0
+  - id: 17906c26128f4f7d8954158ffb26685f
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 17906c26128f4f7d8954158ffb26685f
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.83323365, y: 1, z: 0.83323365}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1136.0005, y: 0, z: 1499.476}
+      yaw: 215.5075
+      scale: 0.95540637
+      locked: 0
+  - id: 9806ceeab3774b888eba07c5e69df1cb
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 9806ceeab3774b888eba07c5e69df1cb
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.88533145, y: 1, z: 0.88533145}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1127.1333, y: 0.000004154008, z: 1492.2622}
+      yaw: 10.242627
+      scale: 0.7371332
+      locked: 0
+  - id: 55e2641aeb714c339d45da5a4e3bf1e1
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 55e2641aeb714c339d45da5a4e3bf1e1
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.85062635, y: 1, z: 0.85062635}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1138.2761, y: 0, z: 1486.2992}
+      yaw: 132.18149
+      scale: 0.9016255
+      locked: 0
+  - id: 9359c0223bc046f59a1b401defcbe3d7
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 9359c0223bc046f59a1b401defcbe3d7
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7489136, y: 1, z: 0.7489136}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1150.4435, y: 0, z: 1492.7437}
+      yaw: 303.46396
+      scale: 1.0080309
+      locked: 0
+  - id: d3fec47a014d469f9808077271d9db2c
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: d3fec47a014d469f9808077271d9db2c
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.91627073, y: 1, z: 0.91627073}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1153.0498, y: 0, z: 1483.9343}
+      yaw: 150.09166
+      scale: 1.0638617
+      locked: 0
+  - id: 5b4a92d724a743e4ad7a714d049da0c6
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 5b4a92d724a743e4ad7a714d049da0c6
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7546112, y: 1, z: 0.7546112}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1145.8689, y: 0.00000045372144, z: 1476.9553}
+      yaw: 342.3942
+      scale: 1.0095463
+      locked: 0
+  - id: 087acd43309d4890bda316b84eb20913
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 087acd43309d4890bda316b84eb20913
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9250785, y: 1, z: 0.9250785}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1164.9814, y: 0.00000088871366, z: 1480.4716}
+      yaw: 20.889668
+      scale: 0.97109824
+      locked: 0
+  - id: b10b88137ca34d52b11f45e2c2cdb8c5
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: b10b88137ca34d52b11f45e2c2cdb8c5
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8663393, y: 1, z: 0.8663393}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1155.2402, y: 0.00000088871366, z: 1467.6704}
+      yaw: 57.611866
+      scale: 1.0198983
+      locked: 0
+  - id: 793d4597a0964629921fb5d59441b64e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 793d4597a0964629921fb5d59441b64e
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9790768, y: 1, z: 0.9790768}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1168.0424, y: 0, z: 1466.6195}
+      yaw: 157.61516
+      scale: 0.7550557
+      locked: 0
+  - id: 65b0f15e1de14e7f8ca26801e146fd05
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 65b0f15e1de14e7f8ca26801e146fd05
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8669548, y: 1, z: 0.8669548}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1158.2672, y: 0.000001238122, z: 1456.0763}
+      yaw: 354.51657
+      scale: 0.7992184
+      locked: 0
+  - id: e4785a9a13ad4d19bc02b0f6e3044a59
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e4785a9a13ad4d19bc02b0f6e3044a59
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7546521, y: 1, z: 0.7546521}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1149.3308, y: 0, z: 1461.2308}
+      yaw: 269.22824
+      scale: 1.1104908
+      locked: 0
+  - id: ab76fc29e4924351be05a42df1bf3679
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: ab76fc29e4924351be05a42df1bf3679
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7785293, y: 1, z: 0.7785293}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1137.1704, y: 0, z: 1436.6592}
+      yaw: 182.30714
+      scale: 0.88983685
+      locked: 0
+  - id: aa9206924e4444a79f167e691eeaeb9e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: aa9206924e4444a79f167e691eeaeb9e
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6529458, y: 1, z: 0.6529458}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1139.0757, y: 0.0000020848934, z: 1428.493}
+      yaw: 319.6758
+      scale: 0.91835165
+      locked: 0
+  - id: 539b808def354985a84488d3c6c1e9fd
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 539b808def354985a84488d3c6c1e9fd
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7178612, y: 1, z: 0.7178612}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1129.4065, y: 0, z: 1431.3552}
+      yaw: 242.79099
+      scale: 0.9252078
+      locked: 0
+  - id: 1a8ffb3eea59468c9934d4a301436ffa
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 1a8ffb3eea59468c9934d4a301436ffa
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8017567, y: 1, z: 0.8017567}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1117.846, y: 0.0000025742734, z: 1418.4557}
+      yaw: 64.81105
+      scale: 0.7516103
+      locked: 0
+  - id: 22ade48c89764ae8ac724361153167e3
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 22ade48c89764ae8ac724361153167e3
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.98967713, y: 1, z: 0.98967713}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1115.0638, y: 0, z: 1413.0059}
+      yaw: 288.96265
+      scale: 0.7381618
+      locked: 0
+  - id: 1039393447e64b3182321c5b75ccb949
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 1039393447e64b3182321c5b75ccb949
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7338923, y: 1, z: 0.7338923}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1109.1775, y: 0, z: 1421.679}
+      yaw: 132.77684
+      scale: 0.89597535
+      locked: 0
+  - id: 12ce4744857c4291bc98380535f0dc49
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 12ce4744857c4291bc98380535f0dc49
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8739514, y: 1, z: 0.8739514}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1107.0796, y: 0, z: 1411.8396}
+      yaw: 168.97462
+      scale: 0.90892637
+      locked: 0
+  - id: 85b85cc1957346e9b59be8b732c3acf0
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 85b85cc1957346e9b59be8b732c3acf0
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.93918353, y: 1, z: 0.93918353}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1100.7738, y: 0, z: 1419.3536}
+      yaw: 83.4718
+      scale: 0.9455658
+      locked: 0
+  - id: bcbee4dc272d4f7bb131d3404d2099c0
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: bcbee4dc272d4f7bb131d3404d2099c0
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.65051496, y: 1, z: 0.65051496}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1095.349, y: 0, z: 1428.8185}
+      yaw: 240.06161
+      scale: 0.7975575
+      locked: 0
+  - id: 59b8c025eca8430e87098080ac31bcc0
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 59b8c025eca8430e87098080ac31bcc0
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9503058, y: 1, z: 0.9503058}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1086.3511, y: 0.0000033982587, z: 1431.7648}
+      yaw: 47.671326
+      scale: 0.74912673
+      locked: 0
+  - id: ac392816fdc846e2b95c7c7d597fae38
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: ac392816fdc846e2b95c7c7d597fae38
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.70858616, y: 1, z: 0.70858616}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1082.3522, y: 0, z: 1442.1815}
+      yaw: 59.770832
+      scale: 1.0352949
+      locked: 0
+  - id: 95231327ca7e49b6a1eed62acbd27907
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 95231327ca7e49b6a1eed62acbd27907
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.85964906, y: 1, z: 0.85964906}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1073.4437, y: 0.0000012027449, z: 1443.029}
+      yaw: 248.40546
+      scale: 0.7880047
+      locked: 0
+  - id: 3e1d3576e3714ce4bb893dccc858df79
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 3e1d3576e3714ce4bb893dccc858df79
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8026148, y: 1, z: 0.8026148}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1078.3461, y: 0.000001339547, z: 1451.3379}
+      yaw: 24.20657
+      scale: 0.97004944
+      locked: 0
+  - id: 87b28319744b4d68bd04549889f0ea60
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 87b28319744b4d68bd04549889f0ea60
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.69927883, y: 1, z: 0.69927883}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1067.7307, y: 0.0000021171727, z: 1450.6879}
+      yaw: 175.1471
+      scale: 1.0306512
+      locked: 0
+  - id: 8f7d942e3dd94b4082f8de3226a471f0
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 8f7d942e3dd94b4082f8de3226a471f0
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7820134, y: 1, z: 0.7820134}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1073.5283, y: 0.0000022140375, z: 1458.349}
+      yaw: 279.74112
+      scale: 0.8856666
+      locked: 0
+  - id: f3cf1bfc551644efb7fe26a46c9bfb85
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: f3cf1bfc551644efb7fe26a46c9bfb85
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.84053916, y: 1, z: 0.84053916}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1062.5385, y: 0, z: 1461.3247}
+      yaw: 145.04051
+      scale: 0.9998129
+      locked: 0
+  - id: 785ddfa2f13046dc9254f80f4c3f67b4
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 785ddfa2f13046dc9254f80f4c3f67b4
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.77362674, y: 1, z: 0.77362674}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1068.5173, y: 0, z: 1469.2147}
+      yaw: 349.93112
+      scale: 0.7913276
+      locked: 0
+  - id: 28fdeb88836042d4b773dae49c508029
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 28fdeb88836042d4b773dae49c508029
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.80883217, y: 1, z: 0.80883217}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1065.9275, y: 0, z: 1477.943}
+      yaw: 91.40855
+      scale: 0.8880592
+      locked: 0
+  - id: 83ab5b18c5ae4f4b956da7605d9011b1
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 83ab5b18c5ae4f4b956da7605d9011b1
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8191886, y: 1, z: 0.8191886}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1060.6743, y: 0, z: 1484.6123}
+      yaw: 146.43675
+      scale: 0.77263063
+      locked: 0
+  - id: 70d4d0b2c2c14e3c99ad98393a2b93f1
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 70d4d0b2c2c14e3c99ad98393a2b93f1
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.67273, y: 1, z: 0.67273}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1036.9551, y: 0.00000027419583, z: 1460.7036}
+      yaw: 81.28869
+      scale: 0.8784282
+      locked: 0
+  - id: ac2650e3abfa4536bddd30d3b291b508
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: ac2650e3abfa4536bddd30d3b291b508
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8444341, y: 1, z: 0.8444341}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1037.0616, y: 0.0000006781738, z: 1469.4226}
+      yaw: 141.83167
+      scale: 0.86597914
+      locked: 0
+  - id: 4bb1ea225abf48ff9271a44f6a60e57d
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 4bb1ea225abf48ff9271a44f6a60e57d
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7495493, y: 1, z: 0.7495493}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1055.3481, y: 0.00000061156834, z: 1478.2428}
+      yaw: 308.78418
+      scale: 0.8330405
+      locked: 0
+  - id: 8a1a984e6d674de9b91d0a18bcd91608
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 8a1a984e6d674de9b91d0a18bcd91608
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9530112, y: 1, z: 0.9530112}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1044.2463, y: 0.0000029157127, z: 1485.2958}
+      yaw: 150.48836
+      scale: 0.85362387
+      locked: 0
+  - id: 83d8854bffe44fb09975e2f54986452a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 83d8854bffe44fb09975e2f54986452a
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.96837085, y: 1, z: 0.96837085}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1075.7977, y: 0, z: 1514.7361}
+      yaw: 181.31378
+      scale: 1.0456498
+      locked: 0
+  - id: 48e4667e56e943a791c31927cb3c34b9
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 48e4667e56e943a791c31927cb3c34b9
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.65539634, y: 1, z: 0.65539634}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1086.592, y: 0.0000027721571, z: 1517.0181}
+      yaw: 16.694782
+      scale: 1.1031477
+      locked: 0
+  - id: 7eae9dc21a8243ffa88e2d72a1efda0e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 7eae9dc21a8243ffa88e2d72a1efda0e
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6848626, y: 1, z: 0.6848626}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1082.6094, y: 0.0000007259946, z: 1505.4739}
+      yaw: 184.2122
+      scale: 0.77140164
+      locked: 0
+  - id: e6c4e0de8c9346408920b8039f368175
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e6c4e0de8c9346408920b8039f368175
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.79478693, y: 1, z: 0.79478693}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1089.6399, y: 0.0000021608525, z: 1502.8093}
+      yaw: 171.27663
+      scale: 1.004227
+      locked: 0
+  - id: 6a48def0f35e455aa460d77abd77da7a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 6a48def0f35e455aa460d77abd77da7a
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8489612, y: 1, z: 0.8489612}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1082.2292, y: 0.0000016899512, z: 1491.5714}
+      yaw: 195.005
+      scale: 0.7919014
+      locked: 0
+  - id: 923cabc3bfa946cebd2703683da2291a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 923cabc3bfa946cebd2703683da2291a
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.84298176, y: 1, z: 0.84298176}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1078.5706, y: 0.0000016899512, z: 1496.9448}
+      yaw: 69.60611
+      scale: 0.43503046
+      locked: 0
+  - id: 7ccc6b9f0dcc4535afdfcf6a230da7d3
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 7ccc6b9f0dcc4535afdfcf6a230da7d3
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6668129, y: 1, z: 0.6668129}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1077.053, y: 0.0000009906025, z: 1482.5494}
+      yaw: 58.35348
+      scale: 1.0708799
+      locked: 0
+  - id: 1993880709394de3a3476d1b7fb74d89
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 1993880709394de3a3476d1b7fb74d89
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6528753, y: 1, z: 0.6528753}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1071.2383, y: 0.0000021851088, z: 1488.1096}
+      yaw: 56.151608
+      scale: 0.7232686
+      locked: 0
+  - id: b9da1a9de42742c1a02d3804746a893e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: b9da1a9de42742c1a02d3804746a893e
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.821913, y: 1, z: 0.821913}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1059.7129, y: 0, z: 1471.3125}
+      yaw: 241.31232
+      scale: 0.9522608
+      locked: 0
+  - id: 6a3534542299449c9a9b3a22309fae05
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 6a3534542299449c9a9b3a22309fae05
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6768478, y: 1, z: 0.6768478}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1060.9506, y: 0.00000050038216, z: 1491.757}
+      yaw: 117.76652
+      scale: 1.0317023
+      locked: 0
+  - id: a573918147c944c9937ad1dccb5ae8b2
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: a573918147c944c9937ad1dccb5ae8b2
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6412566, y: 1, z: 0.6412566}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1071.161, y: 0.0000029647508, z: 1493.7433}
+      yaw: 345.25842
+      scale: 0.8102232
+      locked: 0
+  - id: deff9dda3ff647c395c3bc6d60edf6c6
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: deff9dda3ff647c395c3bc6d60edf6c6
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.73991203, y: 1, z: 0.73991203}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1069.9503, y: 0.0000005687725, z: 1505.835}
+      yaw: 277.67203
+      scale: 0.77729607
+      locked: 0
+  - id: dc0daa1baf0745dfa611fb99ef271f68
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: dc0daa1baf0745dfa611fb99ef271f68
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.65708894, y: 1, z: 0.65708894}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1102.9996, y: 0, z: 1529.4745}
+      yaw: 241.83292
+      scale: 0.8677689
+      locked: 0
+  - id: 83cdcbdb70714f179b4a26c0b26c2f0c
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 83cdcbdb70714f179b4a26c0b26c2f0c
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6446018, y: 1, z: 0.6446018}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1092.4952, y: 0, z: 1527.1284}
+      yaw: 282.1492
+      scale: 0.8361914
+      locked: 0
+  - id: cfb9cba33e0443fbb0d5d5078be06400
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: cfb9cba33e0443fbb0d5d5078be06400
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8698714, y: 1, z: 0.8698714}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1076.3965, y: 0, z: 1547.3457}
+      yaw: 239.41078
+      scale: 0.8912601
+      locked: 0
+  - id: f5789c0e09bd4a9180e7f37a115ff0d7
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: f5789c0e09bd4a9180e7f37a115ff0d7
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6513151, y: 1, z: 0.6513151}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1070.5221, y: 0, z: 1532.1886}
+      yaw: 352.414
+      scale: 1.103399
+      locked: 0
+  - id: 8fdc39f4273247b5a74ceadba083d0dd
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 8fdc39f4273247b5a74ceadba083d0dd
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.83852077, y: 1, z: 0.83852077}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1101.2566, y: 0, z: 1501.3406}
+      yaw: 225.28305
+      scale: 0.8781004
+      locked: 0
+  - id: 0e254a9fac544f019fcb66a9e98aa318
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 0e254a9fac544f019fcb66a9e98aa318
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6875132, y: 1, z: 0.6875132}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1099.451, y: 0, z: 1492.0963}
+      yaw: 207.3944
+      scale: 1.0803611
+      locked: 0
+  - id: 1af5e83e81a641869bce37692e5c7222
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 1af5e83e81a641869bce37692e5c7222
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.66887164, y: 1, z: 0.66887164}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1109.941, y: 0.00000062233994, z: 1489.7434}
+      yaw: 322.32056
+      scale: 0.8344441
+      locked: 0
+  - id: dfa9c9fc7974481982340a4d609a98fd
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: dfa9c9fc7974481982340a4d609a98fd
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.76646584, y: 1, z: 0.76646584}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1106.2903, y: 0, z: 1478.9447}
+      yaw: 129.81343
+      scale: 1.1009225
+      locked: 0
+  - id: 7bc279a896eb4a06803f63d9ab5c7722
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 7bc279a896eb4a06803f63d9ab5c7722
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.65060616, y: 1, z: 0.65060616}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1122.8038, y: 0, z: 1477.5845}
+      yaw: 110.74514
+      scale: 0.9225583
+      locked: 0
+  - id: e79ade3a70a448088a659b94f265e61a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e79ade3a70a448088a659b94f265e61a
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8287391, y: 1, z: 0.8287391}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1114.5254, y: 0, z: 1470.5862}
+      yaw: 199.12964
+      scale: 1.0286521
+      locked: 0
+  - id: e0715ff72a6a4010a0167ff46ff315d1
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e0715ff72a6a4010a0167ff46ff315d1
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.79368055, y: 1, z: 0.79368055}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1114.7338, y: 0.0000017740986, z: 1461.4337}
+      yaw: 118.101494
+      scale: 0.72807175
+      locked: 0
+  - id: 4542240754c14000b1e86cabd3d8e478
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 4542240754c14000b1e86cabd3d8e478
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8924232, y: 1, z: 0.8924232}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1128.9784, y: 0.00000089177684, z: 1464.8862}
+      yaw: 241.65555
+      scale: 0.9883287
+      locked: 0
+  - id: 33fc9bcd435044698ca1de47c29e626a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 33fc9bcd435044698ca1de47c29e626a
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.95997053, y: 1, z: 0.95997053}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1119.0483, y: 0.00000089177684, z: 1453.7303}
+      yaw: 238.99838
+      scale: 1.0473754
+      locked: 0
+  - id: 998df2856b1e4eb5befba990d65af8c6
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 998df2856b1e4eb5befba990d65af8c6
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6992944, y: 1, z: 0.6992944}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1127.1245, y: 0.000002233569, z: 1450.42}
+      yaw: 203.94698
+      scale: 0.7921447
+      locked: 0
+  - id: 85f846cd1e0a4b7ba789f2ff1866f1c3
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 85f846cd1e0a4b7ba789f2ff1866f1c3
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9661385, y: 1, z: 0.9661385}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1118.4146, y: 0, z: 1433.0037}
+      yaw: 103.2782
+      scale: 1.1154417
+      locked: 0
+  - id: 03ade0c596944864a430531554b9b743
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 03ade0c596944864a430531554b9b743
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7760653, y: 1, z: 0.7760653}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1103.3427, y: 0.00000042139254, z: 1434.2863}
+      yaw: 336.11572
+      scale: 0.81896406
+      locked: 0
+  - id: aa57b2e7804143e1af6edba9fc8e4cd2
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: aa57b2e7804143e1af6edba9fc8e4cd2
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9960718, y: 1, z: 0.9960718}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1107.6302, y: 0, z: 1443.3539}
+      yaw: 120.58322
+      scale: 1.0203243
+      locked: 0
+  - id: 2df5d15afa4847449d55a7c5fa104114
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 2df5d15afa4847449d55a7c5fa104114
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8723541, y: 1, z: 0.8723541}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1097.7025, y: 0, z: 1443.9065}
+      yaw: 133.33505
+      scale: 1.0098834
+      locked: 0
+  - id: 09813e92d8c0416bb7b8d093e2fe92fe
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 09813e92d8c0416bb7b8d093e2fe92fe
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.74263346, y: 1, z: 0.74263346}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1097.4417, y: 0, z: 1456.2069}
+      yaw: 102.08824
+      scale: 0.9614443
+      locked: 0
+  - id: fc0f2ec52e034f8aae31c5dc01cc7205
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: fc0f2ec52e034f8aae31c5dc01cc7205
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9092985, y: 1, z: 0.9092985}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1105.8948, y: 0, z: 1460.2888}
+      yaw: 201.16792
+      scale: 0.97770786
+      locked: 0
+  - id: 2f295f0ddf084e0fa1a2db21a356007f
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 2f295f0ddf084e0fa1a2db21a356007f
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.97703546, y: 1, z: 0.97703546}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1093.3656, y: 0, z: 1466.5487}
+      yaw: 202.30916
+      scale: 1.1284511
+      locked: 0
+  - id: 7223bbeefbfb43ea8bd67ab17303b567
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 7223bbeefbfb43ea8bd67ab17303b567
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9494081, y: 1, z: 0.9494081}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1101.6143, y: 0.0000017945395, z: 1471.2509}
+      yaw: 332.25308
+      scale: 0.79785
+      locked: 0
+  - id: 79c31ff52246492eabbd94602a71a641
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 79c31ff52246492eabbd94602a71a641
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7842536, y: 1, z: 0.7842536}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1099.5077, y: 0.0000024583173, z: 1479.4938}
+      yaw: 139.29572
+      scale: 0.72406495
+      locked: 0
+  - id: fc323b383cbb4f75b01f27efe96afde2
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: fc323b383cbb4f75b01f27efe96afde2
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7863976, y: 1, z: 0.7863976}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1089.7468, y: 0.0000016392341, z: 1486.0612}
+      yaw: 49.218647
+      scale: 0.8092193
+      locked: 0
+  - id: 89ef826d05024895a3ca089979a4f688
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 89ef826d05024895a3ca089979a4f688
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.63068634, y: 1, z: 0.63068634}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1080.9176, y: 0, z: 1472.5737}
+      yaw: 289.3975
+      scale: 0.9029249
+      locked: 0
+  - id: c5edd2ffb0b1495cade76a547e9aec28
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: c5edd2ffb0b1495cade76a547e9aec28
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.86189705, y: 1, z: 0.86189705}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1085.4949, y: 0, z: 1467.5508}
+      yaw: 115.83052
+      scale: 0.53111935
+      locked: 0
+  - id: 17a02e6b00ef495a8a5921a34b3eb591
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 17a02e6b00ef495a8a5921a34b3eb591
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9361174, y: 1, z: 0.9361174}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1086.7734, y: 0.0000021558353, z: 1457.0933}
+      yaw: 140.10744
+      scale: 0.87212294
+      locked: 0
+  - id: 343cc565894a4f00abddf7e3eaf8bf39
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 343cc565894a4f00abddf7e3eaf8bf39
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8554421, y: 1, z: 0.8554421}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1109.4858, y: 0, z: 1499.2324}
+      yaw: 85.9905
+      scale: 1.0144757
+      locked: 0
+  - id: fc03857c8bc0481fb9f4fb55e7fa410a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: fc03857c8bc0481fb9f4fb55e7fa410a
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.72990686, y: 1, z: 0.72990686}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1142.2832, y: 0, z: 1469.595}
+      yaw: 9.153558
+      scale: 0.84333646
+      locked: 0
+  - id: 264cd6e1f0e542af8af20b3e45bcc093
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 264cd6e1f0e542af8af20b3e45bcc093
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.6821597, y: 1, z: 0.6821597}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1119.4312, y: 0.0000006310711, z: 1486.6715}
+      yaw: 215.29494
+      scale: 1.0866221
+      locked: 0
+  - id: 7edec074de9742ee97ef4799149443c2
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 7edec074de9742ee97ef4799149443c2
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8355953, y: 1, z: 0.8355953}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1154.9739, y: 0, z: 1500.0239}
+      yaw: 232.87743
+      scale: 0.90860593
+      locked: 0
+  - id: 34d6cb6ec5d046a7aea141476d8930ee
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 34d6cb6ec5d046a7aea141476d8930ee
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.693683, y: 1, z: 0.693683}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1159.4894, y: 0, z: 1505.8524}
+      yaw: 110.1822
+      scale: 0.5994111
+      locked: 0
+  - id: 9c267941047d43a390bcb3d74c28c7c9
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 9c267941047d43a390bcb3d74c28c7c9
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.63899565, y: 1, z: 0.63899565}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1158.2203, y: 0, z: 1492.6125}
+      yaw: 222.53917
+      scale: 0.8451423
+      locked: 0
+  - id: bc07486ea2064764894ed7689b21e7ff
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: bc07486ea2064764894ed7689b21e7ff
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.930381, y: 1, z: 0.930381}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1186.0214, y: 0, z: 1479.9432}
+      yaw: 66.64485
+      scale: 0.9429363
+      locked: 0
+  - id: 138df4d7f53640dc925243cf1360be2d
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 138df4d7f53640dc925243cf1360be2d
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.832718, y: 1, z: 0.832718}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1163.69, y: 0.000001597411, z: 1429.4775}
+      yaw: 202.35622
+      scale: 1.1141375
+      locked: 0
+  - id: e25d658fe3844357942ad11d38fbc2e3
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e25d658fe3844357942ad11d38fbc2e3
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.90383834, y: 1, z: 0.90383834}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1174.1149, y: 0.000001597411, z: 1430.5093}
+      yaw: 294.44037
+      scale: 0.87635744
+      locked: 0
+  - id: ae13f1c2c60f456083813bbc7bacd494
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: ae13f1c2c60f456083813bbc7bacd494
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.71202636, y: 1, z: 0.71202636}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1163.276, y: 0, z: 1419.7709}
+      yaw: 59.344395
+      scale: 1.0649458
+      locked: 0
+  - id: 7f2bd8c2989645b09c9bb88889059903
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 7f2bd8c2989645b09c9bb88889059903
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7322684, y: 1, z: 0.7322684}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1152.0586, y: 0, z: 1404.9845}
+      yaw: 250.48671
+      scale: 0.85668045
+      locked: 0
+  - id: 61bc867987e54fa68577b510f6cebe5e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 61bc867987e54fa68577b510f6cebe5e
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.97626704, y: 1, z: 0.97626704}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1141.922, y: 0.0000027783808, z: 1399.1814}
+      yaw: 149.9263
+      scale: 1.1039897
+      locked: 0
+  - id: c75daa69d6794737ade1899ce599f038
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: c75daa69d6794737ade1899ce599f038
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7371843, y: 1, z: 0.7371843}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1133.2888, y: 0.0000021659375, z: 1395.4233}
+      yaw: 254.22809
+      scale: 0.8534611
+      locked: 0
+  - id: 89037ca22ec44ed3910db4a64704ce6b
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 89037ca22ec44ed3910db4a64704ce6b
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8104856, y: 1, z: 0.8104856}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1116.0468, y: 0, z: 1382.7268}
+      yaw: 314.00974
+      scale: 0.97265756
+      locked: 0
+  - id: 27e67c00a4984720bf5ecd3c583fd6a7
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 27e67c00a4984720bf5ecd3c583fd6a7
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.76606065, y: 1, z: 0.76606065}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1103.2877, y: 0, z: 1376.6461}
+      yaw: 151.6597
+      scale: 1.0484335
+      locked: 0
+  - id: e4a0ba2528d342f4b247dc5958f2b93c
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e4a0ba2528d342f4b247dc5958f2b93c
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.8661119, y: 1, z: 0.8661119}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1092.0837, y: 0, z: 1386.897}
+      yaw: 200.82834
+      scale: 1.0566602
+      locked: 0
+  - id: 3e31e985a7f14822b9b3104ee7b8a14f
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 3e31e985a7f14822b9b3104ee7b8a14f
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.64618343, y: 1, z: 0.64618343}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1080.3772, y: 0.0000004940521, z: 1395.9779}
+      yaw: 207.67825
+      scale: 1.0686849
+      locked: 0
+  - id: cf3ebd46d515474cbc113bfe10081577
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: cf3ebd46d515474cbc113bfe10081577
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.76495284, y: 1, z: 0.76495284}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1083.3932, y: 0.0000004940521, z: 1385.1702}
+      yaw: 346.5828
+      scale: 1.0696216
+      locked: 0
+  - id: 8db192bb52e04012b3f4bfe2958b5445
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 8db192bb52e04012b3f4bfe2958b5445
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.95156133, y: 1, z: 0.95156133}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1070.4718, y: 0, z: 1401.045}
+      yaw: 126.55062
+      scale: 1.0823873
+      locked: 0
+  - id: 37d9ab6e8f5641769d3f0026dcce2473
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 37d9ab6e8f5641769d3f0026dcce2473
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9638882, y: 1, z: 0.9638882}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1068.4883, y: 0.00000048499714, z: 1411.7631}
+      yaw: 339.90384
+      scale: 0.9518396
+      locked: 0
+  - id: 7f6386c8374e45088df8ed3f4aa82307
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 7f6386c8374e45088df8ed3f4aa82307
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.91679126, y: 1, z: 0.91679126}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1057.1656, y: 0.0000013785593, z: 1417.0354}
+      yaw: 288.05124
+      scale: 1.0127292
+      locked: 0
+  - id: ed0fba7b233b4735b8ee04db3c34457b
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: ed0fba7b233b4735b8ee04db3c34457b
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7708565, y: 1, z: 0.7708565}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1049.5316, y: 0, z: 1421.1194}
+      yaw: 297.93628
+      scale: 0.7923025
+      locked: 0
+  - id: 41f76ef0398e4352b4bcbe55456c3ed1
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 41f76ef0398e4352b4bcbe55456c3ed1
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7727831, y: 1, z: 0.7727831}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1054.9904, y: 0, z: 1428.5093}
+      yaw: 288.93314
+      scale: 1.0175239
+      locked: 0
+  - id: 50f0fa95bef04b9882fc42d655605d5b
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 50f0fa95bef04b9882fc42d655605d5b
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7769712, y: 1, z: 0.7769712}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1042.5349, y: 0.0000009638893, z: 1435.0762}
+      yaw: 263.20612
+      scale: 1.1019723
+      locked: 0
+  - id: 7b7b9985f0504051bb66e74abbc271f0
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 7b7b9985f0504051bb66e74abbc271f0
+      kind: PineOld
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.7589219, y: 1, z: 0.7589219}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1057.9153, y: 0.0000024641072, z: 1453.0544}
+      yaw: 277.07776
+      scale: 0.78624135
+      locked: 0
+  - id: 9f93a66c6f714718833b473f5985fcd7
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 9f93a66c6f714718833b473f5985fcd7
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.722391, y: 1, z: 0.722391}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1087.1691, y: 0.0000014048364, z: 1405.8196}
+      yaw: 351.69595
+      scale: 0.900909
+      locked: 0
+  - id: e9e2e344000348eeb93a3682d2ec37e4
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: e9e2e344000348eeb93a3682d2ec37e4
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.9780906, y: 1, z: 0.9780906}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1113.3087, y: 0, z: 1404.6687}
+      yaw: 257.2092
+      scale: 1.0188003
+      locked: 0
+  - id: 319bcd91b45a4633bc24bd3091cbaf40
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 319bcd91b45a4633bc24bd3091cbaf40
+      kind: PineForest
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.68642795, y: 1, z: 0.68642795}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1078.0642, y: 0, z: 1465.4598}
+      yaw: 270.55927
+      scale: 0.7626058
+      locked: 0
+  - id: 9381a32237614e39872fea7c93098065
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 9381a32237614e39872fea7c93098065
+      kind: PineWide
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 0.83802783, y: 1, z: 0.83802783}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1091.3186, y: 0, z: 1477.3776}
+      yaw: 28.161068
+      scale: 0.7627229
+      locked: 0
+  models: []

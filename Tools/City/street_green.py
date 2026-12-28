@@ -146,3 +146,110 @@ for name,n in [("Meadow",37),("Daisy",12),("Fireweed",7)]:
             for j in range(10):
                 bud(end+up*(j*.031)+radial(j*2.4)*.03,(.044,.044,.031),"C65186" if j<6 else "E38AAC")
     save(name)
+
+
+# Summer brushes. Export individual clumps, with their origin at ground level.
+def blade(p, direction, height, width, lean, base, tip):
+    edge = Vector((-direction.y, direction.x, 0))*width
+    mid = p + up*(height*.65) + direction*(lean*.29)
+    end = p + up*height + direction*lean
+    # Both sides are visible in the street library's backface-culled URP materials.
+    shape([p-edge, p+edge, mid+edge*.65, mid-edge*.65], [(0,1,2,3),(3,2,1,0)], base)
+    shape([mid-edge*.65, mid+edge*.65, end], [(0,1,2),(2,1,0)], tip)
+
+
+def grass_patch(name, height, lawn, shade):
+    count = 185 if lawn else 82
+    for i in range(count):
+        radius = (i/count)**.5
+        p = radial(i*2.39996)*radius*(1.12 if lawn else 1.28)
+        p += radial(rand(0, 2*pi))*rand(0, .08)
+        h = height*rand(.84, 1.04) if lawn else height*rand(.48, 1.1)*(1-.29*radius**3)
+        if lawn:
+            # Overlapping tufts with a low, convex bed of cut grass.
+            rim = [p+radial(k*pi/3+i)*rand(.096,.132) for k in range(6)]
+            shape([p+up*h*.49]+rim, [(0,k+1,(k+1)%6+1) for k in range(6)], rng.choice(shade[:2]))
+        for j in range(6):
+            d = radial(j*2.4+i)
+            length = h*rand(.72, 1.02)
+            lean = rand(.022, .084) if lawn else length*rand(.21, .94)
+            blade(p+d*rand(.01,.08), d, length, rand(.007,.015) if lawn else rand(.012,.026), lean,
+                  shade[0], rng.choice(shade[1:]))
+        if not lawn and i % 4 == 0:
+            d = radial(i*1.3)
+            end = p+up*(h*1.15)+d*.14
+            stem(p,end,.008,.005,shade[1],3)
+            for k in range(5):
+                a = end+up*(k*.026)+d*(k*.009)
+                stem(a,a+up*.048+radial(k*2.4)*.019,.014,.002,"D1BD7C",3)
+    save(name)
+
+
+def pine(name, height, spread, start, bend):
+    def axis(t):
+        return up*(height*t)+Vector((bend*t*t, .16*sin(t*7), 0))
+    for k in range(12):
+        t = k/12
+        stem(axis(t),axis(t+1/12),.035+.31*(1-t)**1.3,
+             .035+.31*(1-t-1/12)**1.3, bark if k<5 else "79523C", 10)
+    # Narrow ridges follow the taper, with warm exposed bark above the lower trunk.
+    for i in range(19):
+        d = radial(i*2*pi/19)
+        for k in range(7):
+            t = (k+rand(.01,.4))/12
+            v = t+rand(.03,.085)
+            a = axis(t)+d*(.03+.31*(1-t)**1.3)
+            b = axis(v)+d*(.03+.31*(1-v)**1.3)
+            stem(a,b,rand(.016,.039),.006,"79523C" if k<4 else bark,3)
+    for k in range(8):
+        stem(axis(.042),radial(k*pi/4)*rand(.52,.9)+up*.035,.17,.035)
+    for i in range(15):
+        t = rand(.12,start)
+        stem(axis(t),axis(t)+radial(i*2.4)*rand(.27,.81)+up*rand(-.32,.19),.075,.016)
+    for i in range(41):
+        u = i/41
+        t = start+(1-start)*u
+        d = radial(i*2.4+rand(-.29,.29))
+        side = Vector((-d.y,d.x,0))
+        length = spread*rand(.63,1.14)*(1-u**2)**.64
+        length *= 1+.17*sin(i*2.4+bend*3+u*2)
+        a = axis(t)
+        elbow = a+d*length*.49+up*rand(-.58,.22)
+        end = a+d*length+up*rand(.12,.95)
+        stem(a,elbow,.115,.062,"79523C")
+        stem(elbow,end,.065,.016,"79523C",4)
+        for j in (-1,0,1):
+            p = end if j==0 else elbow+d*length*.19+side*(j*length*.25)+up*rand(.05,.62)
+            if j:
+                stem(elbow,p,.044,.009,"79523C",4)
+            r = (.43+length*.124)*rand(.79,1.18)
+            bud(p,(r,r,r*.62),"296134")
+            for k in range(5):
+                q = p+radial(k*2.4+i)*r*.69+up*rand(.02,.38)
+                color = "36784A" if k%3 else "395728"
+                bud(q,(r*.57,r*.54,r*rand(.29,.48)),color)
+                # Outward fans break up the silhouette at the ends of the boughs.
+                for m in range(5):
+                    w = radial(k*2.4+i+(m-2)*.49)
+                    edge = Vector((-w.y,w.x,0))*r*.19
+                    b = q+w*r*.29
+                    tip = q+w*r*rand(.64,1.04)+up*r*rand(-.48,.57)
+                    shape([b-edge,b+edge,b+up*r*.34,tip],
+                          [(0,1,2),(1,0,3),(2,1,3),(0,2,3)], color)
+    for i in range(6):
+        end = axis(1)+radial(i*2.4)*rand(.23,.74)+up*rand(-.32,.42)
+        stem(axis(.95),end,.045,.009,"79523C",4)
+        bud(end,(.46,.48,rand(.37,.74)),"36784A")
+    save(name)
+
+
+rng.seed(3418)
+grass_patch("FieldFescue", .36, False, ["507231","71933F","8DA952"])
+grass_patch("FieldTimothy", .72, False, ["395728","71933F","B4AC61"])
+grass_patch("FieldReed", 1.08, False, ["507231","8DA952","B4AC61"])
+grass_patch("LawnBlue", .082, True, ["507231","609634","71933F"])
+grass_patch("LawnFine", .105, True, ["507231","71933F","78A73D"])
+grass_patch("LawnFresh", .092, True, ["507231","609634","78A73D"])
+pine("PineForest", 22, 3.6, .54, .38)
+pine("PineWide", 17, 4.65, .34, -.56)
+pine("PineOld", 20, 4.2, .62, 1.06)

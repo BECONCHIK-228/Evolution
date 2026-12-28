@@ -50,6 +50,8 @@ namespace Panos.CityEditor
             _ => Group.Other
         };
 
+        internal static string Section(CityRoadKit.Kind kind) => GroupName(Category(kind));
+
         [MenuItem("pAnos/Кемерово/Расстановка объектов", false, 1)]
         public static void Open()
         {

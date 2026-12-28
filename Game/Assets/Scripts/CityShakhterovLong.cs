@@ -18,6 +18,49 @@ namespace Panos.City
         private const float SchoolCross = 1174f;
         private const float JunctionStation = 1158f;
 
+        // A detailed mesh may be owned by a different tile than its source axis.
+        public static IEnumerable<Vector2Int> RoadDetailOwners(Vector2Int cell, Road road, Vector3[] updated,
+            float width, CityOverrides edits)
+        {
+            if (!LongRoadEnabled(edits) || !LongRoadCell(cell)) yield break;
+            bool avenue = road.Id == RadugaNorth || road.Id == RadugaSouthNext;
+            if (RakitEnabled(edits) && (road.Id == ForkEast || road.Id == ForkLink))
+            {
+                yield return new Vector2Int(1,2);
+                yield break;
+            }
+            if (!avenue && road.Id != RakitNorth && road.Id != RakitSouth) yield break;
+
+            // Include the adjacent segments for tangents at each end of the edit.
+            var old = road.Points;
+            int first = 0, last = old.Length-1, end = updated.Length-1;
+            while (first <= last && first <= end && old[first].Equals(updated[first])) first++;
+            while (last >= first && end >= first && old[last].Equals(updated[end])) { last--; end--; }
+            float lo = float.PositiveInfinity, hi = float.NegativeInfinity;
+            var shift = CityData.Origin(cell) - CityData.Origin(ReferenceCell);
+            void Include(Vector3[] path, int until)
+            {
+                for (int i = Math.Max(0, first-2); i <= Math.Min(path.Length-1, until+2); i++)
+                {
+                    float station = Station(path[i] + shift);
+                    lo = Mathf.Min(lo, station);
+                    hi = Mathf.Max(hi, station);
+                }
+            }
+            if (width != road.Width) { lo = float.NegativeInfinity; hi = float.PositiveInfinity; }
+            else
+            {
+                if (first > last && first > end) yield break;
+                Include(old, last);
+                Include(updated, end);
+            }
+            if (avenue && lo <= LongSplit + 2) yield return ReferenceCell;
+            if (avenue && hi >= LongSplit - 2 && lo <= edits.raduga.longEnd + 2 ||
+                RakitEnabled(edits) && hi >= edits.raduga.longEnd - 2 && lo <= RakitSplit + 2)
+                yield return new Vector2Int(1,2);
+            if (RakitEnabled(edits) && hi >= RakitSplit - 2) yield return new Vector2Int(1,3);
+        }
+
         private static Road CorridorAxis(CityData data, CityOverrides edits, string id)
         {
             var points = new List<Vector3>();
@@ -69,7 +112,7 @@ namespace Panos.City
                 throw new InvalidOperationException("Не хватает исходных осей продолжения Шахтёров.");
             var root=RadugaGroup(transform,$"Шахтёров · продолжение {a:0}–{b:0} м");
             root.localPosition=CityData.Origin(ReferenceCell)-CityData.Origin(Cell);
-            Color asphalt=new(.34f,.34f,.32f), concrete=new(.55f,.53f,.48f),white=new(.84f,.83f,.75f),dark=new(.29f,.29f,.28f),steel=new(.52f,.55f,.56f);
+            Color asphalt = CityRoadKit.Tint(CityRoadKit.Style.Asphalt), concrete=new(.55f,.53f,.48f),white=new(.84f,.83f,.75f),dark=new(.29f,.29f,.28f),steel=new(.52f,.55f,.56f);
             float Width(Road r)=>Mathf.Max(r.Width,3*p.threeLaneWidth);
             float Side(Road r)=>r==north?1:-1;
             float Bay(Road r,float s)
@@ -105,6 +148,10 @@ namespace Panos.City
                 bool outbound=road==north;
                 var group=RadugaGroup(root,outbound?"К северу · три полосы":"К центру · три полосы");
                 float w=Width(road);
+#if UNITY_EDITOR
+                AvenueEnd(road, a, w, outbound, true, 3, p);
+                AvenueEnd(road, b, w, outbound, false, 3, p);
+#endif
                 var surface=new MeshBuffer();Ribbon(surface,road,a,b,s=>0,s=>Outer(road,s),.075f,.075f);
                 AddMesh("Асфальт · продолжение три полосы",surface,m[3],collision,physics[2],asphalt,group);
                 var dividers=new MeshBuffer();var edge=new MeshBuffer();var zebra=new MeshBuffer();var stop=new MeshBuffer();
@@ -268,6 +315,10 @@ namespace Panos.City
             }
             var median=RadugaGroup(root,"Трамвайное полотно и контактная сеть");
             Vector3 T(float s,float u,float y)=>Vector3.Lerp(P(south,s,0,y),P(north,s,0,y),u);
+#if UNITY_EDITOR
+            TramEnd(T(a,0,0), T(a,1,0), true, Width(north), 6, p);
+            TramEnd(T(b,0,0), T(b,1,0), false, Width(north), 6, p);
+#endif
             var bed=new MeshBuffer();var rails=new MeshBuffer();var grooves=new MeshBuffer();var wires=new MeshBuffer();var junction=new MeshBuffer();
             for(float s=a;s<b;s+=1.5f)
             {

@@ -1,0 +1,6802 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59e344ebe01a4d97b4f406589a76b25, type: 3}
+  m_Name: 44f84d0d3e994703b34a45e2d86a5fac
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.StreetRevision
+  author: "\u0410\u0432\u0442\u043E\u0440 bdf985"
+  created: 639340560282805680
+  changes:
+  - id: aa3a8aebbda7473c99082abd08a87cd5
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 99da862e42ab4cf2908ce61253addf81
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: cf8cb310b7a34b9781a72bafa608284a
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: fa1758d169dc4376ab1bee7a64929e56
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 8fc62d70bd2c4d06ada6be00adca0237
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 3f8a3d493dad424f81ab7b5698de0744
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: c238fdba658f4ca98d9584ad36136dc2
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 1a1e134daadf4b3abd5ab3d4ff217471
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 5f8619d5a36649fd8eb6e2ae7302f4d2
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 23112ca712b242aeb9048a725c5b3b84
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: b2593c3ce9c04f20b42b6cf1c17be742
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: bfd9442b593b4b9a9c7cab3193a57b6e
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 297e8a968bcf4a6081b23daffb65389a
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 397e6d78a9b34743a6f12349eef2de7d
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: e96c18c623494b578610d489ae1e50ea
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: e6eb72469934429f81eb2f08b73ce9e0
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 273fb49bc0ed406d93c0afec2d7efd28
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: d99f14ecff40404985a8ba7f07cf884c
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 06de17e3fdb04a80bba1ea22cb943082
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 5280327a5edd40edadf114860fc7ffb3
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: e8ef9f91186a45f9bd7a27c9f0e2576a
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 0b77a64541a94edeb95f898f80a7cc50
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 231fe8618aeb436995de9934a9d10748
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: b75cc4a2362140d0ac764e318be9443b
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 915b8e61e0464b88a852530bb6e07c8d
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: a82fce7ca9a8430a828f5b975ff9cb2f
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 3ab1cea242794a41b4989506d3308bc6
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 17906c26128f4f7d8954158ffb26685f
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 9806ceeab3774b888eba07c5e69df1cb
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: bcbee4dc272d4f7bb131d3404d2099c0
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 59b8c025eca8430e87098080ac31bcc0
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: ac392816fdc846e2b95c7c7d597fae38
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 95231327ca7e49b6a1eed62acbd27907
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 3e1d3576e3714ce4bb893dccc858df79
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 87b28319744b4d68bd04549889f0ea60
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 8f7d942e3dd94b4082f8de3226a471f0
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: f3cf1bfc551644efb7fe26a46c9bfb85
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 785ddfa2f13046dc9254f80f4c3f67b4
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 28fdeb88836042d4b773dae49c508029
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 83ab5b18c5ae4f4b956da7605d9011b1
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 4bb1ea225abf48ff9271a44f6a60e57d
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 83d8854bffe44fb09975e2f54986452a
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 48e4667e56e943a791c31927cb3c34b9
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 7eae9dc21a8243ffa88e2d72a1efda0e
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: e6c4e0de8c9346408920b8039f368175
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 923cabc3bfa946cebd2703683da2291a
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 7ccc6b9f0dcc4535afdfcf6a230da7d3
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 1993880709394de3a3476d1b7fb74d89
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: b9da1a9de42742c1a02d3804746a893e
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 6a3534542299449c9a9b3a22309fae05
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: a573918147c944c9937ad1dccb5ae8b2
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: deff9dda3ff647c395c3bc6d60edf6c6
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: dc0daa1baf0745dfa611fb99ef271f68
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 83cdcbdb70714f179b4a26c0b26c2f0c
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: cfb9cba33e0443fbb0d5d5078be06400
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: f5789c0e09bd4a9180e7f37a115ff0d7
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 8fdc39f4273247b5a74ceadba083d0dd
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 0e254a9fac544f019fcb66a9e98aa318
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 7bc279a896eb4a06803f63d9ab5c7722
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: e79ade3a70a448088a659b94f265e61a
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: e0715ff72a6a4010a0167ff46ff315d1
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 4542240754c14000b1e86cabd3d8e478
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 33fc9bcd435044698ca1de47c29e626a
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 998df2856b1e4eb5befba990d65af8c6
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 85f846cd1e0a4b7ba789f2ff1866f1c3
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 03ade0c596944864a430531554b9b743
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: aa57b2e7804143e1af6edba9fc8e4cd2
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 2df5d15afa4847449d55a7c5fa104114
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 343cc565894a4f00abddf7e3eaf8bf39
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 264cd6e1f0e542af8af20b3e45bcc093
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 7b7b9985f0504051bb66e74abbc271f0
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 319bcd91b45a4633bc24bd3091cbaf40
+    parents:
+    - 70341feb4357438a8e4f30dcc568c250
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 7cf3639152904c8babf64b6b09c0f161
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: c8ee1ae863444b20bf05004733ddd693
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: b49950b2bcbb40d2925dff6c01a2d11a
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 1a44dfd3a10b4400a86d51694b025eb1
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 8c1dd8abc02145969627385c3a65162b
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: df7707d33fbf4427bb3e96990fcf81c0
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 80052535a3fd4acf992cb9fb93adb24a
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 7d6d01b2edaa4cffaaf6c1d8e1a23ec9
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: a83b621e2a204fff86f5c6dcb782bd80
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 0147ad8a82fa4f9b92c7c4be3c41da76
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: c02453317a1c470da274fdadfeab44a6
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: b976281cb800418f8fb5cba061ed859f
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 19f16c6b8cf243c897409168c2b2a247
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 94d8b05521a94684b012b4c4a222e32d
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 06b5e54319544fb8b1854bd1e5d0b86f
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 0aa62d83a36142b0be49e55484e7ec14
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: a8ec789cf2b147cb90d15dbd6e0a33cd
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: af1e96271c5c4c41a8ddb595f74e3978
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: ad212f717cea42c1a674027e2062b337
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 18ed0d238ff240649aabb18bd9903ff9
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: a27362315c6d4a1f916ee300c9d98eaa
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: d221b94ad98c492a95bc458f860e8eaa
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 6280d2f83dbf40a29bafffac87186963
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: ee4eb368689146ccaf3417e4722f972f
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 625b81e6bd6149e0b66b9c122d19918a
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 8f81c57c0c6f4609b2184f5280e4631d
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 37abfbca0e1348d9b77d70d97466bb98
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 21ae01a27bcd4531a8d9cfacd63ceca9
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 36f1ee37703145859e490d712eb321b0
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: b06433ad9ba64595874f2776a586ef11
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: c315c75432ee45dea48beb99d1cf5b37
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 99eef5cbb0684a8eb803fb36f0300a14
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 05ca4473174843f283090eafba356ec5
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 2a41e766f6814aaba234e89e34905555
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 3ff2ec4b1d2142d99ceece2065c360e8
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 36c7694ec39443bda449979790f942fb
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 42f8342ce0f64de8b1888c524a26377b
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: e9ea0acacbba47df8637f826f475bc2a
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 230f2ebc2a8e4ed4a45a752defe724a2
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: e7b125cb8b2e4cbbb6df2b5f514869da
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 221729e73e034979a490ec8fdb1b516b
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 7dfc273d6d8149ada0771fe3385efcf9
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: a5ead3b4d4b1484ca3e3aec0cc74004a
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 420367d3eb4840628083604f4ad4611b
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 63293cbd71874105889419fd7c9f2db8
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 6c252b1b0ff14dc195a40c4b3b1ff7e5
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: cadf1435adea48afaa45c7bf5046b6f9
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: cd1cf0d1fca743e7a61fe738e5034117
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 7b4eb2b846da4927ac50aa3898d79409
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: b5862c41aaae44fc96b95375f93b8251
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 4b8a1563b04545d7b92290d51c913cf2
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 3c47e2c4973a4aa88c57c8269f5dbe67
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: b44542f9058e4dc1b94d24e12506de33
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 2e7523ad2e4449d5a4a3b4f6aab8fe26
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 3e46396d4d5442bd83b8b49cd9566d49
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 3fe7376265e24337bc961df31a24636a
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: bf5996c50cf2424d920132973a9af220
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 3c63dfa4130d498cb99a1c14cda1b061
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 0cd2d9d8b2a5423d961c125c08d41608
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 9fbe590f16c149329ebfbb70d9b069a9
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 6a6d3fc233094804ba195ccc708ae59d
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: a58dc87228344a089ac9acfd6eda5a68
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 11e14d0b65b24dbfafc11c2ae5c170a8
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 9c77a4a00ee1455f80586a69807b9432
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: ea63cabef8c9466786dafc8bff12e528
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 3761564d05964defaf38483f00f90a84
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: d7aa5f4a09d9475e962d8799e9b693f8
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 57648ccf6b6b46a6a19ba0cc2d7fece9
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 3528bfce9add4fb580215b623e888820
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 5d7efb88a652414a81edfbc6d1446f7f
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 9423525e2de5403fa81c6d082867053b
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 1a6934c524c84c9aa40b9a1c36128d30
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 4e04e2a755c241f98da70495113f4d2d
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 13f3be6b369b426da2ddde8d35b8680d
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: f2ac5820520d4432aab4419cd8f20ec4
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 000d1afdbbc64567bcba0aac503495ca
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: d6aa25722dfe4d2490389c340c5d14cd
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 3a18d25727bc4163b944dd0458efd847
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: e035331d10e34fbaab18809b17c05c33
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 7eb766b975af40c4b8145330cddba98a
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 1a828394273843fa9f7d2d7fffab1ebe
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 59deb1869edc4c8e8ad282ab361d694e
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: a2835035b5ea4ec0a6a264299c7c7feb
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: f3fbf76ee8f04c3ea78bbb503e68d6da
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 2c58640dc5c649be9045e96281b3cf9a
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: cb08ed5396ca431286e84b5cbc5ef4d0
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 111dfbf936ec44bf90456a152b1e9ea6
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 983090ced9bf4d5b9a0d61dfafd5a858
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 2575bedf4cc14bd9a0cce671f3d051ec
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: e06ee9d904a94635ac0fd6a71b9803f6
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: c171d066021b4ba8b9c19e7c9d28b589
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 5657e51f6ea74ee08a8cbb41efdb0923
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: ab54032d07414ab2bae2b76e59abb564
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 1deb5163ddbf49ccafedc92d8ea82c02
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: c894b9b5022d40be89ec5a71cda67be8
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: c93d1fe2de35462db1b39cc2c22acea1
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 4a47d47dba5e4dc989f9aecc7cea1fc0
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 3ecbd0e57a9c46048b086fda9aa4ee3f
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 51f02e93a3ae4f0497a42b14a9870249
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: dd87395304aa41fda1ea02ce082d13a2
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: cc1b998b7dfe4bfe82654e3da8468829
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 6bae982871724688bc2698414482d4e7
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: bbed38f668e24166ae1b4077a10b5047
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: f72fa744340f44e390bdc0abd8c91079
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: a7e64d3150f7466b9ab0518e1c637f99
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 6edcbc9369664adeb4cf400ddb0aa40a
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 7b7f6fac7e134c34925d64fc41f67029
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: b502890865094b07800b0954951b116b
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: c0597dd288024b2ab516c29cc3ddde2a
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 118fd559650b4013aac670c07dea54ab
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 6c7ac3edd14643feb22177775e061a36
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 0ccf7c716b904531a3af2d06528d0641
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 6a142d9910df4568b8bee0484b03117d
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 4b23fd02092b4019bfda426817dccd03
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: f7096cc45a4e4f91948f6e2892078d0a
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 4e70e93bedca46f69456f910028e5bc5
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 1d58e98efef9475fa97ae479b9fc356a
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: f38c485b87b6439faff1a2392879974e
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 556d2b8fd62d4adb80660d553e935743
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 115c17e11b18447cbf7b292fa9e9278d
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 62e6e4f95aa24fd5a2d47b7c8b1b6ca7
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 6b8a7c6612f540ed80f380fa5a6ff2af
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 12a91d23dc734e03bfc0bea93b579d9c
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: fc078266430245bfa7a6c56de4ff90b1
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: b68850c678194d3099079991c6321dbf
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 0e4aeb57929d4bf8925e0c5cff63dd1b
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 8d54e96ec74b4b1989c0270882d3bded
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 9cd9bcf064c1448cb961a5998e68e4ea
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 78ac09c79bca457b82887b74f8fa797a
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 1779ccd86b1d4f9a93f165a593f061e3
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: bb6ca1224bcc4042ac42362a079e96c0
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 2da6e73659c34381a246d6e836bd0ab7
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 3298a7d1060245b4a6bec8683d9f34b3
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: c595db1e3c2941bea0b9c70616d8e81b
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: bffd7ee48ce14b93b6193c858f81fd22
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 004654d0cbdf4229b38113e46d82a89e
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 9d4316a29bb346acafff8b688adabd74
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 62aac2fe852e4e6693414f7dd5b44217
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 839464357412491b90220d1d76ea285f
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: 22da4896adb744d592c89277e7d1c9fd
+    parents:
+    - 3730a85d431a4fe0845913153c9aa28f
+    deleted: 1
+    value:
+      finishes: []
+      id: 
+      kind: 
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 0, y: 0, z: 0}
+      yaw: 0
+      scale: 1
+      locked: 0
+  models: []

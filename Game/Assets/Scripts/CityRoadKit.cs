@@ -14,6 +14,12 @@ namespace Panos.City
         }
         public enum Style { Asphalt, Concrete, Grass, Paint, Steel, Dark, Blue, Amber, Red, Glass, Bark, Needles, Leaves, Gravel }
         public const string ResourceFolder = "RoadKit";
+        public const string PropPrefix = ResourceFolder + "/";
+        public static bool IsProp(string key) => key != null && key.StartsWith(PropPrefix, StringComparison.Ordinal);
+
+        public static bool IsDeck(string kind) => kind is "RoadKit/Road2" or "RoadKit/Road3" or "RoadKit/RoadLane" or
+                    "RoadKit/Driveway" or "RoadKit/Sidewalk" or "RoadKit/Verge" or
+                    "RoadKit/Ramp" or "RoadKit/TramBed" or "RoadKit/GravelShoulder";
 
         public static string Label(Kind kind) => kind switch
         {
