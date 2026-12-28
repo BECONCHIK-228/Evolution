@@ -35,6 +35,9 @@ namespace Panos.CityEditor
                 window.world = city;
                 window.CheckTools();
                 window.CheckStreet();
+                window.CheckWireCatalog();
+                window.CheckHiddenRoadPlanting();
+                window.CheckStreamedRectangle();
             }
             finally
             {
@@ -164,6 +167,129 @@ namespace Panos.CityEditor
             float distance = ProjectRoad(new Vector3(75, 4, 5), points, out int segment, out Vector3 nearest);
             if (segment != 2 || nearest.x != 75 || distance != 5)
                 throw new InvalidDataException("Выбор у края полотна.");
+        }
+
+        private void CheckWireCatalog()
+        {
+            foreach (string kind in new[] { "Pipe", "Cable" })
+            {
+                string key = "Panos.recent." + kind;
+                bool hadRecent = EditorPrefs.HasKey(key);
+                string recent = EditorPrefs.GetString(key);
+                try
+                {
+                    int before = world.Street.props.Count;
+                    tool = 5;
+                    sketch.AddRange(new[] { new Vector3(680, 0, 530), new Vector3(700, 0, 530) });
+                    Choose(kind);
+                    if (tool != 5 || sketch.Count != 2 || propKind != kind)
+                        throw new InvalidDataException("Потерян черновик проводов при выборе модели " + kind);
+                    BuildLine();
+                    var built = world.Street.props.Skip(before).ToArray();
+                    if (built.Length == 0 || !built.Any(p => p.kind == kind) ||
+                        (kind == "Pipe" && built.Any(p => p.kind != "Pipe")) ||
+                        (kind == "Cable" && !built.Any(p => p.kind == "Pole")))
+                        throw new InvalidDataException("Построена неверная линия " + kind);
+                }
+                finally
+                {
+                    if (hadRecent) EditorPrefs.SetString(key, recent);
+                    else EditorPrefs.DeleteKey(key);
+                }
+            }
+            Debug.Log("KEMEROVO_WIRE_CATALOG_PASS");
+        }
+
+        private void CheckHiddenRoadPlanting()
+        {
+            world.ShowArea(new Vector3(512, 0, 512), 1);
+            // Ordinary asphalt within the base map, not a transient test object.
+            var point = new Vector3(1011.35f, 0, 222.67f);
+            Physics.SyncTransforms();
+            var rayOrigin = point + Vector3.up * 1000;
+            bool HasRoad() => Physics.RaycastAll(rayOrigin, Vector3.down, 1005)
+                .Any(hit => hit.collider.name == "Дорожное полотно");
+            if (!HasRoad() || TryPlant(ref point))
+                throw new InvalidDataException("Проверка скрытой дороги: нет обычного асфальта");
+            var soil = new Vector3(745, 0, 512);
+            bool foundSoil = false;
+            for (int z = -20; z <= 20 && !foundSoil; z += 5)
+            for (int x = -20; x <= 20 && !foundSoil; x += 5)
+            {
+                var candidate = new Vector3(745 + x, 0, 512 + z);
+                if (TryPlant(ref candidate)) { soil = candidate; foundSoil = true; }
+            }
+            if (!foundSoil) throw new InvalidDataException("Проверка скрытой дороги: нет грунта.");
+            baseHidden.Add("Дороги");
+            ApplyLayers();
+            Physics.SyncTransforms();
+            try
+            {
+                if (HasRoad() || TryPlant(ref point) || HasRoad())
+                    throw new InvalidDataException("Скрытый асфальт должен запрещать посадку и оставаться скрытым.");
+                if (!TryPlant(ref soil))
+                    throw new InvalidDataException("Скрытие дорог запретило посадку на обычном грунте.");
+                int before = world.Street.props.Count;
+                erasePlants = false;
+                lastPlant = null;
+                vegetationRadius = 1;
+                density = .25f;
+                PaintPlants(point);
+                FinishProps();
+                if (world.Street.props.Count != before)
+                    throw new InvalidDataException("Кисть разместила зелень на скрытой дороге.");
+                propKind = "Birch";
+                avoid = true;
+                Scatter(point);
+                FinishProps();
+                if (world.Street.props.Count != before)
+                    throw new InvalidDataException("Кисть объектов разместила объект на скрытой дороге.");
+                ResetPropTool();
+            }
+            finally
+            {
+                baseHidden.Remove("Дороги");
+                ApplyLayers();
+                Physics.SyncTransforms();
+            }
+            if (!HasRoad())
+                throw new InvalidDataException("Слой дороги не восстановился.");
+            Debug.Log("KEMEROVO_HIDDEN_ROAD_PASS");
+        }
+
+        private void CheckStreamedRectangle()
+        {
+            var a = new Vector3(512, 0, 256);
+            var b = new Vector3(3584, 0, 276);
+            world.ShowArea(a, 2);
+            if (!world.LoadedChunk(world.CellAt(a)))
+                throw new InvalidDataException("Первый угол не загружен.");
+            world.ShowArea(b, 2);
+            var start = world.CellAt(a);
+            if (world.LoadedChunk(start) || !world.LoadedChunk(world.CellAt(b)))
+                throw new InvalidDataException("Ожидалась выгрузка первого угла.");
+            var edits = world.Edits;
+            int before = edits.surfaces.Count;
+            Undo.IncrementCurrentGroup();
+            material = 2;
+            Paint((a + b) * .5f, new Vector2(b.x - a.x, b.z - a.z), false);
+            Undo.FlushUndoRecordObjects();
+            var cells = edits.surfaces.Skip(before).Select(s => s.cell).ToArray();
+            if (!cells.SequenceEqual(Enumerable.Range(0, 4).Select(x => new Vector2Int(x, 0))))
+                throw new InvalidDataException("Прямоугольник потерял выгруженные участки.");
+            Undo.PerformUndo();
+            if (edits.surfaces.Count != before)
+                throw new InvalidDataException("Отмена прямоугольника.");
+            Undo.PerformRedo();
+            if (edits.surfaces.Count != before + 4)
+                throw new InvalidDataException("Повтор прямоугольника.");
+            world.ShowArea(a, 1);
+            Physics.SyncTransforms();
+            var sample = new Vector3(768, 5, 266);
+            if (!Physics.RaycastAll(sample, Vector3.down, 10).Any(hit =>
+                hit.collider.name == "Ручное покрытие" && hit.collider.GetComponentInParent<CityChunk>()?.Cell == start))
+                throw new InvalidDataException("Покрытие не появилось при возвращении к первому углу.");
+            Debug.Log("KEMEROVO_STREAMED_RECTANGLE_PASS");
         }
 
         private void CheckTools()

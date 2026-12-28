@@ -18,7 +18,8 @@ namespace Panos.CityEditor
             if (lastPlant.HasValue && Vector3.Distance(lastPlant.Value, center) < vegetationRadius * .4f)
                 return;
             var pool = Catalog.Where(Matches).Where(x => !onlyStars || Star(x.kind)).ToArray();
-            Physics.SyncTransforms();
+            using var collisionScope = avoid ? new PlantColliderScope(this) : null;
+            if (!avoid) Physics.SyncTransforms();
             int count = Mathf.Max(1, Mathf.RoundToInt(Mathf.PI * vegetationRadius * vegetationRadius * density));
             var nearby = world.Street.props.Where(p => (p.position - center).sqrMagnitude < Mathf.Pow(vegetationRadius + clearance, 2)).ToList();
             for (int i = 0; i < count; i++)
@@ -189,7 +190,7 @@ namespace Panos.CityEditor
                 return;
             }
             var batch = new List<Prop>();
-            Physics.SyncTransforms();
+            using var collisionScope = new PlantColliderScope(this);
             void Put(string kind, float x, float z, float yaw = 0, float w = 1, float d = 1)
             {
                 var point = min + new Vector3(x, 0, z);
@@ -221,6 +222,7 @@ namespace Panos.CityEditor
                     for (float z = step / 2; z < extent.z - 1; z += step)
                         Put(pool[random.Next(pool.Length)], x, z, yardType == 5 ? 0 : random.Next(4) * 90);
             }
+            collisionScope.Dispose();
             PlaceBatch(batch);
         }
     }

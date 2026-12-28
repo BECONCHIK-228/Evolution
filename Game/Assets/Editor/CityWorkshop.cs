@@ -43,9 +43,18 @@ namespace Panos.CityEditor
                 return;
             }
             int previous = tool;
-            ResetPropTool();
-            if (previous == 3 || previous == 4)
-                tool = previous;
+            if (previous == 5 && key is ("Pipe" or "Cable" or "Pole"))
+            {
+                // Keep both new and existing line drafts when selecting a wire/pipe model.
+                FinishProps();
+                propPaste = replaceMode = false;
+            }
+            else
+            {
+                ResetPropTool();
+                if (previous == 3 || previous == 4)
+                    tool = previous;
+            }
             propKind = key;
             selectedProps.Clear();
             selectedFixture = null;
@@ -130,7 +139,7 @@ namespace Panos.CityEditor
                 frameStart = null;
                 tool = next;
                 lineStart = null;
-                propPaste = false;
+                propPaste = replaceMode = false;
                 SceneView.RepaintAll();
             }
             if (tool == 3)

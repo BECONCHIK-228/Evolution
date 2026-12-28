@@ -154,7 +154,11 @@ namespace Panos.CityEditor
         private void BeforePlay(PlayModeStateChange state)
         {
             if (state == PlayModeStateChange.ExitingEditMode)
+            {
+                DropRailPreview();
+                if (tracks) AssetDatabase.SaveAssetIfDirty(tracks);
                 RestoreAtmosphere();
+            }
         }
 
         private void RestoreAtmosphere()

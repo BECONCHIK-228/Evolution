@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 using Panos.City;
@@ -34,7 +35,28 @@ namespace Panos.CityEditor
         }
 
         private static float Number(string s) => float.Parse(s, CultureInfo.InvariantCulture);
-        private static string Normalize(string s) => s.ToLowerInvariant().Replace('ё', 'е').Replace(",", " ").Replace("ул.", " ").Trim();
+        private static string Normalize(string s) =>
+            Regex.Replace(s.ToLowerInvariant().Replace('ё', 'е').Replace(",", " ").Replace("ул.", " "), @"\s+", " ").Trim();
+
+        // The source contains numbered street names as well as compound house numbers (e.g. 2А к1).
+        // A numeric token before a street name is not a request for a house with that number.
+        private static readonly Regex HouseAtEnd = new(
+            @"(?:^| )(?<house>(?:ст\.?|/)?[0-9][0-9а-яa-z]*(?:[/-][0-9][0-9а-яa-z]*)*(?: (?:к(?:орп(?:ус)?\.?)?|с(?:тр(?:оение)?\.?)?) ?[0-9][0-9а-яa-z]*| лит(?:ера)?\.? ?[0-9а-яa-z]+| [а-яa-z])*)$",
+            RegexOptions.CultureInvariant);
+
+        private static bool ContainsWord(string text, string word)
+        {
+            for (int start = 0; start < text.Length;)
+            {
+                int i = text.IndexOf(word, start, StringComparison.Ordinal);
+                if (i < 0) return false;
+                int end = i + word.Length;
+                if ((i == 0 || text[i - 1] == ' ') && (end == text.Length || text[end] == ' '))
+                    return true;
+                start = end;
+            }
+            return false;
+        }
 
         private void OnEnable()
         {
@@ -68,11 +90,30 @@ namespace Panos.CityEditor
         private void Search()
         {
             results.Clear();
-            var parts = Normalize(query).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length == 0) return;
+            string term = Normalize(query);
+            if (term.Length == 0) return;
+            var house = HouseAtEnd.Match(term);
+            string suffix = house.Success ? " " + house.Groups["house"].Value : null;
+            var parts = (house.Success ? term.Substring(0, house.Index) : term)
+                .Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+            // Never let partial or ambiguous matches crowd a verbatim address out of the result limit.
             foreach (var entry in addresses)
             {
-                if (!parts.All(word => char.IsDigit(word[0]) ? entry.search.EndsWith(" " + word, StringComparison.Ordinal) : entry.search.Contains(word))) continue;
+                if (entry.search != term) continue;
+                results.Add((entry.name, entry.point));
+                if (results.Count >= 30) return;
+            }
+            foreach (var entry in addresses)
+            {
+                if (entry.search == term) continue;
+                string street = entry.search;
+                if (suffix != null)
+                {
+                    if (!street.EndsWith(suffix, StringComparison.Ordinal)) continue;
+                    street = street.Substring(0, street.Length - suffix.Length);
+                }
+                if (!parts.All(word => char.IsDigit(word[0]) ? ContainsWord(street, word) : street.Contains(word))) continue;
                 results.Add((entry.name, entry.point));
                 if (results.Count >= 30) break;
             }

@@ -685,9 +685,74 @@ namespace Panos.CityEditor
         }
 
         private readonly RaycastHit[] plantingHits = new RaycastHit[16];
+        private bool checkingPlantColliders;
+
+        // Layer visibility uses SetActive so hidden geometry cannot intercept Scene clicks.
+        // Restore its colliders for constrained placement only, once per brush dab or batch.
+        // Explicit single-plant placement can still be used on roads and roofs.
+        private sealed class PlantColliderScope : IDisposable
+        {
+            private CityEditorWindow window;
+            private readonly List<GameObject> revealed = new();
+
+            public PlantColliderScope(CityEditorWindow owner)
+            {
+                window = owner;
+                owner.checkingPlantColliders = true;
+                void Reveal(GameObject obj)
+                {
+                    if (obj.activeSelf) return;
+                    revealed.Add(obj);
+                    obj.SetActive(true);
+                }
+                try
+                {
+                    if (owner.baseHidden.Count > 0)
+                        foreach (var chunk in owner.world.LoadedChunks)
+                            foreach (Transform child in chunk.transform)
+                                if (owner.baseHidden.Contains(SurfaceLayer(child.name)))
+                                    Reveal(child.gameObject);
+                    if (owner.invisible.Count > 0)
+                        foreach (var prop in owner.world.Street.props)
+                        {
+                            if (!owner.invisible.Contains(Layer(prop))) continue;
+                            var chunk = owner.world.LoadedChunk(owner.world.CellAt(prop.position));
+                            if (chunk && chunk.Props.TryGetValue(prop.id, out var root))
+                                Reveal(root.gameObject);
+                        }
+                    Physics.SyncTransforms();
+                }
+                catch
+                {
+                    Dispose();
+                    throw;
+                }
+            }
+
+            public void Dispose()
+            {
+                if (window == null) return;
+                try
+                {
+                    foreach (var obj in revealed)
+                        if (obj) obj.SetActive(false);
+                    if (revealed.Count > 0) Physics.SyncTransforms();
+                }
+                finally
+                {
+                    window.checkingPlantColliders = false;
+                    window = null;
+                }
+            }
+        }
 
         private bool TryPlant(ref Vector3 point, bool overlapGrass = false)
         {
+            if (!checkingPlantColliders)
+            {
+                using var collisionScope = new PlantColliderScope(this);
+                return TryPlant(ref point, overlapGrass);
+            }
             // Check every layer. Painting grass over a road must not make it plantable.
             int hits = Physics.RaycastNonAlloc(point + Vector3.up * 1000, Vector3.down, plantingHits, 1001);
             if (hits == 0 || hits == plantingHits.Length)
@@ -969,7 +1034,7 @@ namespace Panos.CityEditor
             }
             else
             {
-                Physics.SyncTransforms();
+                using var collisionScope = new PlantColliderScope(this);
                 ScatterPlants(point, PlantBrushes[plant].kinds);
             }
             lastPlant = point;

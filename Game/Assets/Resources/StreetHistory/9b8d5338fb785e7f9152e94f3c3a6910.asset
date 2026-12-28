@@ -1,0 +1,250 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59e344ebe01a4d97b4f406589a76b25, type: 3}
+  m_Name: 9b8d5338fb785e7f9152e94f3c3a6910
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.StreetRevision
+  author: "\u0414\u0432\u043E\u0440 \u0428\u0430\u0445\u0442\u0451\u0440\u043E\u0432,
+    68 \u2014 \u0434\u043E\u0440\u043E\u0436\u043D\u043E\u0435 \u043F\u043E\u043A\u0440\u044B\u0442\u0438\u0435"
+  created: 639340611285990210
+  changes:
+  - id: 18fc5addcb8883e33930fa6da36539c3
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 18fc5addcb8883e33930fa6da36539c3
+      kind: Yard68_Roads_0_1
+      group: "\u0414\u0432\u043E\u0440 68"
+      variant: 
+      layer: "68 \xB7 \u0414\u043E\u0440\u043E\u0433\u0438"
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1005.79, y: 0, z: 1936.79}
+      yaw: 0
+      scale: 1
+      locked: 1
+  - id: bec4b3d924ba3634d7b5056708027eca
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: bec4b3d924ba3634d7b5056708027eca
+      kind: Yard68_Walks_0_1
+      group: "\u0414\u0432\u043E\u0440 68"
+      variant: 
+      layer: "68 \xB7 \u0422\u0440\u043E\u0442\u0443\u0430\u0440\u044B"
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1022.36, y: 0, z: 1935.21}
+      yaw: 0
+      scale: 1
+      locked: 1
+  - id: 922a4abb40182ec5eadc9ea9748bf9bc
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 922a4abb40182ec5eadc9ea9748bf9bc
+      kind: Yard68_Roads_1_1
+      group: "\u0414\u0432\u043E\u0440 68"
+      variant: 
+      layer: "68 \xB7 \u0414\u043E\u0440\u043E\u0433\u0438"
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1115.73, y: 0, z: 1952.1}
+      yaw: 0
+      scale: 1
+      locked: 1
+  - id: aa0dd8533418bd537d8ea58f277d48c5
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: aa0dd8533418bd537d8ea58f277d48c5
+      kind: Yard68_Walks_1_1
+      group: "\u0414\u0432\u043E\u0440 68"
+      variant: 
+      layer: "68 \xB7 \u0422\u0440\u043E\u0442\u0443\u0430\u0440\u044B"
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1107.78, y: 0, z: 1959.71}
+      yaw: 0
+      scale: 1
+      locked: 1
+  - id: 643b93f34380649c51e6cb6ffe4ec971
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 643b93f34380649c51e6cb6ffe4ec971
+      kind: Yard68_Roads_1_2
+      group: "\u0414\u0432\u043E\u0440 68"
+      variant: 
+      layer: "68 \xB7 \u0414\u043E\u0440\u043E\u0433\u0438"
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1112.98, y: 0, z: 2077.35}
+      yaw: 0
+      scale: 1
+      locked: 1
+  - id: 18e89c9c32b610749b55a06a5c5b736a
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 18e89c9c32b610749b55a06a5c5b736a
+      kind: Yard68_Walks_1_2
+      group: "\u0414\u0432\u043E\u0440 68"
+      variant: 
+      layer: "68 \xB7 \u0422\u0440\u043E\u0442\u0443\u0430\u0440\u044B"
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: 0
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1112.4, y: 0, z: 2071.12}
+      yaw: 0
+      scale: 1
+      locked: 1
+  models:
+  - kind: Yard68_Roads_0_1
+    title: "\u0428\u0430\u0445\u0442\u0451\u0440\u043E\u0432, 68 \u2014 \u0434\u043E\u0440\u043E\u0433\u0438"
+    category: "\u0414\u0432\u043E\u0440"
+    tags: "\u0428\u0430\u0445\u0442\u0451\u0440\u043E\u0432 68 \u0434\u0432\u043E\u0440
+      \u0434\u043E\u0440\u043E\u0433\u0430 \u0442\u0440\u043E\u0442\u0443\u0430\u0440"
+    model: {fileID: 5648247027683673955, guid: 5249b9c978dc24da2be8577f2eb361fd, type: 3}
+    texture: {fileID: 0}
+  - kind: Yard68_Walks_0_1
+    title: "\u0428\u0430\u0445\u0442\u0451\u0440\u043E\u0432, 68 \u2014 \u0442\u0440\u043E\u0442\u0443\u0430\u0440\u044B
+      \u0438 \u0431\u043E\u0440\u0434\u044E\u0440\u044B"
+    category: "\u0414\u0432\u043E\u0440"
+    tags: "\u0428\u0430\u0445\u0442\u0451\u0440\u043E\u0432 68 \u0434\u0432\u043E\u0440
+      \u0434\u043E\u0440\u043E\u0433\u0430 \u0442\u0440\u043E\u0442\u0443\u0430\u0440"
+    model: {fileID: 2295627693268299798, guid: 09a11f081a2cc4e7ea88fa2827b58b09, type: 3}
+    texture: {fileID: 0}
+  - kind: Yard68_Roads_1_1
+    title: "\u0428\u0430\u0445\u0442\u0451\u0440\u043E\u0432, 68 \u2014 \u0434\u043E\u0440\u043E\u0433\u0438"
+    category: "\u0414\u0432\u043E\u0440"
+    tags: "\u0428\u0430\u0445\u0442\u0451\u0440\u043E\u0432 68 \u0434\u0432\u043E\u0440
+      \u0434\u043E\u0440\u043E\u0433\u0430 \u0442\u0440\u043E\u0442\u0443\u0430\u0440"
+    model: {fileID: 771846877348299985, guid: 193526d494a2a43b4a0d6ed989cd26a6, type: 3}
+    texture: {fileID: 0}
+  - kind: Yard68_Walks_1_1
+    title: "\u0428\u0430\u0445\u0442\u0451\u0440\u043E\u0432, 68 \u2014 \u0442\u0440\u043E\u0442\u0443\u0430\u0440\u044B
+      \u0438 \u0431\u043E\u0440\u0434\u044E\u0440\u044B"
+    category: "\u0414\u0432\u043E\u0440"
+    tags: "\u0428\u0430\u0445\u0442\u0451\u0440\u043E\u0432 68 \u0434\u0432\u043E\u0440
+      \u0434\u043E\u0440\u043E\u0433\u0430 \u0442\u0440\u043E\u0442\u0443\u0430\u0440"
+    model: {fileID: 1815923538525344415, guid: 06929631d28fc46bf83ad98d2a8dbd78, type: 3}
+    texture: {fileID: 0}
+  - kind: Yard68_Roads_1_2
+    title: "\u0428\u0430\u0445\u0442\u0451\u0440\u043E\u0432, 68 \u2014 \u0434\u043E\u0440\u043E\u0433\u0438"
+    category: "\u0414\u0432\u043E\u0440"
+    tags: "\u0428\u0430\u0445\u0442\u0451\u0440\u043E\u0432 68 \u0434\u0432\u043E\u0440
+      \u0434\u043E\u0440\u043E\u0433\u0430 \u0442\u0440\u043E\u0442\u0443\u0430\u0440"
+    model: {fileID: 2069615201183761560, guid: 5f726fea674544deb86cfe74538bfb63, type: 3}
+    texture: {fileID: 0}
+  - kind: Yard68_Walks_1_2
+    title: "\u0428\u0430\u0445\u0442\u0451\u0440\u043E\u0432, 68 \u2014 \u0442\u0440\u043E\u0442\u0443\u0430\u0440\u044B
+      \u0438 \u0431\u043E\u0440\u0434\u044E\u0440\u044B"
+    category: "\u0414\u0432\u043E\u0440"
+    tags: "\u0428\u0430\u0445\u0442\u0451\u0440\u043E\u0432 68 \u0434\u0432\u043E\u0440
+      \u0434\u043E\u0440\u043E\u0433\u0430 \u0442\u0440\u043E\u0442\u0443\u0430\u0440"
+    model: {fileID: 3715982111364703290, guid: 60ca62328b0a5410faa62a61f881593a, type: 3}
+    texture: {fileID: 0}

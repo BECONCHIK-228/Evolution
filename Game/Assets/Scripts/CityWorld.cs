@@ -77,6 +77,9 @@ namespace Panos.City
         private void Start()
         {
             if (cityCamera) ShowArea(cityCamera.transform.position, radius, 4);
+            var tracks = Resources.Load<TramNetwork>(TramNetwork.Resource);
+            if (cityCamera && tracks && tracks.edges.Count > 0)
+                gameObject.AddComponent<TramDriver>().Setup(cityCamera, tracks);
         }
 
         private void LateUpdate()
