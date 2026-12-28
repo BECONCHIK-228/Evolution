@@ -1,0 +1,61 @@
+{
+  "sourceSHA256": "61d2854b4b61bb21df20ad3d069a3d187be93d2fc1248ff88d57fe8da616fae0",
+  "outputSHA256": "06e63dd23ba3e760c79c69db7ebb95ac64eff6ad1547e808117fda1a113b3b5b",
+  "sourceRoadWay": 34085791,
+  "connectedAlias": 1580238911,
+  "edge": 1147,
+  "changedEdges": [
+    1144,
+    1145,
+    1146,
+    1147,
+    1148
+  ],
+  "checkAliases": 2,
+  "old": {
+    "point": {
+      "x": 1158.5933,
+      "y": 3501.3656
+    },
+    "normal": {
+      "x": -0.9224739,
+      "y": 0.3860595
+    },
+    "halfWidth": 4.7,
+    "sine": 0.5970004,
+    "top": 0.1
+  },
+  "new": {
+    "point": {
+      "x": 1158.6593,
+      "y": 3501.095
+    },
+    "normal": {
+      "x": -0.8718138,
+      "y": 0.4898373
+    },
+    "halfWidth": 4.7,
+    "sine": 0.6803457,
+    "top": 0.1
+  },
+  "actualRoadAxis": [
+    [
+      1157.957,
+      3499.845
+    ],
+    [
+      1162.621,
+      3508.146
+    ]
+  ],
+  "observedGaugePoint": [
+    1157.25,
+    3508.16
+  ],
+  "actualGaugeDistanceM": 4.689369880494907,
+  "oldMetadataGaugeDistanceM": 3.86220185666991,
+  "actualRoadWidthM": 9.0,
+  "maxCrossingWeightSeam": 0,
+  "allGeometryExact": true,
+  "bedMetadataExact": true
+}

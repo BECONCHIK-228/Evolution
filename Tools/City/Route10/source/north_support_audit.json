@@ -1,0 +1,221 @@
+{
+  "prior71Unchanged": true,
+  "exactFourNewChanges": [
+    {
+      "before": [
+        849.0547,
+        1734.1235
+      ],
+      "after": [
+        860.9022291735655,
+        1728.1764192028238
+      ],
+      "legacy": 6,
+      "field": "left",
+      "pair": true,
+      "forceNativeRoad": true,
+      "moveM": 13.256384029086739,
+      "clearanceAudit": {
+        "p": [
+          860.9022291735655,
+          1728.1764192028238
+        ],
+        "rail": 13.792735902681917,
+        "decor": 9999,
+        "road": [
+          2.7999672352353553,
+          258312743936,
+          252258539
+        ],
+        "walkway": 7.0371080661846825,
+        "pole": 30.338700083082408,
+        "fixture": [
+          326.9656057336063,
+          "TramSign",
+          "e32a8798177d56eab4bf22a7c91a26d7"
+        ],
+        "fillet": [
+          48.10423878663858,
+          "4191436549-194385486848-1363121980416"
+        ],
+        "buildingClear": true,
+        "span": 17.43660755299444,
+        "spanPair": 30.338700083082408,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null,
+        "nativeStation": 382.1840379698,
+        "nativeSide": "east",
+        "nativeWidth": 10.95,
+        "nativeCurbMargin": 0.85,
+        "nativeBusFixtureSafety": 30.854818194872273,
+        "platformMinimumM": 24.2576130527299
+      },
+      "originalConflict": {
+        "reason": "Native 3-lane widening and platform pair; exact author road edge, fallback-only."
+      }
+    },
+    {
+      "before": [
+        835.5805,
+        1741.5669
+      ],
+      "after": [
+        833.9424579007633,
+        1742.0907088235488
+      ],
+      "legacy": 6,
+      "field": "right",
+      "pair": true,
+      "forceNativeRoad": true,
+      "moveM": 1.7197550995706707,
+      "clearanceAudit": {
+        "p": [
+          833.9424579007633,
+          1742.0907088235488
+        ],
+        "rail": 12.84193717763072,
+        "decor": 9999,
+        "road": [
+          2.7559664258359415,
+          101240769536,
+          98867939
+        ],
+        "walkway": 5.185481987382367,
+        "pole": 30.338700083082408,
+        "fixture": [
+          325.3575585637728,
+          "TramSign",
+          "e32a8798177d56eab4bf22a7c91a26d7"
+        ],
+        "fillet": [
+          23.220141658945526,
+          "4191436549-194385486848-1363121980416"
+        ],
+        "buildingClear": true,
+        "span": 16.506438820546247,
+        "spanPair": 30.338700083082408,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null,
+        "nativeStation": 382.1840379698,
+        "nativeSide": "west",
+        "nativeWidth": 10.95,
+        "nativeCurbMargin": 0.85,
+        "nativeBusFixtureSafety": 44.073890885698134,
+        "platformMinimumM": 19.26861536668149
+      },
+      "originalConflict": {
+        "reason": "Native 3-lane widening and platform pair; exact author road edge, fallback-only."
+      }
+    },
+    {
+      "before": [
+        866.9123,
+        1766.4933
+      ],
+      "after": [
+        880.0011814659392,
+        1759.9090083291853
+      ],
+      "legacy": 6,
+      "field": "left",
+      "pair": true,
+      "forceNativeRoad": true,
+      "moveM": 14.651679590946875,
+      "clearanceAudit": {
+        "p": [
+          880.0011814659392,
+          1759.9090083291853
+        ],
+        "rail": 15.217125030289743,
+        "decor": 9999,
+        "road": [
+          4.399506889645723,
+          258312743936,
+          252258539
+        ],
+        "walkway": 2.1945426501002565,
+        "pole": 32.28070850522398,
+        "fixture": [
+          363.9831105208342,
+          "TramSign",
+          "e32a8798177d56eab4bf22a7c91a26d7"
+        ],
+        "fillet": [
+          72.56249366628786,
+          "4191436549-194385486848-1363121980416"
+        ],
+        "buildingClear": true,
+        "span": 18.663492481463244,
+        "spanPair": 32.28070850522398,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null,
+        "nativeStation": 419.1714814195,
+        "nativeSide": "east",
+        "nativeWidth": 12.549999999999999,
+        "nativeCurbMargin": 0.85,
+        "nativeBusFixtureSafety": 2.183942415480182,
+        "platformMinimumM": 20.428792486999555
+      },
+      "originalConflict": {
+        "reason": "Native 3-lane widening and platform pair; exact author road edge, fallback-only."
+      }
+    },
+    {
+      "before": [
+        852.1729,
+        1774.6697
+      ],
+      "after": [
+        851.4157840048906,
+        1774.906314540406
+      ],
+      "legacy": 6,
+      "field": "right",
+      "pair": true,
+      "forceNativeRoad": true,
+      "moveM": 0.7932282589406752,
+      "clearanceAudit": {
+        "p": [
+          851.4157840048906,
+          1774.906314540406
+        ],
+        "rail": 13.617095126746232,
+        "decor": 9999,
+        "road": [
+          2.7208633147119095,
+          101240769536,
+          98867939
+        ],
+        "walkway": 25.557845811479197,
+        "pole": 32.28070850522398,
+        "fixture": [
+          362.5345886296075,
+          "TramSign",
+          "e32a8798177d56eab4bf22a7c91a26d7"
+        ],
+        "fillet": [
+          55.830158407254885,
+          "12316700266-1363121984512-428985722880"
+        ],
+        "buildingClear": true,
+        "span": 17.06082213980195,
+        "spanPair": 32.28070850522398,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null,
+        "nativeStation": 419.1714814195,
+        "nativeSide": "west",
+        "nativeWidth": 10.95,
+        "nativeCurbMargin": 0.85,
+        "nativeBusFixtureSafety": 30.18736379136209,
+        "platformMinimumM": 11.001337347631589
+      },
+      "originalConflict": {
+        "reason": "Native 3-lane widening and platform pair; exact author road edge, fallback-only."
+      }
+    }
+  ]
+}

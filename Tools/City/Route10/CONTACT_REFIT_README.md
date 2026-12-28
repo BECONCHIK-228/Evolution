@@ -1,0 +1,11 @@
+# Decorative southern counter-loop contact infrastructure
+
+Source centerlines are actual OpenStreetMap ways from the original project GeoPackage; © OpenStreetMap contributors, ODbL 1.0. No second route-driving graph. A visual conductor approximates the ordinary paired tram overhead arrangement. Existing active №10 conductors and graph unchanged.
+
+- The real opposite southern counter-loop is 4,194.673m, nine OSM ways; no mapped building intersection under 1.5m sampled centreline clearance.
+- Only original active posts within 1.6m of the real second path were changed: 60 moved to safe outward curb/median-exterior positions, one redundant upright removed with active continuous overhead conductor intact, 589 active uprights now. All new locations tested against both tracks, mapped carriageway envelopes, building footprints and source/current fixture locations. No added standalone pole.
+- Independently checked all 589 active pole positions against the second rail centreline minimum 1.607m and all 16 final refitted lamp/traffic/sign locations minimum 4.105m.
+- 108 existing support rows extended with a separate decorative branch/dropper. 3,966.476m decorative conductor (2,028 curve subdivisions before tile boundary splitting), from first to last available supported hanger, max internal support interval 73.946m. No unsafe extra poles: 228.197m at the geographically separate KEMZ connecting segment intentionally has no decorative overhead cable. The original active conductor shape remains exactly unchanged (13,355 segment records).
+- Existing fallback author-stage geometry is retained. The renderer adds visual-only bracket extensions and no duplicate support columns or collision.
+
+To rebuild, supply the original first-pass Route10ContactWires.json to the working folder under wires/Game/Assets/Resources/Kemerovo/Route10ContactWires.json (SHA 20e7f4414005187d47aa2258ac2893ca5e16f4fbf8f63ef92d3ebdbcf81f8be8), and use the exact source corridor manifest + final fixture/lamp relocation packets. Invoke `python3 Tools/City/Route10/refit_decorative_contact.py REPO WORK_DIR OUTPUT_DIR`. The source generator rejects double-refitting the decorative output. Coordinate geometry and the staging fixture manifest are provided for audit; private screenshots excluded.

@@ -1,0 +1,4495 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.7",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-28T17:27:23Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 390616530,
+  "lat": 55.3565537,
+  "lon": 86.0669684
+},
+{
+  "type": "node",
+  "id": 904975936,
+  "lat": 55.3563773,
+  "lon": 86.0744282,
+  "tags": {
+    "name": "Стадион «Химик»",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 906027271,
+  "lat": 55.3730721,
+  "lon": 86.0797207,
+  "tags": {
+    "name": "Набережная",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 906027275,
+  "lat": 55.3580116,
+  "lon": 86.0677328
+},
+{
+  "type": "node",
+  "id": 906027285,
+  "lat": 55.3627265,
+  "lon": 86.0713189,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 906027294,
+  "lat": 55.3719351,
+  "lon": 86.0785743
+},
+{
+  "type": "node",
+  "id": 906027310,
+  "lat": 55.3722430,
+  "lon": 86.0788393
+},
+{
+  "type": "node",
+  "id": 906027351,
+  "lat": 55.3578423,
+  "lon": 86.0677210
+},
+{
+  "type": "node",
+  "id": 906027367,
+  "lat": 55.3667655,
+  "lon": 86.0739858
+},
+{
+  "type": "node",
+  "id": 906562271,
+  "lat": 55.3445866,
+  "lon": 86.0749237,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 906791452,
+  "lat": 55.3557624,
+  "lon": 86.0748795
+},
+{
+  "type": "node",
+  "id": 944523691,
+  "lat": 55.3866559,
+  "lon": 86.0980747
+},
+{
+  "type": "node",
+  "id": 944523701,
+  "lat": 55.3851116,
+  "lon": 86.0892986,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 944523706,
+  "lat": 55.3867291,
+  "lon": 86.0984320
+},
+{
+  "type": "node",
+  "id": 944523709,
+  "lat": 55.3858446,
+  "lon": 86.0903333,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 944523721,
+  "lat": 55.3883479,
+  "lon": 86.1058679
+},
+{
+  "type": "node",
+  "id": 944523725,
+  "lat": 55.4218696,
+  "lon": 86.1059033
+},
+{
+  "type": "node",
+  "id": 944523751,
+  "lat": 55.4114491,
+  "lon": 86.1278508
+},
+{
+  "type": "node",
+  "id": 1018037488,
+  "lat": 55.3859031,
+  "lon": 86.0908045
+},
+{
+  "type": "node",
+  "id": 1018037758,
+  "lat": 55.3856515,
+  "lon": 86.0898042
+},
+{
+  "type": "node",
+  "id": 1077127961,
+  "lat": 55.3565024,
+  "lon": 86.0667818
+},
+{
+  "type": "node",
+  "id": 1077128077,
+  "lat": 55.3571206,
+  "lon": 86.0680718,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 1077128079,
+  "lat": 55.3569621,
+  "lon": 86.0679867,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 1077128530,
+  "lat": 55.3564040,
+  "lon": 86.0666277
+},
+{
+  "type": "node",
+  "id": 1077128744,
+  "lat": 55.3567477,
+  "lon": 86.0676902
+},
+{
+  "type": "node",
+  "id": 1077129433,
+  "lat": 55.3573442,
+  "lon": 86.0682009,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 1077131119,
+  "lat": 55.3574212,
+  "lon": 86.0696453
+},
+{
+  "type": "node",
+  "id": 1141145865,
+  "lat": 55.3574994,
+  "lon": 86.0687616,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 1141146126,
+  "lat": 55.3553618,
+  "lon": 86.0746441
+},
+{
+  "type": "node",
+  "id": 1141146304,
+  "lat": 55.3573903,
+  "lon": 86.0700569
+},
+{
+  "type": "node",
+  "id": 1141231328,
+  "lat": 55.3774546,
+  "lon": 86.0853223,
+  "tags": {
+    "name": "Бор",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1141232654,
+  "lat": 55.3850128,
+  "lon": 86.0892415,
+  "tags": {
+    "name": "Дворец культуры шахтёров",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1142982551,
+  "lat": 55.3572199,
+  "lon": 86.0681276,
+  "tags": {
+    "name": "КЭМЗ",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1142982605,
+  "lat": 55.3486478,
+  "lon": 86.0616773,
+  "tags": {
+    "name": "Кемдор",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772516,
+  "lat": 55.4228038,
+  "lon": 86.1050147
+},
+{
+  "type": "node",
+  "id": 1143772546,
+  "lat": 55.4220279,
+  "lon": 86.1054951
+},
+{
+  "type": "node",
+  "id": 1143772558,
+  "lat": 55.4225438,
+  "lon": 86.1048670
+},
+{
+  "type": "node",
+  "id": 1143772560,
+  "lat": 55.4227251,
+  "lon": 86.1048836
+},
+{
+  "type": "node",
+  "id": 1143772569,
+  "lat": 55.4223571,
+  "lon": 86.1054858,
+  "tags": {
+    "name": "Шахта «Северная»",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772574,
+  "lat": 55.4227692,
+  "lon": 86.1054526
+},
+{
+  "type": "node",
+  "id": 1143772596,
+  "lat": 55.4115864,
+  "lon": 86.1279370
+},
+{
+  "type": "node",
+  "id": 1143772610,
+  "lat": 55.4224683,
+  "lon": 86.1049187
+},
+{
+  "type": "node",
+  "id": 1143772626,
+  "lat": 55.4228237,
+  "lon": 86.1051071
+},
+{
+  "type": "node",
+  "id": 1143772638,
+  "lat": 55.4225301,
+  "lon": 86.1055486
+},
+{
+  "type": "node",
+  "id": 1143772652,
+  "lat": 55.4187351,
+  "lon": 86.1237300
+},
+{
+  "type": "node",
+  "id": 1143772670,
+  "lat": 55.4227230,
+  "lon": 86.1055154
+},
+{
+  "type": "node",
+  "id": 1143772675,
+  "lat": 55.3882386,
+  "lon": 86.1056824
+},
+{
+  "type": "node",
+  "id": 1143772678,
+  "lat": 55.4203151,
+  "lon": 86.1147508,
+  "tags": {
+    "name": "Улица Олега Кошевого",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772685,
+  "lat": 55.3875103,
+  "lon": 86.1022291,
+  "tags": {
+    "name": "Художественное училище",
+    "railway": "tram_stop"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772689,
+  "lat": 55.4188823,
+  "lon": 86.1228843,
+  "tags": {
+    "name": "Сады",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772703,
+  "lat": 55.4118017,
+  "lon": 86.1279107,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772709,
+  "lat": 55.3970961,
+  "lon": 86.1141935,
+  "tags": {
+    "name": "Детская поликлиника",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772714,
+  "lat": 55.4186028,
+  "lon": 86.1241262
+},
+{
+  "type": "node",
+  "id": 1143772726,
+  "lat": 55.4222271,
+  "lon": 86.1054655
+},
+{
+  "type": "node",
+  "id": 1143772739,
+  "lat": 55.3890322,
+  "lon": 86.1064819,
+  "tags": {
+    "name": "Проспект Шахтёров",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772742,
+  "lat": 55.4186910,
+  "lon": 86.1239334
+},
+{
+  "type": "node",
+  "id": 1143772747,
+  "lat": 55.3881659,
+  "lon": 86.1054341
+},
+{
+  "type": "node",
+  "id": 1143772757,
+  "lat": 55.4222062,
+  "lon": 86.1052475
+},
+{
+  "type": "node",
+  "id": 1511604640,
+  "lat": 55.3743048,
+  "lon": 86.0811933
+},
+{
+  "type": "node",
+  "id": 1511604648,
+  "lat": 55.3732727,
+  "lon": 86.0803791
+},
+{
+  "type": "node",
+  "id": 1521211722,
+  "lat": 55.3595415,
+  "lon": 86.0690185
+},
+{
+  "type": "node",
+  "id": 1521364205,
+  "lat": 55.3577897,
+  "lon": 86.0677539,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 1521364209,
+  "lat": 55.3564749,
+  "lon": 86.0667143
+},
+{
+  "type": "node",
+  "id": 1654465402,
+  "lat": 55.3555216,
+  "lon": 86.0747148
+},
+{
+  "type": "node",
+  "id": 1654465409,
+  "lat": 55.3562493,
+  "lon": 86.0749392
+},
+{
+  "type": "node",
+  "id": 1654465420,
+  "lat": 55.3560593,
+  "lon": 86.0751073,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 1654492598,
+  "lat": 55.3574215,
+  "lon": 86.0698087
+},
+{
+  "type": "node",
+  "id": 1668774748,
+  "lat": 55.3865818,
+  "lon": 86.0974768
+},
+{
+  "type": "node",
+  "id": 1668774784,
+  "lat": 55.3857199,
+  "lon": 86.0899176
+},
+{
+  "type": "node",
+  "id": 1668774894,
+  "lat": 55.3857850,
+  "lon": 86.0901065
+},
+{
+  "type": "node",
+  "id": 1668774966,
+  "lat": 55.3866249,
+  "lon": 86.0978455
+},
+{
+  "type": "node",
+  "id": 1668775132,
+  "lat": 55.3855341,
+  "lon": 86.0896626
+},
+{
+  "type": "node",
+  "id": 2593311203,
+  "lat": 55.3455481,
+  "lon": 86.0617190
+},
+{
+  "type": "node",
+  "id": 2593311211,
+  "lat": 55.3495069,
+  "lon": 86.0616995
+},
+{
+  "type": "node",
+  "id": 2593311213,
+  "lat": 55.3497107,
+  "lon": 86.0618125
+},
+{
+  "type": "node",
+  "id": 2593312519,
+  "lat": 55.3568044,
+  "lon": 86.0678267
+},
+{
+  "type": "node",
+  "id": 3146007107,
+  "lat": 55.3564415,
+  "lon": 86.0666644
+},
+{
+  "type": "node",
+  "id": 3146007123,
+  "lat": 55.3567744,
+  "lon": 86.0677607
+},
+{
+  "type": "node",
+  "id": 3146007128,
+  "lat": 55.3568478,
+  "lon": 86.0678883
+},
+{
+  "type": "node",
+  "id": 3146008730,
+  "lat": 55.3568929,
+  "lon": 86.0679412
+},
+{
+  "type": "node",
+  "id": 3146008749,
+  "lat": 55.3573976,
+  "lon": 86.0692811
+},
+{
+  "type": "node",
+  "id": 3146008750,
+  "lat": 55.3573957,
+  "lon": 86.0693633
+},
+{
+  "type": "node",
+  "id": 3146008751,
+  "lat": 55.3574210,
+  "lon": 86.0682376
+},
+{
+  "type": "node",
+  "id": 3146008753,
+  "lat": 55.3574193,
+  "lon": 86.0691152
+},
+{
+  "type": "node",
+  "id": 3146008754,
+  "lat": 55.3574043,
+  "lon": 86.0691974
+},
+{
+  "type": "node",
+  "id": 3146008755,
+  "lat": 55.3573996,
+  "lon": 86.0694534
+},
+{
+  "type": "node",
+  "id": 3146008757,
+  "lat": 55.3574677,
+  "lon": 86.0682464
+},
+{
+  "type": "node",
+  "id": 3146008759,
+  "lat": 55.3574618,
+  "lon": 86.0689276,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 3146008760,
+  "lat": 55.3575052,
+  "lon": 86.0682376
+},
+{
+  "type": "node",
+  "id": 3146008763,
+  "lat": 55.3575444,
+  "lon": 86.0682068
+},
+{
+  "type": "node",
+  "id": 3146008764,
+  "lat": 55.3575728,
+  "lon": 86.0681598
+},
+{
+  "type": "node",
+  "id": 3146008766,
+  "lat": 55.3576053,
+  "lon": 86.0680850,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 3146008767,
+  "lat": 55.3576179,
+  "lon": 86.0682288
+},
+{
+  "type": "node",
+  "id": 3146008768,
+  "lat": 55.3576304,
+  "lon": 86.0680057
+},
+{
+  "type": "node",
+  "id": 3146008769,
+  "lat": 55.3576420,
+  "lon": 86.0681217
+},
+{
+  "type": "node",
+  "id": 3146008770,
+  "lat": 55.3576629,
+  "lon": 86.0679309
+},
+{
+  "type": "node",
+  "id": 3146008771,
+  "lat": 55.3576662,
+  "lon": 86.0680351
+},
+{
+  "type": "node",
+  "id": 3146008773,
+  "lat": 55.3576913,
+  "lon": 86.0679602
+},
+{
+  "type": "node",
+  "id": 3146008774,
+  "lat": 55.3577265,
+  "lon": 86.0678971,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 3146008775,
+  "lat": 55.3577680,
+  "lon": 86.0678340
+},
+{
+  "type": "node",
+  "id": 3146008776,
+  "lat": 55.3578097,
+  "lon": 86.0677988
+},
+{
+  "type": "node",
+  "id": 3146008777,
+  "lat": 55.3578548,
+  "lon": 86.0677724
+},
+{
+  "type": "node",
+  "id": 3146008778,
+  "lat": 55.3578982,
+  "lon": 86.0677093
+},
+{
+  "type": "node",
+  "id": 3146008779,
+  "lat": 55.3579057,
+  "lon": 86.0677621
+},
+{
+  "type": "node",
+  "id": 3146008780,
+  "lat": 55.3579582,
+  "lon": 86.0677166
+},
+{
+  "type": "node",
+  "id": 3146008781,
+  "lat": 55.3579557,
+  "lon": 86.0677695
+},
+{
+  "type": "node",
+  "id": 3146008782,
+  "lat": 55.3580041,
+  "lon": 86.0677871
+},
+{
+  "type": "node",
+  "id": 3146008783,
+  "lat": 55.4214123,
+  "lon": 86.1084671,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 3146008784,
+  "lat": 55.4214416,
+  "lon": 86.1084908,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 3146008785,
+  "lat": 55.4218392,
+  "lon": 86.1060530
+},
+{
+  "type": "node",
+  "id": 3146008786,
+  "lat": 55.4218665,
+  "lon": 86.1060881
+},
+{
+  "type": "node",
+  "id": 3146008787,
+  "lat": 55.4219011,
+  "lon": 86.1059514
+},
+{
+  "type": "node",
+  "id": 3146008788,
+  "lat": 55.4219063,
+  "lon": 86.1057740
+},
+{
+  "type": "node",
+  "id": 3146008789,
+  "lat": 55.4219566,
+  "lon": 86.1056429
+},
+{
+  "type": "node",
+  "id": 3146008790,
+  "lat": 55.4219440,
+  "lon": 86.1058110
+},
+{
+  "type": "node",
+  "id": 3146008791,
+  "lat": 55.4219860,
+  "lon": 86.1056927
+},
+{
+  "type": "node",
+  "id": 3146008792,
+  "lat": 55.4220342,
+  "lon": 86.1056004
+},
+{
+  "type": "node",
+  "id": 3146008793,
+  "lat": 55.4221076,
+  "lon": 86.1053750
+},
+{
+  "type": "node",
+  "id": 3146008794,
+  "lat": 55.4221024,
+  "lon": 86.1055172
+},
+{
+  "type": "node",
+  "id": 3146008795,
+  "lat": 55.4221653,
+  "lon": 86.1054766
+},
+{
+  "type": "node",
+  "id": 3146008796,
+  "lat": 55.4222900,
+  "lon": 86.1054692
+},
+{
+  "type": "node",
+  "id": 3146008797,
+  "lat": 55.4224305,
+  "lon": 86.1055098
+},
+{
+  "type": "node",
+  "id": 3146008798,
+  "lat": 55.4226098,
+  "lon": 86.1048503
+},
+{
+  "type": "node",
+  "id": 3146008799,
+  "lat": 55.4226025,
+  "lon": 86.1055616
+},
+{
+  "type": "node",
+  "id": 3146008800,
+  "lat": 55.4226654,
+  "lon": 86.1048540
+},
+{
+  "type": "node",
+  "id": 3146008801,
+  "lat": 55.4226675,
+  "lon": 86.1055542
+},
+{
+  "type": "node",
+  "id": 3146008802,
+  "lat": 55.4227713,
+  "lon": 86.1049353
+},
+{
+  "type": "node",
+  "id": 3146008803,
+  "lat": 55.4227943,
+  "lon": 86.1053898
+},
+{
+  "type": "node",
+  "id": 3146008804,
+  "lat": 55.4228279,
+  "lon": 86.1052032
+},
+{
+  "type": "node",
+  "id": 3146008805,
+  "lat": 55.4228195,
+  "lon": 86.1052992
+},
+{
+  "type": "node",
+  "id": 3170742175,
+  "lat": 55.4027859,
+  "lon": 86.1195141,
+  "tags": {
+    "name": "Серебряный бор",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3170742176,
+  "lat": 55.3883356,
+  "lon": 86.1059160
+},
+{
+  "type": "node",
+  "id": 3170742182,
+  "lat": 55.4114432,
+  "lon": 86.1278926
+},
+{
+  "type": "node",
+  "id": 3170742183,
+  "lat": 55.4115675,
+  "lon": 86.1279833
+},
+{
+  "type": "node",
+  "id": 3170742184,
+  "lat": 55.4116204,
+  "lon": 86.1280012
+},
+{
+  "type": "node",
+  "id": 3170742185,
+  "lat": 55.4117481,
+  "lon": 86.1279846
+},
+{
+  "type": "node",
+  "id": 3170742186,
+  "lat": 55.4118097,
+  "lon": 86.1279534,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 3170742188,
+  "lat": 55.4185368,
+  "lon": 86.1242502
+},
+{
+  "type": "node",
+  "id": 3170742189,
+  "lat": 55.4185886,
+  "lon": 86.1242036
+},
+{
+  "type": "node",
+  "id": 3170742190,
+  "lat": 55.4186444,
+  "lon": 86.1241272
+},
+{
+  "type": "node",
+  "id": 3170742191,
+  "lat": 55.4186886,
+  "lon": 86.1240206
+},
+{
+  "type": "node",
+  "id": 3170742192,
+  "lat": 55.4187330,
+  "lon": 86.1238674
+},
+{
+  "type": "node",
+  "id": 3170760963,
+  "lat": 55.4005475,
+  "lon": 86.1175086
+},
+{
+  "type": "node",
+  "id": 3170760970,
+  "lat": 55.4115297,
+  "lon": 86.1279029
+},
+{
+  "type": "node",
+  "id": 3170777598,
+  "lat": 55.3850288,
+  "lon": 86.0893474,
+  "tags": {
+    "name": "Дворец культуры шахтёров",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3170777599,
+  "lat": 55.3854677,
+  "lon": 86.0897078
+},
+{
+  "type": "node",
+  "id": 3170777600,
+  "lat": 55.3856042,
+  "lon": 86.0898582
+},
+{
+  "type": "node",
+  "id": 3170777604,
+  "lat": 55.3857485,
+  "lon": 86.0901187
+},
+{
+  "type": "node",
+  "id": 3170777605,
+  "lat": 55.3857882,
+  "lon": 86.0902323
+},
+{
+  "type": "node",
+  "id": 3170777606,
+  "lat": 55.3858141,
+  "lon": 86.0903459,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 3170777607,
+  "lat": 55.3858758,
+  "lon": 86.0908199
+},
+{
+  "type": "node",
+  "id": 3170777608,
+  "lat": 55.3865508,
+  "lon": 86.0974915
+},
+{
+  "type": "node",
+  "id": 3170777609,
+  "lat": 55.3865964,
+  "lon": 86.0978850
+},
+{
+  "type": "node",
+  "id": 3170777610,
+  "lat": 55.3866253,
+  "lon": 86.0980880
+},
+{
+  "type": "node",
+  "id": 3170777611,
+  "lat": 55.3866977,
+  "lon": 86.0984516
+},
+{
+  "type": "node",
+  "id": 3170777612,
+  "lat": 55.3881399,
+  "lon": 86.1054622
+},
+{
+  "type": "node",
+  "id": 3170777613,
+  "lat": 55.3882169,
+  "lon": 86.1057123
+},
+{
+  "type": "node",
+  "id": 3170777614,
+  "lat": 55.3882565,
+  "lon": 86.1058023
+},
+{
+  "type": "node",
+  "id": 3170777615,
+  "lat": 55.3882751,
+  "lon": 86.1057663
+},
+{
+  "type": "node",
+  "id": 3170800706,
+  "lat": 55.3765496,
+  "lon": 86.0838108
+},
+{
+  "type": "node",
+  "id": 3170800707,
+  "lat": 55.3767512,
+  "lon": 86.0844226
+},
+{
+  "type": "node",
+  "id": 3170800710,
+  "lat": 55.3769139,
+  "lon": 86.0847428
+},
+{
+  "type": "node",
+  "id": 3170800711,
+  "lat": 55.3792053,
+  "lon": 86.0876115
+},
+{
+  "type": "node",
+  "id": 3170800713,
+  "lat": 55.3793634,
+  "lon": 86.0876696
+},
+{
+  "type": "node",
+  "id": 3170802305,
+  "lat": 55.3799264,
+  "lon": 86.0877463
+},
+{
+  "type": "node",
+  "id": 3170802307,
+  "lat": 55.3821005,
+  "lon": 86.0878048
+},
+{
+  "type": "node",
+  "id": 3170802308,
+  "lat": 55.3822768,
+  "lon": 86.0878505
+},
+{
+  "type": "node",
+  "id": 3170802309,
+  "lat": 55.3825101,
+  "lon": 86.0879142
+},
+{
+  "type": "node",
+  "id": 3170802310,
+  "lat": 55.3828479,
+  "lon": 86.0880628
+},
+{
+  "type": "node",
+  "id": 3170802312,
+  "lat": 55.3841995,
+  "lon": 86.0888177
+},
+{
+  "type": "node",
+  "id": 3170807637,
+  "lat": 55.3777479,
+  "lon": 86.0858187
+},
+{
+  "type": "node",
+  "id": 3170807638,
+  "lat": 55.3784466,
+  "lon": 86.0867098
+},
+{
+  "type": "node",
+  "id": 3286410705,
+  "lat": 55.4185436,
+  "lon": 86.1241926
+},
+{
+  "type": "node",
+  "id": 3286410706,
+  "lat": 55.4186468,
+  "lon": 86.1240496
+},
+{
+  "type": "node",
+  "id": 3286576868,
+  "lat": 55.3725565,
+  "lon": 86.0791501
+},
+{
+  "type": "node",
+  "id": 3286576871,
+  "lat": 55.3733034,
+  "lon": 86.0804935
+},
+{
+  "type": "node",
+  "id": 3286576872,
+  "lat": 55.3733986,
+  "lon": 86.0806321
+},
+{
+  "type": "node",
+  "id": 3286576873,
+  "lat": 55.3734909,
+  "lon": 86.0806850
+},
+{
+  "type": "node",
+  "id": 3286576874,
+  "lat": 55.3738141,
+  "lon": 86.0808706
+},
+{
+  "type": "node",
+  "id": 3286576875,
+  "lat": 55.3742957,
+  "lon": 86.0812562
+},
+{
+  "type": "node",
+  "id": 3286576877,
+  "lat": 55.3756734,
+  "lon": 86.0822970
+},
+{
+  "type": "node",
+  "id": 3286576878,
+  "lat": 55.3758934,
+  "lon": 86.0825380
+},
+{
+  "type": "node",
+  "id": 3286576884,
+  "lat": 55.3763666,
+  "lon": 86.0831919
+},
+{
+  "type": "node",
+  "id": 3286576885,
+  "lat": 55.3764910,
+  "lon": 86.0835364
+},
+{
+  "type": "node",
+  "id": 3286576886,
+  "lat": 55.3792870,
+  "lon": 86.0876446
+},
+{
+  "type": "node",
+  "id": 3286576887,
+  "lat": 55.3796236,
+  "lon": 86.0877084
+},
+{
+  "type": "node",
+  "id": 3286580695,
+  "lat": 55.3722204,
+  "lon": 86.0788979
+},
+{
+  "type": "node",
+  "id": 3286580696,
+  "lat": 55.3725342,
+  "lon": 86.0791961
+},
+{
+  "type": "node",
+  "id": 3286580697,
+  "lat": 55.3729760,
+  "lon": 86.0796765
+},
+{
+  "type": "node",
+  "id": 3286580700,
+  "lat": 55.3732396,
+  "lon": 86.0804076
+},
+{
+  "type": "node",
+  "id": 3286580701,
+  "lat": 55.3732737,
+  "lon": 86.0805332
+},
+{
+  "type": "node",
+  "id": 3286580702,
+  "lat": 55.3733843,
+  "lon": 86.0806844
+},
+{
+  "type": "node",
+  "id": 3286580703,
+  "lat": 55.3734906,
+  "lon": 86.0807475
+},
+{
+  "type": "node",
+  "id": 3286580704,
+  "lat": 55.3740108,
+  "lon": 86.0810823
+},
+{
+  "type": "node",
+  "id": 3286600370,
+  "lat": 55.3667544,
+  "lon": 86.0740370
+},
+{
+  "type": "node",
+  "id": 3286600373,
+  "lat": 55.3719214,
+  "lon": 86.0786199
+},
+{
+  "type": "node",
+  "id": 3286605207,
+  "lat": 55.3733275,
+  "lon": 86.0806364
+},
+{
+  "type": "node",
+  "id": 3286618230,
+  "lat": 55.3624526,
+  "lon": 86.0711745,
+  "tags": {
+    "name": "Кузбасскомплект",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3286618231,
+  "lat": 55.3627155,
+  "lon": 86.0713765,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 3288627715,
+  "lat": 55.3590372,
+  "lon": 86.0684922,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 3288648475,
+  "lat": 55.3589444,
+  "lon": 86.0683675
+},
+{
+  "type": "node",
+  "id": 3288648476,
+  "lat": 55.3590382,
+  "lon": 86.0684095,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 3288667736,
+  "lat": 55.3591078,
+  "lon": 86.0684877,
+  "tags": {
+    "railway": "railway_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 3288667738,
+  "lat": 55.3595256,
+  "lon": 86.0690538
+},
+{
+  "type": "node",
+  "id": 3288667739,
+  "lat": 55.3600067,
+  "lon": 86.0694170
+},
+{
+  "type": "node",
+  "id": 3288667740,
+  "lat": 55.3600239,
+  "lon": 86.0693726
+},
+{
+  "type": "node",
+  "id": 3288667741,
+  "lat": 55.3603816,
+  "lon": 86.0697149
+},
+{
+  "type": "node",
+  "id": 3288667742,
+  "lat": 55.3603934,
+  "lon": 86.0696637
+},
+{
+  "type": "node",
+  "id": 3288675646,
+  "lat": 55.3596665,
+  "lon": 86.0691622,
+  "tags": {
+    "name": "Кузбассэнерго",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3290361644,
+  "lat": 55.3489158,
+  "lon": 86.0748006,
+  "tags": {
+    "name": "Площадь Волкова",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3336582386,
+  "lat": 55.3492091,
+  "lon": 86.0616626
+},
+{
+  "type": "node",
+  "id": 3336582389,
+  "lat": 55.3493665,
+  "lon": 86.0616695
+},
+{
+  "type": "node",
+  "id": 3336583493,
+  "lat": 55.3496094,
+  "lon": 86.0617474
+},
+{
+  "type": "node",
+  "id": 3336729916,
+  "lat": 55.3441917,
+  "lon": 86.0620853,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 3336729931,
+  "lat": 55.3443083,
+  "lon": 86.0744677,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 3336729940,
+  "lat": 55.3443472,
+  "lon": 86.0747247,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 3336729976,
+  "lat": 55.3449140,
+  "lon": 86.0616587,
+  "tags": {
+    "name": "Железнодорожный вокзал",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3336761739,
+  "lat": 55.3575525,
+  "lon": 86.0685227,
+  "tags": {
+    "name": "КЭМЗ",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3336782844,
+  "lat": 55.3442547,
+  "lon": 86.0687676,
+  "tags": {
+    "name": "Улица Чкалова",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3336782848,
+  "lat": 55.3446640,
+  "lon": 86.0748745,
+  "tags": {
+    "name": "Парк Ангелов",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3336814681,
+  "lat": 55.3538074,
+  "lon": 86.0647615,
+  "tags": {
+    "name": "Торгово-экономический университет",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3336825770,
+  "lat": 55.3446658,
+  "lon": 86.0749249,
+  "tags": {
+    "name": "Парк Ангелов",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3338622398,
+  "lat": 55.3629535,
+  "lon": 86.0714808,
+  "tags": {
+    "name": "Кузбасскомплект",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3338626359,
+  "lat": 55.3774382,
+  "lon": 86.0853913,
+  "tags": {
+    "name": "Бор",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3338626360,
+  "lat": 55.3730544,
+  "lon": 86.0797793,
+  "tags": {
+    "name": "Набережная",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3338627367,
+  "lat": 55.3875130,
+  "lon": 86.1023985,
+  "tags": {
+    "name": "Художественное училище",
+    "railway": "tram_stop"
+  }
+},
+{
+  "type": "node",
+  "id": 3344140686,
+  "lat": 55.4060669,
+  "lon": 86.1227578,
+  "tags": {
+    "name": "Кемсоцинбанк",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344140687,
+  "lat": 55.4061421,
+  "lon": 86.1227908,
+  "tags": {
+    "name": "Кемсоцинбанк",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344140688,
+  "lat": 55.4084625,
+  "lon": 86.1250820,
+  "tags": {
+    "name": "Сельская больница",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344140689,
+  "lat": 55.4091257,
+  "lon": 86.1256710,
+  "tags": {
+    "name": "Сельская больница",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344140690,
+  "lat": 55.4021447,
+  "lon": 86.1189922,
+  "tags": {
+    "name": "Серебряный бор",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344141194,
+  "lat": 55.3970651,
+  "lon": 86.1142238,
+  "tags": {
+    "name": "Детская поликлиника",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344141195,
+  "lat": 55.3999362,
+  "lon": 86.1169388,
+  "tags": {
+    "name": "Молодёжный жилищный комплекс",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344141196,
+  "lat": 55.4000179,
+  "lon": 86.1169412,
+  "tags": {
+    "name": "Молодёжный жилищный комплекс",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344141197,
+  "lat": 55.3890519,
+  "lon": 86.1065654,
+  "tags": {
+    "name": "Проспект Шахтёров",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344141198,
+  "lat": 55.3917728,
+  "lon": 86.1092069,
+  "tags": {
+    "name": "ТУРР",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344141199,
+  "lat": 55.3929405,
+  "lon": 86.1102531,
+  "tags": {
+    "name": "ТУРР",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344151071,
+  "lat": 55.4140065,
+  "lon": 86.1266985,
+  "tags": {
+    "name": "Линейная улица",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344151072,
+  "lat": 55.4140263,
+  "lon": 86.1267361,
+  "tags": {
+    "name": "Линейная улица",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344151073,
+  "lat": 55.4189107,
+  "lon": 86.1229152,
+  "tags": {
+    "name": "Сады",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3344151074,
+  "lat": 55.4203521,
+  "lon": 86.1147029,
+  "tags": {
+    "name": "Улица Олега Кошевого",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3781777186,
+  "lat": 55.3664712,
+  "lon": 86.0738353
+},
+{
+  "type": "node",
+  "id": 3781777187,
+  "lat": 55.3665337,
+  "lon": 86.0738114
+},
+{
+  "type": "node",
+  "id": 3781777205,
+  "lat": 55.3727529,
+  "lon": 86.0794319
+},
+{
+  "type": "node",
+  "id": 3781777206,
+  "lat": 55.3727779,
+  "lon": 86.0793796
+},
+{
+  "type": "node",
+  "id": 6749840716,
+  "lat": 55.3444103,
+  "lon": 86.0748766,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 7006849358,
+  "lat": 55.3484031,
+  "lon": 86.0616818
+},
+{
+  "type": "node",
+  "id": 7025897643,
+  "lat": 55.3445653,
+  "lon": 86.0615775
+},
+{
+  "type": "node",
+  "id": 7025897645,
+  "lat": 55.3446514,
+  "lon": 86.0615881
+},
+{
+  "type": "node",
+  "id": 8428721033,
+  "lat": 55.3441997,
+  "lon": 86.0635325
+},
+{
+  "type": "node",
+  "id": 9063653783,
+  "lat": 55.3445275,
+  "lon": 86.0749198,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9063653784,
+  "lat": 55.3444604,
+  "lon": 86.0749243,
+  "tags": {
+    "railway": "railway_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9066249389,
+  "lat": 55.3442288,
+  "lon": 86.0662953,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9066249397,
+  "lat": 55.3442332,
+  "lon": 86.0667421,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9079514080,
+  "lat": 55.3442301,
+  "lon": 86.0664984,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9085953827,
+  "lat": 55.3441961,
+  "lon": 86.0626933,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9085953847,
+  "lat": 55.3443314,
+  "lon": 86.0615630,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 9086005409,
+  "lat": 55.3441903,
+  "lon": 86.0623572,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036762,
+  "lat": 55.3485038,
+  "lon": 86.0616768,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036764,
+  "lat": 55.3482980,
+  "lon": 86.0616840,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036782,
+  "lat": 55.3594341,
+  "lon": 86.0689748,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing",
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036783,
+  "lat": 55.3594434,
+  "lon": 86.0689380,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing",
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036791,
+  "lat": 55.3593522,
+  "lon": 86.0687938,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036792,
+  "lat": 55.3593042,
+  "lon": 86.0687857,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036793,
+  "lat": 55.3592242,
+  "lon": 86.0686646,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036794,
+  "lat": 55.3592394,
+  "lon": 86.0686317,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036795,
+  "lat": 55.3593147,
+  "lon": 86.0687443,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036796,
+  "lat": 55.3578328,
+  "lon": 86.0677853,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036797,
+  "lat": 55.3593048,
+  "lon": 86.0687833,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036805,
+  "lat": 55.3625989,
+  "lon": 86.0712937,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036806,
+  "lat": 55.3626114,
+  "lon": 86.0712390,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036812,
+  "lat": 55.3628526,
+  "lon": 86.0714063,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036813,
+  "lat": 55.3628410,
+  "lon": 86.0714656,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086904112,
+  "lat": 55.3576197,
+  "lon": 86.0682210
+},
+{
+  "type": "node",
+  "id": 9086904114,
+  "lat": 55.3575596,
+  "lon": 86.0681817
+},
+{
+  "type": "node",
+  "id": 9086904115,
+  "lat": 55.3567234,
+  "lon": 86.0675998
+},
+{
+  "type": "node",
+  "id": 9094229053,
+  "lat": 55.3565925,
+  "lon": 86.0671129,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9094229055,
+  "lat": 55.3565314,
+  "lon": 86.0668872,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9094229056,
+  "lat": 55.3576921,
+  "lon": 86.0678733,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9094236840,
+  "lat": 55.3570644,
+  "lon": 86.0714499
+},
+{
+  "type": "node",
+  "id": 9105109062,
+  "lat": 55.3852897,
+  "lon": 86.0895580
+},
+{
+  "type": "node",
+  "id": 9863860300,
+  "lat": 55.3571071,
+  "lon": 86.0712716,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9863860308,
+  "lat": 55.3561864,
+  "lon": 86.0750399,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9863881517,
+  "lat": 55.3463831,
+  "lon": 86.0617360,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9863881518,
+  "lat": 55.3531682,
+  "lon": 86.0643014,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9863881519,
+  "lat": 55.3532675,
+  "lon": 86.0643728,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9863881520,
+  "lat": 55.3534111,
+  "lon": 86.0644763,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9863881521,
+  "lat": 55.3540281,
+  "lon": 86.0649201,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9863881522,
+  "lat": 55.3547577,
+  "lon": 86.0654431,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403354,
+  "lat": 55.4086996,
+  "lon": 86.1253044,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403355,
+  "lat": 55.4087108,
+  "lon": 86.1252600,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403367,
+  "lat": 55.3876249,
+  "lon": 86.1029457,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403369,
+  "lat": 55.3855592,
+  "lon": 86.0896929,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403370,
+  "lat": 55.3857023,
+  "lon": 86.0900000,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403371,
+  "lat": 55.3857804,
+  "lon": 86.0900931,
+  "tags": {
+    "railway": "railway_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403372,
+  "lat": 55.3860870,
+  "lon": 86.0929024,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403373,
+  "lat": 55.3861179,
+  "lon": 86.0928957,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403374,
+  "lat": 55.3876542,
+  "lon": 86.1029263,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403375,
+  "lat": 55.3892559,
+  "lon": 86.1066853,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403376,
+  "lat": 55.3892430,
+  "lon": 86.1067287,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403377,
+  "lat": 55.3893427,
+  "lon": 86.1067644,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403378,
+  "lat": 55.3893300,
+  "lon": 86.1068074,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403379,
+  "lat": 55.3920018,
+  "lon": 86.1093595,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403380,
+  "lat": 55.3919855,
+  "lon": 86.1094117,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403381,
+  "lat": 55.3925739,
+  "lon": 86.1099022,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403382,
+  "lat": 55.3925560,
+  "lon": 86.1099624,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403383,
+  "lat": 55.3974071,
+  "lon": 86.1144692
+},
+{
+  "type": "node",
+  "id": 9871403384,
+  "lat": 55.3974087,
+  "lon": 86.1145189
+},
+{
+  "type": "node",
+  "id": 9871403385,
+  "lat": 55.4201225,
+  "lon": 86.1158484,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403386,
+  "lat": 55.4201455,
+  "lon": 86.1158794,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403387,
+  "lat": 55.4024850,
+  "lon": 86.1192216
+},
+{
+  "type": "node",
+  "id": 9871403388,
+  "lat": 55.4024669,
+  "lon": 86.1192797
+},
+{
+  "type": "node",
+  "id": 9871403389,
+  "lat": 55.4193553,
+  "lon": 86.1202399,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403390,
+  "lat": 55.4193777,
+  "lon": 86.1202525,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403391,
+  "lat": 55.4063568,
+  "lon": 86.1229970,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403392,
+  "lat": 55.4063480,
+  "lon": 86.1230321,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403393,
+  "lat": 55.4183906,
+  "lon": 86.1242876,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403395,
+  "lat": 55.4184356,
+  "lon": 86.1242662,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403396,
+  "lat": 55.4184034,
+  "lon": 86.1243316,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403397,
+  "lat": 55.4184395,
+  "lon": 86.1243125,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403398,
+  "lat": 55.4184198,
+  "lon": 86.1243229,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403399,
+  "lat": 55.4116648,
+  "lon": 86.1279499,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9871403400,
+  "lat": 55.4116679,
+  "lon": 86.1280086,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 10292086889,
+  "lat": 55.3502411,
+  "lon": 86.0621943,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 10669178590,
+  "lat": 55.3506254,
+  "lon": 86.0747521,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 10669178593,
+  "lat": 55.3443276,
+  "lon": 86.0746010
+},
+{
+  "type": "node",
+  "id": 10669178598,
+  "lat": 55.3443376,
+  "lon": 86.0746606,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 10669178599,
+  "lat": 55.3444958,
+  "lon": 86.0749235
+},
+{
+  "type": "node",
+  "id": 10669233829,
+  "lat": 55.3441969,
+  "lon": 86.0619824
+},
+{
+  "type": "node",
+  "id": 10669233848,
+  "lat": 55.3442583,
+  "lon": 86.0692371,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 10669233850,
+  "lat": 55.3442587,
+  "lon": 86.0690357,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 10723981242,
+  "lat": 55.3881774,
+  "lon": 86.1055991
+},
+{
+  "type": "node",
+  "id": 10723981243,
+  "lat": 55.3882013,
+  "lon": 86.1055709
+},
+{
+  "type": "node",
+  "id": 10723981244,
+  "lat": 55.3938806,
+  "lon": 86.1111218
+},
+{
+  "type": "node",
+  "id": 10723981245,
+  "lat": 55.3938677,
+  "lon": 86.1111808
+},
+{
+  "type": "node",
+  "id": 10723981257,
+  "lat": 55.4117396,
+  "lon": 86.1279381
+},
+{
+  "type": "node",
+  "id": 11034493705,
+  "lat": 55.3444403,
+  "lon": 86.0749070
+},
+{
+  "type": "node",
+  "id": 11034493710,
+  "lat": 55.3524831,
+  "lon": 86.0747150,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11034493712,
+  "lat": 55.3546822,
+  "lon": 86.0746510,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11034493727,
+  "lat": 55.3507743,
+  "lon": 86.0747687,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11034493728,
+  "lat": 55.3508793,
+  "lon": 86.0747712,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11034493729,
+  "lat": 55.3509913,
+  "lon": 86.0747689,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11034493730,
+  "lat": 55.3476004,
+  "lon": 86.0748477,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11034493731,
+  "lat": 55.3487521,
+  "lon": 86.0748087,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11074159372,
+  "lat": 55.3850674,
+  "lon": 86.0893755,
+  "tags": {
+    "railway": "switch"
+  }
+},
+{
+  "type": "node",
+  "id": 11074173826,
+  "lat": 55.3443465,
+  "lon": 86.0615640
+},
+{
+  "type": "node",
+  "id": 11240843691,
+  "lat": 55.3479173,
+  "lon": 86.0616943,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11842611862,
+  "lat": 55.3473648,
+  "lon": 86.0617093,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11938616472,
+  "lat": 55.3856795,
+  "lon": 86.0898416,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11938616478,
+  "lat": 55.3850944,
+  "lon": 86.0893970,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11938616479,
+  "lat": 55.3853315,
+  "lon": 86.0894735
+},
+{
+  "type": "node",
+  "id": 12078925510,
+  "lat": 55.3876046,
+  "lon": 86.1028461,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12078925511,
+  "lat": 55.3876334,
+  "lon": 86.1028258,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12078925515,
+  "lat": 55.3876995,
+  "lon": 86.1031482,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12078925518,
+  "lat": 55.3876708,
+  "lon": 86.1031698,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12158365160,
+  "lat": 55.3562901,
+  "lon": 86.0748086
+},
+{
+  "type": "node",
+  "id": 12158365162,
+  "lat": 55.3577418,
+  "lon": 86.0678028
+},
+{
+  "type": "node",
+  "id": 12165942798,
+  "lat": 55.3666139,
+  "lon": 86.0739301
+},
+{
+  "type": "node",
+  "id": 12165992553,
+  "lat": 55.3663353,
+  "lon": 86.0737520
+},
+{
+  "type": "node",
+  "id": 12165992554,
+  "lat": 55.3663683,
+  "lon": 86.0736985
+},
+{
+  "type": "node",
+  "id": 12165992557,
+  "lat": 55.3644916,
+  "lon": 86.0725816
+},
+{
+  "type": "node",
+  "id": 12165992558,
+  "lat": 55.3644530,
+  "lon": 86.0726200
+},
+{
+  "type": "node",
+  "id": 12165992559,
+  "lat": 55.3661575,
+  "lon": 86.0735733
+},
+{
+  "type": "node",
+  "id": 12165992560,
+  "lat": 55.3661490,
+  "lon": 86.0736470
+},
+{
+  "type": "node",
+  "id": 12165992562,
+  "lat": 55.3666255,
+  "lon": 86.0738825
+},
+{
+  "type": "node",
+  "id": 12165992588,
+  "lat": 55.3731970,
+  "lon": 86.0799565
+},
+{
+  "type": "node",
+  "id": 12165992589,
+  "lat": 55.3731792,
+  "lon": 86.0800459
+},
+{
+  "type": "node",
+  "id": 12165992602,
+  "lat": 55.3749475,
+  "lon": 86.0817345
+},
+{
+  "type": "node",
+  "id": 12165992604,
+  "lat": 55.3755343,
+  "lon": 86.0821672
+},
+{
+  "type": "node",
+  "id": 12166075117,
+  "lat": 55.3733434,
+  "lon": 86.0805835
+},
+{
+  "type": "node",
+  "id": 12166075118,
+  "lat": 55.3760192,
+  "lon": 86.0826829
+},
+{
+  "type": "node",
+  "id": 12166075122,
+  "lat": 55.3774864,
+  "lon": 86.0854581,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12292881458,
+  "lat": 55.3557011,
+  "lon": 86.0748409,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12320301462,
+  "lat": 55.3493244,
+  "lon": 86.0616677,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12581492152,
+  "lat": 55.3591813,
+  "lon": 86.0685651
+},
+{
+  "type": "node",
+  "id": 12581492153,
+  "lat": 55.3591862,
+  "lon": 86.0686129
+},
+{
+  "type": "node",
+  "id": 13072216263,
+  "lat": 55.3950216,
+  "lon": 86.1122116
+},
+{
+  "type": "node",
+  "id": 13072216264,
+  "lat": 55.3950049,
+  "lon": 86.1122629
+},
+{
+  "type": "node",
+  "id": 14344107960,
+  "lat": 55.3546906,
+  "lon": 86.0653950,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14355349825,
+  "lat": 55.3682297,
+  "lon": 86.0752628
+},
+{
+  "type": "node",
+  "id": 14355349826,
+  "lat": 55.3682144,
+  "lon": 86.0753307
+},
+{
+  "type": "node",
+  "id": 14355349834,
+  "lat": 55.3701702,
+  "lon": 86.0769797
+},
+{
+  "type": "node",
+  "id": 14355349835,
+  "lat": 55.3701714,
+  "lon": 86.0770461
+},
+{
+  "type": "node",
+  "id": 14355349839,
+  "lat": 55.3709794,
+  "lon": 86.0777176
+},
+{
+  "type": "node",
+  "id": 14355349840,
+  "lat": 55.3709626,
+  "lon": 86.0777541
+},
+{
+  "type": "node",
+  "id": 14355349844,
+  "lat": 55.3715662,
+  "lon": 86.0782376
+},
+{
+  "type": "node",
+  "id": 14355349845,
+  "lat": 55.3715497,
+  "lon": 86.0782891
+},
+{
+  "type": "node",
+  "id": 14355349846,
+  "lat": 55.3732492,
+  "lon": 86.0801853
+},
+{
+  "type": "node",
+  "id": 14355349847,
+  "lat": 55.3731173,
+  "lon": 86.0798806
+},
+{
+  "type": "node",
+  "id": 14355349848,
+  "lat": 55.3731404,
+  "lon": 86.0798295
+},
+{
+  "type": "node",
+  "id": 14384466136,
+  "lat": 55.4026875,
+  "lon": 86.1194185,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14384466137,
+  "lat": 55.4026695,
+  "lon": 86.1194798,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14384466138,
+  "lat": 55.4023001,
+  "lon": 86.1190563,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14384466139,
+  "lat": 55.4022831,
+  "lon": 86.1191149,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14406297835,
+  "lat": 55.3789569,
+  "lon": 86.0873610
+},
+{
+  "type": "node",
+  "id": 14409505026,
+  "lat": 55.3766390,
+  "lon": 86.0841631
+},
+{
+  "type": "node",
+  "id": 14423752126,
+  "lat": 55.3443587,
+  "lon": 86.0747521,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14427236512,
+  "lat": 55.3442425,
+  "lon": 86.0617816
+},
+{
+  "type": "node",
+  "id": 14427236514,
+  "lat": 55.3442048,
+  "lon": 86.0619042
+},
+{
+  "type": "node",
+  "id": 14427236515,
+  "lat": 55.3442224,
+  "lon": 86.0618399
+},
+{
+  "type": "node",
+  "id": 14427236516,
+  "lat": 55.3442674,
+  "lon": 86.0617084
+},
+{
+  "type": "node",
+  "id": 14427236524,
+  "lat": 55.3443111,
+  "lon": 86.0616091,
+  "tags": {
+    "railway": "railway_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14427236525,
+  "lat": 55.3442351,
+  "lon": 86.0618032,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14427236526,
+  "lat": 55.3442109,
+  "lon": 86.0618819,
+  "tags": {
+    "railway": "railway_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14434012659,
+  "lat": 55.3561223,
+  "lon": 86.0750994
+},
+{
+  "type": "node",
+  "id": 14434331666,
+  "lat": 55.3852915,
+  "lon": 86.0894417,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14434331668,
+  "lat": 55.3852757,
+  "lon": 86.0895465,
+  "tags": {
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14435948814,
+  "lat": 55.3894319,
+  "lon": 86.1069011,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14435948815,
+  "lat": 55.3894453,
+  "lon": 86.1068561,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14435948824,
+  "lat": 55.3891672,
+  "lon": 86.1066047,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14435948825,
+  "lat": 55.3891531,
+  "lon": 86.1066519,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14462326451,
+  "lat": 55.3444342,
+  "lon": 86.0749008
+},
+{
+  "type": "node",
+  "id": 14472299345,
+  "lat": 55.3590533,
+  "lon": 86.0685114,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14472299347,
+  "lat": 55.3590670,
+  "lon": 86.0684512,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14472379128,
+  "lat": 55.3591214,
+  "lon": 86.0685547
+},
+{
+  "type": "node",
+  "id": 14472393431,
+  "lat": 55.3610237,
+  "lon": 86.0701688
+},
+{
+  "type": "node",
+  "id": 14472393432,
+  "lat": 55.3610390,
+  "lon": 86.0701144
+},
+{
+  "type": "node",
+  "id": 14472393433,
+  "lat": 55.3615735,
+  "lon": 86.0705574
+},
+{
+  "type": "node",
+  "id": 14472393434,
+  "lat": 55.3615834,
+  "lon": 86.0704985
+},
+{
+  "type": "node",
+  "id": 14472393435,
+  "lat": 55.3618439,
+  "lon": 86.0707448
+},
+{
+  "type": "node",
+  "id": 14472393436,
+  "lat": 55.3621776,
+  "lon": 86.0709223
+},
+{
+  "type": "node",
+  "id": 14472393437,
+  "lat": 55.3621689,
+  "lon": 86.0709776
+},
+{
+  "type": "node",
+  "id": 14493130974,
+  "lat": 55.4064564,
+  "lon": 86.1231372,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493130975,
+  "lat": 55.4064666,
+  "lon": 86.1231025,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493130980,
+  "lat": 55.4062216,
+  "lon": 86.1229088,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493130981,
+  "lat": 55.4062314,
+  "lon": 86.1228765,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493313127,
+  "lat": 55.4085900,
+  "lon": 86.1251439,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493313128,
+  "lat": 55.4085764,
+  "lon": 86.1251888,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493313131,
+  "lat": 55.4088269,
+  "lon": 86.1254245,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493313132,
+  "lat": 55.4088385,
+  "lon": 86.1253865,
+  "tags": {
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "way",
+  "id": 76922936,
+  "nodes": [
+    906027367,
+    12165992562,
+    3781777187,
+    12165992554,
+    12165992559,
+    12165992557,
+    3338622398,
+    9086036812,
+    906027285,
+    9086036806,
+    14472393436,
+    14472393434,
+    14472393432,
+    3288667742,
+    3288667740,
+    1521211722,
+    9086036783,
+    9086036791,
+    9086036795,
+    9086036794,
+    12581492152,
+    3288667736,
+    14472299347,
+    3288648476
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 76922944,
+  "nodes": [
+    906027294,
+    14355349844,
+    14355349839,
+    14355349834,
+    14355349825,
+    906027367
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "layer": "1",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 82507414,
+  "nodes": [
+    1511604640,
+    3286576874,
+    3286576873,
+    3286576872,
+    12166075117,
+    3286576871,
+    1511604648,
+    14355349846,
+    12165992588,
+    14355349848,
+    906027271,
+    3781777206,
+    3286576868,
+    906027310
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "layer": "1",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 137843431,
+  "nodes": [
+    906027310,
+    906027294
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 309267473,
+  "nodes": [
+    1141145865,
+    3336761739,
+    3146008767,
+    9086904112,
+    3146008769,
+    3146008771,
+    3146008773,
+    3146008774,
+    3146008775,
+    3146008776,
+    9086036796,
+    3146008777,
+    3146008779,
+    3146008781,
+    3146008782,
+    3288627715
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 309267477,
+  "nodes": [
+    3146008766,
+    3146008764,
+    9086904114,
+    3146008763,
+    3146008760,
+    3146008757,
+    3146008751,
+    1077129433
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 309267478,
+  "nodes": [
+    1143772703,
+    10723981257,
+    9871403399,
+    1143772596,
+    3170760970,
+    944523751,
+    3344140689,
+    14493313132,
+    9871403355,
+    14493313127,
+    14493130975,
+    9871403391,
+    14493130981,
+    3344140687,
+    3170742175,
+    14384466136,
+    9871403387,
+    14384466138,
+    3344141196,
+    9871403383,
+    1143772709,
+    13072216263,
+    10723981244,
+    3344141199,
+    9871403381,
+    9871403379,
+    14435948815,
+    9871403377,
+    9871403375,
+    14435948824,
+    1143772739,
+    944523721,
+    3170777615,
+    1143772675,
+    10723981243,
+    1143772747,
+    12078925515,
+    9871403374,
+    12078925511,
+    1143772685,
+    944523706,
+    944523691,
+    1668774966,
+    1668774748,
+    9871403373,
+    1018037488,
+    944523709
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 311433110,
+  "nodes": [
+    3288627715,
+    14472299345,
+    14472379128,
+    12581492153,
+    9086036793,
+    9086036797,
+    9086036792,
+    9086036782,
+    3288667738,
+    3288675646,
+    3288667739,
+    3288667741,
+    14472393431,
+    14472393433,
+    14472393435,
+    14472393437,
+    3286618230,
+    9086036805,
+    3286618231,
+    9086036813,
+    12165992558,
+    12165992560,
+    12165992553,
+    3781777186,
+    12165942798,
+    3286600370
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 321885849,
+  "nodes": [
+    3286576875,
+    12165992602,
+    12165992604,
+    3286576877,
+    3286576878,
+    12166075118,
+    3286576884,
+    3286576885,
+    3170800706,
+    14409505026,
+    3170800707,
+    3170800710,
+    3338626359,
+    12166075122,
+    3170807637,
+    3170807638,
+    14406297835,
+    3170800711,
+    3286576886,
+    3170800713,
+    3286576887,
+    3170802305,
+    3170802307,
+    3170802308,
+    3170802309,
+    3170802310,
+    3170802312,
+    3170777598,
+    11074159372
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 321887565,
+  "nodes": [
+    3286580695,
+    3286580696,
+    3781777205,
+    3286580697,
+    3338626360,
+    14355349847,
+    12165992589,
+    3286580700,
+    3286580701,
+    3286605207,
+    3286580702,
+    3286580703,
+    3286580704,
+    3286576875
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "layer": "1",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 321887566,
+  "nodes": [
+    3286600373,
+    3286580695
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 321889722,
+  "nodes": [
+    3286600370,
+    14355349826,
+    14355349835,
+    14355349840,
+    14355349845,
+    3286600373
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "layer": "1",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 326966341,
+  "nodes": [
+    3336729931,
+    10669178593,
+    10669178598,
+    3336729940,
+    14423752126,
+    6749840716
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 326966345,
+  "nodes": [
+    9085953847,
+    14427236524,
+    14427236516,
+    14427236512,
+    14427236525,
+    14427236515,
+    14427236526,
+    14427236514,
+    10669233829,
+    3336729916
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 327623034,
+  "nodes": [
+    906562271,
+    3336825770,
+    11034493730,
+    11034493731,
+    3290361644,
+    10669178590,
+    11034493727,
+    11034493728,
+    11034493729,
+    11034493710,
+    11034493712,
+    1141146126,
+    1654465402,
+    12292881458,
+    906791452,
+    1654465420,
+    14434012659,
+    9863860308,
+    1654465409,
+    12158365160,
+    904975936,
+    9094236840,
+    9863860300,
+    1141146304,
+    1654492598,
+    1077131119,
+    3146008755,
+    3146008750,
+    3146008749,
+    3146008754,
+    3146008753,
+    3146008759,
+    1141145865
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 327624347,
+  "nodes": [
+    3288648476,
+    3288648475,
+    906027275,
+    3146008780,
+    3146008778,
+    906027351,
+    1521364205,
+    12158365162,
+    9094229056,
+    3146008770,
+    3146008768,
+    3146008766
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 327624352,
+  "nodes": [
+    1077129433,
+    1142982551,
+    1077128077,
+    1077128079,
+    3146008730,
+    3146007128,
+    2593312519,
+    3146007123,
+    1077128744,
+    9086904115,
+    9094229053,
+    390616530,
+    9094229055,
+    1077127961,
+    1521364209,
+    3146007107,
+    1077128530,
+    9863881522,
+    14344107960,
+    9863881521,
+    3336814681,
+    9863881520,
+    9863881519,
+    9863881518,
+    10292086889,
+    2593311213,
+    3336583493,
+    2593311211,
+    3336582389,
+    12320301462,
+    3336582386,
+    1142982605,
+    9086036762,
+    7006849358,
+    9086036764,
+    11240843691
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 327624353,
+  "nodes": [
+    3336729916,
+    9086005409,
+    9085953827,
+    8428721033,
+    9066249389,
+    9079514080,
+    9066249397,
+    3336782844,
+    10669233850,
+    10669233848,
+    3336729931
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1193029059,
+  "nodes": [
+    944523709,
+    1668774894,
+    9871403371,
+    1668774784,
+    11938616472,
+    1018037758,
+    9871403369,
+    1668775132,
+    11938616479,
+    14434331666,
+    944523701
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1193029060,
+  "nodes": [
+    11938616478,
+    14434331668,
+    9105109062,
+    3170777599,
+    3170777600,
+    9871403370
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1193029063,
+  "nodes": [
+    3170777606,
+    3170777607,
+    9871403372,
+    3170777608,
+    3170777609,
+    3170777610,
+    3170777611,
+    3338627367,
+    12078925510,
+    9871403367,
+    12078925518,
+    3170777612,
+    10723981242,
+    3170777613,
+    3170777614,
+    3170742176,
+    3344141197,
+    14435948825,
+    9871403376,
+    9871403378,
+    14435948814,
+    3344141198,
+    9871403380,
+    9871403382,
+    10723981245,
+    13072216264,
+    3344141194,
+    9871403384,
+    3344141195,
+    3170760963,
+    3344140690,
+    14384466139,
+    9871403388,
+    14384466137,
+    3344140686,
+    14493130980,
+    9871403392,
+    14493130974,
+    3344140688,
+    14493313128,
+    9871403354,
+    14493313131,
+    3170742182,
+    3170742183,
+    3170742184,
+    9871403400,
+    3170742185,
+    3170742186
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1275449048,
+  "nodes": [
+    11240843691,
+    11842611862,
+    9863881517,
+    2593311203,
+    3336729976,
+    7025897645,
+    7025897643,
+    11074173826,
+    9085953847
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1287255804,
+  "nodes": [
+    9871403370,
+    3170777604,
+    3170777605,
+    3170777606
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1314271561,
+  "nodes": [
+    6749840716,
+    14462326451,
+    11034493705,
+    9063653784,
+    10669178599,
+    9063653783,
+    906562271
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1580238910,
+  "nodes": [
+    9871403397,
+    3170742188,
+    3170742189,
+    3170742190,
+    3170742191,
+    3170742192,
+    3344151073,
+    9871403390,
+    9871403386,
+    3344151074,
+    3146008784,
+    3146008786,
+    3146008787,
+    3146008790,
+    3146008791,
+    3146008792,
+    3146008794,
+    3146008795,
+    1143772726,
+    3146008796,
+    1143772569
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1580238912,
+  "nodes": [
+    9871403396,
+    9871403398,
+    9871403397
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1594688256,
+  "nodes": [
+    3170742186,
+    3344151072,
+    9871403396
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1594688257,
+  "nodes": [
+    1143772569,
+    3146008797,
+    1143772638,
+    3146008799,
+    3146008801,
+    1143772670,
+    1143772574,
+    3146008803,
+    3146008805,
+    3146008804,
+    1143772626,
+    1143772516,
+    3146008802,
+    1143772560,
+    3146008800,
+    3146008798,
+    1143772558,
+    1143772610,
+    1143772757,
+    3146008793,
+    1143772546,
+    3146008789,
+    3146008788,
+    944523725,
+    3146008785,
+    3146008783,
+    1143772678,
+    9871403385,
+    9871403389,
+    1143772689,
+    1143772652,
+    1143772742,
+    3286410706,
+    1143772714,
+    3286410705,
+    9871403395,
+    9871403393,
+    3344151071,
+    1143772703
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1524",
+    "oneway": "yes",
+    "railway": "tram",
+    "usage": "main",
+    "voltage": "600"
+  }
+},
+{
+  "type": "relation",
+  "id": 4581087,
+  "members": [
+    {
+      "type": "node",
+      "ref": 3336729976,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 904975936,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3336761739,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3288675646,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3286618230,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3338626360,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3338626359,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 11074159372,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3338627367,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344141197,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344141198,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344141194,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344141195,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344140690,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344140686,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344140688,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344151072,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344151073,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344151074,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1143772569,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1143772678,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1143772689,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344151071,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344140689,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344140687,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3170742175,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344141196,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1143772709,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3344141199,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1143772739,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1143772685,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1141232654,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1141231328,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 906027271,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3338622398,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1142982551,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 3336814681,
+      "role": "stop"
+    },
+    {
+      "type": "node",
+      "ref": 1142982605,
+      "role": "stop"
+    },
+    {
+      "type": "way",
+      "ref": 327624352,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1275449048,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 326966345,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 327624353,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 326966341,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1314271561,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 327623034,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 309267473,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 311433110,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 321889722,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 321887566,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 321887565,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 321885849,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1193029060,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1287255804,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1193029063,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1594688256,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1580238912,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1580238910,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1594688257,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 309267478,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1193029059,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 82507414,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 137843431,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 76922944,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 76922936,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 327624347,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 309267477,
+      "role": ""
+    },
+    {
+      "type": "node",
+      "ref": 3336782848,
+      "role": "stop"
+    }
+  ],
+  "tags": {
+    "name": "Трамвай № 10",
+    "operator": "КЭТК",
+    "public_transport:version": "2",
+    "ref": "10",
+    "route": "tram",
+    "type": "route"
+  }
+}
+
+  ]
+}

@@ -292,7 +292,20 @@ namespace Panos.City
                 AddMesh("Асфальт · две полосы", asphaltMesh, m[3], collision, physics[2], asphalt, group);
 
                 var gutter = new MeshBuffer();
-                Band(gutter, road, start, end, side * (half - .28f), side * half, .081f, .081f);
+                // The native service road at station 32 crosses this gutter strip.
+                // Use the very same explicit driveway openings as the existing curb/verge,
+                // instead of retaining a thin concrete line across the asphalt approach.
+                float gutterFrom = start;
+                foreach (float drive in outbound ? new[] {179f} : new[] {32f,189f})
+                {
+                    if (drive < start + 5 || drive > end - 5) continue;
+                    float cutStart=Mathf.Clamp(drive-4.5f,start,end),cutEnd=Mathf.Clamp(drive+4.5f,start,end);
+                    if(cutStart>gutterFrom+.001f)
+                        Band(gutter,road,gutterFrom,cutStart,side*(half-.28f),side*half,.081f,.081f);
+                    gutterFrom=Mathf.Max(gutterFrom,cutEnd);
+                }
+                if(end>gutterFrom+.001f)
+                    Band(gutter,road,gutterFrom,end,side*(half-.28f),side*half,.081f,.081f);
                 AddMesh("Водоотводная кромка", gutter, m[2], false, null, concrete * .75f, group);
 
                 var dash = new MeshBuffer(); var edge = new MeshBuffer(); var cross = new MeshBuffer();
@@ -423,6 +436,7 @@ namespace Panos.City
                 float width = Vector3.Distance(Tram(s, 0, 0), Tram(s, 1, 0));
                 float endWidth = Vector3.Distance(Tram(t, 0, 0), Tram(t, 1, 0));
                 if (Mathf.Min(width, endWidth) < 3.6f) continue;
+                if (!TramNetwork.Covers(root.TransformPoint(Tram((s+t)*.5f,.5f,0)),root.TransformDirection(Tram(t,.5f,0)-Tram(s,.5f,0)),4.5f))
                 foreach (float offset in new[] { -2.0f, -.48f, .48f, 2.0f })
                 {
                     float u = .5f + offset / width, v = .5f + offset / endWidth;
@@ -520,7 +534,10 @@ namespace Panos.City
                 {
                     float t = Mathf.Min(s + 4, end);
                     foreach (float u in new[] { .27f, .73f })
-                        Tube(wires, Tram(s, u, 5.8f), Tram(t, u, 5.8f), .018f, 5);
+                    {
+                        var wa=Tram(s,u,5.8f);var wb=Tram(t,u,5.8f);
+                        if(!Route10NativeConductorReplaces(1,root,wa,wb))Tube(wires,wa,wb,.018f,5);
+                    }
                 }
                 for (float s = start + 15; s < end; s += Mathf.Max(25, p.lampSpacing))
                     Tube(spans, At(south, s, -south.Width * .5f - .8f, 6.2f),

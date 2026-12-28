@@ -1,0 +1,324 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59e344ebe01a4d97b4f406589a76b25, type: 3}
+  m_Name: cea56b8ea259524a9f65ef9c5c6e88fb
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.StreetRevision
+  author: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u0434\u043e\u0441\u0442\u0443\u043f \u043a \u0442\u0440\u0430\u043c\u0432\u0430\u0439\u043d\u044b\u043c \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430\u043c"
+  created: 639341010000000001
+  changes:
+  - id: 4217c248ad1153f3ad03b4fafe543ecd
+    parents: []
+    deleted: 0
+    value:
+      id: 4217c248ad1153f3ad03b4fafe543ecd
+      finishes: []
+      kind: R10_AccessWalk
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u0416\u0435\u043b\u0435\u0437\u043d\u043e\u0434\u043e\u0440\u043e\u0436\u043d\u044b\u0439 \u0432\u043e\u043a\u0437\u0430\u043b"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2808.519, y: 0.182, z: -4689.357}
+      stretch: {x: 0.39062, y: 1, z: 0.28508}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 5.6123
+      roll: 0
+      yaw: 271.2101
+      scale: 1
+      locked: 0
+  - id: 354be1ec9db35a3eb91a6b6d23b0e3bb
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 354be1ec9db35a3eb91a6b6d23b0e3bb
+      finishes: []
+      kind: R10_Curb
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u0416\u0435\u043b\u0435\u0437\u043d\u043e\u0434\u043e\u0440\u043e\u0436\u043d\u044b\u0439 \u0432\u043e\u043a\u0437\u0430\u043b"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2806.846, y: 0.012, z: -4677.474}
+      stretch: {x: 1, y: 1, z: 5.63901}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 188.6844
+      scale: 1
+      locked: 0
+  - id: 5a6b35af74f15c68926df0acaff077c1
+    parents: []
+    deleted: 0
+    value:
+      id: 5a6b35af74f15c68926df0acaff077c1
+      finishes: []
+      kind: R10_Curb
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u0416\u0435\u043b\u0435\u0437\u043d\u043e\u0434\u043e\u0440\u043e\u0436\u043d\u044b\u0439 \u0432\u043e\u043a\u0437\u0430\u043b"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2808.772, y: 0.012, z: -4690.086}
+      stretch: {x: 1, y: 1, z: 0.62064}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 188.6844
+      scale: 1
+      locked: 0
+  - id: 5637475978ce5a28a6a3fde32c9d961d
+    parents: []
+    deleted: 0
+    value:
+      id: 5637475978ce5a28a6a3fde32c9d961d
+      finishes: []
+      kind: R10_AccessWalk
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u041a\u0435\u043c\u0434\u043e\u0440"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2805.777, y: 0.182, z: -4274.403}
+      stretch: {x: 0.39062, y: 1, z: 0.32259}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 4.958
+      roll: 0
+      yaw: 306.3597
+      scale: 1
+      locked: 0
+  - id: 942a67458371561b91c40d9d5450634a
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 942a67458371561b91c40d9d5450634a
+      finishes: []
+      kind: R10_Curb
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u041a\u0435\u043c\u0434\u043e\u0440"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2806.054, y: 0.012, z: -4262.405}
+      stretch: {x: 1, y: 1, z: 5.50085}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 179.3447
+      scale: 1
+      locked: 0
+  - id: 2c6250a740ea5c129be38bbba37ef780
+    parents: []
+    deleted: 0
+    value:
+      id: 2c6250a740ea5c129be38bbba37ef780
+      finishes: []
+      kind: R10_Curb
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u041a\u0435\u043c\u0434\u043e\u0440"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2805.908, y: 0.012, z: -4275.191}
+      stretch: {x: 1, y: 1, z: 0.60641}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 179.3447
+      scale: 1
+      locked: 0
+  - id: 72a84b858ec55749bbde30de7dfc1e9f
+    parents: []
+    deleted: 0
+    value:
+      id: 72a84b858ec55749bbde30de7dfc1e9f
+      finishes: []
+      kind: R10_AccessWalk
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u0411\u043e\u0440"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -1297.637, y: 0.182, z: -1062.817}
+      stretch: {x: 0.39062, y: 1, z: 0.47639}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 3.3551
+      roll: 0
+      yaw: 75.5591
+      scale: 1
+      locked: 0
+  - id: 5fdbb8fbbd1f5607a8940e4ddc497aac
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 5fdbb8fbbd1f5607a8940e4ddc497aac
+      finishes: []
+      kind: R10_Curb
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u0411\u043e\u0440"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -1304.179, y: 0.012, z: -1072.276}
+      stretch: {x: 1, y: 1, z: 5.29365}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 35.364
+      scale: 1
+      locked: 0
+  - id: e6df51ab5a37584caa3d5cb286fa1130
+    parents: []
+    deleted: 0
+    value:
+      id: e6df51ab5a37584caa3d5cb286fa1130
+      finishes: []
+      kind: R10_Curb
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u0411\u043e\u0440"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -1296.803, y: 0.012, z: -1061.883}
+      stretch: {x: 1, y: 1, z: 0.62795}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 35.364
+      scale: 1
+      locked: 0
+  - id: ac800b7f72da5e8eae5f06da26e03d4e
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: ac800b7f72da5e8eae5f06da26e03d4e
+      finishes: []
+      kind: R10_Zebra
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2765.07, y: 0.095, z: -4791.489}
+      stretch: {x: 1.36311, y: 1, z: 0.85}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 9.1221
+      scale: 1
+      locked: 0
+  - id: e194390947ed56ec81999ffef402b143
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: e194390947ed56ec81999ffef402b143
+      finishes: []
+      kind: R10_Zebra
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2794.272, y: 0.095, z: -4780.564}
+      stretch: {x: 1.36311, y: 1, z: 0.85}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 178.1038
+      scale: 1
+      locked: 0
+  - id: 2ec67ee118375715b0d926f146dc5f7f
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 2ec67ee118375715b0d926f146dc5f7f
+      finishes: []
+      kind: R10_Zebra
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2759.478, y: 0.095, z: -4745.394}
+      stretch: {x: 1.36311, y: 1, z: 0.85}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 345.8652
+      scale: 1
+      locked: 0
+  - id: 2344d008013652e8806e8e43e908b3da
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 2344d008013652e8806e8e43e908b3da
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442 \u041b\u0435\u043d\u0438\u043d\u0430"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2768.3, y: 0.055, z: -4776.133}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 269.4108
+      scale: 1
+      locked: 0
+  - id: 492bf8317b7a5984b20cf324c116f221
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 492bf8317b7a5984b20cf324c116f221
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2752.421, y: 0.055, z: -4757.904}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 183.239
+      scale: 1
+      locked: 0
+  - id: 5b885191a0f257308fa9d55cd0c35c44
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 5b885191a0f257308fa9d55cd0c35c44
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2758.407, y: 0.055, z: -4792.885}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 189.1221
+      scale: 1
+      locked: 0
+  - id: 575808247ded5f2eac88c7652d1e8b4d
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 575808247ded5f2eac88c7652d1e8b4d
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2801.079, y: 0.055, z: -4780.439}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 358.1038
+      scale: 1
+      locked: 0
+  - id: 32cceff08fc6568fab5285f312799dd9
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 32cceff08fc6568fab5285f312799dd9
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2752.816, y: 0.055, z: -4744.003}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 165.8652
+      scale: 1
+      locked: 0
+  models:
+  - kind: R10_AccessWalk
+    title: "\u041f\u043e\u0434\u0445\u043e\u0434 \u043a \u043f\u043e\u0441\u0430\u0434\u043e\u0447\u043d\u043e\u0439 \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0435"
+    category: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610"
+    tags: "\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430 \u0442\u0440\u043e\u0442\u0443\u0430\u0440 \u043f\u0430\u043d\u0434\u0443\u0441"
+    model: {fileID: 6537717380860620506, guid: 887c5730e19324a3988a0010b4d8e0e8, type: 3}
+    texture: {fileID: 0}

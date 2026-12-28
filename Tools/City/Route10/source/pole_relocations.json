@@ -1,0 +1,4623 @@
+{
+  "relocations": [
+    {
+      "before": [
+        -2750.2168,
+        -4763.1907
+      ],
+      "after": [
+        -2751.0416288439183,
+        -4758.512863173192
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 4.749999999999881,
+      "clearanceAudit": {
+        "p": [
+          -2751.0416288439183,
+          -4758.512863173192
+        ],
+        "rail": 5.682915486467708,
+        "decor": 2.239234996406401,
+        "road": [
+          2.2105890270360735,
+          1602224948224,
+          1564672801
+        ],
+        "walkway": 11.602339815591524,
+        "pole": 18.814431851266065,
+        "fixture": [
+          2.967096108259427,
+          "TrafficLight",
+          "492bf8317b7a5984b20cf324c116f221"
+        ],
+        "fillet": [
+          0.939538445469099,
+          "893255197-1602224948224-1220332477440"
+        ],
+        "buildingClear": true,
+        "span": 5.712706048452069,
+        "spanPair": 18.814431851266065,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -5
+        ],
+        "field": "left",
+        "point": [
+          -2750.2168,
+          -4763.1907
+        ],
+        "oldActive": 2.098989215320167,
+        "newActive": 0.9669349149825887,
+        "oldDecor": 1.8608912362373058,
+        "newDecor": 2.4740730131024105,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2713.1965,
+        -4762.6393
+      ],
+      "after": [
+        -2713.1965,
+        -4747.8893
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 14.75,
+      "clearanceAudit": {
+        "p": [
+          -2713.1965,
+          -4747.8893
+        ],
+        "rail": 9999,
+        "decor": 9999,
+        "road": [
+          0.8197429462106429,
+          1220332477440,
+          1191730935
+        ],
+        "walkway": 7.986280452163044,
+        "pole": 28.849795837233,
+        "fixture": [
+          9.224576561555562,
+          "RoadKit/Lamp",
+          "aaf55550e95856ae8c7eec6dc7576d0c"
+        ],
+        "fillet": [
+          21.84942095937576,
+          "4779450096-496820024320-1220332477440"
+        ],
+        "buildingClear": true,
+        "span": 15.96062547610771,
+        "spanPair": 28.849795837233,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -5
+        ],
+        "field": "left",
+        "point": [
+          -2713.1965,
+          -4762.6393
+        ],
+        "oldActive": 2.1000225274316104,
+        "newActive": 1.2107139200623243,
+        "oldDecor": 1.9662171262421426,
+        "newDecor": 2.2392206374052774,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2676.2526,
+        -4762.267
+      ],
+      "after": [
+        -2676.2526,
+        -4747.517
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 14.75,
+      "clearanceAudit": {
+        "p": [
+          -2676.2526,
+          -4747.517
+        ],
+        "rail": 9999,
+        "decor": 9999,
+        "road": [
+          0.6759592738603528,
+          1012049265664,
+          988329361
+        ],
+        "walkway": 8.039895712181705,
+        "pole": 28.848522677253285,
+        "fixture": [
+          5.823927588835244,
+          "RoadKit/Lamp",
+          "820bacfe729b52d58b05129e33ea1e1b"
+        ],
+        "fillet": [
+          6.277911117561492,
+          "4779450096-1012049265664-496820024320"
+        ],
+        "buildingClear": true,
+        "span": 15.896195181053288,
+        "spanPair": 28.848522677253285,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -5
+        ],
+        "field": "left",
+        "point": [
+          -2676.2526,
+          -4762.267
+        ],
+        "oldActive": 2.0999734626467728,
+        "newActive": 1.1463548855189423,
+        "oldDecor": 2.2744750141923147,
+        "newDecor": 2.3067249952772935,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2639.2824,
+        -4761.5742
+      ],
+      "after": [
+        -2639.2824,
+        -4746.8242
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 14.75,
+      "clearanceAudit": {
+        "p": [
+          -2639.2824,
+          -4746.8242
+        ],
+        "rail": 9999,
+        "decor": 9999,
+        "road": [
+          0.7645579570251373,
+          1005159147520,
+          981600730
+        ],
+        "walkway": 8.144221631949009,
+        "pole": 28.84878520856647,
+        "fixture": [
+          3.5945555775368367,
+          "RoadKit/Lamp",
+          "020fc69a79635db8917f2077e0d6f997"
+        ],
+        "fillet": [
+          11.02016584857054,
+          "3799996378-360856430592-1005159147520"
+        ],
+        "buildingClear": true,
+        "span": 16.031684099577497,
+        "spanPair": 28.84878520856647,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -5
+        ],
+        "field": "left",
+        "point": [
+          -2639.2824,
+          -4761.5742
+        ],
+        "oldActive": 2.099995341931636,
+        "newActive": 1.2816941584738575,
+        "oldDecor": 2.2486941972607597,
+        "newDecor": 2.1703634617319576,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2491.4251,
+        -4758.903
+      ],
+      "after": [
+        -2491.4251,
+        -4744.653
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 14.25,
+      "clearanceAudit": {
+        "p": [
+          -2491.4251,
+          -4744.653
+        ],
+        "rail": 9999,
+        "decor": 12.687657269390856,
+        "road": [
+          0.8753289193520919,
+          1340939713536,
+          1309511439
+        ],
+        "walkway": 7.800680130562334,
+        "pole": 30.347941748329138,
+        "fixture": [
+          10.575367823863218,
+          "TrafficLight",
+          "4782ae4f7ebb5e499e4c85509587dab1"
+        ],
+        "fillet": [
+          0.6942474857711548,
+          "893255184-1340939713536-410922418176"
+        ],
+        "buildingClear": true,
+        "span": 16.143625102687626,
+        "spanPair": 30.347941748329138,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -5
+        ],
+        "field": "left",
+        "point": [
+          -2491.4251,
+          -4758.903
+        ],
+        "oldActive": 2.0996831746164197,
+        "newActive": 1.8937774292859253,
+        "oldDecor": 1.766037580546817,
+        "newDecor": 1.5622774579928411,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2306.5798,
+        -4755.6019
+      ],
+      "after": [
+        -2307.7564025270935,
+        -4742.153271575761
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 13.499999999999902,
+      "clearanceAudit": {
+        "p": [
+          -2307.7564025270935,
+          -4742.153271575761
+        ],
+        "rail": 15.394177548619869,
+        "decor": 11.945140259889428,
+        "road": [
+          0.7462482209569066,
+          77477235712,
+          75661363
+        ],
+        "walkway": 8.715779449700303,
+        "pole": 29.58176443214499,
+        "fixture": [
+          1.8642418527574176,
+          "RoadKit/Lamp",
+          "9cdd3c78fe975727a1127bcb4df8c920"
+        ],
+        "fillet": [
+          11.063264201865021,
+          "893255183-77477235712-34903609344"
+        ],
+        "buildingClear": true,
+        "span": 15.425046294473153,
+        "spanPair": 29.58176443214499,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -5
+        ],
+        "field": "left",
+        "point": [
+          -2306.5798,
+          -4755.6019
+        ],
+        "oldActive": 2.0999939353938006,
+        "newActive": 1.9295058018583406,
+        "oldDecor": 1.6893819952633566,
+        "newDecor": 1.5191329922212866,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2201.6117,
+        -3327.6289
+      ],
+      "after": [
+        -2203.8617,
+        -3331.5260143170303
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 4.500000000000172,
+      "clearanceAudit": {
+        "p": [
+          -2203.8617,
+          -3331.5260143170303
+        ],
+        "rail": 5.6509270704463495,
+        "decor": 2.171226533468319,
+        "road": [
+          3.0920007788314434,
+          1100558607360,
+          1074764265
+        ],
+        "walkway": 17.232432987213237,
+        "pole": 14.571994497944134,
+        "fixture": [
+          20.760528401667884,
+          "CrossingSign",
+          "f6a85ae6bae755408aba0117447e971d"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.6912001078962176,
+        "spanPair": 14.571994497944134,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -4
+        ],
+        "field": "left",
+        "point": [
+          -2201.6117,
+          -3327.6289
+        ],
+        "oldActive": 2.100306125468508,
+        "newActive": 1.2037213612996303,
+        "oldDecor": 2.134384960399289,
+        "newDecor": 2.2795387442473056,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2233.0443,
+        -3314.7377
+      ],
+      "after": [
+        -2234.7544007166284,
+        -3319.4361631039296
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 4.999999999999979,
+      "clearanceAudit": {
+        "p": [
+          -2234.7544007166284,
+          -3319.4361631039296
+        ],
+        "rail": 5.561051894607528,
+        "decor": 2.1102802583676916,
+        "road": [
+          6.980010826655301,
+          156305987584,
+          152642566
+        ],
+        "walkway": 100.0,
+        "pole": 14.09734203894671,
+        "fixture": [
+          41.3181823020451,
+          "CrossingSign",
+          "f6a85ae6bae755408aba0117447e971d"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.562543365113576,
+        "spanPair": 14.09734203894671,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -4
+        ],
+        "field": "left",
+        "point": [
+          -2233.0443,
+          -3314.7377
+        ],
+        "oldActive": 2.099968438713491,
+        "newActive": 0.5621871807327089,
+        "oldDecor": 2.0221002212354384,
+        "newDecor": 2.888582892557894,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2267.2318,
+        -3300.547
+      ],
+      "after": [
+        -2268.6853856091343,
+        -3304.54069363834
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 4.250000000000071,
+      "clearanceAudit": {
+        "p": [
+          -2268.6853856091343,
+          -3304.54069363834
+        ],
+        "rail": 5.731674454872459,
+        "decor": 2.2790164813431932,
+        "road": [
+          5.3761055403894105,
+          156305987584,
+          152642566
+        ],
+        "walkway": 100.0,
+        "pole": 12.344696189003832,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.736184302759865,
+        "spanPair": 12.344696189003832,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -4
+        ],
+        "field": "left",
+        "point": [
+          -2267.2318,
+          -3300.547
+        ],
+        "oldActive": 2.1029830575545128,
+        "newActive": 1.4908965036196606,
+        "oldDecor": 1.9992340471324233,
+        "newDecor": 1.9667594627500773,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2369.041,
+        -3094.0619
+      ],
+      "after": [
+        -2369.791,
+        -3094.0619
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": false,
+      "moveM": 0.75,
+      "clearanceAudit": {
+        "p": [
+          -2369.791,
+          -3094.0619
+        ],
+        "rail": 2.107262627146147,
+        "decor": 9999,
+        "road": [
+          1.8426033652879248,
+          937074042880,
+          915111370
+        ],
+        "walkway": 6.261501764578168,
+        "pole": 31.54556559280518,
+        "fixture": [
+          9.315337514550926,
+          "TrafficLight",
+          "1df7cffea8365703997671911a824fa8"
+        ],
+        "fillet": [
+          16.42126929625131,
+          "12158365163-997888185344-1405947524096"
+        ],
+        "buildingClear": true,
+        "span": 5.575670572183743,
+        "spanPair": null,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -4
+        ],
+        "field": "left",
+        "point": [
+          -2369.041,
+          -3094.0619
+        ],
+        "oldActive": 2.125280890463247,
+        "newActive": 1.4582808063285428,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2305.775,
+        -2996.8288
+      ],
+      "after": [
+        -2303.826442841485,
+        -2997.9538
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 2.250000000000086,
+      "clearanceAudit": {
+        "p": [
+          -2303.826442841485,
+          -2997.9538
+        ],
+        "rail": 2.10625294504713,
+        "decor": 9999,
+        "road": [
+          5.075751086901082,
+          78769107968,
+          76922957
+        ],
+        "walkway": 19.590293875434458,
+        "pole": 11.247662380107034,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.5627516839018245,
+        "spanPair": 11.247662380107034,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -3
+        ],
+        "field": "left",
+        "point": [
+          -2305.775,
+          -2996.8288
+        ],
+        "oldActive": 2.1370594443098083,
+        "newActive": 0.13689479249173828,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2250.3446,
+        -2859.0226
+      ],
+      "after": [
+        -2247.4719333383036,
+        -2861.433053536324
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 3.750000000000016,
+      "clearanceAudit": {
+        "p": [
+          -2247.4719333383036,
+          -2861.433053536324
+        ],
+        "rail": 2.1042265534073916,
+        "decor": 9999,
+        "road": [
+          5.192312125592078,
+          78769107968,
+          76922957
+        ],
+        "walkway": 17.06825147382042,
+        "pole": 11.670861454352742,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.664047575830151,
+        "spanPair": 11.670861454352742,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -3
+        ],
+        "field": "left",
+        "point": [
+          -2250.3446,
+          -2859.0226
+        ],
+        "oldActive": 1.6710403716423894,
+        "newActive": 1.4707219076583196,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2221.7007,
+        -2790.3472
+      ],
+      "after": [
+        -2218.8861174377002,
+        -2791.9722
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 3.2500000000001688,
+      "clearanceAudit": {
+        "p": [
+          -2218.8861174377002,
+          -2791.9722
+        ],
+        "rail": 2.1205582004859314,
+        "decor": 9999,
+        "road": [
+          5.255883531948738,
+          78769107968,
+          76922957
+        ],
+        "walkway": 15.766077735951379,
+        "pole": 24.039699372712906,
+        "fixture": [
+          40.025451412293485,
+          "Shelter",
+          "e179a864d67154fa871e644fa64031f2"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.612284310399423,
+        "spanPair": 24.039699372712906,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -3
+        ],
+        "field": "left",
+        "point": [
+          -2221.7007,
+          -2790.3472
+        ],
+        "oldActive": 2.1208831353413946,
+        "newActive": 1.0916527351618408,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2209.1185,
+        -2756.0808
+      ],
+      "after": [
+        -2205.4323158006996,
+        -2758.66189396358
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 4.500000000000071,
+      "clearanceAudit": {
+        "p": [
+          -2205.4323158006996,
+          -2758.66189396358
+        ],
+        "rail": 2.1770532674339904,
+        "decor": 9999,
+        "road": [
+          4.926088492912248,
+          78769107968,
+          76922957
+        ],
+        "walkway": 14.610738605956294,
+        "pole": 23.950455450353335,
+        "fixture": [
+          15.995909195147457,
+          "BusSign",
+          "1512a963baf05de3a00ed54b047ebcdd"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.738244738430519,
+        "spanPair": 23.950455450353335,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -3
+        ],
+        "field": "left",
+        "point": [
+          -2209.1185,
+          -2756.0808
+        ],
+        "oldActive": 2.099709290408444,
+        "newActive": 1.2437778391322034,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2194.8674,
+        -2721.98
+      ],
+      "after": [
+        -2191.386003811772,
+        -2724.417699854492
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 4.250000000000152,
+      "clearanceAudit": {
+        "p": [
+          -2191.386003811772,
+          -2724.417699854492
+        ],
+        "rail": 2.1532310116039306,
+        "decor": 9999,
+        "road": [
+          4.364164675352878,
+          78769107968,
+          76922957
+        ],
+        "walkway": 5.578270261183095,
+        "pole": 23.786627558425323,
+        "fixture": [
+          5.852738702249258,
+          "TramSign",
+          "18450751fadf5ecab0fe87f98fa9f54e"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.663975993812651,
+        "spanPair": 23.786627558425323,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -3
+        ],
+        "field": "left",
+        "point": [
+          -2194.8674,
+          -2721.98
+        ],
+        "oldActive": 2.097490616154072,
+        "newActive": 1.467200233469465,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2180.8097,
+        -2687.7944
+      ],
+      "after": [
+        -2177.572067231202,
+        -2688.07765616393
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 3.249999999999811,
+      "clearanceAudit": {
+        "p": [
+          -2177.572067231202,
+          -2688.07765616393
+        ],
+        "rail": 2.1417133518124487,
+        "decor": 9999,
+        "road": [
+          4.571137902414371,
+          78769107968,
+          76922957
+        ],
+        "walkway": 2.511854769583964,
+        "pole": 11.281875182172367,
+        "fixture": [
+          14.21084355310253,
+          "TramSign",
+          "28e4cdfa755f55d587e70f5c2fc670d4"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.6767365255430455,
+        "spanPair": 11.281875182172367,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -3
+        ],
+        "field": "left",
+        "point": [
+          -2180.8097,
+          -2687.7944
+        ],
+        "oldActive": 2.099991058494164,
+        "newActive": 0.9906540791419796,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -2166.8684,
+        -2653.5292
+      ],
+      "after": [
+        -2165.5278222245415,
+        -2654.654078316951
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 1.749999999999956,
+      "clearanceAudit": {
+        "p": [
+          -2165.5278222245415,
+          -2654.654078316951
+        ],
+        "rail": 2.1435289663000168,
+        "decor": 9999,
+        "road": [
+          3.7755541677057725,
+          78769107968,
+          76922957
+        ],
+        "walkway": 19.596126960888125,
+        "pole": 9.715218443795813,
+        "fixture": [
+          28.84415016493839,
+          "TramSign",
+          "28e4cdfa755f55d587e70f5c2fc670d4"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.648036927284627,
+        "spanPair": 9.715218443795813,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -3,
+          -3
+        ],
+        "field": "left",
+        "point": [
+          -2166.8684,
+          -2653.5292
+        ],
+        "oldActive": 2.1000262188719163,
+        "newActive": 0.5148914144998417,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1970.3763,
+        -4491.8436
+      ],
+      "after": [
+        -1973.3763,
+        -4491.8436
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 3.0,
+      "clearanceAudit": {
+        "p": [
+          -1973.3763,
+          -4491.8436
+        ],
+        "rail": 5.551121857280854,
+        "decor": 2.1010814263007225,
+        "road": [
+          1.8328749238847148,
+          1210750901248,
+          1182373927
+        ],
+        "walkway": 100.0,
+        "pole": 7.1997730200332875,
+        "fixture": [
+          20.545786196931058,
+          "RoadKit/Lamp",
+          "c942472fe9255609958d089b54743268"
+        ],
+        "fillet": [
+          48.21061887976556,
+          "11034493708-1629064751104-417334007808"
+        ],
+        "buildingClear": true,
+        "span": 5.551258936571296,
+        "spanPair": 7.1997730200332875,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -5
+        ],
+        "field": "left",
+        "point": [
+          -1970.3763,
+          -4491.8436
+        ],
+        "oldActive": 2.099960875244795,
+        "newActive": 2.5513923598181703,
+        "oldDecor": 1.6148011009197685,
+        "newDecor": 0.8986486687300335,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1970.9286,
+        -4454.8747
+      ],
+      "after": [
+        -1973.8830232590367,
+        -4454.353755466999
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 3.0000000000001505,
+      "clearanceAudit": {
+        "p": [
+          -1973.8830232590367,
+          -4454.353755466999
+        ],
+        "rail": 5.554546671249586,
+        "decor": 2.104408176910541,
+        "road": [
+          1.7555950588484093,
+          1210750901248,
+          1182373927
+        ],
+        "walkway": 100.0,
+        "pole": 7.1685846614384685,
+        "fixture": [
+          21.884435448451466,
+          "RoadKit/Lamp",
+          "20872d50be5253c880e2b64837bdc4ed"
+        ],
+        "fillet": [
+          18.17826639186859,
+          "11034493708-1629064751104-417334007808"
+        ],
+        "buildingClear": true,
+        "span": 5.582630776361514,
+        "spanPair": 7.1685846614384685,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -5
+        ],
+        "field": "left",
+        "point": [
+          -1970.9286,
+          -4454.8747
+        ],
+        "oldActive": 2.0999973481997474,
+        "newActive": 2.607383764188404,
+        "oldDecor": 1.7189148556161487,
+        "newDecor": 0.8427501423528052,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1966.7291,
+        -4454.812
+      ],
+      "after": [
+        -1966.19876991411,
+        -4455.342330085889
+      ],
+      "legacy": 0,
+      "field": "right",
+      "pair": true,
+      "moveM": 0.749999999999805,
+      "clearanceAudit": {
+        "p": [
+          -1966.19876991411,
+          -4455.342330085889
+        ],
+        "rail": 2.115742540555422,
+        "decor": 5.565871843346472,
+        "road": [
+          1.746613745667804,
+          1629064751104,
+          1590883546
+        ],
+        "walkway": 19.526539039728554,
+        "pole": 7.747582154848741,
+        "fixture": [
+          21.851722824682767,
+          "RoadKit/Lamp",
+          "294687f9c33a5dc49cdef6a0b37ed80f"
+        ],
+        "fillet": [
+          12.491239024294341,
+          "11034493708-1629064751104-417334007808"
+        ],
+        "buildingClear": true,
+        "span": 5.59051593917135,
+        "spanPair": 7.747582154848741,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -5
+        ],
+        "field": "right",
+        "point": [
+          -1966.7291,
+          -4454.812
+        ],
+        "oldActive": 2.0999706916497076,
+        "newActive": 1.5925795266228382,
+        "oldDecor": 5.9188680872544355,
+        "newDecor": 5.042713208888616,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1971.481,
+        -4417.9059
+      ],
+      "after": [
+        -1974.5350010175541,
+        -4416.794334534191
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 3.250000000000053,
+      "clearanceAudit": {
+        "p": [
+          -1974.5350010175541,
+          -4416.794334534191
+        ],
+        "rail": 5.5799231664216355,
+        "decor": 2.12957123649938,
+        "road": [
+          1.7355687939167685,
+          1210750901248,
+          1182373927
+        ],
+        "walkway": 27.123426388655886,
+        "pole": 7.328928026248565,
+        "fixture": [
+          20.76352835033227,
+          "RoadKit/Lamp",
+          "20872d50be5253c880e2b64837bdc4ed"
+        ],
+        "fillet": [
+          12.126684032546176,
+          "11034391300-1210750901248-132178540544"
+        ],
+        "buildingClear": true,
+        "span": 5.704145894223122,
+        "spanPair": 7.328928026248565,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -5
+        ],
+        "field": "left",
+        "point": [
+          -1971.481,
+          -4417.9059
+        ],
+        "oldActive": 2.100010326487054,
+        "newActive": 2.550897453134246,
+        "oldDecor": 1.8142394003031355,
+        "newDecor": 0.8994338444027614,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1972.0504,
+        -4380.9461
+      ],
+      "after": [
+        -1975.4972271355427,
+        -4380.338331378166
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 3.49999999999991,
+      "clearanceAudit": {
+        "p": [
+          -1975.4972271355427,
+          -4380.338331378166
+        ],
+        "rail": 5.575210844249413,
+        "decor": 2.122786023540362,
+        "road": [
+          1.899528803332192,
+          1210750901248,
+          1182373927
+        ],
+        "walkway": 4.785794720826969,
+        "pole": 7.664192626803583,
+        "fixture": [
+          10.297971949728407,
+          "CrossingSign",
+          "e757bcbd05f4550ba86e132b512b2e74"
+        ],
+        "fillet": [
+          8.899916892212968,
+          "1127125577-34903628800-1210750901248"
+        ],
+        "buildingClear": true,
+        "span": 5.629759584378373,
+        "spanPair": 7.664192626803583,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -5
+        ],
+        "field": "left",
+        "point": [
+          -1972.0504,
+          -4380.9461
+        ],
+        "oldActive": 2.100024902649132,
+        "newActive": 2.159796467786713,
+        "oldDecor": 1.8753403389301828,
+        "newDecor": 1.2931889987036862,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1972.7659,
+        -4343.9802
+      ],
+      "after": [
+        -1976.4589290737958,
+        -4343.329019333749
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 3.7499999999999805,
+      "clearanceAudit": {
+        "p": [
+          -1976.4589290737958,
+          -4343.329019333749
+        ],
+        "rail": 5.591022025600581,
+        "decor": 2.1408132181778705,
+        "road": [
+          1.7622387665085046,
+          1603400482816,
+          1565820784
+        ],
+        "walkway": 12.405558395085409,
+        "pole": 7.912813270746407,
+        "fixture": [
+          16.556685205269996,
+          "RoadKit/Lamp",
+          "514042a249405d169c0a1af6f84ebde7"
+        ],
+        "fillet": [
+          28.481695092655265,
+          "1127125577-1603400482816-34903628800"
+        ],
+        "buildingClear": true,
+        "span": 5.6363897923981865,
+        "spanPair": 7.912813270746407,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -5
+        ],
+        "field": "left",
+        "point": [
+          -1972.7659,
+          -4343.9802
+        ],
+        "oldActive": 2.099988565036584,
+        "newActive": 1.9096461459206113,
+        "oldDecor": 1.7309451704116707,
+        "newDecor": 1.5405880768108977,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1973.4769,
+        -4307.014
+      ],
+      "after": [
+        -1977.099121848584,
+        -4306.043428580866
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 3.7500000000000044,
+      "clearanceAudit": {
+        "p": [
+          -1977.099121848584,
+          -4306.043428580866
+        ],
+        "rail": 5.593180725082177,
+        "decor": 2.143868001537913,
+        "road": [
+          1.8126040166220196,
+          1603400482816,
+          1565820784
+        ],
+        "walkway": 11.548627772177944,
+        "pole": 7.8718697214711275,
+        "fixture": [
+          14.502542452429553,
+          "RoadKit/Lamp",
+          "652013c2344c56e2a594e4e8d503ce1f"
+        ],
+        "fillet": [
+          18.699797255617238,
+          "14359726505-1614573492224-1603400482816"
+        ],
+        "buildingClear": true,
+        "span": 5.687690256584075,
+        "spanPair": 7.8718697214711275,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -5
+        ],
+        "field": "left",
+        "point": [
+          -1973.4769,
+          -4307.014
+        ],
+        "oldActive": 2.0999639863756725,
+        "newActive": 1.9882831424560639,
+        "oldDecor": 1.5725973019877677,
+        "newDecor": 1.461118718607381,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1980.3768,
+        -4048.007
+      ],
+      "after": [
+        -1980.9513333323393,
+        -4047.524909292735
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 0.7500000000000727,
+      "clearanceAudit": {
+        "p": [
+          -1980.9513333323393,
+          -4047.524909292735
+        ],
+        "rail": 5.498451834740333,
+        "decor": 2.102941807530339,
+        "road": [
+          2.106815910883155,
+          1603400482816,
+          1565820784
+        ],
+        "walkway": -0.15743348087069875,
+        "pole": 7.225345666451717,
+        "fixture": [
+          10.191266816960917,
+          "TrafficLight",
+          "f83271b109b358bc8b46eecd98e785cd"
+        ],
+        "fillet": [
+          8.2372557846602,
+          "4031631537-1603400482816-1603400481792"
+        ],
+        "buildingClear": true,
+        "span": 5.5233118673936445,
+        "spanPair": 7.225345666451717,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -4
+        ],
+        "field": "left",
+        "point": [
+          -1980.3768,
+          -4048.007
+        ],
+        "oldActive": 4.511298215732633,
+        "newActive": 4.912199685585348,
+        "oldDecor": 1.9807670846951535,
+        "newDecor": 1.5208597250646105,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1979.7526,
+        -4011.517
+      ],
+      "after": [
+        -1989.2788794416288,
+        -4006.017
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 10.999999999999918,
+      "clearanceAudit": {
+        "p": [
+          -1989.2788794416288,
+          -4006.017
+        ],
+        "rail": 13.858909164704233,
+        "decor": 10.357649554950179,
+        "road": [
+          0.7899185824340282,
+          34903701504,
+          34085646
+        ],
+        "walkway": 0.6428652245818195,
+        "pole": 25.49316511564887,
+        "fixture": [
+          1.9946525877958448,
+          "RoadKit/Lamp",
+          "5009297a8e9f52dfa194b70ded3334d9"
+        ],
+        "fillet": [
+          0.8490193093433054,
+          "4031631539-34903701504-840976343040"
+        ],
+        "buildingClear": true,
+        "span": 14.919411037242423,
+        "spanPair": 25.49316511564887,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -4
+        ],
+        "field": "left",
+        "point": [
+          -1979.7526,
+          -4011.517
+        ],
+        "oldActive": 4.960872183261142,
+        "newActive": 4.441157672413836,
+        "oldDecor": 2.0068133383619458,
+        "newDecor": 0.9655232729181339,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1980.7507,
+        -3972.4218
+      ],
+      "after": [
+        -1989.7507,
+        -3972.4218
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 9.0,
+      "clearanceAudit": {
+        "p": [
+          -1989.7507,
+          -3972.4218
+        ],
+        "rail": 13.61141665289227,
+        "decor": 10.16028444702087,
+        "road": [
+          0.8379134976996596,
+          34903701504,
+          34085646
+        ],
+        "walkway": 4.630702246449869,
+        "pole": 24.76211471603357,
+        "fixture": [
+          5.544938334192923,
+          "RoadKit/Lamp",
+          "dd90fa7b5f46509187b01af775dc33f5"
+        ],
+        "fillet": [
+          33.92848989109275,
+          "4031631539-34903701504-840976343040"
+        ],
+        "buildingClear": true,
+        "span": 13.784966401878822,
+        "spanPair": 24.76211471603357,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -4
+        ],
+        "field": "left",
+        "point": [
+          -1980.7507,
+          -3972.4218
+        ],
+        "oldActive": 5.168466589059438,
+        "newActive": 4.613436301217047,
+        "oldDecor": 1.8575988626397066,
+        "newDecor": 1.162325688011398,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1977.6358,
+        -3752.4706
+      ],
+      "after": [
+        -1968.8858,
+        -3752.4706
+      ],
+      "legacy": 0,
+      "field": "right",
+      "pair": true,
+      "moveM": 8.75,
+      "clearanceAudit": {
+        "p": [
+          -1968.8858,
+          -3752.4706
+        ],
+        "rail": 10.299644300573615,
+        "decor": 13.749916996767666,
+        "road": [
+          0.6513655225898303,
+          1040442493952,
+          1016057123
+        ],
+        "walkway": 4.656840194859706,
+        "pole": 26.14466711052172,
+        "fixture": [
+          1.8740574697698758,
+          "RoadKit/Lamp",
+          "781f1dca08d5511d9b54a428f54c1cd4"
+        ],
+        "fillet": [
+          27.57045273476666,
+          "4071311042-1242023000064-34903701504"
+        ],
+        "buildingClear": true,
+        "span": 13.750119131208153,
+        "spanPair": 26.14466711052172,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -4
+        ],
+        "field": "right",
+        "point": [
+          -1977.6358,
+          -3752.4706
+        ],
+        "oldActive": 2.0999714599602552,
+        "newActive": 1.5501608235339275,
+        "oldDecor": 5.554339909487951,
+        "newDecor": 5.000437984920712,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1978.2468,
+        -3715.5027
+      ],
+      "after": [
+        -1977.4276479557109,
+        -3716.0762764363512
+      ],
+      "legacy": 0,
+      "field": "right",
+      "pair": true,
+      "moveM": 1.0000000000001232,
+      "clearanceAudit": {
+        "p": [
+          -1977.4276479557109,
+          -3716.0762764363512
+        ],
+        "rail": 2.107714984499763,
+        "decor": 5.55791292840818,
+        "road": [
+          0.7960987634239567,
+          1040442493952,
+          1016057123
+        ],
+        "walkway": 13.08928687416256,
+        "pole": 18.142724741914826,
+        "fixture": [
+          9.270234100488834,
+          "RoadKit/Lamp",
+          "6a5018ec5c1f5acda3ebee87a1666a5a"
+        ],
+        "fillet": [
+          20.434267114796228,
+          "4071311042-34903701504-1242023000064"
+        ],
+        "buildingClear": true,
+        "span": 5.584641082260315,
+        "spanPair": 18.142724741914826,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -4
+        ],
+        "field": "right",
+        "point": [
+          -1978.2468,
+          -3715.5027
+        ],
+        "oldActive": 2.100034301322289,
+        "newActive": 1.2933056845623845,
+        "oldDecor": 5.486596755999271,
+        "newDecor": 4.743549523326092,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1978.858,
+        -3678.5347
+      ],
+      "after": [
+        -1977.8340599446387,
+        -3679.251670545439
+      ],
+      "legacy": 0,
+      "field": "right",
+      "pair": true,
+      "moveM": 1.2500000000000424,
+      "clearanceAudit": {
+        "p": [
+          -1977.8340599446387,
+          -3679.251670545439
+        ],
+        "rail": 2.106036501922878,
+        "decor": 5.556908630217929,
+        "road": [
+          0.9113741238197859,
+          1040442493952,
+          1016057123
+        ],
+        "walkway": 13.205246098917154,
+        "pole": 18.465929832315805,
+        "fixture": [
+          9.693454063238576,
+          "RoadKit/Lamp",
+          "b7a944b3a7dd5a528b9f892caf7f03da"
+        ],
+        "fillet": [
+          8.087328778154747,
+          "1420564688-131659817984-1040442493952"
+        ],
+        "buildingClear": true,
+        "span": 5.721643124077159,
+        "spanPair": 18.465929832315805,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -4
+        ],
+        "field": "right",
+        "point": [
+          -1978.858,
+          -3678.5347
+        ],
+        "oldActive": 2.09997276052959,
+        "newActive": 1.0953238991640821,
+        "oldDecor": 5.394751234951671,
+        "newDecor": 4.546153940184193,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1979.4691,
+        -3641.5667
+      ],
+      "after": [
+        -1978.6030745962155,
+        -3641.0667
+      ],
+      "legacy": 0,
+      "field": "right",
+      "pair": true,
+      "moveM": 1.0000000000000822,
+      "clearanceAudit": {
+        "p": [
+          -1978.6030745962155,
+          -3641.0667
+        ],
+        "rail": 2.1177205183230385,
+        "decor": 5.568160200593299,
+        "road": [
+          0.749671303944349,
+          1040442493952,
+          1016057123
+        ],
+        "walkway": 13.573127359681557,
+        "pole": 18.05709117452856,
+        "fixture": [
+          9.708376807114474,
+          "RoadKit/Lamp",
+          "4e0efd680e8e5364936d21a4ffb88391"
+        ],
+        "fillet": [
+          16.641541248430414,
+          "4071311050-34903701504-414598043648"
+        ],
+        "buildingClear": true,
+        "span": 5.585046180241921,
+        "spanPair": 18.05709117452856,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -4
+        ],
+        "field": "right",
+        "point": [
+          -1979.4691,
+          -3641.5667
+        ],
+        "oldActive": 2.100027844012531,
+        "newActive": 1.240138699030645,
+        "oldDecor": 5.27720204988498,
+        "newDecor": 4.690580392044032,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1694.116,
+        -1612.0195
+      ],
+      "after": [
+        -1693.2552418980017,
+        -1612.5195
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 0.9954418667886473,
+      "clearanceAudit": {
+        "p": [
+          -1693.2552418980017,
+          -1612.5195
+        ],
+        "rail": 1.6408335724838936,
+        "decor": 9999,
+        "road": [
+          2.849931446290581,
+          1345969669120,
+          1314423505
+        ],
+        "walkway": 16.819785506775897,
+        "pole": 7.760319956115481,
+        "fixture": [
+          21.11014967713107,
+          "BusSign",
+          "a3d182c081a95281bd1efeda6934f95b"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.012290828772493,
+        "spanPair": 7.760319956115481,
+        "sameSide": false,
+        "bridge": true,
+        "deckMargin": 0.40000000000009095
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "left",
+        "point": [
+          -1694.116,
+          -1612.0195
+        ],
+        "oldActive": 1.5033762616987694,
+        "newActive": 0.645527246717101,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": true,
+        "deckMargin": 1.5658848088044124
+      }
+    },
+    {
+      "before": [
+        -1700.0177,
+        -1608.7127
+      ],
+      "after": [
+        -1699.265821783032,
+        -1609.2127
+      ],
+      "legacy": 0,
+      "field": "right",
+      "pair": true,
+      "moveM": 0.90295119090195,
+      "clearanceAudit": {
+        "p": [
+          -1699.265821783032,
+          -1609.2127
+        ],
+        "rail": 1.842354008135242,
+        "decor": 9999,
+        "road": [
+          2.543662837731076,
+          1395917660160,
+          1363200840
+        ],
+        "walkway": 13.168913701323483,
+        "pole": 6.8601746912400285,
+        "fixture": [
+          27.9590635580291,
+          "BusSign",
+          "a3d182c081a95281bd1efeda6934f95b"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.216640250480715,
+        "spanPair": 6.8601746912400285,
+        "sameSide": false,
+        "bridge": true,
+        "deckMargin": 0.16000000000008185
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "right",
+        "point": [
+          -1700.0177,
+          -1608.7127
+        ],
+        "oldActive": 1.4994917854310421,
+        "newActive": 2.7446293241289483,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": true,
+        "deckMargin": -0.8971738348427607
+      }
+    },
+    {
+      "before": [
+        -1674.8555,
+        -1580.5872
+      ],
+      "after": [
+        -1672.9042193236921,
+        -1581.5872
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 2.1926003461032453,
+      "clearanceAudit": {
+        "p": [
+          -1672.9042193236921,
+          -1581.5872
+        ],
+        "rail": 1.6462533585937416,
+        "decor": 9999,
+        "road": [
+          2.7218193140218894,
+          1345969669120,
+          1314423505
+        ],
+        "walkway": 20.64267382230328,
+        "pole": 9.289153482510816,
+        "fixture": [
+          25.319963230140775,
+          "TramPlatform",
+          "31295bfceef25012af15006be6febd68"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.112674089556544,
+        "spanPair": 9.289153482510816,
+        "sameSide": false,
+        "bridge": true,
+        "deckMargin": 0.40000000000009095
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "left",
+        "point": [
+          -1674.8555,
+          -1580.5872
+        ],
+        "oldActive": 1.4995008748771657,
+        "newActive": 0.5326322170394727,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": true,
+        "deckMargin": 3.0123970368883874
+      }
+    },
+    {
+      "before": [
+        -1680.7906,
+        -1576.6787
+      ],
+      "after": [
+        -1678.6935233405707,
+        -1577.6787
+      ],
+      "legacy": 0,
+      "field": "right",
+      "pair": true,
+      "moveM": 2.323301641096884,
+      "clearanceAudit": {
+        "p": [
+          -1678.6935233405707,
+          -1577.6787
+        ],
+        "rail": 1.8750109793762229,
+        "decor": 9999,
+        "road": [
+          2.452038692373973,
+          1345969670144,
+          1314423506
+        ],
+        "walkway": 100.0,
+        "pole": 6.9851566374596015,
+        "fixture": [
+          26.13203120760935,
+          "TramSign",
+          "93f87453bd325aaea5af3f758781def3"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.346948801754696,
+        "spanPair": 6.9851566374596015,
+        "sameSide": false,
+        "bridge": true,
+        "deckMargin": 0.16000000000008185
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "right",
+        "point": [
+          -1680.7906,
+          -1576.6787
+        ],
+        "oldActive": 1.4999999610206205,
+        "newActive": 4.173668074325792,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": true,
+        "deckMargin": -2.3090861696769025
+      }
+    },
+    {
+      "before": [
+        -1650.1234,
+        -1546.1836
+      ],
+      "after": [
+        -1647.5831764531,
+        -1548.1836
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 3.2330690787896073,
+      "clearanceAudit": {
+        "p": [
+          -1647.5831764531,
+          -1548.1836
+        ],
+        "rail": 4.080544953105166,
+        "decor": 9999,
+        "road": [
+          0.18531831087499118,
+          1345969669120,
+          1314423505
+        ],
+        "walkway": 8.575913685066709,
+        "pole": 10.249937834974281,
+        "fixture": [
+          3.427843067776277,
+          "TramSign",
+          "8f52efb0fe3d586099afc8eb8a0fb75c"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 7.385864347486683,
+        "spanPair": 10.249937834974281,
+        "sameSide": false,
+        "bridge": true,
+        "deckMargin": 0.75
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "left",
+        "point": [
+          -1650.1234,
+          -1546.1836
+        ],
+        "oldActive": 1.518530769556884,
+        "newActive": 0.8683142515360457,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": true,
+        "deckMargin": 6.013341660955803
+      }
+    },
+    {
+      "before": [
+        -1584.3873,
+        -1474.2913
+      ],
+      "after": [
+        -1584.7822675789598,
+        -1474.2913
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 0.39496757895972223,
+      "clearanceAudit": {
+        "p": [
+          -1584.7822675789598,
+          -1474.2913
+        ],
+        "rail": 1.8302414728304883,
+        "decor": 9999,
+        "road": [
+          10.438528415950408,
+          1345969669120,
+          1314423505
+        ],
+        "walkway": 100.0,
+        "pole": 7.5170772733984546,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.308657697888638,
+        "spanPair": 7.5170772733984546,
+        "sameSide": false,
+        "bridge": true,
+        "deckMargin": 0.16000000000008185
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "left",
+        "point": [
+          -1584.3873,
+          -1474.2913
+        ],
+        "oldActive": 1.498779149309261,
+        "newActive": 2.202863913313714,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": true,
+        "deckMargin": -0.23496757895964038
+      }
+    },
+    {
+      "before": [
+        -1591.9018,
+        -1471.8791
+      ],
+      "after": [
+        -1591.5014509243695,
+        -1471.8791
+      ],
+      "legacy": 0,
+      "field": "right",
+      "pair": true,
+      "moveM": 0.40034907563062916,
+      "clearanceAudit": {
+        "p": [
+          -1591.5014509243695,
+          -1471.8791
+        ],
+        "rail": 1.8293651237283046,
+        "decor": 9999,
+        "road": [
+          3.316630179976662,
+          1345969669120,
+          1314423505
+        ],
+        "walkway": 100.0,
+        "pole": 7.139056917354721,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.309143452129688,
+        "spanPair": 7.139056917354721,
+        "sameSide": false,
+        "bridge": true,
+        "deckMargin": 0.16000000000008185
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "right",
+        "point": [
+          -1591.9018,
+          -1471.8791
+        ],
+        "oldActive": 1.5000606068090567,
+        "newActive": 2.2084488031675495,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": true,
+        "deckMargin": -0.2403490756305473
+      }
+    },
+    {
+      "before": [
+        -1571.8575,
+        -1439.6693
+      ],
+      "after": [
+        -1572.1732481881206,
+        -1439.6693
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 0.3157481881205513,
+      "clearanceAudit": {
+        "p": [
+          -1572.1732481881206,
+          -1439.6693
+        ],
+        "rail": 1.8299596972235663,
+        "decor": 9999,
+        "road": [
+          8.22539503565135,
+          1345969669120,
+          1314423505
+        ],
+        "walkway": 100.0,
+        "pole": 7.411187207718629,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.288742229156919,
+        "spanPair": 7.411187207718629,
+        "sameSide": false,
+        "bridge": true,
+        "deckMargin": 0.16000000000008185
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "left",
+        "point": [
+          -1571.8575,
+          -1439.6693
+        ],
+        "oldActive": 1.4995488729835131,
+        "newActive": 2.1271140950604432,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": true,
+        "deckMargin": -0.15574818812046942
+      }
+    },
+    {
+      "before": [
+        -1579.0764,
+        -1436.9726
+      ],
+      "after": [
+        -1578.7634850476195,
+        -1436.9726
+      ],
+      "legacy": 0,
+      "field": "right",
+      "pair": true,
+      "moveM": 0.31291495238042444,
+      "clearanceAudit": {
+        "p": [
+          -1578.7634850476195,
+          -1436.9726
+        ],
+        "rail": 1.8295600537772212,
+        "decor": 9999,
+        "road": [
+          1.1048720065199875,
+          1345969669120,
+          1314423505
+        ],
+        "walkway": 100.0,
+        "pole": 7.120632890010366,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.288037940741416,
+        "spanPair": 7.120632890010366,
+        "sameSide": false,
+        "bridge": true,
+        "deckMargin": 0.16000000000008185
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "right",
+        "point": [
+          -1579.0764,
+          -1436.9726
+        ],
+        "oldActive": 1.4999886247555176,
+        "newActive": 2.1238593329754853,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": true,
+        "deckMargin": -0.15291495238034258
+      }
+    },
+    {
+      "before": [
+        -1530.1597,
+        -1337.0301
+      ],
+      "after": [
+        -1528.5736613726858,
+        -1337.7696819580462
+      ],
+      "legacy": 2,
+      "field": "left",
+      "pair": true,
+      "moveM": 1.750000000000008,
+      "clearanceAudit": {
+        "p": [
+          -1528.5736613726858,
+          -1337.7696819580462
+        ],
+        "rail": 2.3353608024552592,
+        "decor": 9999,
+        "road": [
+          7.203247983271684,
+          1345969668096,
+          1314423504
+        ],
+        "walkway": 100.0,
+        "pole": 24.95882389091752,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.76716281731967,
+        "spanPair": 24.95882389091752,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "left",
+        "point": [
+          -1530.1597,
+          -1337.0301
+        ],
+        "oldActive": 2.1000142536225432,
+        "newActive": 0.5857013468940272,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1515.8753,
+        -1302.9317
+      ],
+      "after": [
+        -1513.8361074791674,
+        -1303.8825910889166
+      ],
+      "legacy": 2,
+      "field": "left",
+      "pair": true,
+      "moveM": 2.2500000000000457,
+      "clearanceAudit": {
+        "p": [
+          -1513.8361074791674,
+          -1303.8825910889166
+        ],
+        "rail": 2.323978434918347,
+        "decor": 9999,
+        "road": [
+          7.193662217577865,
+          1345969668096,
+          1314423504
+        ],
+        "walkway": 100.0,
+        "pole": 25.370203484679205,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.7744265233938785,
+        "spanPair": 25.370203484679205,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "left",
+        "point": [
+          -1515.8753,
+          -1302.9317
+        ],
+        "oldActive": 2.099999416278558,
+        "newActive": 0.07499644713842862,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1500.9085,
+        -1269.3059
+      ],
+      "after": [
+        -1499.0958844259267,
+        -1270.1511365234815
+      ],
+      "legacy": 2,
+      "field": "left",
+      "pair": true,
+      "moveM": 2.000000000000027,
+      "clearanceAudit": {
+        "p": [
+          -1499.0958844259267,
+          -1270.1511365234815
+        ],
+        "rail": 2.174000633051573,
+        "decor": 9999,
+        "road": [
+          7.1472290961075675,
+          1345969668096,
+          1314423504
+        ],
+        "walkway": 100.0,
+        "pole": 25.399736590874586,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.6321402072076,
+        "spanPair": 25.399736590874586,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "left",
+        "point": [
+          -1500.9085,
+          -1269.3059
+        ],
+        "oldActive": 2.0982718251056705,
+        "newActive": 0.17432916072263507,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1482.0242,
+        -1237.8594
+      ],
+      "after": [
+        -1480.1811079003498,
+        -1239.14994698179
+      ],
+      "legacy": 2,
+      "field": "left",
+      "pair": true,
+      "moveM": 2.2500000000000355,
+      "clearanceAudit": {
+        "p": [
+          -1480.1811079003498,
+          -1239.14994698179
+        ],
+        "rail": 2.1438951888240774,
+        "decor": 9999,
+        "road": [
+          6.953908290923714,
+          1345969668096,
+          1314423504
+        ],
+        "walkway": 100.0,
+        "pole": 25.435615980762257,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.6079131447242,
+        "spanPair": 25.435615980762257,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "left",
+        "point": [
+          -1482.0242,
+          -1237.8594
+        ],
+        "oldActive": 2.099918387604801,
+        "newActive": 0.10609156441631928,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1460.077,
+        -1208.4391
+      ],
+      "after": [
+        -1459.0530599446388,
+        -1209.1560705454388
+      ],
+      "legacy": 2,
+      "field": "left",
+      "pair": true,
+      "moveM": 1.2499999999999118,
+      "clearanceAudit": {
+        "p": [
+          -1459.0530599446388,
+          -1209.1560705454388
+        ],
+        "rail": 2.286111499949474,
+        "decor": 9999,
+        "road": [
+          7.400787268446427,
+          1345969668096,
+          1314423504
+        ],
+        "walkway": 100.0,
+        "pole": 27.0666767282769,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.735723035262215,
+        "spanPair": 27.0666767282769,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "left",
+        "point": [
+          -1460.077,
+          -1208.4391
+        ],
+        "oldActive": 2.099940093980015,
+        "newActive": 1.0371392950626972,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1435.74,
+        -1181.8218
+      ],
+      "after": [
+        -1434.74,
+        -1183.5538508075688
+      ],
+      "legacy": 2,
+      "field": "left",
+      "pair": true,
+      "moveM": 1.9999999999999674,
+      "clearanceAudit": {
+        "p": [
+          -1434.74,
+          -1183.5538508075688
+        ],
+        "rail": 2.121461224372103,
+        "decor": 9999,
+        "road": [
+          6.940856580095506,
+          1345969668096,
+          1314423504
+        ],
+        "walkway": 100.0,
+        "pole": 24.808883014667067,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          36.99766991209133,
+          "JoinedHighway0"
+        ],
+        "buildingClear": true,
+        "span": 5.5113488523825955,
+        "spanPair": 24.808883014667067,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "left",
+        "point": [
+          -1435.74,
+          -1181.8218
+        ],
+        "oldActive": 2.1033457330456606,
+        "newActive": 0.12212806967778851,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1403.1141,
+        -1165.6076
+      ],
+      "after": [
+        -1402.2590496416858,
+        -1167.9568315519648
+      ],
+      "legacy": 2,
+      "field": "left",
+      "pair": true,
+      "moveM": 2.4999999999999893,
+      "clearanceAudit": {
+        "p": [
+          -1402.2590496416858,
+          -1167.9568315519648
+        ],
+        "rail": 2.296136626821792,
+        "decor": 9999,
+        "road": [
+          6.392723273918328,
+          1345969668096,
+          1314423504
+        ],
+        "walkway": 100.0,
+        "pole": 25.638450558577603,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          10.892522005928177,
+          "JoinedHighway1"
+        ],
+        "buildingClear": true,
+        "span": 5.724865460920671,
+        "spanPair": 25.638450558577603,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "left",
+        "point": [
+          -1403.1141,
+          -1165.6076
+        ],
+        "oldActive": 2.0952327800194563,
+        "newActive": 0.20096449908586708,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1370.2065,
+        -1147.9583
+      ],
+      "after": [
+        -1369.0574333353215,
+        -1148.9224814145298
+      ],
+      "legacy": 2,
+      "field": "left",
+      "pair": true,
+      "moveM": 1.4999999999999711,
+      "clearanceAudit": {
+        "p": [
+          -1369.0574333353215,
+          -1148.9224814145298
+        ],
+        "rail": 2.104620761975427,
+        "decor": 9999,
+        "road": [
+          4.294997274355586,
+          87082829824,
+          85041826
+        ],
+        "walkway": 100.0,
+        "pole": 27.28262705407788,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          8.797826577002308,
+          "JoinedHighway30"
+        ],
+        "buildingClear": true,
+        "span": 5.430951901391176,
+        "spanPair": 27.28262705407788,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -2
+        ],
+        "field": "left",
+        "point": [
+          -1370.2065,
+          -1147.9583
+        ],
+        "oldActive": 2.099856848534048,
+        "newActive": 0.6759851128786198,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1189.6816,
+        -914.2175
+      ],
+      "after": [
+        -1188.6576599446387,
+        -914.9344705454388
+      ],
+      "legacy": 2,
+      "field": "left",
+      "pair": true,
+      "moveM": 1.2499999999999771,
+      "clearanceAudit": {
+        "p": [
+          -1188.6576599446387,
+          -914.9344705454388
+        ],
+        "rail": 2.1454339853854143,
+        "decor": 9999,
+        "road": [
+          7.010384632303563,
+          87082829824,
+          85041826
+        ],
+        "walkway": 100.0,
+        "pole": 25.973601427893474,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.598890363456934,
+        "spanPair": 25.973601427893474,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -1
+        ],
+        "field": "left",
+        "point": [
+          -1189.6816,
+          -914.2175
+        ],
+        "oldActive": 2.0987646403943603,
+        "newActive": 0.8958779943719494,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1169.195,
+        -883.1592
+      ],
+      "after": [
+        -1167.462949192431,
+        -884.1592
+      ],
+      "legacy": 2,
+      "field": "left",
+      "pair": true,
+      "moveM": 1.9999999999999674,
+      "clearanceAudit": {
+        "p": [
+          -1167.462949192431,
+          -884.1592
+        ],
+        "rail": 2.32503701190906,
+        "decor": 9999,
+        "road": [
+          6.951871273594671,
+          87082829824,
+          85041826
+        ],
+        "walkway": 100.0,
+        "pole": 26.01872992502691,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.776608877735126,
+        "spanPair": 26.01872992502691,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -2,
+          -1
+        ],
+        "field": "left",
+        "point": [
+          -1169.195,
+          -883.1592
+        ],
+        "oldActive": 2.0999723158722583,
+        "newActive": 0.3264387039963495,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -1006.5948,
+        -133.7666
+      ],
+      "after": [
+        -1007.3334058147591,
+        -133.6363638667498
+      ],
+      "legacy": 0,
+      "field": "right",
+      "pair": true,
+      "moveM": 0.7499999999999717,
+      "clearanceAudit": {
+        "p": [
+          -1007.3334058147591,
+          -133.6363638667498
+        ],
+        "rail": 2.111160750232202,
+        "decor": 9999,
+        "road": [
+          4.654917300353437,
+          222115134464,
+          216909311
+        ],
+        "walkway": 16.531966435778443,
+        "pole": 16.94766989003542,
+        "fixture": [
+          25.626246959873736,
+          "RoadKit/Lamp",
+          "89e99b63767f548089f15a6e106a458e"
+        ],
+        "fillet": [
+          40.89857618209757,
+          "1668774988-1102299804672-34903766016"
+        ],
+        "buildingClear": true,
+        "span": 5.636036614730337,
+        "spanPair": 16.94766989003542,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -1,
+          -1
+        ],
+        "field": "right",
+        "point": [
+          -1006.5948,
+          -133.7666
+        ],
+        "oldActive": 2.0931300915244138,
+        "newActive": 1.543818413144966,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -460.622,
+        -29.8182
+      ],
+      "after": [
+        -456.85977842341765,
+        -40.15481882864499
+      ],
+      "legacy": 2,
+      "field": "left",
+      "pair": true,
+      "moveM": 11.0,
+      "clearanceAudit": {
+        "p": [
+          -456.85977842341765,
+          -40.15481882864499
+        ],
+        "rail": 11.486740906932306,
+        "decor": 9999,
+        "road": [
+          0.8490493796598919,
+          77365354496,
+          75552104
+        ],
+        "walkway": 0.6492784113346616,
+        "pole": 27.286411486251335,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 14.819476201564434,
+        "spanPair": 27.286411486251335,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -1,
+          -1
+        ],
+        "field": "left",
+        "point": [
+          -460.622,
+          -29.8182
+        ],
+        "oldActive": 2.09997149207917,
+        "newActive": 0.3746365533473302,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        -15.5657,
+        144.1487
+      ],
+      "after": [
+        -15.695936133250198,
+        144.88730581475915
+      ],
+      "legacy": 2,
+      "field": "right",
+      "pair": true,
+      "moveM": 0.7499999999999981,
+      "clearanceAudit": {
+        "p": [
+          -15.695936133250198,
+          144.88730581475915
+        ],
+        "rail": 2.1356083998607915,
+        "decor": 9999,
+        "road": [
+          3.070383544656476,
+          222115134464,
+          216909311
+        ],
+        "walkway": 15.256941657983672,
+        "pole": 14.797495965869611,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          53.48106961127587,
+          "11235609044-34903648256-1241827781632"
+        ],
+        "buildingClear": true,
+        "span": 5.552402380266689,
+        "spanPair": 14.797495965869611,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          -1,
+          0
+        ],
+        "field": "right",
+        "point": [
+          -15.5657,
+          144.1487
+        ],
+        "oldActive": 2.1096872971616207,
+        "newActive": 1.5056194974879138,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1.888,
+        174.7659
+      ],
+      "after": [
+        0.642756627385318,
+        174.65695532156542
+      ],
+      "legacy": 2,
+      "field": "right",
+      "pair": true,
+      "moveM": 1.2499999999999996,
+      "clearanceAudit": {
+        "p": [
+          0.642756627385318,
+          174.65695532156542
+        ],
+        "rail": 2.1129235056433715,
+        "decor": 9999,
+        "road": [
+          1.2749176258031998,
+          222115134464,
+          216909311
+        ],
+        "walkway": 100.0,
+        "pole": 25.611066168417018,
+        "fixture": [
+          36.91017774350825,
+          "BusSign",
+          "b2a5424f84475717b0a4eb21f1044b7d"
+        ],
+        "fillet": [
+          30.556802617240994,
+          "11235609044-34903648256-1241827781632"
+        ],
+        "buildingClear": true,
+        "span": 5.56349400247424,
+        "spanPair": 25.611066168417018,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          0,
+          0
+        ],
+        "field": "right",
+        "point": [
+          1.888,
+          174.7659
+        ],
+        "oldActive": 2.0999571230296983,
+        "newActive": 0.9782860668038875,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        178.3413,
+        499.8316
+      ],
+      "after": [
+        169.03152690931728,
+        505.2066
+      ],
+      "legacy": 2,
+      "field": "right",
+      "pair": true,
+      "moveM": 10.749999999999996,
+      "clearanceAudit": {
+        "p": [
+          169.03152690931728,
+          505.2066
+        ],
+        "rail": 11.422566102257353,
+        "decor": 9999,
+        "road": [
+          0.691164506803216,
+          258312744960,
+          252258540
+        ],
+        "walkway": 27.283590702262366,
+        "pole": 27.20894109712125,
+        "fixture": [
+          18.95359175880456,
+          "BusSign",
+          "e61f6bdbe2ee5980a7eeebb1979347d1"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 14.900663974070298,
+        "spanPair": 27.20894109712125,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          0,
+          0
+        ],
+        "field": "right",
+        "point": [
+          178.3413,
+          499.8316
+        ],
+        "oldActive": 2.099960858302402,
+        "newActive": 0.6771120562739545,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 2,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        884.6823,
+        1798.9163
+      ],
+      "after": [
+        894.2085794416289,
+        1793.4163
+      ],
+      "legacy": 6,
+      "field": "left",
+      "pair": true,
+      "moveM": 11.000000000000018,
+      "clearanceAudit": {
+        "p": [
+          894.2085794416289,
+          1793.4163
+        ],
+        "rail": 11.719403360114324,
+        "decor": 9999,
+        "road": [
+          0.8528920111313365,
+          258312743936,
+          252258539
+        ],
+        "walkway": 5.964467755823646,
+        "pole": 27.669741920067317,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 15.169121739537994,
+        "spanPair": 27.669741920067317,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          0,
+          1
+        ],
+        "field": "left",
+        "point": [
+          884.6823,
+          1798.9163
+        ],
+        "oldActive": 2.099927074736718,
+        "newActive": 0.7227139986307548,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 6,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        902.4523,
+        1831.339
+      ],
+      "after": [
+        911.7620730906827,
+        1825.964
+      ],
+      "legacy": 6,
+      "field": "left",
+      "pair": true,
+      "moveM": 10.749999999999996,
+      "clearanceAudit": {
+        "p": [
+          911.7620730906827,
+          1825.964
+        ],
+        "rail": 11.583472019857822,
+        "decor": 9999,
+        "road": [
+          0.7032539614995388,
+          258312743936,
+          252258539
+        ],
+        "walkway": 6.341196607650582,
+        "pole": 27.235565303729185,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 15.036589846091656,
+        "spanPair": 27.235565303729185,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          0,
+          1
+        ],
+        "field": "left",
+        "point": [
+          902.4523,
+          1831.339
+        ],
+        "oldActive": 2.100004822484836,
+        "newActive": 0.83684210300326,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 6,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        991.3019,
+        1993.4526
+      ],
+      "after": [
+        1000.6116730906828,
+        1988.0776
+      ],
+      "legacy": 7,
+      "field": "left",
+      "pair": true,
+      "moveM": 10.749999999999996,
+      "clearanceAudit": {
+        "p": [
+          1000.6116730906828,
+          1988.0776
+        ],
+        "rail": 11.848177955287298,
+        "decor": 9999,
+        "road": [
+          0.694116016614319,
+          258312743936,
+          252258539
+        ],
+        "walkway": 6.478281067003577,
+        "pole": 27.81347723719115,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 15.299637860294371,
+        "spanPair": 27.81347723719115,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          0,
+          1
+        ],
+        "field": "left",
+        "point": [
+          991.3019,
+          1993.4526
+        ],
+        "oldActive": 2.0999914088539473,
+        "newActive": 1.0999373611385748,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 7,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1009.0718,
+        2025.8754
+      ],
+      "after": [
+        1018.814585792575,
+        2020.2504
+      ],
+      "legacy": 7,
+      "field": "left",
+      "pair": true,
+      "moveM": 11.250000000000037,
+      "clearanceAudit": {
+        "p": [
+          1018.814585792575,
+          2020.2504
+        ],
+        "rail": 12.176926282292904,
+        "decor": 9999,
+        "road": [
+          0.7824203078452614,
+          258312743936,
+          252258539
+        ],
+        "walkway": 5.602584505327705,
+        "pole": 28.12893808949834,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 15.628288897285946,
+        "spanPair": 28.12893808949834,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          0,
+          1
+        ],
+        "field": "left",
+        "point": [
+          1009.0718,
+          2025.8754
+        ],
+        "oldActive": 2.0999340867623606,
+        "newActive": 0.9286233138893139,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 7,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1026.8417,
+        2058.2981
+      ],
+      "after": [
+        1037.0174984944672,
+        2052.4231
+      ],
+      "legacy": 7,
+      "field": "left",
+      "pair": true,
+      "moveM": 11.750000000000076,
+      "clearanceAudit": {
+        "p": [
+          1037.0174984944672,
+          2052.4231
+        ],
+        "rail": 12.495784327269968,
+        "decor": 9999,
+        "road": [
+          0.8704096331568749,
+          258312743936,
+          252258539
+        ],
+        "walkway": 4.727121126842572,
+        "pole": 30.444475790039125,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 15.947201985434347,
+        "spanPair": 30.444475790039125,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          0,
+          2
+        ],
+        "field": "left",
+        "point": [
+          1026.8417,
+          2058.2981
+        ],
+        "oldActive": 2.0999286952812155,
+        "newActive": 0.747554174890983,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 7,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1044.6117,
+        2090.7208
+      ],
+      "after": [
+        1045.8569433726145,
+        2090.8297446784345
+      ],
+      "legacy": 7,
+      "field": "left",
+      "pair": true,
+      "moveM": 1.2499999999999036,
+      "clearanceAudit": {
+        "p": [
+          1045.8569433726145,
+          2090.8297446784345
+        ],
+        "rail": 2.127551173251139,
+        "decor": 9999,
+        "road": [
+          1.2582791569369167,
+          258312743936,
+          252258539
+        ],
+        "walkway": 15.04820514963146,
+        "pole": 19.559913827416985,
+        "fixture": [
+          36.21640367561675,
+          "TramSign",
+          "5914920d17385c2a8f6ef220c5b63c69"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.224195185001686,
+        "spanPair": 19.559913827416985,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          1,
+          2
+        ],
+        "field": "left",
+        "point": [
+          1044.6117,
+          2090.7208
+        ],
+        "oldActive": 2.0999982970411066,
+        "newActive": 1.034716822690081,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 7,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1180.815,
+        2353.3688
+      ],
+      "after": [
+        1180.0763941852408,
+        2353.23856386675
+      ],
+      "legacy": 7,
+      "field": "right",
+      "pair": true,
+      "moveM": 0.7500000000000541,
+      "clearanceAudit": {
+        "p": [
+          1180.0763941852408,
+          2353.23856386675
+        ],
+        "rail": 2.118615973634687,
+        "decor": 9999,
+        "road": [
+          1.137170051076712,
+          101240769536,
+          98867939
+        ],
+        "walkway": 21.472885674892602,
+        "pole": 19.90500555370685,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.5866720312009415,
+        "spanPair": 19.90500555370685,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          1,
+          2
+        ],
+        "field": "right",
+        "point": [
+          1180.815,
+          2353.3688
+        ],
+        "oldActive": 2.1000205317098284,
+        "newActive": 1.5332052918403858,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 7,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1219.2366,
+        2423.5589
+      ],
+      "after": [
+        1217.9866,
+        2423.5589
+      ],
+      "legacy": 7,
+      "field": "right",
+      "pair": true,
+      "moveM": 1.25,
+      "clearanceAudit": {
+        "p": [
+          1217.9866,
+          2423.5589
+        ],
+        "rail": 2.139400182944759,
+        "decor": 9999,
+        "road": [
+          1.941394931261775,
+          101240769536,
+          98867939
+        ],
+        "walkway": 9.425598537482143,
+        "pole": 20.12851057579777,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          40.352631285332656,
+          "1966612726-470549499904-470549498880"
+        ],
+        "buildingClear": true,
+        "span": 5.522908899756351,
+        "spanPair": 20.12851057579777,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          1,
+          2
+        ],
+        "field": "right",
+        "point": [
+          1219.2366,
+          2423.5589
+        ],
+        "oldActive": 2.100040550452066,
+        "newActive": 1.00914945113269,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 7,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1269.4609,
+        2515.5388
+      ],
+      "after": [
+        1268.3360216830486,
+        2516.879377775458
+      ],
+      "legacy": 7,
+      "field": "right",
+      "pair": true,
+      "moveM": 1.7500000000001024,
+      "clearanceAudit": {
+        "p": [
+          1268.3360216830486,
+          2516.879377775458
+        ],
+        "rail": 2.114261632034097,
+        "decor": 9999,
+        "road": [
+          1.5135204480190367,
+          101240769536,
+          98867939
+        ],
+        "walkway": 23.194299120887113,
+        "pole": 7.954785759490532,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.599234252711907,
+        "spanPair": 7.954785759490532,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          1,
+          2
+        ],
+        "field": "right",
+        "point": [
+          1269.4609,
+          2515.5388
+        ],
+        "oldActive": 2.1000054566461697,
+        "newActive": 0.48707059098081706,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 7,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1286.8496,
+        2548.1675
+      ],
+      "after": [
+        1285.8854185854702,
+        2549.3165666646787
+      ],
+      "legacy": 7,
+      "field": "right",
+      "pair": true,
+      "moveM": 1.5000000000001454,
+      "clearanceAudit": {
+        "p": [
+          1285.8854185854702,
+          2549.3165666646787
+        ],
+        "rail": 2.1082908992409695,
+        "decor": 9999,
+        "road": [
+          1.4909083126755807,
+          101240769536,
+          98867939
+        ],
+        "walkway": 23.691750017045493,
+        "pole": 7.800472363718893,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.583778507733725,
+        "spanPair": 7.800472363718893,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          1,
+          2
+        ],
+        "field": "right",
+        "point": [
+          1286.8496,
+          2548.1675
+        ],
+        "oldActive": 2.1000322837209806,
+        "newActive": 0.7135737445937118,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 7,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1304.2383,
+        2580.7961
+      ],
+      "after": [
+        1303.434815487892,
+        2581.7536555538986
+      ],
+      "legacy": 7,
+      "field": "right",
+      "pair": true,
+      "moveM": 1.2499999999998403,
+      "clearanceAudit": {
+        "p": [
+          1303.434815487892,
+          2581.7536555538986
+        ],
+        "rail": 2.10025962126021,
+        "decor": 9999,
+        "road": [
+          1.4680676720347048,
+          101240769536,
+          98867939
+        ],
+        "walkway": 24.188782675834066,
+        "pole": 7.6469803747112675,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.567919848109874,
+        "spanPair": 7.6469803747112675,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          1,
+          2
+        ],
+        "field": "right",
+        "point": [
+          1304.2383,
+          2580.7961
+        ],
+        "oldActive": 2.100013173874613,
+        "newActive": 0.9382691772216242,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 7,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1321.6268,
+        2613.4249
+      ],
+      "after": [
+        1320.3768,
+        2613.4249
+      ],
+      "legacy": 7,
+      "field": "right",
+      "pair": true,
+      "moveM": 1.25,
+      "clearanceAudit": {
+        "p": [
+          1320.3768,
+          2613.4249
+        ],
+        "rail": 2.121408871143386,
+        "decor": 9999,
+        "road": [
+          1.3392737227823934,
+          101240769536,
+          98867939
+        ],
+        "walkway": 24.059769406052027,
+        "pole": 7.683257721826098,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.603074819850224,
+        "spanPair": 7.683257721826098,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          1,
+          2
+        ],
+        "field": "right",
+        "point": [
+          1321.6268,
+          2613.4249
+        ],
+        "oldActive": 2.1000185235300566,
+        "newActive": 1.018752707079839,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 7,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1339.0154,
+        2646.0536
+      ],
+      "after": [
+        1337.7701566273854,
+        2645.9446553215657
+      ],
+      "legacy": 7,
+      "field": "right",
+      "pair": true,
+      "moveM": 1.2499999999999036,
+      "clearanceAudit": {
+        "p": [
+          1337.7701566273854,
+          2645.9446553215657
+        ],
+        "rail": 2.119801106698544,
+        "decor": 9999,
+        "road": [
+          1.195119893304815,
+          101240769536,
+          98867939
+        ],
+        "walkway": 23.733013316090194,
+        "pole": 7.719842768592097,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.61268546165108,
+        "spanPair": 7.719842768592097,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          1,
+          2
+        ],
+        "field": "right",
+        "point": [
+          1339.0154,
+          2646.0536
+        ],
+        "oldActive": 2.1000166489744645,
+        "newActive": 1.073329364901078,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 7,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1356.4042,
+        2678.6823
+      ],
+      "after": [
+        1355.4382741737109,
+        2678.9411190451024
+      ],
+      "legacy": 8,
+      "field": "right",
+      "pair": true,
+      "moveM": 1.000000000000001,
+      "clearanceAudit": {
+        "p": [
+          1355.4382741737109,
+          2678.9411190451024
+        ],
+        "rail": 2.114065796626437,
+        "decor": 9999,
+        "road": [
+          1.0393804492872958,
+          101240769536,
+          98867939
+        ],
+        "walkway": 23.38392675302937,
+        "pole": 7.70359672970533,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.569037324011973,
+        "spanPair": 7.70359672970533,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          1,
+          2
+        ],
+        "field": "right",
+        "point": [
+          1356.4042,
+          2678.6823
+        ],
+        "oldActive": 2.100020513335797,
+        "newActive": 1.1403210703162536,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 8,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1373.8214,
+        2711.3358
+      ],
+      "after": [
+        1373.6272857161732,
+        2712.0602443697167
+      ],
+      "legacy": 8,
+      "field": "right",
+      "pair": true,
+      "moveM": 0.7500000000000009,
+      "clearanceAudit": {
+        "p": [
+          1373.6272857161732,
+          2712.0602443697167
+        ],
+        "rail": 2.1100390484806866,
+        "decor": 9999,
+        "road": [
+          0.8637834292901854,
+          101240769536,
+          98867939
+        ],
+        "walkway": 22.6298461072539,
+        "pole": 19.22549305024556,
+        "fixture": [
+          100,
+          "",
+          ""
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.579955337729452,
+        "spanPair": 19.22549305024556,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          1,
+          2
+        ],
+        "field": "right",
+        "point": [
+          1373.8214,
+          2711.3358
+        ],
+        "oldActive": 2.0998847046887454,
+        "newActive": 1.5806595239504015,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 8,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        1150.9312,
+        3520.3731
+      ],
+      "after": [
+        1151.358725179157,
+        3521.5477157759824
+      ],
+      "legacy": 0,
+      "field": "left",
+      "pair": true,
+      "moveM": 1.2500000000002085,
+      "clearanceAudit": {
+        "p": [
+          1151.358725179157,
+          3521.5477157759824
+        ],
+        "rail": 2.119917603457557,
+        "decor": 9999,
+        "road": [
+          11.88326793111435,
+          34903849984,
+          34085791
+        ],
+        "walkway": 100.0,
+        "pole": 8.386808961103794,
+        "fixture": [
+          12.438642591909352,
+          "RoadKit/Lamp",
+          "08e4347582d454abb169648920dfcedd"
+        ],
+        "fillet": [
+          100,
+          ""
+        ],
+        "buildingClear": true,
+        "span": 5.652365442907493,
+        "spanPair": 8.386808961103794,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null
+      },
+      "originalConflict": {
+        "tile": [
+          1,
+          3
+        ],
+        "field": "left",
+        "point": [
+          1150.9312,
+          3520.3731
+        ],
+        "oldActive": 2.088621237225736,
+        "newActive": 1.0465884046257967,
+        "oldDecor": 9999,
+        "newDecor": 9999,
+        "legacy": 0,
+        "bridge": false,
+        "deckMargin": 9999
+      }
+    },
+    {
+      "before": [
+        849.0547,
+        1734.1235
+      ],
+      "after": [
+        860.9022291735655,
+        1728.1764192028238
+      ],
+      "legacy": 6,
+      "field": "left",
+      "pair": true,
+      "forceNativeRoad": true,
+      "moveM": 13.256384029086739,
+      "clearanceAudit": {
+        "p": [
+          860.9022291735655,
+          1728.1764192028238
+        ],
+        "rail": 13.792735902681917,
+        "decor": 9999,
+        "road": [
+          2.7999672352353553,
+          258312743936,
+          252258539
+        ],
+        "walkway": 7.0371080661846825,
+        "pole": 30.338700083082408,
+        "fixture": [
+          326.9656057336063,
+          "TramSign",
+          "e32a8798177d56eab4bf22a7c91a26d7"
+        ],
+        "fillet": [
+          48.10423878663858,
+          "4191436549-194385486848-1363121980416"
+        ],
+        "buildingClear": true,
+        "span": 17.43660755299444,
+        "spanPair": 30.338700083082408,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null,
+        "nativeStation": 382.1840379698,
+        "nativeSide": "east",
+        "nativeWidth": 10.95,
+        "nativeCurbMargin": 0.85,
+        "nativeBusFixtureSafety": 30.854818194872273,
+        "platformMinimumM": 24.2576130527299
+      },
+      "originalConflict": {
+        "reason": "Native 3-lane widening and platform pair; exact author road edge, fallback-only."
+      }
+    },
+    {
+      "before": [
+        835.5805,
+        1741.5669
+      ],
+      "after": [
+        833.9424579007633,
+        1742.0907088235488
+      ],
+      "legacy": 6,
+      "field": "right",
+      "pair": true,
+      "forceNativeRoad": true,
+      "moveM": 1.7197550995706707,
+      "clearanceAudit": {
+        "p": [
+          833.9424579007633,
+          1742.0907088235488
+        ],
+        "rail": 12.84193717763072,
+        "decor": 9999,
+        "road": [
+          2.7559664258359415,
+          101240769536,
+          98867939
+        ],
+        "walkway": 5.185481987382367,
+        "pole": 30.338700083082408,
+        "fixture": [
+          325.3575585637728,
+          "TramSign",
+          "e32a8798177d56eab4bf22a7c91a26d7"
+        ],
+        "fillet": [
+          23.220141658945526,
+          "4191436549-194385486848-1363121980416"
+        ],
+        "buildingClear": true,
+        "span": 16.506438820546247,
+        "spanPair": 30.338700083082408,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null,
+        "nativeStation": 382.1840379698,
+        "nativeSide": "west",
+        "nativeWidth": 10.95,
+        "nativeCurbMargin": 0.85,
+        "nativeBusFixtureSafety": 44.073890885698134,
+        "platformMinimumM": 19.26861536668149
+      },
+      "originalConflict": {
+        "reason": "Native 3-lane widening and platform pair; exact author road edge, fallback-only."
+      }
+    },
+    {
+      "before": [
+        866.9123,
+        1766.4933
+      ],
+      "after": [
+        880.0011814659392,
+        1759.9090083291853
+      ],
+      "legacy": 6,
+      "field": "left",
+      "pair": true,
+      "forceNativeRoad": true,
+      "moveM": 14.651679590946875,
+      "clearanceAudit": {
+        "p": [
+          880.0011814659392,
+          1759.9090083291853
+        ],
+        "rail": 15.217125030289743,
+        "decor": 9999,
+        "road": [
+          4.399506889645723,
+          258312743936,
+          252258539
+        ],
+        "walkway": 2.1945426501002565,
+        "pole": 32.28070850522398,
+        "fixture": [
+          363.9831105208342,
+          "TramSign",
+          "e32a8798177d56eab4bf22a7c91a26d7"
+        ],
+        "fillet": [
+          72.56249366628786,
+          "4191436549-194385486848-1363121980416"
+        ],
+        "buildingClear": true,
+        "span": 18.663492481463244,
+        "spanPair": 32.28070850522398,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null,
+        "nativeStation": 419.1714814195,
+        "nativeSide": "east",
+        "nativeWidth": 12.549999999999999,
+        "nativeCurbMargin": 0.85,
+        "nativeBusFixtureSafety": 2.183942415480182,
+        "platformMinimumM": 20.428792486999555
+      },
+      "originalConflict": {
+        "reason": "Native 3-lane widening and platform pair; exact author road edge, fallback-only."
+      }
+    },
+    {
+      "before": [
+        852.1729,
+        1774.6697
+      ],
+      "after": [
+        851.4157840048906,
+        1774.906314540406
+      ],
+      "legacy": 6,
+      "field": "right",
+      "pair": true,
+      "forceNativeRoad": true,
+      "moveM": 0.7932282589406752,
+      "clearanceAudit": {
+        "p": [
+          851.4157840048906,
+          1774.906314540406
+        ],
+        "rail": 13.617095126746232,
+        "decor": 9999,
+        "road": [
+          2.7208633147119095,
+          101240769536,
+          98867939
+        ],
+        "walkway": 25.557845811479197,
+        "pole": 32.28070850522398,
+        "fixture": [
+          362.5345886296075,
+          "TramSign",
+          "e32a8798177d56eab4bf22a7c91a26d7"
+        ],
+        "fillet": [
+          55.830158407254885,
+          "12316700266-1363121984512-428985722880"
+        ],
+        "buildingClear": true,
+        "span": 17.06082213980195,
+        "spanPair": 32.28070850522398,
+        "sameSide": false,
+        "bridge": false,
+        "deckMargin": null,
+        "nativeStation": 419.1714814195,
+        "nativeSide": "west",
+        "nativeWidth": 10.95,
+        "nativeCurbMargin": 0.85,
+        "nativeBusFixtureSafety": 30.18736379136209,
+        "platformMinimumM": 11.001337347631589
+      },
+      "originalConflict": {
+        "reason": "Native 3-lane widening and platform pair; exact author road edge, fallback-only."
+      }
+    }
+  ],
+  "unresolved": []
+}

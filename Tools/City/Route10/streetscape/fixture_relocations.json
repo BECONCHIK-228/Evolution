@@ -1,0 +1,410 @@
+{
+  "revision": "e73d0715bf4055d28568cf0a074cc44f",
+  "source": "OSM local actual southern counter-loop, physical decorative only. Existing route infrastructure relocated conservatively outside both tracks; no road or rail geometry changes.",
+  "relocations": [
+    {
+      "id": "65b71c6c403850b7a5982dedfa4f1edd",
+      "kind": "TrafficLight",
+      "sourceId": 390613280,
+      "group": "Маршрут №10 · улица Рукавишникова",
+      "before": [
+        -2501.821,
+        0.055,
+        -4757.981
+      ],
+      "after": [
+        -2503.15,
+        0.055,
+        -4773.173
+      ],
+      "movedM": 15.25,
+      "activeRailClearance": 11.962,
+      "decorativeRailClearance": 16.022,
+      "minFootprintRailClearance": 11.815,
+      "minFootprintRoadClearance": 0.582,
+      "roadClearance": 0.73,
+      "ownerWay": 981600729,
+      "ownerEdgeClearance": 1.138,
+      "sameRoadSide": true,
+      "footwayEdgeClearance": 3.662
+    },
+    {
+      "id": "cf7ca3a0ab2c5ff5aab2db6fc8bfca6b",
+      "kind": "TrafficLight",
+      "sourceId": 390616687,
+      "group": "Маршрут №10 · Красноармейская улица",
+      "before": [
+        -2635.176,
+        0.055,
+        -3772.43
+      ],
+      "after": [
+        -2624.3,
+        0.055,
+        -3777.501
+      ],
+      "movedM": 12.0,
+      "activeRailClearance": 15.802,
+      "decorativeRailClearance": 11.936,
+      "minFootprintRailClearance": 11.806,
+      "minFootprintRoadClearance": 0.494,
+      "roadClearance": 0.624,
+      "ownerWay": 749277079,
+      "ownerEdgeClearance": 1.41,
+      "sameRoadSide": true,
+      "footwayEdgeClearance": 21.34
+    },
+    {
+      "id": "e9e0f1627234543fb54bbb4a0e9763cf",
+      "kind": "BusSign",
+      "sourceId": 3581373599,
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "before": [
+        -2799.623,
+        0.055,
+        -4321.007
+      ],
+      "after": [
+        -2805.623,
+        0.055,
+        -4321.007
+      ],
+      "movedM": 6.0,
+      "activeRailClearance": 3.577,
+      "decorativeRailClearance": 6.299,
+      "minFootprintRailClearance": 3.227,
+      "minFootprintRoadClearance": 6.265,
+      "roadClearance": 6.615,
+      "ownerWay": 1331175617,
+      "ownerEdgeClearance": 6.849,
+      "sameRoadSide": true,
+      "footwayEdgeClearance": 0.688
+    },
+    {
+      "id": "9e8e0bccd382584788572c0ec8dc651a",
+      "kind": "BusSign",
+      "sourceId": 3581373601,
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "before": [
+        -2660.863,
+        0.055,
+        -3837.307
+      ],
+      "after": [
+        -2669.246,
+        0.055,
+        -3833.398
+      ],
+      "movedM": 9.25,
+      "activeRailClearance": 4.644,
+      "decorativeRailClearance": 8.542,
+      "minFootprintRailClearance": 4.294,
+      "minFootprintRoadClearance": 9.739,
+      "roadClearance": 10.089,
+      "ownerWay": 289026103,
+      "ownerEdgeClearance": 10.089,
+      "sameRoadSide": true,
+      "footwayEdgeClearance": 0.743
+    },
+    {
+      "id": "6b13c07abc08572b8cf871a246dcf3ee",
+      "kind": "TrafficLight",
+      "sourceId": 4037243920,
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "before": [
+        -2626.59,
+        0.055,
+        -3750.259
+      ],
+      "after": [
+        -2614.128,
+        0.055,
+        -3756.07
+      ],
+      "movedM": 13.75,
+      "activeRailClearance": 17.109,
+      "decorativeRailClearance": 13.276,
+      "minFootprintRailClearance": 13.124,
+      "minFootprintRoadClearance": 0.79,
+      "roadClearance": 0.94,
+      "ownerWay": 983592031,
+      "ownerEdgeClearance": 0.94,
+      "sameRoadSide": false,
+      "footwayEdgeClearance": 11.605
+    },
+    {
+      "id": "29f35e8a410154dd951af57fe6205b7d",
+      "kind": "TrafficLight",
+      "sourceId": 4037254865,
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "before": [
+        -2621.162,
+        0.055,
+        -3737.324
+      ],
+      "after": [
+        -2608.7,
+        0.055,
+        -3743.135
+      ],
+      "movedM": 13.75,
+      "activeRailClearance": 17.233,
+      "decorativeRailClearance": 13.425,
+      "minFootprintRailClearance": 13.274,
+      "minFootprintRoadClearance": 0.723,
+      "roadClearance": 0.874,
+      "ownerWay": 983592031,
+      "ownerEdgeClearance": 0.936,
+      "sameRoadSide": false,
+      "footwayEdgeClearance": 0.621
+    },
+    {
+      "id": "ef8b671e5608550cb46de8bd04240694",
+      "kind": "TrafficLight",
+      "sourceId": 9086036760,
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "before": [
+        -2800.299,
+        0.055,
+        -4283.519
+      ],
+      "after": [
+        -2788.843,
+        0.055,
+        -4284.521
+      ],
+      "movedM": 11.5,
+      "activeRailClearance": 13.861,
+      "decorativeRailClearance": 10.519,
+      "minFootprintRailClearance": 10.367,
+      "minFootprintRoadClearance": 0.5,
+      "roadClearance": 0.653,
+      "ownerWay": 1331175617,
+      "ownerEdgeClearance": 0.914,
+      "sameRoadSide": false,
+      "footwayEdgeClearance": 0.005
+    },
+    {
+      "id": "ac70e32224305f95a6f0084c6f096a6f",
+      "kind": "TrafficLight",
+      "sourceId": 9086036766,
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "before": [
+        -2799.825,
+        0.055,
+        -4306.55
+      ],
+      "after": [
+        -2788.618,
+        0.055,
+        -4307.531
+      ],
+      "movedM": 11.25,
+      "activeRailClearance": 13.631,
+      "decorativeRailClearance": 10.527,
+      "minFootprintRailClearance": 10.373,
+      "minFootprintRoadClearance": 0.479,
+      "roadClearance": 0.629,
+      "ownerWay": 1331175617,
+      "ownerEdgeClearance": 0.629,
+      "sameRoadSide": false,
+      "footwayEdgeClearance": 0.047
+    }
+  ],
+  "changes": [
+    {
+      "object": {
+        "id": "65b71c6c403850b7a5982dedfa4f1edd",
+        "kind": "TrafficLight",
+        "position": [
+          -2503.15,
+          0.055,
+          -4773.173
+        ],
+        "yaw": 6.3611,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · улица Рукавишникова",
+        "sourceId": 390613280,
+        "source": "OSM traffic_signals; oriented towards approaching traffic; shifted clear of added actual southern railway tracks",
+        "detail": "side-1"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "cf7ca3a0ab2c5ff5aab2db6fc8bfca6b",
+        "kind": "TrafficLight",
+        "position": [
+          -2624.3,
+          0.055,
+          -3777.501
+        ],
+        "yaw": 292.0858,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · Красноармейская улица",
+        "sourceId": 390616687,
+        "source": "OSM traffic_signals; oriented towards approaching traffic; shifted clear of added actual southern railway tracks",
+        "detail": "side-1"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "e9e0f1627234543fb54bbb4a0e9763cf",
+        "kind": "BusSign",
+        "position": [
+          -2805.623,
+          0.055,
+          -4321.007
+        ],
+        "yaw": 359.0637,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · Кузнецкий проспект",
+        "sourceId": 3581373599,
+        "source": "OSM highway=bus_stop + projected roadside offset; shifted clear of added actual southern railway tracks",
+        "detail": "Кемдор"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "9e8e0bccd382584788572c0ec8dc651a",
+        "kind": "BusSign",
+        "position": [
+          -2669.246,
+          0.055,
+          -3833.398
+        ],
+        "yaw": 22.2212,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · Кузнецкий проспект",
+        "sourceId": 3581373601,
+        "source": "OSM highway=bus_stop + projected roadside offset; shifted clear of added actual southern railway tracks",
+        "detail": "Торгово-экономический университет"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "6b13c07abc08572b8cf871a246dcf3ee",
+        "kind": "TrafficLight",
+        "position": [
+          -2614.128,
+          0.055,
+          -3756.07
+        ],
+        "yaw": 22.813,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · Кузнецкий проспект",
+        "sourceId": 4037243920,
+        "source": "OSM traffic_signals; oriented towards approaching traffic; shifted clear of added actual southern railway tracks",
+        "detail": "side-1"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "29f35e8a410154dd951af57fe6205b7d",
+        "kind": "TrafficLight",
+        "position": [
+          -2608.7,
+          0.055,
+          -3743.135
+        ],
+        "yaw": 22.418,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · Кузнецкий проспект",
+        "sourceId": 4037254865,
+        "source": "OSM crossing; oriented towards approaching traffic; shifted clear of added actual southern railway tracks",
+        "detail": "side-1"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "ef8b671e5608550cb46de8bd04240694",
+        "kind": "TrafficLight",
+        "position": [
+          -2788.843,
+          0.055,
+          -4284.521
+        ],
+        "yaw": 0.4541,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · Кузнецкий проспект",
+        "sourceId": 9086036760,
+        "source": "OSM crossing; oriented towards approaching traffic; shifted clear of added actual southern railway tracks",
+        "detail": "side-1"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "ac70e32224305f95a6f0084c6f096a6f",
+        "kind": "TrafficLight",
+        "position": [
+          -2788.618,
+          0.055,
+          -4307.531
+        ],
+        "yaw": 358.5628,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · Кузнецкий проспект",
+        "sourceId": 9086036766,
+        "source": "OSM crossing; oriented towards approaching traffic; shifted clear of added actual southern railway tracks",
+        "detail": "side-1"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    }
+  ],
+  "unresolved": [],
+  "remainingSecondaryFootprintBelow180cm": []
+}

@@ -1,0 +1,120 @@
+{
+  "beforeSHA256": "239efcabd4eae7b5b91a42987f133df2b598742c3e06074062b1e4f9f1e42d88",
+  "afterSHA256": "f3745a17d142ce87cf29dd8bc4bbdeb245623dc08822d18754948d0e58108423",
+  "changedXZEdges": 122,
+  "generatedFixtures": 528,
+  "checkedNonpaint": 456,
+  "closestConservative": [
+    {
+      "id": "08e4347582d454abb169648920dfcedd",
+      "kind": "RoadKit/Lamp",
+      "minDistanceBound": 4.4736100000000985,
+      "edge": 1353,
+      "p": [
+        1142.214,
+        0.055,
+        3513.116
+      ]
+    },
+    {
+      "id": "008d6183546155c1862d342e333a99c2",
+      "kind": "RoadKit/Lamp",
+      "minDistanceBound": 6.9698079257802,
+      "edge": 1350,
+      "p": [
+        1117.998,
+        0.055,
+        3521.015
+      ]
+    },
+    {
+      "id": "b06f478dafe15dc6bd4240487d933c4c",
+      "kind": "RoadKit/Lamp",
+      "minDistanceBound": 15.959997039220768,
+      "edge": 1353,
+      "p": [
+        1132.63,
+        0.055,
+        3504.104
+      ]
+    },
+    {
+      "id": "168b096e46845194b500395ccfd9c3b1",
+      "kind": "Curb",
+      "minDistanceBound": 21.84232835484572,
+      "edge": 1152,
+      "p": [
+        1077.271,
+        0.012,
+        3553.36
+      ]
+    },
+    {
+      "id": "2f1e3b5ca72b5818b863a14c1d3ff653",
+      "kind": "RoadKit/Lamp",
+      "minDistanceBound": 25.147453810611115,
+      "edge": 1350,
+      "p": [
+        1098.907,
+        0.055,
+        3515.105
+      ]
+    },
+    {
+      "id": "fb3d1086d4e3569495cb3f331c791605",
+      "kind": "TramPlatform",
+      "minDistanceBound": 28.793810914489896,
+      "edge": 1152,
+      "p": [
+        1077.073,
+        0.012,
+        3552.73
+      ]
+    },
+    {
+      "id": "5b81bfdafe62565fbc2c5945a0e3ad9e",
+      "kind": "RoadKit/Lamp",
+      "minDistanceBound": 33.478634154342345,
+      "edge": 1152,
+      "p": [
+        1084.277,
+        0.055,
+        3532.016
+      ]
+    },
+    {
+      "id": "80d1fdece61c57f3a88c4dc5deef5af7",
+      "kind": "Curb",
+      "minDistanceBound": 36.98825120084591,
+      "edge": 1152,
+      "p": [
+        1059.979,
+        0.012,
+        3548.069
+      ]
+    },
+    {
+      "id": "42a09d20f3155255b5b088bb6a27467c",
+      "kind": "TramPlatform",
+      "minDistanceBound": 43.91807034750981,
+      "edge": 1152,
+      "p": [
+        1060.176,
+        0.012,
+        3548.699
+      ]
+    },
+    {
+      "id": "4ab590ce7df45987b4e633a0ae81d0be",
+      "kind": "TramSign",
+      "minDistanceBound": 45.72704408450754,
+      "edge": 1152,
+      "p": [
+        1072.431,
+        0.183,
+        3544.666
+      ]
+    }
+  ],
+  "unsafe": []
+}

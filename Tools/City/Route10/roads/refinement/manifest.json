@@ -1,0 +1,7079 @@
+{
+  "version": 1,
+  "baselineSHA256": "8aae3b939682602e9b22d214f993d2795eb81c9b8a889b32c2d30f9883aac816",
+  "source": "Native OSM connections and explicit lane counts in bundled City source; limited approach fixes, no new highways.",
+  "sections": [
+    {
+      "id": "53283409920",
+      "osmId": 52034580,
+      "cell": [
+        -3,
+        -5
+      ],
+      "name": "Кузнецкий проспект",
+      "width": 12.0,
+      "oldWidth": 9.0,
+      "lanes": 4,
+      "points": [
+        [
+          -2775.215,
+          -4854.676
+        ],
+        [
+          -2773.727,
+          -4845.41
+        ],
+        [
+          -2772.239,
+          -4836.143
+        ],
+        [
+          -2770.751,
+          -4826.877
+        ],
+        [
+          -2769.263,
+          -4817.61
+        ],
+        [
+          -2767.776,
+          -4808.343
+        ],
+        [
+          -2766.288,
+          -4799.077
+        ],
+        [
+          -2764.8,
+          -4789.81
+        ],
+        [
+          -2762.536,
+          -4780.47
+        ],
+        [
+          -2760.273,
+          -4771.131
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "4",
+        "maxspeed": "RU:urban",
+        "name:ru": "Кузнецкий проспект",
+        "oneway": "yes"
+      },
+      "profile": {
+        "lanes": 4,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 84.917,
+      "connectedProfileWays": [
+        988329362
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "137590452224",
+      "osmId": 134365676,
+      "cell": [
+        -3,
+        -5
+      ],
+      "name": "Разворотный съезд Кузнецкого проспекта",
+      "width": 6.5,
+      "oldWidth": 9.0,
+      "lanes": 2,
+      "points": [
+        [
+          -2771.421,
+          -4697.96
+        ],
+        [
+          -2778.161,
+          -4696.123
+        ],
+        [
+          -2782.455,
+          -4696.535
+        ],
+        [
+          -2787.577,
+          -4697.838
+        ],
+        [
+          -2789.265,
+          -4701.233
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "oneway": "yes"
+      },
+      "profile": {
+        "lanes": 2,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 0.0,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 20.376,
+      "connectedProfileWays": [
+        611033349,
+        983592028,
+        1487574833
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "295962730496",
+      "osmId": 289026104,
+      "cell": [
+        -3,
+        -5
+      ],
+      "name": "Кузнецкий проспект",
+      "width": 12.0,
+      "oldWidth": 9.0,
+      "lanes": 4,
+      "points": [
+        [
+          -2794.798,
+          -4764.318
+        ],
+        [
+          -2794.703,
+          -4767.524
+        ],
+        [
+          -2794.46,
+          -4774.893
+        ],
+        [
+          -2794.216,
+          -4782.263
+        ],
+        [
+          -2793.881,
+          -4791.836
+        ],
+        [
+          -2793.637,
+          -4799.439
+        ],
+        [
+          -2793.392,
+          -4807.043
+        ],
+        [
+          -2793.148,
+          -4814.646
+        ],
+        [
+          -2792.876,
+          -4822.894
+        ],
+        [
+          -2792.604,
+          -4831.143
+        ],
+        [
+          -2792.332,
+          -4839.392
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "4",
+        "maxspeed": "RU:urban",
+        "oneway": "yes"
+      },
+      "profile": {
+        "lanes": 4,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 75.115,
+      "connectedProfileWays": [
+        325029521
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "1007198235648",
+      "osmId": 983592027,
+      "cell": [
+        -3,
+        -5
+      ],
+      "name": "Кузнецкий проспект",
+      "width": 12.0,
+      "oldWidth": 9.0,
+      "lanes": 4,
+      "points": [
+        [
+          -2758.698,
+          -4748.488
+        ],
+        [
+          -2759.893,
+          -4743.746
+        ],
+        [
+          -2762.199,
+          -4734.589
+        ],
+        [
+          -2764.504,
+          -4725.432
+        ],
+        [
+          -2766.81,
+          -4716.274
+        ],
+        [
+          -2769.115,
+          -4707.117
+        ],
+        [
+          -2771.421,
+          -4697.96
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "4",
+        "maxspeed": "RU:urban",
+        "oneway": "yes"
+      },
+      "profile": {
+        "lanes": 4,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 52.105,
+      "connectedProfileWays": [
+        983592028,
+        1191730935
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "1602224948224",
+      "osmId": 1564672801,
+      "cell": [
+        -3,
+        -5
+      ],
+      "name": "Кузнецкий проспект",
+      "width": 12.0,
+      "oldWidth": 9.0,
+      "lanes": 4,
+      "points": [
+        [
+          -2760.273,
+          -4771.131
+        ],
+        [
+          -2759.672,
+          -4765.576
+        ],
+        [
+          -2759.552,
+          -4763.55
+        ],
+        [
+          -2759.432,
+          -4761.457
+        ],
+        [
+          -2759.065,
+          -4754.973
+        ],
+        [
+          -2758.698,
+          -4748.488
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "4",
+        "maxspeed": "RU:urban",
+        "oneway": "yes"
+      },
+      "profile": {
+        "lanes": 4,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 22.703,
+      "connectedProfileWays": [
+        988329362,
+        1191730935
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "1603400481792",
+      "osmId": 1565820783,
+      "cell": [
+        -2,
+        -5
+      ],
+      "name": "Красноармейская улица",
+      "width": 9.75,
+      "oldWidth": 8.0,
+      "lanes": 3,
+      "points": [
+        [
+          -1821.112,
+          -4096.0
+        ],
+        [
+          -1813.592,
+          -4099.075
+        ],
+        [
+          -1806.073,
+          -4102.15
+        ],
+        [
+          -1798.553,
+          -4105.226
+        ],
+        [
+          -1789.479,
+          -4108.955
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "3",
+        "maxspeed": "RU:urban",
+        "name:etymology:wikidata": "Q251395",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "profile": {
+        "lanes": 3,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 34.183,
+      "connectedProfileWays": [
+        34085646,
+        1565820784
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "1623524231168",
+      "osmId": 1585472882,
+      "cell": [
+        -2,
+        -5
+      ],
+      "name": "улица Дзержинского",
+      "width": 7.0,
+      "oldWidth": 7.0,
+      "lanes": 2,
+      "points": [
+        [
+          -1970.724,
+          -4759.208
+        ],
+        [
+          -1965.154,
+          -4752.195
+        ],
+        [
+          -1962.675,
+          -4749.067
+        ],
+        [
+          -1958.729,
+          -4744.102
+        ],
+        [
+          -1956.282,
+          -4741.019
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "access": "bus",
+        "bicycle": "yes",
+        "foot": "yes",
+        "horse": "no",
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "motor_vehicle": "no",
+        "name:etymology:wikidata": "Q188570",
+        "name:ru": "улица Дзержинского",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "profile": {
+        "lanes": 2,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 23.225,
+      "connectedProfileWays": [
+        34085871,
+        1016057124,
+        1308064842,
+        1585472881
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "767259726848",
+      "osmId": 749277077,
+      "cell": [
+        -3,
+        -4
+      ],
+      "name": "Красноармейская улица",
+      "width": 9.0,
+      "oldWidth": 9.0,
+      "lanes": 2,
+      "points": [
+        [
+          -2611.219,
+          -3763.807
+        ],
+        [
+          -2617.031,
+          -3761.347
+        ],
+        [
+          -2622.842,
+          -3758.887
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "2",
+        "name:etymology:wikidata": "Q251395",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "profile": {
+        "lanes": 2,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 12.621,
+      "connectedProfileWays": [
+        401291757,
+        751515546,
+        983592030,
+        983592031
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "767259728896",
+      "osmId": 749277079,
+      "cell": [
+        -3,
+        -4
+      ],
+      "name": "Красноармейская улица",
+      "width": 9.0,
+      "oldWidth": 9.0,
+      "lanes": 2,
+      "points": [
+        [
+          -2627.161,
+          -3769.963
+        ],
+        [
+          -2621.441,
+          -3772.284
+        ],
+        [
+          -2615.722,
+          -3774.605
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "2",
+        "name:etymology:wikidata": "Q251395",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "profile": {
+        "lanes": 2,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 12.345,
+      "connectedProfileWays": [
+        289026103,
+        401291756,
+        751515546,
+        983592029
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "937423985664",
+      "osmId": 915453111,
+      "cell": [
+        -3,
+        -4
+      ],
+      "name": "Красноармейская улица",
+      "width": 9.75,
+      "oldWidth": 8.0,
+      "lanes": 3,
+      "points": [
+        [
+          -2479.663,
+          -3818.02
+        ],
+        [
+          -2485.55,
+          -3815.554
+        ],
+        [
+          -2491.437,
+          -3813.089
+        ],
+        [
+          -2499.939,
+          -3809.593
+        ],
+        [
+          -2508.441,
+          -3806.098
+        ],
+        [
+          -2516.944,
+          -3802.602
+        ],
+        [
+          -2525.446,
+          -3799.107
+        ],
+        [
+          -2533.948,
+          -3795.611
+        ],
+        [
+          -2542.45,
+          -3792.116
+        ],
+        [
+          -2550.952,
+          -3788.62
+        ],
+        [
+          -2559.455,
+          -3785.125
+        ],
+        [
+          -2567.957,
+          -3781.629
+        ],
+        [
+          -2576.459,
+          -3778.134
+        ],
+        [
+          -2584.961,
+          -3774.639
+        ],
+        [
+          -2593.464,
+          -3771.143
+        ],
+        [
+          -2602.342,
+          -3767.475
+        ],
+        [
+          -2611.219,
+          -3763.807
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "3",
+        "maxspeed": "RU:urban",
+        "name:etymology:wikidata": "Q251395",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "profile": {
+        "lanes": 3,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 142.289,
+      "connectedProfileWays": [
+        751515546,
+        983592030
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "1245870559232",
+      "osmId": 1216670468,
+      "cell": [
+        -3,
+        -4
+      ],
+      "name": "Красноармейская улица",
+      "width": 9.75,
+      "oldWidth": 8.0,
+      "lanes": 3,
+      "points": [
+        [
+          -2615.722,
+          -3774.605
+        ],
+        [
+          -2606.806,
+          -3778.229
+        ],
+        [
+          -2597.89,
+          -3781.852
+        ],
+        [
+          -2589.382,
+          -3785.275
+        ],
+        [
+          -2580.875,
+          -3788.698
+        ],
+        [
+          -2572.367,
+          -3792.121
+        ],
+        [
+          -2563.86,
+          -3795.544
+        ],
+        [
+          -2555.352,
+          -3798.968
+        ],
+        [
+          -2546.845,
+          -3802.391
+        ],
+        [
+          -2538.337,
+          -3805.814
+        ],
+        [
+          -2529.83,
+          -3809.237
+        ],
+        [
+          -2521.322,
+          -3812.66
+        ],
+        [
+          -2512.815,
+          -3816.083
+        ],
+        [
+          -2504.307,
+          -3819.506
+        ],
+        [
+          -2495.8,
+          -3822.929
+        ],
+        [
+          -2489.369,
+          -3825.384
+        ],
+        [
+          -2482.938,
+          -3827.838
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "3",
+        "maxspeed": "RU:urban",
+        "name:etymology:wikidata": "Q251395",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "profile": {
+        "lanes": 3,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 143.059,
+      "connectedProfileWays": [
+        751515546,
+        983592029
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "1407210543104",
+      "osmId": 1374229046,
+      "cell": [
+        -3,
+        -4
+      ],
+      "name": "Красноармейская улица",
+      "width": 9.0,
+      "oldWidth": 9.0,
+      "lanes": 2,
+      "points": [
+        [
+          -2622.842,
+          -3758.887
+        ],
+        [
+          -2628.653,
+          -3756.538
+        ],
+        [
+          -2632.219,
+          -3755.102
+        ],
+        [
+          -2639.396,
+          -3752.208
+        ],
+        [
+          -2648.499,
+          -3748.537
+        ],
+        [
+          -2657.601,
+          -3744.866
+        ],
+        [
+          -2666.703,
+          -3741.195
+        ],
+        [
+          -2675.806,
+          -3737.524
+        ],
+        [
+          -2684.05,
+          -3734.199
+        ],
+        [
+          -2692.295,
+          -3730.874
+        ],
+        [
+          -2700.54,
+          -3727.549
+        ],
+        [
+          -2708.785,
+          -3724.223
+        ],
+        [
+          -2717.029,
+          -3720.898
+        ],
+        [
+          -2725.274,
+          -3717.573
+        ],
+        [
+          -2733.519,
+          -3714.247
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "name:etymology:wikidata": "Q251395",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "profile": {
+        "lanes": 2,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 119.34,
+      "connectedProfileWays": [
+        401291757,
+        983592031
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "76921707520",
+      "osmId": 75118855,
+      "cell": [
+        -2,
+        -4
+      ],
+      "name": "Советский проспект",
+      "width": 12.0,
+      "oldWidth": 9.0,
+      "lanes": 4,
+      "points": [
+        [
+          -1896.527,
+          -3268.789
+        ],
+        [
+          -1904.257,
+          -3265.578
+        ],
+        [
+          -1911.987,
+          -3262.366
+        ],
+        [
+          -1920.617,
+          -3258.853
+        ],
+        [
+          -1929.247,
+          -3255.34
+        ],
+        [
+          -1937.877,
+          -3251.826
+        ],
+        [
+          -1946.507,
+          -3248.313
+        ],
+        [
+          -1955.138,
+          -3244.8
+        ],
+        [
+          -1963.514,
+          -3241.489
+        ],
+        [
+          -1971.891,
+          -3238.178
+        ],
+        [
+          -1980.267,
+          -3234.867
+        ],
+        [
+          -1988.644,
+          -3231.556
+        ],
+        [
+          -1997.02,
+          -3228.245
+        ],
+        [
+          -2005.397,
+          -3224.934
+        ],
+        [
+          -2013.774,
+          -3221.623
+        ],
+        [
+          -2022.33,
+          -3218.127
+        ],
+        [
+          -2030.887,
+          -3214.63
+        ],
+        [
+          -2039.443,
+          -3211.134
+        ],
+        [
+          -2048.0,
+          -3207.637
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "bus_bay": "right",
+        "lanes": "4",
+        "maxspeed": "RU:urban",
+        "name:ru": "Советский проспект",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "profile": {
+        "lanes": 4,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 163.354,
+      "connectedProfileWays": [
+        76922957,
+        974500182,
+        1372995627
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "1007198286848",
+      "osmId": 983592077,
+      "cell": [
+        -2,
+        -4
+      ],
+      "name": "улица Дзержинского",
+      "width": 7.0,
+      "oldWidth": 7.0,
+      "lanes": 2,
+      "points": [
+        [
+          -1942.396,
+          -3430.682
+        ],
+        [
+          -1939.402,
+          -3422.923
+        ],
+        [
+          -1936.408,
+          -3415.164
+        ],
+        [
+          -1932.962,
+          -3406.375
+        ],
+        [
+          -1929.515,
+          -3397.587
+        ],
+        [
+          -1926.069,
+          -3388.798
+        ],
+        [
+          -1922.623,
+          -3380.009
+        ],
+        [
+          -1919.177,
+          -3371.22
+        ],
+        [
+          -1915.731,
+          -3362.432
+        ],
+        [
+          -1912.135,
+          -3353.397
+        ],
+        [
+          -1908.54,
+          -3344.362
+        ],
+        [
+          -1904.944,
+          -3335.328
+        ],
+        [
+          -1901.349,
+          -3326.293
+        ],
+        [
+          -1897.753,
+          -3317.258
+        ],
+        [
+          -1894.314,
+          -3308.831
+        ],
+        [
+          -1890.874,
+          -3300.404
+        ],
+        [
+          -1887.092,
+          -3295.083
+        ],
+        [
+          -1883.311,
+          -3289.762
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "name:etymology:wikidata": "Q188570",
+        "name:ru": "улица Дзержинского",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "profile": {
+        "lanes": 2,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 153.154,
+      "connectedProfileWays": [
+        75422904,
+        1016057123,
+        1592388407
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "1264133540864",
+      "osmId": 1234505411,
+      "cell": [
+        -2,
+        -4
+      ],
+      "name": "Красноармейская улица",
+      "width": 8.0,
+      "oldWidth": 8.0,
+      "lanes": 3,
+      "points": [
+        [
+          -2048.0,
+          -4003.195
+        ],
+        [
+          -2039.872,
+          -4006.517
+        ],
+        [
+          -2031.743,
+          -4009.839
+        ],
+        [
+          -2023.615,
+          -4013.161
+        ],
+        [
+          -2015.487,
+          -4016.483
+        ],
+        [
+          -2007.358,
+          -4019.805
+        ],
+        [
+          -1999.23,
+          -4023.127
+        ],
+        [
+          -1992.357,
+          -4025.76
+        ],
+        [
+          -1985.483,
+          -4028.393
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "3",
+        "maxspeed": "RU:urban",
+        "name:etymology:wikidata": "Q251395",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "profile": {
+        "lanes": 3,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 67.407,
+      "connectedProfileWays": [
+        34085646,
+        1565820784
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "1603400481792",
+      "osmId": 1565820783,
+      "cell": [
+        -2,
+        -4
+      ],
+      "name": "Красноармейская улица",
+      "width": 8.0,
+      "oldWidth": 8.0,
+      "lanes": 3,
+      "points": [
+        [
+          -1985.483,
+          -4028.393
+        ],
+        [
+          -1977.649,
+          -4031.521
+        ],
+        [
+          -1974.854,
+          -4032.645
+        ],
+        [
+          -1968.107,
+          -4035.35
+        ],
+        [
+          -1960.93,
+          -4038.222
+        ],
+        [
+          -1953.753,
+          -4041.094
+        ],
+        [
+          -1945.211,
+          -4044.642
+        ],
+        [
+          -1936.669,
+          -4048.191
+        ],
+        [
+          -1928.127,
+          -4051.739
+        ],
+        [
+          -1919.586,
+          -4055.287
+        ],
+        [
+          -1911.044,
+          -4058.836
+        ],
+        [
+          -1902.502,
+          -4062.384
+        ],
+        [
+          -1893.96,
+          -4065.932
+        ],
+        [
+          -1885.419,
+          -4069.481
+        ],
+        [
+          -1876.877,
+          -4073.029
+        ],
+        [
+          -1868.335,
+          -4076.577
+        ],
+        [
+          -1859.794,
+          -4080.126
+        ],
+        [
+          -1851.252,
+          -4083.674
+        ],
+        [
+          -1843.717,
+          -4086.756
+        ],
+        [
+          -1836.182,
+          -4089.837
+        ],
+        [
+          -1828.647,
+          -4092.919
+        ],
+        [
+          -1821.112,
+          -4096.0
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "3",
+        "maxspeed": "RU:urban",
+        "name:etymology:wikidata": "Q251395",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "profile": {
+        "lanes": 3,
+        "oneWay": true,
+        "left": 0.0,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 177.734,
+      "connectedProfileWays": [
+        34085646,
+        1565820784
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "1102299804672",
+      "osmId": 1076464653,
+      "cell": [
+        -1,
+        -1
+      ],
+      "name": "улица Нахимова",
+      "width": 9.75,
+      "oldWidth": 9.0,
+      "lanes": 3,
+      "points": [
+        [
+          -986.076,
+          0.0
+        ],
+        [
+          -989.345,
+          -6.304
+        ],
+        [
+          -992.615,
+          -12.609
+        ],
+        [
+          -995.884,
+          -18.913
+        ],
+        [
+          -999.733,
+          -28.064
+        ],
+        [
+          -1003.581,
+          -37.214
+        ],
+        [
+          -1007.429,
+          -46.365
+        ],
+        [
+          -1011.278,
+          -55.515
+        ],
+        [
+          -1015.126,
+          -64.666
+        ],
+        [
+          -1018.084,
+          -72.576
+        ],
+        [
+          -1021.042,
+          -80.487
+        ],
+        [
+          -1024.0,
+          -88.398
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "2",
+        "maxspeed": "60",
+        "surface": "asphalt"
+      },
+      "profile": {
+        "lanes": 3,
+        "oneWay": false,
+        "left": 1.4,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 96.276,
+      "connectedProfileWays": [
+        1374243040
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    },
+    {
+      "id": "1102299804672",
+      "osmId": 1076464653,
+      "cell": [
+        -1,
+        0
+      ],
+      "name": "улица Нахимова",
+      "width": 9.75,
+      "oldWidth": 9.0,
+      "lanes": 3,
+      "points": [
+        [
+          -935.983,
+          77.802
+        ],
+        [
+          -940.391,
+          72.035
+        ],
+        [
+          -944.798,
+          66.269
+        ],
+        [
+          -949.206,
+          60.502
+        ],
+        [
+          -954.338,
+          52.558
+        ],
+        [
+          -959.47,
+          44.613
+        ],
+        [
+          -964.603,
+          36.669
+        ],
+        [
+          -969.634,
+          28.546
+        ],
+        [
+          -974.665,
+          20.424
+        ],
+        [
+          -979.697,
+          12.301
+        ],
+        [
+          -982.886,
+          6.15
+        ],
+        [
+          -986.076,
+          0.0
+        ]
+      ],
+      "status": "profile",
+      "tags": {
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "2",
+        "maxspeed": "60",
+        "surface": "asphalt"
+      },
+      "profile": {
+        "lanes": 3,
+        "oneWay": false,
+        "left": 1.4,
+        "right": 1.4,
+        "markings": true,
+        "curbs": false,
+        "smooth": false,
+        "dashed": true,
+        "avenue": false,
+        "carriageway": false,
+        "guardrail": false,
+        "verge": 0,
+        "measuredBed": 0
+      },
+      "lengthM": 92.669,
+      "connectedProfileWays": [
+        1374243040
+      ],
+      "protection": "",
+      "reason": "Mapped lane count at connected approach; no new axis"
+    }
+  ],
+  "seams": [
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "332830229504",
+      "b": "295962730496",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2794.798,
+        -4764.318
+      ],
+      "width": 12.0,
+      "lanes": 4,
+      "oneWay": true,
+      "directionA": [
+        0.025467735649887278,
+        0.9996756446172267
+      ],
+      "directionB": [
+        0.029618939482735022,
+        -0.999561262966867
+      ],
+      "bendDeg": 3.157,
+      "patch": [
+        [
+          [
+            -2794.798,
+            -4764.318
+          ],
+          [
+            -2800.796,
+            -4764.165
+          ],
+          [
+            -2800.795,
+            -4764.496
+          ]
+        ]
+      ]
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "332830229504",
+      "b": "769596689408",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -2793.824,
+        -4724.198
+      ],
+      "width": 12.0,
+      "lanes": 4,
+      "oneWay": true,
+      "directionA": [
+        -0.024204205550232297,
+        -0.9997070353026841
+      ],
+      "directionB": [
+        0.41881908613379865,
+        0.9080696961632677
+      ],
+      "bendDeg": 23.373,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1363123831808",
+      "b": "1523276628992",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2790.618,
+        -4521.429
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        -0.01639618596395914,
+        0.9998655735076766
+      ],
+      "directionB": [
+        0.012613029698018662,
+        -0.9999204525770221
+      ],
+      "bendDeg": 0.217,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "625698149376",
+      "b": "769596689408",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2788.936,
+        -4713.6
+      ],
+      "width": 12.0,
+      "lanes": 4,
+      "oneWay": true,
+      "directionA": [
+        -0.0266765775947353,
+        0.999644116777482
+      ],
+      "directionB": [
+        -0.41881908613379865,
+        -0.9080696961632677
+      ],
+      "bendDeg": 26.289,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1523276630016",
+      "b": "53283414016",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2781.26,
+        -4433.096
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        0.0307609380060007,
+        -0.9995267703733559
+      ],
+      "directionB": [
+        -0.013757563112629483,
+        0.9999053602502598
+      ],
+      "bendDeg": 0.974,
+      "patch": [
+        [
+          [
+            -2781.26,
+            -4433.096
+          ],
+          [
+            -2786.133,
+            -4433.246
+          ],
+          [
+            -2786.135,
+            -4433.163
+          ]
+        ]
+      ]
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1523276630016",
+      "b": "1523276631040",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -2778.547,
+        -4521.406
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        -0.030662298222405668,
+        0.9995298011903999
+      ],
+      "directionB": [
+        0.013567829951107951,
+        -0.9999079527588617
+      ],
+      "bendDeg": 0.98,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1007198236672",
+      "b": "1523276631040",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2778.25,
+        -4543.292
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        -0.013390198444720313,
+        -0.9999103472739997
+      ],
+      "directionB": [
+        -0.013569689489393445,
+        0.9999079275249103
+      ],
+      "bendDeg": 1.545,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1363123831808",
+      "b": "295962729472",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -2760.399,
+        -4096.031
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        -0.3822477243075376,
+        -0.9240598883523236
+      ],
+      "directionB": [
+        0.360994102550804,
+        0.9325680982767638
+      ],
+      "bendDeg": 1.312,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "53283409920",
+      "b": "1602224948224",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2760.273,
+        -4771.131
+      ],
+      "width": 12.0,
+      "lanes": 4,
+      "oneWay": true,
+      "directionA": [
+        -0.2355017346895302,
+        -0.9718739285309707
+      ],
+      "directionB": [
+        0.10756312376466971,
+        0.9941982570926114
+      ],
+      "bendDeg": 7.446,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1007198235648",
+      "b": "1602224948224",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -2758.698,
+        -4748.488
+      ],
+      "width": 12.0,
+      "lanes": 4,
+      "oneWay": true,
+      "directionA": [
+        -0.2443635606016466,
+        0.9696836856676951
+      ],
+      "directionB": [
+        -0.056501729832430354,
+        -0.9984025012618624
+      ],
+      "bendDeg": 17.383,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1363123829760",
+      "b": "53283414016",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -2750.269,
+        -4100.027
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        0.3783553651219984,
+        0.9256604224462658
+      ],
+      "directionB": [
+        -0.38837476234893115,
+        -0.9215015159892094
+      ],
+      "bendDeg": 0.622,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1012049265664",
+      "b": "1220332477440",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2685.417,
+        -4753.242
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        0.9998217642205826,
+        0.018879613100950595
+      ],
+      "directionB": [
+        -0.9999244694885623,
+        -0.01229045637953574
+      ],
+      "bendDeg": 0.378,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1012049266688",
+      "b": "1602627134464",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2667.908,
+        -4770.218
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        -0.9999476547702814,
+        -0.010231701687111239
+      ],
+      "directionB": [
+        0.9998693557776219,
+        0.016163891141780646
+      ],
+      "bendDeg": 0.34,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1005159147520",
+      "b": "1012049265664",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2655.337,
+        -4752.674
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        0.999913883251514,
+        0.013123493470776097
+      ],
+      "directionB": [
+        -0.9998217642205826,
+        -0.018879613100950595
+      ],
+      "bendDeg": 0.33,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1005159147520",
+      "b": "1340939713536",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -2498.083,
+        -4750.614
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        -0.9999120188880362,
+        -0.013264783573490006
+      ],
+      "directionB": [
+        0.9995129673769979,
+        0.03120621805390914
+      ],
+      "bendDeg": 1.028,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1602627134464",
+      "b": "34903931904",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2324.855,
+        -4764.696
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        -0.9998704081323431,
+        -0.016098662716566636
+      ],
+      "directionB": [
+        0.9998664880568798,
+        0.016340320094821587
+      ],
+      "bendDeg": 0.014,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1340939713536",
+      "b": "77477235712",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -2324.723,
+        -4748.054
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        -0.999912751075453,
+        -0.013209475262825598
+      ],
+      "directionB": [
+        0.9998657904165161,
+        0.01638295317565841
+      ],
+      "bendDeg": 0.182,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -5
+      ],
+      "a": "1246192400384",
+      "b": "77477235712",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2136.87,
+        -4744.97
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        0.9998752433470134,
+        0.015795497515147663
+      ],
+      "directionB": [
+        -0.9998641287328804,
+        -0.01648405512117052
+      ],
+      "bendDeg": 0.039,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -4
+      ],
+      "a": "410922758144",
+      "b": "410922759168",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -2625.036,
+        -3764.497
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": false,
+      "directionA": [
+        -0.36234751499423434,
+        -0.9320430668040525
+      ],
+      "directionB": [
+        0.36422408000560963,
+        0.9313113440434768
+      ],
+      "bendDeg": 0.115,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -4
+      ],
+      "a": "767259726848",
+      "b": "1407210543104",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2622.842,
+        -3758.887
+      ],
+      "width": 9.0,
+      "lanes": 2,
+      "oneWay": true,
+      "directionA": [
+        0.920881928407034,
+        -0.3898416010809291
+      ],
+      "directionB": [
+        -0.9271171426409972,
+        0.37477166891481073
+      ],
+      "bendDeg": 0.934,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -4
+      ],
+      "a": "1214600506368",
+      "b": "767259727872",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2512.171,
+        -3516.654
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        -0.37105253853358167,
+        -0.9286118745998163
+      ],
+      "directionB": [
+        0.37489102278712516,
+        0.92706888688685
+      ],
+      "bendDeg": 0.237,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -4
+      ],
+      "a": "448884218880",
+      "b": "997888185344",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -2467.149,
+        -3376.803
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        -0.3762541286780863,
+        -0.9265165031734156
+      ],
+      "directionB": [
+        0.3624617539763605,
+        0.9319986464069464
+      ],
+      "bendDeg": 0.85,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -4
+      ],
+      "a": "1405947523072",
+      "b": "767259727872",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -2403.094,
+        -3242.752
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        0.39742329771933077,
+        0.9176353973283138
+      ],
+      "directionB": [
+        -0.3654756856003376,
+        -0.9308208867633789
+      ],
+      "bendDeg": 1.98,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -4
+      ],
+      "a": "1405947521024",
+      "b": "997888185344",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2357.99,
+        -3094.741
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        0.36983093114556076,
+        0.9290990702653875
+      ],
+      "directionB": [
+        -0.35415740107333915,
+        -0.9351858292686956
+      ],
+      "bendDeg": 0.963,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -4
+      ],
+      "a": "1405947521024",
+      "b": "34903496704",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -2353.329,
+        -3083.03
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        -0.3697484717319859,
+        -0.9291318892664598
+      ],
+      "directionB": [
+        0.12484462130563358,
+        0.9921763051650917
+      ],
+      "bendDeg": 14.528,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -4
+      ],
+      "a": "1405947522048",
+      "b": "1405947523072",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -2342.238,
+        -3102.544
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        0.4035606334562751,
+        0.9149529032274666
+      ],
+      "directionB": [
+        -0.4033862276495521,
+        -0.9150298089913046
+      ],
+      "bendDeg": 0.011,
+      "patch": []
+    },
+    {
+      "cell": [
+        -3,
+        -4
+      ],
+      "a": "1405947522048",
+      "b": "78769107968",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -2336.743,
+        -3090.087
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        -0.4036293579775263,
+        -0.9149225876426104
+      ],
+      "directionB": [
+        0.6020054705906294,
+        0.7984919620002163
+      ],
+      "bendDeg": 13.208,
+      "patch": []
+    },
+    {
+      "cell": [
+        -2,
+        -5
+      ],
+      "a": "1210750901248",
+      "b": "1603400482816",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -1981.107,
+        -4376.49
+      ],
+      "width": 7.0,
+      "lanes": 2,
+      "oneWay": true,
+      "directionA": [
+        0.05261351587320642,
+        -0.9986149497916902
+      ],
+      "directionB": [
+        -0.018545816480406367,
+        0.999828011555525
+      ],
+      "bendDeg": 1.953,
+      "patch": []
+    },
+    {
+      "cell": [
+        -2,
+        -5
+      ],
+      "a": "1040442494976",
+      "b": "1246192400384",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -1975.922,
+        -4741.13
+      ],
+      "width": 9.75,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        0.9999802115758666,
+        0.0062909821717481084
+      ],
+      "directionB": [
+        -0.998639898610441,
+        -0.05213782603185439
+      ],
+      "bendDeg": 2.628,
+      "patch": []
+    },
+    {
+      "cell": [
+        -2,
+        -5
+      ],
+      "a": "1623524230144",
+      "b": "1629064752128",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -1975.922,
+        -4741.13
+      ],
+      "width": 7.0,
+      "lanes": 2,
+      "oneWay": true,
+      "directionA": [
+        0.00238473089794824,
+        -0.9999971565252296
+      ],
+      "directionB": [
+        0.03106326642577997,
+        0.9995174202978963
+      ],
+      "bendDeg": 1.917,
+      "patch": []
+    },
+    {
+      "cell": [
+        -2,
+        -5
+      ],
+      "a": "1623524229120",
+      "b": "1629064752128",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -1975.758,
+        -4735.853
+      ],
+      "width": 7.0,
+      "lanes": 2,
+      "oneWay": true,
+      "directionA": [
+        -0.0007655988568881833,
+        0.9999997069291522
+      ],
+      "directionB": [
+        -0.03106326642577997,
+        -0.9995174202978963
+      ],
+      "bendDeg": 1.824,
+      "patch": []
+    },
+    {
+      "cell": [
+        -2,
+        -5
+      ],
+      "a": "1210750901248",
+      "b": "1623524229120",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -1975.764,
+        -4728.016
+      ],
+      "width": 7.0,
+      "lanes": 2,
+      "oneWay": true,
+      "directionA": [
+        -0.01372938119676246,
+        0.99990574760422
+      ],
+      "directionB": [
+        0.0007655988568881833,
+        -0.9999997069291522
+      ],
+      "bendDeg": 0.743,
+      "patch": []
+    },
+    {
+      "cell": [
+        -2,
+        -5
+      ],
+      "a": "1361424433152",
+      "b": "1623945510912",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -1964.566,
+        -4277.694
+      ],
+      "width": 7.0,
+      "lanes": 2,
+      "oneWay": true,
+      "directionA": [
+        0.023734319384928416,
+        -0.9997183013646066
+      ],
+      "directionB": [
+        -0.020370549128559772,
+        0.9997924988357338
+      ],
+      "bendDeg": 0.193,
+      "patch": []
+    },
+    {
+      "cell": [
+        -2,
+        -5
+      ],
+      "a": "1361424433152",
+      "b": "1629064751104",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -1962.289,
+        -4374.03
+      ],
+      "width": 7.0,
+      "lanes": 2,
+      "oneWay": true,
+      "directionA": [
+        -0.02360422765230067,
+        0.9997213814043081
+      ],
+      "directionB": [
+        0.014843168927252483,
+        -0.9998898340998358
+      ],
+      "bendDeg": 0.502,
+      "patch": []
+    },
+    {
+      "cell": [
+        -2,
+        -5
+      ],
+      "a": "1339458398208",
+      "b": "1629064751104",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -1956.371,
+        -4736.031
+      ],
+      "width": 7.0,
+      "lanes": 2,
+      "oneWay": true,
+      "directionA": [
+        0.01783998317574525,
+        -0.999840854836553
+      ],
+      "directionB": [
+        -0.019820446899892954,
+        0.9998035556471524
+      ],
+      "bendDeg": 0.113,
+      "patch": []
+    },
+    {
+      "cell": [
+        -2,
+        -4
+      ],
+      "a": "1603400482816",
+      "b": "34903701504",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -1985.483,
+        -4028.393
+      ],
+      "width": 7.0,
+      "lanes": 2,
+      "oneWay": true,
+      "directionA": [
+        -0.058495099788630905,
+        -0.998287695657278
+      ],
+      "directionB": [
+        0.04772960000219687,
+        0.9988602931759928
+      ],
+      "bendDeg": 0.618,
+      "patch": []
+    },
+    {
+      "cell": [
+        -2,
+        -4
+      ],
+      "a": "1264133540864",
+      "b": "1603400481792",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -1985.483,
+        -4028.393
+      ],
+      "width": 8.0,
+      "lanes": 3,
+      "oneWay": true,
+      "directionA": [
+        -0.9338384081964033,
+        0.3576951598459332
+      ],
+      "directionB": [
+        0.9287054348809853,
+        -0.3708183048644173
+      ],
+      "bendDeg": 0.807,
+      "patch": []
+    },
+    {
+      "cell": [
+        -2,
+        -4
+      ],
+      "a": "1040442493952",
+      "b": "1623945510912",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        -1969.308,
+        -4006.173
+      ],
+      "width": 7.0,
+      "lanes": 2,
+      "oneWay": true,
+      "directionA": [
+        -0.02961897233155422,
+        0.999561261993492
+      ],
+      "directionB": [
+        0.0405211067408254,
+        -0.9991786826731737
+      ],
+      "bendDeg": 0.625,
+      "patch": []
+    },
+    {
+      "cell": [
+        -2,
+        -4
+      ],
+      "a": "1040442493952",
+      "b": "1007198286848",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        -1942.396,
+        -3430.682
+      ],
+      "width": 7.0,
+      "lanes": 2,
+      "oneWay": true,
+      "directionA": [
+        -0.3596313913755698,
+        -0.933094455206584
+      ],
+      "directionB": [
+        0.3600021533600606,
+        0.9329514722514346
+      ],
+      "bendDeg": 0.023,
+      "patch": []
+    },
+    {
+      "cell": [
+        0,
+        3
+      ],
+      "a": "101240768512",
+      "b": "1102299803648",
+      "endA": 0,
+      "endB": -1,
+      "world": [
+        295.526,
+        3772.089
+      ],
+      "width": 8.0,
+      "lanes": 2,
+      "oneWay": false,
+      "directionA": [
+        -0.9545719399071859,
+        0.2979805556438737
+      ],
+      "directionB": [
+        0.9546048165301821,
+        -0.29787521591662725
+      ],
+      "bendDeg": 0.006,
+      "patch": []
+    },
+    {
+      "cell": [
+        0,
+        3
+      ],
+      "a": "1102299802624",
+      "b": "1102299803648",
+      "endA": -1,
+      "endB": 0,
+      "world": [
+        599.419,
+        3678.258
+      ],
+      "width": 8.0,
+      "lanes": 2,
+      "oneWay": false,
+      "directionA": [
+        0.9558251339532322,
+        -0.2939358999906029
+      ],
+      "directionB": [
+        -0.9523377212651956,
+        0.30504567634276447
+      ],
+      "bendDeg": 0.667,
+      "patch": []
+    }
+  ],
+  "probes": [
+    {
+      "kind": "road",
+      "name": "route 10 seam fillet",
+      "x": -2798.7965,
+      "z": -4764.3263,
+      "radius": 0,
+      "id": "332830229504+295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "route 10 seam fillet",
+      "x": -2784.5091,
+      "z": -4433.1683,
+      "radius": 0,
+      "id": "1523276630016+53283414016"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2778.914,
+      "z": -4849.329,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2775.952,
+      "z": -4849.805,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2772.99,
+      "z": -4850.281,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2770.028,
+      "z": -4850.757,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2777.426,
+      "z": -4840.063,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2774.464,
+      "z": -4840.539,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2771.502,
+      "z": -4841.014,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2768.54,
+      "z": -4841.49,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2775.938,
+      "z": -4830.796,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2772.976,
+      "z": -4831.272,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2770.014,
+      "z": -4831.748,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2767.052,
+      "z": -4832.224,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2774.45,
+      "z": -4821.53,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2771.488,
+      "z": -4822.006,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2768.526,
+      "z": -4822.481,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2765.564,
+      "z": -4822.957,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2772.963,
+      "z": -4812.264,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2770.001,
+      "z": -4812.739,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2767.038,
+      "z": -4813.214,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2764.076,
+      "z": -4813.689,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2771.475,
+      "z": -4802.996,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2768.513,
+      "z": -4803.472,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2765.551,
+      "z": -4803.948,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2762.589,
+      "z": -4804.424,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2769.987,
+      "z": -4793.73,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2767.025,
+      "z": -4794.206,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2764.063,
+      "z": -4794.681,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2761.101,
+      "z": -4795.157,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2768.041,
+      "z": -4784.08,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2765.126,
+      "z": -4784.787,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2762.21,
+      "z": -4785.493,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2759.295,
+      "z": -4786.2,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2765.778,
+      "z": -4774.741,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2762.862,
+      "z": -4775.447,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2759.947,
+      "z": -4776.154,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2757.031,
+      "z": -4776.86,
+      "radius": 0,
+      "id": "53283409920"
+    },
+    {
+      "kind": "road",
+      "name": "Разворотный съезд Кузнецкого проспекта",
+      "x": -2775.218,
+      "z": -4698.609,
+      "radius": 0,
+      "id": "137590452224"
+    },
+    {
+      "kind": "road",
+      "name": "Разворотный съезд Кузнецкого проспекта",
+      "x": -2774.364,
+      "z": -4695.474,
+      "radius": 0,
+      "id": "137590452224"
+    },
+    {
+      "kind": "road",
+      "name": "Разворотный съезд Кузнецкого проспекта",
+      "x": -2780.153,
+      "z": -4697.947,
+      "radius": 0,
+      "id": "137590452224"
+    },
+    {
+      "kind": "road",
+      "name": "Разворотный съезд Кузнецкого проспекта",
+      "x": -2780.463,
+      "z": -4694.711,
+      "radius": 0,
+      "id": "137590452224"
+    },
+    {
+      "kind": "road",
+      "name": "Разворотный съезд Кузнецкого проспекта",
+      "x": -2784.615,
+      "z": -4698.761,
+      "radius": 0,
+      "id": "137590452224"
+    },
+    {
+      "kind": "road",
+      "name": "Разворотный съезд Кузнецкого проспекта",
+      "x": -2785.417,
+      "z": -4695.612,
+      "radius": 0,
+      "id": "137590452224"
+    },
+    {
+      "kind": "road",
+      "name": "Разворотный съезд Кузнецкого проспекта",
+      "x": -2786.966,
+      "z": -4700.259,
+      "radius": 0,
+      "id": "137590452224"
+    },
+    {
+      "kind": "road",
+      "name": "Разворотный съезд Кузнецкого проспекта",
+      "x": -2789.876,
+      "z": -4698.812,
+      "radius": 0,
+      "id": "137590452224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2790.252,
+      "z": -4765.788,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2793.251,
+      "z": -4765.877,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2796.25,
+      "z": -4765.965,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2799.249,
+      "z": -4766.054,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2790.084,
+      "z": -4771.06,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2793.082,
+      "z": -4771.159,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2796.081,
+      "z": -4771.258,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2799.079,
+      "z": -4771.357,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2789.84,
+      "z": -4778.429,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2792.839,
+      "z": -4778.528,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2795.837,
+      "z": -4778.628,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2798.836,
+      "z": -4778.727,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2789.551,
+      "z": -4786.892,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2792.549,
+      "z": -4786.997,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2795.548,
+      "z": -4787.102,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2798.546,
+      "z": -4787.207,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2789.261,
+      "z": -4795.493,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2792.26,
+      "z": -4795.589,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2795.258,
+      "z": -4795.686,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2798.257,
+      "z": -4795.782,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2789.017,
+      "z": -4803.096,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2792.015,
+      "z": -4803.193,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2795.014,
+      "z": -4803.289,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2798.012,
+      "z": -4803.386,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2788.772,
+      "z": -4810.7,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2791.771,
+      "z": -4810.796,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2794.769,
+      "z": -4810.893,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2797.768,
+      "z": -4810.989,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2788.514,
+      "z": -4818.622,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2791.513,
+      "z": -4818.721,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2794.511,
+      "z": -4818.819,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2797.51,
+      "z": -4818.918,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2788.242,
+      "z": -4826.87,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2791.241,
+      "z": -4826.969,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2794.239,
+      "z": -4827.068,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2797.238,
+      "z": -4827.167,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2787.97,
+      "z": -4835.119,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2790.969,
+      "z": -4835.218,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2793.967,
+      "z": -4835.317,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2796.966,
+      "z": -4835.416,
+      "radius": 0,
+      "id": "295962730496"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2763.659,
+      "z": -4747.217,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2760.75,
+      "z": -4746.484,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2757.841,
+      "z": -4745.75,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2754.932,
+      "z": -4745.017,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2765.41,
+      "z": -4740.266,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2762.501,
+      "z": -4739.534,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2759.591,
+      "z": -4738.801,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2756.682,
+      "z": -4738.069,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2767.715,
+      "z": -4731.109,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2764.806,
+      "z": -4730.377,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2761.897,
+      "z": -4729.644,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2758.988,
+      "z": -4728.912,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2770.021,
+      "z": -4721.952,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2767.112,
+      "z": -4721.219,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2764.202,
+      "z": -4720.487,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2761.293,
+      "z": -4719.754,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2772.326,
+      "z": -4712.794,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2769.417,
+      "z": -4712.062,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2766.508,
+      "z": -4711.329,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2763.599,
+      "z": -4710.597,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2774.632,
+      "z": -4703.637,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2771.723,
+      "z": -4702.905,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2768.813,
+      "z": -4702.172,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2765.904,
+      "z": -4701.44,
+      "radius": 0,
+      "id": "1007198235648"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2764.446,
+      "z": -4767.869,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2761.464,
+      "z": -4768.192,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2758.481,
+      "z": -4768.515,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2755.499,
+      "z": -4768.838,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2764.104,
+      "z": -4764.297,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2761.109,
+      "z": -4764.474,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2758.115,
+      "z": -4764.652,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2755.12,
+      "z": -4764.829,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2763.985,
+      "z": -4762.246,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2760.99,
+      "z": -4762.418,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2757.994,
+      "z": -4762.589,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2754.999,
+      "z": -4762.761,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2763.741,
+      "z": -4757.961,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2760.746,
+      "z": -4758.13,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2757.751,
+      "z": -4758.3,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2754.756,
+      "z": -4758.469,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2763.374,
+      "z": -4751.476,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2760.379,
+      "z": -4751.646,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2757.384,
+      "z": -4751.815,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Кузнецкий проспект",
+      "x": -2754.389,
+      "z": -4751.985,
+      "radius": 0,
+      "id": "1602224948224"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1816.122,
+      "z": -4094.529,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1817.352,
+      "z": -4097.538,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1818.582,
+      "z": -4100.546,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1808.602,
+      "z": -4097.604,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1809.832,
+      "z": -4100.612,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1811.063,
+      "z": -4103.621,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1801.083,
+      "z": -4100.68,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1802.313,
+      "z": -4103.688,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1803.543,
+      "z": -4106.696,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1792.781,
+      "z": -4104.084,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1794.016,
+      "z": -4107.091,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1795.251,
+      "z": -4110.097,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1969.309,
+      "z": -4754.613,
+      "radius": 0,
+      "id": "1623524231168"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1966.569,
+      "z": -4756.79,
+      "radius": 0,
+      "id": "1623524231168"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1965.286,
+      "z": -4749.544,
+      "radius": 0,
+      "id": "1623524231168"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1962.543,
+      "z": -4751.718,
+      "radius": 0,
+      "id": "1623524231168"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1962.072,
+      "z": -4745.496,
+      "radius": 0,
+      "id": "1623524231168"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1959.332,
+      "z": -4747.673,
+      "radius": 0,
+      "id": "1623524231168"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1958.876,
+      "z": -4741.473,
+      "radius": 0,
+      "id": "1623524231168"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1956.135,
+      "z": -4743.648,
+      "radius": 0,
+      "id": "1623524231168"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2615.002,
+      "z": -3764.649,
+      "radius": 0,
+      "id": "767259726848"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2613.248,
+      "z": -3760.505,
+      "radius": 0,
+      "id": "767259726848"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2620.814,
+      "z": -3762.189,
+      "radius": 0,
+      "id": "767259726848"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2619.059,
+      "z": -3758.045,
+      "radius": 0,
+      "id": "767259726848"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2623.455,
+      "z": -3769.039,
+      "radius": 0,
+      "id": "767259728896"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2625.147,
+      "z": -3773.208,
+      "radius": 0,
+      "id": "767259728896"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2617.735,
+      "z": -3771.36,
+      "radius": 0,
+      "id": "767259728896"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2619.428,
+      "z": -3775.529,
+      "radius": 0,
+      "id": "767259728896"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2483.862,
+      "z": -3819.785,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2482.606,
+      "z": -3816.787,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2481.351,
+      "z": -3813.789,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2489.749,
+      "z": -3817.319,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2488.494,
+      "z": -3814.322,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2487.238,
+      "z": -3811.324,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2496.924,
+      "z": -3814.347,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2495.688,
+      "z": -3811.341,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2494.452,
+      "z": -3808.335,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2505.426,
+      "z": -3810.851,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2504.19,
+      "z": -3807.845,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2502.954,
+      "z": -3804.84,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2513.928,
+      "z": -3807.356,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2512.693,
+      "z": -3804.35,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2511.457,
+      "z": -3801.344,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2522.431,
+      "z": -3803.86,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2521.195,
+      "z": -3800.854,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2519.959,
+      "z": -3797.849,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2530.933,
+      "z": -3800.365,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2529.697,
+      "z": -3797.359,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2528.461,
+      "z": -3794.353,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2539.435,
+      "z": -3796.869,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2538.199,
+      "z": -3793.863,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2536.963,
+      "z": -3790.858,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2547.937,
+      "z": -3793.374,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2546.701,
+      "z": -3790.368,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2545.465,
+      "z": -3787.362,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2556.439,
+      "z": -3789.878,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2555.204,
+      "z": -3786.872,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2553.968,
+      "z": -3783.867,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2564.942,
+      "z": -3786.383,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2563.706,
+      "z": -3783.377,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2562.47,
+      "z": -3780.371,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2573.444,
+      "z": -3782.887,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2572.208,
+      "z": -3779.881,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2570.972,
+      "z": -3776.876,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2581.946,
+      "z": -3779.392,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2580.71,
+      "z": -3776.387,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2579.474,
+      "z": -3773.381,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2590.448,
+      "z": -3775.897,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2589.212,
+      "z": -3772.891,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2587.977,
+      "z": -3769.885,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2599.144,
+      "z": -3772.313,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2597.903,
+      "z": -3769.309,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2596.662,
+      "z": -3766.305,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2608.022,
+      "z": -3768.645,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2606.78,
+      "z": -3765.641,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2605.539,
+      "z": -3762.637,
+      "radius": 0,
+      "id": "937423985664"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2610.04,
+      "z": -3773.406,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2611.264,
+      "z": -3776.417,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2612.488,
+      "z": -3779.428,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2601.125,
+      "z": -3777.03,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2602.348,
+      "z": -3780.041,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2603.571,
+      "z": -3783.051,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2592.423,
+      "z": -3780.548,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2593.636,
+      "z": -3783.564,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2594.849,
+      "z": -3786.579,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2583.915,
+      "z": -3783.971,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2585.128,
+      "z": -3786.986,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2586.342,
+      "z": -3790.002,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2575.408,
+      "z": -3787.394,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2576.621,
+      "z": -3790.409,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2577.834,
+      "z": -3793.425,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2566.9,
+      "z": -3790.817,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2568.114,
+      "z": -3793.832,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2569.327,
+      "z": -3796.848,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2558.393,
+      "z": -3794.241,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2559.606,
+      "z": -3797.256,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2560.819,
+      "z": -3800.271,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2549.885,
+      "z": -3797.664,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2551.099,
+      "z": -3800.68,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2552.312,
+      "z": -3803.695,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2541.378,
+      "z": -3801.087,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2542.591,
+      "z": -3804.102,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2543.804,
+      "z": -3807.118,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2532.87,
+      "z": -3804.51,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2534.083,
+      "z": -3807.525,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2535.297,
+      "z": -3810.541,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2524.363,
+      "z": -3807.933,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2525.576,
+      "z": -3810.948,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2526.789,
+      "z": -3813.964,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2515.855,
+      "z": -3811.356,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2517.069,
+      "z": -3814.372,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2518.282,
+      "z": -3817.387,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2507.348,
+      "z": -3814.779,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2508.561,
+      "z": -3817.794,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2509.774,
+      "z": -3820.81,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2498.84,
+      "z": -3818.202,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2500.053,
+      "z": -3821.217,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2501.267,
+      "z": -3824.233,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2491.425,
+      "z": -3821.12,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2492.584,
+      "z": -3824.157,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2493.744,
+      "z": -3827.193,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2484.995,
+      "z": -3823.575,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2486.154,
+      "z": -3826.611,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2487.312,
+      "z": -3829.647,
+      "radius": 0,
+      "id": "1245870559232"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2626.591,
+      "z": -3759.799,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2624.904,
+      "z": -3755.626,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2631.276,
+      "z": -3757.907,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2629.596,
+      "z": -3753.733,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2636.649,
+      "z": -3755.742,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2634.966,
+      "z": -3751.568,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2644.789,
+      "z": -3752.459,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2643.106,
+      "z": -3748.286,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2653.892,
+      "z": -3748.788,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2652.208,
+      "z": -3744.615,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2662.994,
+      "z": -3745.117,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2661.31,
+      "z": -3740.944,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2672.096,
+      "z": -3741.446,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2670.413,
+      "z": -3737.273,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2680.77,
+      "z": -3737.948,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2679.086,
+      "z": -3733.775,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2689.014,
+      "z": -3734.623,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2687.331,
+      "z": -3730.45,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2697.259,
+      "z": -3731.298,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2695.576,
+      "z": -3727.125,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2705.504,
+      "z": -3727.973,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2703.821,
+      "z": -3723.799,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2713.749,
+      "z": -3724.647,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2712.065,
+      "z": -3720.474,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2721.993,
+      "z": -3721.322,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2720.31,
+      "z": -3717.149,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2730.238,
+      "z": -3717.997,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2728.555,
+      "z": -3713.823,
+      "radius": 0,
+      "id": "1407210543104"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1902.118,
+      "z": -3271.339,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1900.967,
+      "z": -3268.569,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1899.817,
+      "z": -3265.798,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1898.666,
+      "z": -3263.028,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1909.849,
+      "z": -3268.128,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1908.698,
+      "z": -3265.357,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1907.546,
+      "z": -3262.587,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1906.395,
+      "z": -3259.816,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1917.999,
+      "z": -3264.777,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1916.868,
+      "z": -3261.999,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1915.736,
+      "z": -3259.22,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1914.605,
+      "z": -3256.442,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1926.629,
+      "z": -3261.264,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1925.498,
+      "z": -3258.486,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1924.366,
+      "z": -3255.707,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1923.235,
+      "z": -3252.929,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1935.259,
+      "z": -3257.751,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1934.128,
+      "z": -3254.972,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1932.996,
+      "z": -3252.194,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1931.865,
+      "z": -3249.415,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1943.889,
+      "z": -3254.237,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1942.758,
+      "z": -3251.459,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1941.626,
+      "z": -3248.68,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1940.495,
+      "z": -3245.902,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1952.519,
+      "z": -3250.724,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1951.388,
+      "z": -3247.946,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1950.257,
+      "z": -3245.167,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1949.126,
+      "z": -3242.389,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1960.98,
+      "z": -3247.329,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1959.877,
+      "z": -3244.539,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1958.775,
+      "z": -3241.75,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1957.672,
+      "z": -3238.96,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1969.357,
+      "z": -3244.018,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1968.254,
+      "z": -3241.228,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1967.151,
+      "z": -3238.439,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1966.048,
+      "z": -3235.649,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1977.733,
+      "z": -3240.707,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1976.63,
+      "z": -3237.917,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1975.528,
+      "z": -3235.128,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1974.425,
+      "z": -3232.338,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1986.11,
+      "z": -3237.396,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1985.007,
+      "z": -3234.606,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1983.904,
+      "z": -3231.817,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1982.801,
+      "z": -3229.027,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1994.486,
+      "z": -3234.085,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1993.383,
+      "z": -3231.295,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1992.281,
+      "z": -3228.506,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1991.178,
+      "z": -3225.716,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2002.863,
+      "z": -3230.774,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2001.76,
+      "z": -3227.984,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2000.657,
+      "z": -3225.195,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -1999.554,
+      "z": -3222.405,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2011.24,
+      "z": -3227.463,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2010.137,
+      "z": -3224.673,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2009.034,
+      "z": -3221.884,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2007.931,
+      "z": -3219.094,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2019.754,
+      "z": -3224.041,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2018.619,
+      "z": -3221.264,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2017.485,
+      "z": -3218.486,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2016.35,
+      "z": -3215.709,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2028.311,
+      "z": -3220.544,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2027.176,
+      "z": -3217.767,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2026.041,
+      "z": -3214.99,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2024.906,
+      "z": -3212.213,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2036.867,
+      "z": -3217.048,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2035.732,
+      "z": -3214.271,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2034.598,
+      "z": -3211.493,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2033.463,
+      "z": -3208.716,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2045.424,
+      "z": -3213.551,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2044.289,
+      "z": -3210.774,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2043.154,
+      "z": -3207.997,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "Советский проспект",
+      "x": -2042.019,
+      "z": -3205.22,
+      "radius": 0,
+      "id": "76921707520"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1942.532,
+      "z": -3426.172,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1939.266,
+      "z": -3427.433,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1939.538,
+      "z": -3418.413,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1936.272,
+      "z": -3419.674,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1936.314,
+      "z": -3410.131,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1933.056,
+      "z": -3411.408,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1932.868,
+      "z": -3401.342,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1929.609,
+      "z": -3402.62,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1929.421,
+      "z": -3392.554,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1926.163,
+      "z": -3393.831,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1925.975,
+      "z": -3383.765,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1922.717,
+      "z": -3385.042,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1922.529,
+      "z": -3374.976,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1919.271,
+      "z": -3376.253,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1919.083,
+      "z": -3366.187,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1915.825,
+      "z": -3367.465,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1915.559,
+      "z": -3357.267,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1912.307,
+      "z": -3358.562,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1911.964,
+      "z": -3348.233,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1908.711,
+      "z": -3349.526,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1908.368,
+      "z": -3339.198,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1905.116,
+      "z": -3340.492,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1904.773,
+      "z": -3330.164,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1901.52,
+      "z": -3331.457,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1901.177,
+      "z": -3321.128,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1897.925,
+      "z": -3322.423,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1897.654,
+      "z": -3312.383,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1894.413,
+      "z": -3313.706,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1894.214,
+      "z": -3303.956,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1890.974,
+      "z": -3305.279,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1890.409,
+      "z": -3296.73,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1887.557,
+      "z": -3298.757,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1886.628,
+      "z": -3291.409,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "улица Дзержинского",
+      "x": -1883.775,
+      "z": -3293.436,
+      "radius": 0,
+      "id": "1007198286848"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2042.927,
+      "z": -4002.388,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2043.936,
+      "z": -4004.856,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2044.945,
+      "z": -4007.324,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2034.799,
+      "z": -4005.71,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2035.807,
+      "z": -4008.178,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2036.816,
+      "z": -4010.646,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2026.67,
+      "z": -4009.032,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2027.679,
+      "z": -4011.5,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2028.688,
+      "z": -4013.968,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2018.542,
+      "z": -4012.354,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2019.551,
+      "z": -4014.822,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2020.56,
+      "z": -4017.29,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2010.414,
+      "z": -4015.676,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2011.423,
+      "z": -4018.144,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2012.431,
+      "z": -4020.612,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2002.285,
+      "z": -4018.998,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2003.294,
+      "z": -4021.466,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -2004.303,
+      "z": -4023.934,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1994.84,
+      "z": -4021.953,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1995.793,
+      "z": -4024.444,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1996.747,
+      "z": -4026.934,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1987.966,
+      "z": -4024.586,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1988.92,
+      "z": -4027.077,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1989.874,
+      "z": -4029.567,
+      "radius": 0,
+      "id": "1264133540864"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1980.577,
+      "z": -4027.48,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1981.566,
+      "z": -4029.957,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1982.555,
+      "z": -4032.434,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1975.257,
+      "z": -4029.609,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1976.251,
+      "z": -4032.083,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1977.246,
+      "z": -4034.557,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1970.488,
+      "z": -4031.522,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1971.481,
+      "z": -4033.997,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1972.473,
+      "z": -4036.473,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1963.528,
+      "z": -4034.31,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1964.519,
+      "z": -4036.786,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1965.509,
+      "z": -4039.262,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1956.351,
+      "z": -4037.182,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1957.341,
+      "z": -4039.658,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1958.332,
+      "z": -4042.134,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1948.459,
+      "z": -4040.405,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1949.482,
+      "z": -4042.868,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1950.505,
+      "z": -4045.331,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1939.917,
+      "z": -4043.954,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1940.94,
+      "z": -4046.416,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1941.963,
+      "z": -4048.879,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1931.375,
+      "z": -4047.502,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1932.398,
+      "z": -4049.965,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1933.421,
+      "z": -4052.428,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1922.834,
+      "z": -4051.05,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1923.856,
+      "z": -4053.513,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1924.879,
+      "z": -4055.976,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1914.292,
+      "z": -4054.599,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1915.315,
+      "z": -4057.061,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1916.338,
+      "z": -4059.524,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1905.75,
+      "z": -4058.147,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1906.773,
+      "z": -4060.61,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1907.796,
+      "z": -4063.073,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1897.208,
+      "z": -4061.695,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1898.231,
+      "z": -4064.158,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1899.254,
+      "z": -4066.621,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1888.666,
+      "z": -4065.244,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1889.689,
+      "z": -4067.707,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1890.713,
+      "z": -4070.169,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1880.125,
+      "z": -4068.792,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1881.148,
+      "z": -4071.255,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1882.171,
+      "z": -4073.718,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1871.583,
+      "z": -4072.34,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1872.606,
+      "z": -4074.803,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1873.629,
+      "z": -4077.266,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1863.041,
+      "z": -4075.889,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1864.064,
+      "z": -4078.352,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1865.088,
+      "z": -4080.814,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1854.5,
+      "z": -4079.437,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1855.523,
+      "z": -4081.9,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1856.546,
+      "z": -4084.363,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1846.475,
+      "z": -4082.747,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1847.485,
+      "z": -4085.215,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1848.494,
+      "z": -4087.683,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1838.94,
+      "z": -4085.828,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1839.95,
+      "z": -4088.296,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1840.959,
+      "z": -4090.765,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1831.405,
+      "z": -4088.91,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1832.414,
+      "z": -4091.378,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1833.424,
+      "z": -4093.846,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1823.87,
+      "z": -4091.991,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1824.88,
+      "z": -4094.459,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "Красноармейская улица",
+      "x": -1825.889,
+      "z": -4096.928,
+      "radius": 0,
+      "id": "1603400481792"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -984.825,
+      "z": -4.648,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -987.711,
+      "z": -3.152,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -990.596,
+      "z": -1.656,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -988.095,
+      "z": -10.953,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -990.98,
+      "z": -9.457,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -993.865,
+      "z": -7.96,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -991.364,
+      "z": -17.257,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -994.25,
+      "z": -15.761,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -997.135,
+      "z": -14.265,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -994.813,
+      "z": -24.749,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -997.808,
+      "z": -23.489,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1000.804,
+      "z": -22.228,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -998.661,
+      "z": -33.899,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1001.657,
+      "z": -32.639,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1004.653,
+      "z": -31.379,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1002.509,
+      "z": -43.049,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1005.505,
+      "z": -41.79,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1008.501,
+      "z": -40.53,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1006.358,
+      "z": -52.2,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1009.354,
+      "z": -50.94,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1012.349,
+      "z": -49.68,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1010.206,
+      "z": -61.35,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1013.202,
+      "z": -60.09,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1016.198,
+      "z": -58.831,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1013.561,
+      "z": -69.759,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1016.605,
+      "z": -68.621,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1019.649,
+      "z": -67.483,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1016.519,
+      "z": -77.67,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1019.563,
+      "z": -76.531,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1022.607,
+      "z": -75.393,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1019.477,
+      "z": -85.581,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1022.521,
+      "z": -84.442,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -1025.565,
+      "z": -83.304,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -935.605,
+      "z": 72.945,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -938.187,
+      "z": 74.918,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -940.769,
+      "z": 76.892,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -940.012,
+      "z": 67.178,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -942.594,
+      "z": 69.152,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -945.177,
+      "z": 71.126,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -944.42,
+      "z": 61.412,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -947.002,
+      "z": 63.386,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -949.584,
+      "z": 65.359,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -949.042,
+      "z": 54.766,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -951.772,
+      "z": 56.53,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -954.502,
+      "z": 58.294,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -954.174,
+      "z": 46.822,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -956.904,
+      "z": 48.585,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -959.634,
+      "z": 50.349,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -959.307,
+      "z": 38.877,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -962.036,
+      "z": 40.641,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -964.766,
+      "z": 42.405,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -964.356,
+      "z": 30.896,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -967.119,
+      "z": 32.608,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -969.881,
+      "z": 34.319,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -969.387,
+      "z": 22.774,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -972.149,
+      "z": 24.485,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -974.912,
+      "z": 26.196,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -974.418,
+      "z": 14.651,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -977.181,
+      "z": 16.363,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -979.944,
+      "z": 18.074,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -978.406,
+      "z": 7.73,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -981.292,
+      "z": 9.226,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -984.177,
+      "z": 10.721,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -981.596,
+      "z": 1.579,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -984.481,
+      "z": 3.075,
+      "radius": 0,
+      "id": "1102299804672"
+    },
+    {
+      "kind": "road",
+      "name": "улица Нахимова",
+      "x": -987.366,
+      "z": 4.571,
+      "radius": 0,
+      "id": "1102299804672"
+    }
+  ],
+  "skips": [
+    [
+      34085798,
+      "ambiguous width / lane count"
+    ],
+    [
+      75422825,
+      "single lane ambiguous width"
+    ],
+    [
+      1191729105,
+      "ambiguous width / lane count"
+    ],
+    [
+      807279092,
+      "widening may obstruct existing object"
+    ]
+  ],
+  "relocatedSignals": [
+    "2344d008013652e8806e8e43e908b3da",
+    "32cceff08fc6568fab5285f312799dd9",
+    "492bf8317b7a5984b20cf324c116f221",
+    "575808247ded5f2eac88c7652d1e8b4d",
+    "5b885191a0f257308fa9d55cd0c35c44"
+  ]
+}

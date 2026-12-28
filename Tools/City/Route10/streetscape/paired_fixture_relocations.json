@@ -1,0 +1,1431 @@
+{
+  "revision": "41abdf9fb47356918ddd671c482b6c92",
+  "railSHA256": "239efcabd4eae7b5b91a42987f133df2b598742c3e06074062b1e4f9f1e42d88",
+  "source": "Paired track fit; preserve two linked boarding groups plus one sign; follow new bridge elevation for both platform groups.",
+  "relocations": [
+    {
+      "id": "aeeb2c938f6a5e1e83869d1e6453bfac",
+      "kind": "TramPlatform",
+      "sourceId": 3286618230,
+      "before": [
+        -2202.009,
+        0.012,
+        -2740.252
+      ],
+      "after": [
+        -2197.842,
+        0.012,
+        -2741.978
+      ],
+      "oldYaw": 22.6637,
+      "newYaw": 22.0044,
+      "oldTilt": 0,
+      "newTilt": 0,
+      "oldRoll": 0,
+      "newRoll": 0,
+      "railClearance": 2.2599,
+      "roadClearance": 3.2377,
+      "reason": "same rigid boarding group"
+    },
+    {
+      "id": "0d48cc2ae3015278b82ee4fefd05605f",
+      "kind": "Curb",
+      "sourceId": 3286618230,
+      "before": [
+        -2201.4,
+        0.012,
+        -2740.506
+      ],
+      "after": [
+        -2197.23,
+        0.012,
+        -2742.225
+      ],
+      "oldYaw": 22.6637,
+      "newYaw": 22.0044,
+      "oldTilt": 0,
+      "newTilt": 0,
+      "oldRoll": 0,
+      "newRoll": 0,
+      "railClearance": 3.4094,
+      "roadClearance": 3.0678,
+      "reason": "same rigid boarding group"
+    },
+    {
+      "id": "18450751fadf5ecab0fe87f98fa9f54e",
+      "kind": "TramSign",
+      "sourceId": 3286618230,
+      "before": [
+        -2196.863,
+        0.183,
+        -2728.421
+      ],
+      "after": [
+        -2192.832,
+        0.183,
+        -2730.089
+      ],
+      "oldYaw": 202.6637,
+      "newYaw": 202.0044,
+      "oldTilt": 0,
+      "newTilt": 0,
+      "oldRoll": 0,
+      "newRoll": 0,
+      "railClearance": 2.7085,
+      "roadClearance": 3.2873,
+      "reason": "same rigid boarding group"
+    },
+    {
+      "id": "a92c7b4630b3552799abd3e84ab28b0f",
+      "kind": "TramPlatform",
+      "sourceId": 3170777598,
+      "before": [
+        -1052.937,
+        0.012,
+        -226.904
+      ],
+      "after": [
+        -1053.912,
+        0.012,
+        -226.398
+      ],
+      "oldYaw": 21.5555,
+      "newYaw": 20.3312,
+      "oldTilt": 0,
+      "newTilt": 0,
+      "oldRoll": 0,
+      "newRoll": 0,
+      "railClearance": 2.0379,
+      "roadClearance": 8.0839,
+      "reason": "same rigid boarding group"
+    },
+    {
+      "id": "f413a75d78d75b61b6b889dccc4549f8",
+      "kind": "Curb",
+      "sourceId": 3170777598,
+      "before": [
+        -1052.323,
+        0.012,
+        -227.147
+      ],
+      "after": [
+        -1053.293,
+        0.012,
+        -226.628
+      ],
+      "oldYaw": 21.5555,
+      "newYaw": 20.3312,
+      "oldTilt": 0,
+      "newTilt": 0,
+      "oldRoll": 0,
+      "newRoll": 0,
+      "railClearance": 3.1867,
+      "roadClearance": 9.2339,
+      "reason": "same rigid boarding group"
+    },
+    {
+      "id": "a400a9be6d48502892567494ef37a393",
+      "kind": "TramSign",
+      "sourceId": 3170777598,
+      "before": [
+        -1048.021,
+        0.183,
+        -214.977
+      ],
+      "after": [
+        -1049.252,
+        0.183,
+        -214.368
+      ],
+      "oldYaw": 201.5555,
+      "newYaw": 200.3312,
+      "oldTilt": 0,
+      "newTilt": 0,
+      "oldRoll": 0,
+      "newRoll": 0,
+      "railClearance": 2.5063,
+      "roadClearance": 8.8031,
+      "reason": "same rigid boarding group"
+    },
+    {
+      "id": "106655732d26580ea277d5b0822dfe14",
+      "kind": "BusSign",
+      "sourceId": 12723959242,
+      "before": [
+        -1280.509,
+        0.055,
+        -1029.986
+      ],
+      "after": [
+        -1288.855,
+        0.0,
+        -1041.905
+      ],
+      "oldYaw": 216.9939,
+      "newYaw": 216.9939,
+      "oldTilt": 0,
+      "newTilt": 0,
+      "oldRoll": 0,
+      "newRoll": 0,
+      "railClearance": 2.1121,
+      "roadClearance": 2.4571,
+      "reason": "keep source carriageway side, grounded outside rail gauge"
+    },
+    {
+      "id": "7c95a9f937935b9797de841ba7a3bc0e",
+      "kind": "TrafficLight",
+      "sourceId": 390614673,
+      "before": [
+        -2183.58,
+        0.055,
+        -2701.592
+      ],
+      "after": [
+        -2182.398,
+        0.055,
+        -2701.8
+      ],
+      "oldYaw": 108.8664,
+      "newYaw": 108.8664,
+      "oldTilt": 0,
+      "newTilt": 0,
+      "oldRoll": 0,
+      "newRoll": 0,
+      "railClearance": 2.238,
+      "roadClearance": 0.784,
+      "reason": "same source road side, outside new rail and car asphalt"
+    },
+    {
+      "id": "ec90d8bf123c596ca5f120550703b0ef",
+      "kind": "TramPlatform",
+      "sourceId": 906027271,
+      "before": [
+        -1659.57,
+        5.63,
+        -1543.529
+      ],
+      "after": [
+        -1658.416,
+        5.572,
+        -1545.285
+      ],
+      "oldYaw": 222.1818,
+      "newYaw": 216.4267,
+      "oldTilt": 0.6828,
+      "newTilt": 1.331,
+      "oldRoll": 0.643,
+      "newRoll": 0.9142,
+      "railClearance": 2.4201,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "0cfd588eae7d5af5b8a881764f6f84af",
+      "kind": "Curb",
+      "sourceId": 906027271,
+      "before": [
+        -1660.059,
+        5.637,
+        -1543.086
+      ],
+      "after": [
+        -1658.947,
+        5.582,
+        -1544.893
+      ],
+      "oldYaw": 222.1818,
+      "newYaw": 216.4267,
+      "oldTilt": 0.6919,
+      "newTilt": 1.3037,
+      "oldRoll": 0.6517,
+      "newRoll": 0.8938,
+      "railClearance": 3.5695,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "544ef40176ec5aabb734d98de4546fc2",
+      "kind": "TramPlatform",
+      "sourceId": 906027271,
+      "before": [
+        -1661.905,
+        5.589,
+        -1546.106
+      ],
+      "after": [
+        -1660.367,
+        5.496,
+        -1547.929
+      ],
+      "oldYaw": 221.7549,
+      "newYaw": 218.0197,
+      "oldTilt": 0.6372,
+      "newTilt": 1.4789,
+      "oldRoll": 0.5905,
+      "newRoll": 1.0891,
+      "railClearance": 2.3852,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "7bc0873b7d7a5923aaaa457b99780916",
+      "kind": "Curb",
+      "sourceId": 906027271,
+      "before": [
+        -1662.398,
+        5.595,
+        -1545.666
+      ],
+      "after": [
+        -1660.887,
+        5.508,
+        -1547.523
+      ],
+      "oldYaw": 221.7549,
+      "newYaw": 218.0197,
+      "oldTilt": 0.6454,
+      "newTilt": 1.4518,
+      "oldRoll": 0.5982,
+      "newRoll": 1.0677,
+      "railClearance": 3.5349,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "4860aeb2bdf45be685241fd5a2e3a59e",
+      "kind": "TramPlatform",
+      "sourceId": 906027271,
+      "before": [
+        -1664.217,
+        5.55,
+        -1548.696
+      ],
+      "after": [
+        -1662.383,
+        5.411,
+        -1550.507
+      ],
+      "oldYaw": 213.5913,
+      "newYaw": 211.4453,
+      "oldTilt": 0.6582,
+      "newTilt": 1.7929,
+      "oldRoll": 0.4553,
+      "newRoll": 1.0358,
+      "railClearance": 2.3906,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "7b853f401e605e3593a1399354319019",
+      "kind": "Curb",
+      "sourceId": 906027271,
+      "before": [
+        -1664.767,
+        5.555,
+        -1548.331
+      ],
+      "after": [
+        -1662.946,
+        5.423,
+        -1550.163
+      ],
+      "oldYaw": 213.5913,
+      "newYaw": 211.4453,
+      "oldTilt": 0.665,
+      "newTilt": 1.7689,
+      "oldRoll": 0.46,
+      "newRoll": 1.0209,
+      "railClearance": 3.5403,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "8bd2a244b7ca5f54b26c06ff8b0d72d0",
+      "kind": "TramPlatform",
+      "sourceId": 906027271,
+      "before": [
+        -1666.151,
+        5.51,
+        -1551.608
+      ],
+      "after": [
+        -1664.116,
+        5.307,
+        -1553.342
+      ],
+      "oldYaw": 213.1461,
+      "newYaw": 212.524,
+      "oldTilt": 0.6111,
+      "newTilt": 1.9629,
+      "oldRoll": 0.415,
+      "newRoll": 1.192,
+      "railClearance": 2.4198,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "7d9e0efe159b5c3b9e9f1608615d5ecb",
+      "kind": "Curb",
+      "sourceId": 906027271,
+      "before": [
+        -1666.704,
+        5.515,
+        -1551.247
+      ],
+      "after": [
+        -1664.673,
+        5.321,
+        -1552.987
+      ],
+      "oldYaw": 213.1461,
+      "newYaw": 212.524,
+      "oldTilt": 0.617,
+      "newTilt": 1.9394,
+      "oldRoll": 0.4191,
+      "newRoll": 1.1767,
+      "railClearance": 3.5698,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "93f87453bd325aaea5af3f758781def3",
+      "kind": "TramSign",
+      "sourceId": 906027271,
+      "before": [
+        -1667.598,
+        5.657,
+        -1553.53
+      ],
+      "after": [
+        -1665.457,
+        5.407,
+        -1555.147
+      ],
+      "oldYaw": 33.1461,
+      "newYaw": 32.524,
+      "oldTilt": 0,
+      "newTilt": 0,
+      "oldRoll": 0,
+      "newRoll": 0,
+      "railClearance": 2.8203,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "31295bfceef25012af15006be6febd68",
+      "kind": "TramPlatform",
+      "sourceId": 3338626360,
+      "before": [
+        -1659.834,
+        5.41,
+        -1559.968
+      ],
+      "after": [
+        -1657.946,
+        4.963,
+        -1561.158
+      ],
+      "oldYaw": 36.6747,
+      "newYaw": 34.3691,
+      "oldTilt": -0.5086,
+      "newTilt": -2.23,
+      "oldRoll": -0.3659,
+      "newRoll": -1.585,
+      "railClearance": 2.4103,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "93008e3ca0115034929558f4f18b079a",
+      "kind": "Curb",
+      "sourceId": 3338626360,
+      "before": [
+        -1659.304,
+        5.406,
+        -1560.363
+      ],
+      "after": [
+        -1657.401,
+        4.945,
+        -1561.53
+      ],
+      "oldYaw": 36.6747,
+      "newYaw": 34.3691,
+      "oldTilt": -0.5037,
+      "newTilt": -2.2522,
+      "oldRoll": -0.3625,
+      "newRoll": -1.5998,
+      "railClearance": 3.5601,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "85883ef266bf5f60b6445e58288747d7",
+      "kind": "TramPlatform",
+      "sourceId": 3338626360,
+      "before": [
+        -1657.745,
+        5.441,
+        -1557.164
+      ],
+      "after": [
+        -1655.942,
+        5.102,
+        -1558.228
+      ],
+      "oldYaw": 36.6248,
+      "newYaw": 32.8766,
+      "oldTilt": -0.546,
+      "newTilt": -2.0825,
+      "oldRoll": -0.3916,
+      "newRoll": -1.4087,
+      "railClearance": 2.4166,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "38531f3527a65a1a8c93b9788baafd22",
+      "kind": "Curb",
+      "sourceId": 3338626360,
+      "before": [
+        -1657.216,
+        5.437,
+        -1557.558
+      ],
+      "after": [
+        -1655.388,
+        5.085,
+        -1558.586
+      ],
+      "oldYaw": 36.6248,
+      "newYaw": 32.8766,
+      "oldTilt": -0.5406,
+      "newTilt": -2.1054,
+      "oldRoll": -0.3878,
+      "newRoll": -1.4232,
+      "railClearance": 3.5662,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "cc905f4fa4a15de29e9bdc024eba3c23",
+      "kind": "TramPlatform",
+      "sourceId": 3338626360,
+      "before": [
+        -1655.66,
+        5.475,
+        -1554.359
+      ],
+      "after": [
+        -1653.98,
+        5.233,
+        -1555.193
+      ],
+      "oldYaw": 42.3683,
+      "newYaw": 36.626,
+      "oldTilt": -0.5392,
+      "newTilt": -1.8045,
+      "oldRoll": -0.4753,
+      "newRoll": -1.41,
+      "railClearance": 2.4205,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "d8e388f7d46e572cb6cd142b3bda870b",
+      "kind": "Curb",
+      "sourceId": 3338626360,
+      "before": [
+        -1655.172,
+        5.469,
+        -1554.804
+      ],
+      "after": [
+        -1653.451,
+        5.217,
+        -1555.587
+      ],
+      "oldYaw": 42.3683,
+      "newYaw": 36.626,
+      "oldTilt": -0.5329,
+      "newTilt": -1.8296,
+      "oldRoll": -0.4698,
+      "newRoll": -1.4283,
+      "railClearance": 3.5697,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "98c8a69f8c705d7db8f2a6193da54756",
+      "kind": "TramPlatform",
+      "sourceId": 3338626360,
+      "before": [
+        -1653.307,
+        5.508,
+        -1551.779
+      ],
+      "after": [
+        -1651.827,
+        5.347,
+        -1552.296
+      ],
+      "oldYaw": 41.423,
+      "newYaw": 34.0758,
+      "oldTilt": -0.5874,
+      "newTilt": -1.6639,
+      "oldRoll": -0.4998,
+      "newRoll": -1.1948,
+      "railClearance": 2.3732,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "bf307cd5e68c55a4b89de8dc36443760",
+      "kind": "Curb",
+      "sourceId": 3338626360,
+      "before": [
+        -1652.812,
+        5.502,
+        -1552.215
+      ],
+      "after": [
+        -1651.28,
+        5.333,
+        -1552.666
+      ],
+      "oldYaw": 41.423,
+      "newYaw": 34.0758,
+      "oldTilt": -0.5804,
+      "newTilt": -1.6892,
+      "oldRoll": -0.4939,
+      "newRoll": -1.2116,
+      "railClearance": 3.5236,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    },
+    {
+      "id": "8f52efb0fe3d586099afc8eb8a0fb75c",
+      "kind": "TramSign",
+      "sourceId": 3338626360,
+      "before": [
+        -1651.593,
+        5.702,
+        -1550.078
+      ],
+      "after": [
+        -1650.282,
+        5.59,
+        -1550.297
+      ],
+      "oldYaw": 221.423,
+      "newYaw": 214.0758,
+      "oldTilt": 0,
+      "newTilt": 0,
+      "oldRoll": 0,
+      "newRoll": 0,
+      "railClearance": 2.7739,
+      "roadClearance": null,
+      "reason": "continuous outboard modules aligned to lowered gallery and exact paired track"
+    }
+  ],
+  "changes": [
+    {
+      "object": {
+        "id": "aeeb2c938f6a5e1e83869d1e6453bfac",
+        "kind": "TramPlatform",
+        "position": [
+          -2197.842,
+          0.012,
+          -2741.978
+        ],
+        "yaw": 22.0044,
+        "stretch": [
+          1.36471,
+          0.71,
+          2.8
+        ],
+        "group": "Трамвай №10 · Кузбасскомплект",
+        "sourceId": 3286618230,
+        "source": "OSM tram stop; footprint inferred from safe clearances; aligned after common paired geometry",
+        "detail": "island",
+        "stop": "Кузбасскомплект",
+        "direction": 0
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "0d48cc2ae3015278b82ee4fefd05605f",
+        "kind": "Curb",
+        "position": [
+          -2197.23,
+          0.012,
+          -2742.225
+        ],
+        "yaw": 22.0044,
+        "stretch": [
+          1,
+          1,
+          7.0
+        ],
+        "group": "Трамвай №10 · Кузбасскомплект",
+        "sourceId": 3286618230,
+        "source": "Outer edge of fitted boarding pad; aligned after common paired geometry",
+        "detail": "outer-curb",
+        "stop": "Кузбасскомплект",
+        "direction": 0
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "18450751fadf5ecab0fe87f98fa9f54e",
+        "kind": "TramSign",
+        "position": [
+          -2192.832,
+          0.183,
+          -2730.089
+        ],
+        "yaw": 202.0044,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Трамвай №10 · Кузбасскомплект",
+        "sourceId": 3286618230,
+        "source": "OSM stop position; right boarding side; aligned after common paired geometry",
+        "detail": "marker",
+        "stop": "Кузбасскомплект",
+        "direction": 0
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "a92c7b4630b3552799abd3e84ab28b0f",
+        "kind": "TramPlatform",
+        "position": [
+          -1053.912,
+          0.012,
+          -226.398
+        ],
+        "yaw": 20.3312,
+        "stretch": [
+          1.36471,
+          0.71,
+          2.8
+        ],
+        "group": "Трамвай №10 · Дворец культуры шахтёров",
+        "sourceId": 3170777598,
+        "source": "OSM tram stop; footprint inferred from safe clearances; aligned after common paired geometry",
+        "detail": "island",
+        "stop": "Дворец культуры шахтёров",
+        "direction": 0
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "f413a75d78d75b61b6b889dccc4549f8",
+        "kind": "Curb",
+        "position": [
+          -1053.293,
+          0.012,
+          -226.628
+        ],
+        "yaw": 20.3312,
+        "stretch": [
+          1,
+          1,
+          7.0
+        ],
+        "group": "Трамвай №10 · Дворец культуры шахтёров",
+        "sourceId": 3170777598,
+        "source": "Outer edge of fitted boarding pad; aligned after common paired geometry",
+        "detail": "outer-curb",
+        "stop": "Дворец культуры шахтёров",
+        "direction": 0
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "a400a9be6d48502892567494ef37a393",
+        "kind": "TramSign",
+        "position": [
+          -1049.252,
+          0.183,
+          -214.368
+        ],
+        "yaw": 200.3312,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Трамвай №10 · Дворец культуры шахтёров",
+        "sourceId": 3170777598,
+        "source": "OSM stop position; right boarding side; aligned after common paired geometry",
+        "detail": "marker",
+        "stop": "Дворец культуры шахтёров",
+        "direction": 0
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "106655732d26580ea277d5b0822dfe14",
+        "kind": "BusSign",
+        "position": [
+          -1288.855,
+          0.0,
+          -1041.905
+        ],
+        "yaw": 216.9939,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · Логовое шоссе",
+        "sourceId": 12723959242,
+        "source": "OSM highway=bus_stop + projected roadside offset; aligned after common paired geometry",
+        "detail": "Бор"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "7c95a9f937935b9797de841ba7a3bc0e",
+        "kind": "TrafficLight",
+        "position": [
+          -2182.398,
+          0.055,
+          -2701.8
+        ],
+        "yaw": 108.8664,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · улица Николая Островского",
+        "sourceId": 390614673,
+        "source": "OSM traffic_signals; oriented towards approaching traffic; aligned after common paired geometry",
+        "detail": "side-1"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "ec90d8bf123c596ca5f120550703b0ef",
+        "kind": "TramPlatform",
+        "position": [
+          -1658.416,
+          5.572,
+          -1545.285
+        ],
+        "yaw": 216.4267,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.6575
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated tram stop; matching native bridge grade; aligned after common paired geometry",
+        "detail": "bridge-pad-0",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 1.331,
+        "roll": 0.9142
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "0cfd588eae7d5af5b8a881764f6f84af",
+        "kind": "Curb",
+        "position": [
+          -1658.947,
+          5.582,
+          -1544.893
+        ],
+        "yaw": 216.4267,
+        "stretch": [
+          1,
+          1,
+          1.64373
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated stop; grade-following curb; aligned after common paired geometry",
+        "detail": "bridge-curb-0",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 1.3037,
+        "roll": 0.8938
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "544ef40176ec5aabb734d98de4546fc2",
+        "kind": "TramPlatform",
+        "position": [
+          -1660.367,
+          5.496,
+          -1547.929
+        ],
+        "yaw": 218.0197,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.65466
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated tram stop; matching native bridge grade; aligned after common paired geometry",
+        "detail": "bridge-pad-1",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 1.4789,
+        "roll": 1.0891
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "7bc0873b7d7a5923aaaa457b99780916",
+        "kind": "Curb",
+        "position": [
+          -1660.887,
+          5.508,
+          -1547.523
+        ],
+        "yaw": 218.0197,
+        "stretch": [
+          1,
+          1,
+          1.63663
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated stop; grade-following curb; aligned after common paired geometry",
+        "detail": "bridge-curb-1",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 1.4518,
+        "roll": 1.0677
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "4860aeb2bdf45be685241fd5a2e3a59e",
+        "kind": "TramPlatform",
+        "position": [
+          -1662.383,
+          5.411,
+          -1550.507
+        ],
+        "yaw": 211.4453,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.66491
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated tram stop; matching native bridge grade; aligned after common paired geometry",
+        "detail": "bridge-pad-2",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 1.7929,
+        "roll": 1.0358
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "7b853f401e605e3593a1399354319019",
+        "kind": "Curb",
+        "position": [
+          -1662.946,
+          5.423,
+          -1550.163
+        ],
+        "yaw": 211.4453,
+        "stretch": [
+          1,
+          1,
+          1.66226
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated stop; grade-following curb; aligned after common paired geometry",
+        "detail": "bridge-curb-2",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 1.7689,
+        "roll": 1.0209
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "8bd2a244b7ca5f54b26c06ff8b0d72d0",
+        "kind": "TramPlatform",
+        "position": [
+          -1664.116,
+          5.307,
+          -1553.342
+        ],
+        "yaw": 212.524,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.66894
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated tram stop; matching native bridge grade; aligned after common paired geometry",
+        "detail": "bridge-pad-3",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 1.9629,
+        "roll": 1.192
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "7d9e0efe159b5c3b9e9f1608615d5ecb",
+        "kind": "Curb",
+        "position": [
+          -1664.673,
+          5.321,
+          -1552.987
+        ],
+        "yaw": 212.524,
+        "stretch": [
+          1,
+          1,
+          1.67232
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated stop; grade-following curb; aligned after common paired geometry",
+        "detail": "bridge-curb-3",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 1.9394,
+        "roll": 1.1767
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "93f87453bd325aaea5af3f758781def3",
+        "kind": "TramSign",
+        "position": [
+          -1665.457,
+          5.407,
+          -1555.147
+        ],
+        "yaw": 32.524,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated platform marker; aligned after common paired geometry",
+        "detail": "marker",
+        "stop": "Набережная",
+        "direction": 1
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "31295bfceef25012af15006be6febd68",
+        "kind": "TramPlatform",
+        "position": [
+          -1657.946,
+          4.963,
+          -1561.158
+        ],
+        "yaw": 34.3691,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.71053
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated tram stop; matching native bridge grade; aligned after common paired geometry",
+        "detail": "bridge-pad-0",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -2.23,
+        "roll": -1.585
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "93008e3ca0115034929558f4f18b079a",
+        "kind": "Curb",
+        "position": [
+          -1657.401,
+          4.945,
+          -1561.53
+        ],
+        "yaw": 34.3691,
+        "stretch": [
+          1,
+          1,
+          1.77636
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated stop; grade-following curb; aligned after common paired geometry",
+        "detail": "bridge-curb-0",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -2.2522,
+        "roll": -1.5998
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "85883ef266bf5f60b6445e58288747d7",
+        "kind": "TramPlatform",
+        "position": [
+          -1655.942,
+          5.102,
+          -1558.228
+        ],
+        "yaw": 32.8766,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.72317
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated tram stop; matching native bridge grade; aligned after common paired geometry",
+        "detail": "bridge-pad-1",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -2.0825,
+        "roll": -1.4087
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "38531f3527a65a1a8c93b9788baafd22",
+        "kind": "Curb",
+        "position": [
+          -1655.388,
+          5.085,
+          -1558.586
+        ],
+        "yaw": 32.8766,
+        "stretch": [
+          1,
+          1,
+          1.80796
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated stop; grade-following curb; aligned after common paired geometry",
+        "detail": "bridge-curb-1",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -2.1054,
+        "roll": -1.4232
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "cc905f4fa4a15de29e9bdc024eba3c23",
+        "kind": "TramPlatform",
+        "position": [
+          -1653.98,
+          5.233,
+          -1555.193
+        ],
+        "yaw": 36.626,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.72232
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated tram stop; matching native bridge grade; aligned after common paired geometry",
+        "detail": "bridge-pad-2",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -1.8045,
+        "roll": -1.41
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "d8e388f7d46e572cb6cd142b3bda870b",
+        "kind": "Curb",
+        "position": [
+          -1653.451,
+          5.217,
+          -1555.587
+        ],
+        "yaw": 36.626,
+        "stretch": [
+          1,
+          1,
+          1.80583
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated stop; grade-following curb; aligned after common paired geometry",
+        "detail": "bridge-curb-2",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -1.8296,
+        "roll": -1.4283
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "98c8a69f8c705d7db8f2a6193da54756",
+        "kind": "TramPlatform",
+        "position": [
+          -1651.827,
+          5.347,
+          -1552.296
+        ],
+        "yaw": 34.0758,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.72459
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated tram stop; matching native bridge grade; aligned after common paired geometry",
+        "detail": "bridge-pad-3",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -1.6639,
+        "roll": -1.1948
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "bf307cd5e68c55a4b89de8dc36443760",
+        "kind": "Curb",
+        "position": [
+          -1651.28,
+          5.333,
+          -1552.666
+        ],
+        "yaw": 34.0758,
+        "stretch": [
+          1,
+          1,
+          1.81151
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated stop; grade-following curb; aligned after common paired geometry",
+        "detail": "bridge-curb-3",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -1.6892,
+        "roll": -1.2116
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    },
+    {
+      "object": {
+        "id": "8f52efb0fe3d586099afc8eb8a0fb75c",
+        "kind": "TramSign",
+        "position": [
+          -1650.282,
+          5.59,
+          -1550.297
+        ],
+        "yaw": 214.0758,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated platform marker; aligned after common paired geometry",
+        "detail": "marker",
+        "stop": "Набережная",
+        "direction": 0
+      },
+      "parents": [
+        "0c4be872ac2b5534b4092151ba4f8763"
+      ]
+    }
+  ],
+  "boardingGroups": [
+    {
+      "sourceId": 3286618230,
+      "before": [
+        2.212128196614045,
+        2.473840539188063
+      ],
+      "after": [
+        2.2598923776529016,
+        2.45215958968419
+      ],
+      "maxGapChange": 0.04776418103885671,
+      "shift": [
+        4.115694433724457,
+        -1.7049727859935047
+      ]
+    },
+    {
+      "sourceId": 3170777598,
+      "before": [
+        2.031008617343224,
+        2.221032171829687
+      ],
+      "after": [
+        2.0379051896863944,
+        2.197352680633278
+      ],
+      "maxGapChange": 0.02553609100716514,
+      "shift": [
+        -1.0915035931466264,
+        0.5509620264712964
+      ]
+    }
+  ],
+  "bridgeGroups": [
+    {
+      "sourceId": 906027271,
+      "modules": 4,
+      "nearTrackM": 2.3852034633379593,
+      "maxOuterM": 3.7667234286835303,
+      "deckMarginM": 1.0332765713164695,
+      "centers": [
+        [
+          -1658.4157258093553,
+          -1545.2848420465602
+        ],
+        [
+          -1660.3672955378272,
+          -1547.9293084205303
+        ],
+        [
+          -1662.38275784918,
+          -1550.5071586881154
+        ],
+        [
+          -1664.1162801876662,
+          -1553.3420818515515
+        ],
+        [
+          -1665.9135063522363,
+          -1556.160553972781
+        ]
+      ]
+    },
+    {
+      "sourceId": 3338626360,
+      "modules": 4,
+      "nearTrackM": 2.3732388315959563,
+      "maxOuterM": 3.7657898284699725,
+      "deckMarginM": 1.0342101715300274,
+      "centers": [
+        [
+          -1657.9459618803437,
+          -1561.1577811033671
+        ],
+        [
+          -1655.9419238133519,
+          -1558.2275679949257
+        ],
+        [
+          -1653.9804133564585,
+          -1555.192817275896
+        ],
+        [
+          -1651.8268372890095,
+          -1552.2957705088465
+        ],
+        [
+          -1649.7977832353408,
+          -1549.2961388209237
+        ]
+      ]
+    }
+  ]
+}

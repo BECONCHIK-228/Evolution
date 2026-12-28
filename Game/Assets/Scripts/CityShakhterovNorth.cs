@@ -39,6 +39,15 @@ namespace Panos.City
                 return 1.6f * Mathf.Min(Mathf.Clamp01((s-396)/10), Mathf.Clamp01((452-s)/10));
             }
             float Outer(Road r, float s) => Width(r,s) + BusBay(r,s);
+            // Pair-centred boarding bay on the west carriageway. Retain all
+            // three driving lanes and their outside curb; redistribute only
+            // the small extra width required by the actual boarding platform.
+            var route10=Resources.Load<TramNetwork>(TramNetwork.Resource);
+            bool route10BoardingBay=route10&&route10.HasRoute(10)&&p.stopDetails;
+            const float boardingInset=.90f;
+            float Inner(Road r,float s)=>r==joined&&route10BoardingBay
+                ? boardingInset*Mathf.SmoothStep(0,1,Mathf.Clamp01((s-386f)/12f))
+                    *Mathf.SmoothStep(0,1,Mathf.Clamp01((444f-s)/16f)) : 0f;
             Vector3 P(Road r, float s, float d, float h) =>
                 At(r,s,Sign(r)*(d-r.Width*.5f),h);
             // d is metres outwards from the inner road edge. Vary width and retain continuous UVs.
@@ -72,11 +81,11 @@ namespace Panos.City
                 AvenueEnd(road, start, Width(road,start), outbound, true, 2, p);
                 AvenueEnd(road, end, Width(road,end), outbound, false, 3, p);
 #endif
-                Ribbon(surface,road,start,end,s=>0,s=>Outer(road,s),Flat,Flat);
+                Ribbon(surface,road,start,end,s=>Inner(road,s),s=>Outer(road,s),Flat,Flat);
                 AddMesh("Асфальт · расширение до трёх полос",surface,m[3],collision,physics[2],asphalt,group);
 
-                float FirstDivider(float s) => Mathf.Lerp(road.Width*.5f,Width(road,s)/3,Mathf.SmoothStep(0,1,Mathf.Clamp01((s-start)/WidenLength)));
-                float SecondDivider(float s) => Width(road,s)*2/3;
+                float FirstDivider(float s) => Mathf.Lerp(road.Width*.5f,Width(road,s)/3,Mathf.SmoothStep(0,1,Mathf.Clamp01((s-start)/WidenLength)))+Inner(road,s)*2/3;
+                float SecondDivider(float s) => Width(road,s)*2/3+Inner(road,s)/3;
                 var first = new MeshBuffer(); var second = new MeshBuffer(); var edge = new MeshBuffer();
                 var zebra = new MeshBuffer(); var stop = new MeshBuffer(); var arrows = new MeshBuffer();
                 if (p.markings)
@@ -100,24 +109,24 @@ namespace Panos.City
                     float lineA = outbound ? approach-15 : approach+3.5f;
                     float lineB = outbound ? approach-3.5f : approach+15;
                     Line(first,lineA,lineB,FirstDivider); Line(second,lineA,lineB,SecondDivider);
-                    Line(edge,start,CrossSouth-3.5f,s=>.16f);
-                    Line(edge,CrossNorth+3.5f,end,s=>.16f);
+                    Line(edge,start,CrossSouth-3.5f,s=>Inner(road,s)+.16f);
+                    Line(edge,CrossNorth+3.5f,end,s=>Inner(road,s)+.16f);
                     foreach(float cross in new[] {CrossSouth,CrossNorth})
                     {
                         if(cross<start+4 || cross>end-4) continue;
-                        for(float d=.25f;d<Width(road,cross)-.2f;d+=.82f)
+                        for(float d=.25f;d<Width(road,cross)-Inner(road,cross)-.2f;d+=.82f)
                         {
-                            float u=d,v=Mathf.Min(d+.42f,Width(road,cross)-.1f);
-                            Ribbon(zebra,road,cross-2,cross+2,s=>u,s=>v,Mark,Mark);
+                            float u=d,v=Mathf.Min(d+.42f,Width(road,cross)-Inner(road,cross)-.1f);
+                            Ribbon(zebra,road,cross-2,cross+2,s=>Inner(road,s)+u,s=>Mathf.Min(Width(road,s)-.1f,Inner(road,s)+v),Mark,Mark);
                         }
                         float line = cross + (outbound?-4.5f:4.5f);
                         // Only the approach to the junction has a stop line.
                         if (cross==approach)
-                            Ribbon(stop,road,line-.19f,line+.19f,s=>.16f,s=>Width(road,s)-.16f,Mark,Mark);
+                            Ribbon(stop,road,line-.19f,line+.19f,s=>Inner(road,s)+.16f,s=>Width(road,s)-.16f,Mark,Mark);
                     }
                     void Arrow(float station,int lane,bool left,bool right)
                     {
-                        float center=Width(road,station)*(lane+.5f)/3;
+                        float center=Inner(road,station)+(Width(road,station)-Inner(road,station))*(lane+.5f)/3;
                         float forward=outbound?1:-1;
                         Vector3 Point(float z,float x)=>P(road,station+z*forward,center+x, .092f);
                         void Shaft(float angle)
@@ -194,6 +203,7 @@ namespace Panos.City
                             float oldOffset = Mathf.Min(p.laneWidth,road.Width*.5f)*.5f;
                             float center=lane==0?Mathf.Lerp(road.Width*.5f-oldOffset, Width(road,s)/6,blend):
                                 lane==1?Mathf.Lerp(road.Width*.5f+oldOffset, Width(road,s)*.5f,blend):Width(road,s)*5/6;
+                            center+=Inner(road,s)*(1-(lane+.5f)/3);
                             points[j]=P(road,s,center,.14f);
                         }
                         obj.gameObject.AddComponent<CityLanePath>().SetPoints(points);
@@ -202,7 +212,7 @@ namespace Panos.City
             }
 
             var median=RadugaGroup(root,"03 · Трамвай · перекрёсток и платформы");
-            Vector3 T(float s,float u,float y)=>Vector3.Lerp(P(joined,s,0,y),P(north,s,0,y),u);
+            Vector3 T(float s,float u,float y)=>Vector3.Lerp(P(joined,s,Inner(joined,s),y),P(north,s,0,y),u);
 #if UNITY_EDITOR
             TramEnd(T(start,0,0), T(start,1,0), true, Width(north,start), 4, p);
             TramEnd(T(end,0,0), T(end,1,0), false, Width(north,end), 6, p);
@@ -216,6 +226,7 @@ namespace Panos.City
                 float width=Vector3.Distance(T(s,0,0),T(s,1,0));
                 float endWidth=Vector3.Distance(T(t,0,0),T(t,1,0));
                 if(Mathf.Min(width,endWidth)<4.2f)continue;
+                if (!TramNetwork.Covers(root.TransformPoint(T((s+t)*.5f,.5f,0)),root.TransformDirection(T(t,.5f,0)-T(s,.5f,0)),4.5f))
                 foreach(float d in new[]{-2f,-.48f,.48f,2f})
                 {
                     float u=.5f+d/width;
@@ -268,12 +279,12 @@ namespace Panos.City
                     Item(CityRoadKit.Kind.TrafficLight,"Светофор · перекрёсток",P(road,s,Outer(road,s)+.6f,.19f),outwards?facingSouth:facingNorth);
                     Item(CityRoadKit.Kind.CrossingSign,"Знак пешеходного перехода",P(road,cross,Outer(road,cross)+.65f,.19f),outwards?facingSouth:facingNorth);
                     SpanAt(s);
-                    Item(CityRoadKit.Kind.TrafficLightHead,"Подвесной светофор",P(road,s,Width(road,s)*.5f,5.75f),outwards?facingSouth:facingNorth);
+                    Item(CityRoadKit.Kind.TrafficLightHead,"Подвесной светофор",P(road,s,(Width(road,s)+Inner(road,s))*.5f,5.75f),outwards?facingSouth:facingNorth);
                     float signStation=outwards?CrossSouth-73:CrossNorth+55;
                     SpanAt(signStation);
                     for(int i=0;i<3;i++)
                     {
-                        float lane=Width(road,signStation)*(i+.5f)/3;
+                        float lane=Inner(road,signStation)+(Width(road,signStation)-Inner(road,signStation))*(i+.5f)/3;
                         Item(i==0?CityRoadKit.Kind.LaneLeft:i==1?CityRoadKit.Kind.LaneStraight:CityRoadKit.Kind.LaneRight,
                             $"Указатель полосы {i+1}",P(road,signStation,lane,5.95f),outwards?facingSouth:facingNorth);
                     }
@@ -285,12 +296,18 @@ namespace Panos.City
                 foreach(var info in new[]{(road:north,a:308f,b:338f),(road:joined,a:398f,b:428f)})
                 {
                     var platform=new MeshBuffer();
-                    Ribbon(platform,info.road,info.a,info.b,s=>-.95f,s=>-.10f,s=>.24f,s=>.24f);
-                    Ribbon(platform,info.road,info.a,info.b,s=>-.10f,s=>-.10f,s=>.24f,s=>.075f);
+                    Ribbon(platform,info.road,info.a,info.b,s=>Inner(info.road,s)-.95f,s=>Inner(info.road,s)-.10f,s=>.24f,s=>.24f);
+                    Ribbon(platform,info.road,info.a,info.b,s=>Inner(info.road,s)-.10f,s=>Inner(info.road,s)-.10f,s=>.24f,s=>.075f);
+                    if(info.road==joined&&route10BoardingBay)
+                        Ribbon(platform,info.road,info.a,info.b,s=>Inner(info.road,s)-.95f,s=>Inner(info.road,s)-.95f,s=>.075f,s=>.24f);
                     AddMesh("Трамвайная посадочная платформа",platform,m[2],collision,physics[2],concrete,median);
                     for(float s=info.a+1;s<info.b-1;s+=2)
-                        Item(CityRoadKit.Kind.Guardrail,$"Ограждение платформы · {s:0} м",P(info.road,s,-.15f,.24f),facingNorth);
-                    Item(CityRoadKit.Kind.TramSign,"Знак трамвайной остановки",P(info.road,info.a+2,-.55f,.24f),info.road==north?facingSouth:facingNorth);
+                        {
+                            float d=Inner(info.road,s)-.15f;
+                            Vector3 tangent=P(info.road,s+.7f,Inner(info.road,s+.7f)-.15f,.24f)-P(info.road,s-.7f,Inner(info.road,s-.7f)-.15f,.24f);
+                            Item(CityRoadKit.Kind.Guardrail,$"Ограждение платформы · {s:0} м",P(info.road,s,d,.24f),info.road==joined&&route10BoardingBay?Quaternion.LookRotation(tangent):facingNorth);
+                        }
+                    Item(CityRoadKit.Kind.TramSign,"Знак трамвайной остановки",P(info.road,info.a+2,Inner(info.road,info.a+2)-.55f,.24f),info.road==north?facingSouth:facingNorth);
                 }
                 Item(CityRoadKit.Kind.Shelter,"Автобусная остановка · павильон",P(north,425,Outer(north,425)+2.5f,.2f),Quaternion.LookRotation(-Across(north,425)));
                 Item(CityRoadKit.Kind.BusSign,"Знак автобусной остановки",P(north,415,Outer(north,415)+.55f,.19f),facingSouth);
@@ -302,7 +319,10 @@ namespace Panos.City
                 var w=new MeshBuffer();var span=new MeshBuffer();
                 for(float s=start;s<end;s+=4)
                     foreach(float u in new[]{.27f,.73f})
-                        Tube(w,T(s,u,5.8f),T(Mathf.Min(end,s+4),u,5.8f),.017f,5);
+                    {
+                        var wa=T(s,u,5.8f);var wb=T(Mathf.Min(end,s+4),u,5.8f);
+                        if(!Route10NativeConductorReplaces(6,root,wa,wb))Tube(w,wa,wb,.017f,5);
+                    }
                 for(float s=start+25;s<end;s+=Mathf.Max(25,p.lampSpacing))
                     if(!IsIntersection(s))Tube(span,P(joined,s,Outer(joined,s)+.7f,6.2f),P(north,s,Outer(north,s)+.7f,6.2f),.014f,5);
                 AddMesh("Контактные провода",w,m[4],false,null,rail,median);

@@ -1,0 +1,204 @@
+{
+  "degreesBefore": {
+    "active": {
+      "nodes": 13355,
+      "segments": 13355,
+      "duplicateSegments": 0,
+      "degreeHistogram": {
+        "2": 13355
+      },
+      "lengthM": 23598.815
+    },
+    "decorative": {
+      "nodes": 2033,
+      "segments": 2032,
+      "duplicateSegments": 0,
+      "degreeHistogram": {
+        "2": 2031,
+        "1": 2
+      },
+      "lengthM": 3966.476
+    }
+  },
+  "degreesAfter": {
+    "active": {
+      "nodes": 13357,
+      "segments": 13357,
+      "duplicateSegments": 0,
+      "degreeHistogram": {
+        "2": 13357
+      },
+      "lengthM": 23597.692
+    },
+    "decorative": {
+      "nodes": 2033,
+      "segments": 2032,
+      "duplicateSegments": 0,
+      "degreeHistogram": {
+        "2": 2031,
+        "1": 2
+      },
+      "lengthM": 3966.172
+    }
+  },
+  "sourceWireSHA256": "6350496546bfb0013454d312eb28f55cc2347715782ac6f0cac030035c8b30e5",
+  "oldRailSHA256": "47d6362760f99a4c20c7aa87c817ea64cbce365a4b0250f9c1b8abf08ff60463",
+  "newRailSHA256": "b2fa51b1c4fcc5e92a3219003f5cf906f251d36306f2d2d9a26136a479bab650",
+  "oldDecorativeSHA256": "4971c0410d2d156348c36ca803acb13c2510f95d06dd490482b8567d0e48417e",
+  "newDecorativeSHA256": "eab73bbbedfa720995199f6690e9450b104d2ce58d89f62027094d26a3dc3ffb",
+  "changedEdges": [
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    1820,
+    2251,
+    2252,
+    2253,
+    2254,
+    2255,
+    2256,
+    2257,
+    2258,
+    2259,
+    2260,
+    2261,
+    2269,
+    2270,
+    2271,
+    2272,
+    2273,
+    2274,
+    2275,
+    2276,
+    2279,
+    2280
+  ],
+  "changedVertices": {
+    "active": 255,
+    "decorative": 52
+  },
+  "changedLines": {
+    "activeLinesChanged": 263,
+    "decorativeLinesChanged": 63
+  },
+  "maxVertexShiftM": {
+    "active": 1.406604450440831,
+    "decorative": 0.7399448222672916
+  },
+  "oldWireProjectionMaxM": {
+    "active": 0.004777355931737851,
+    "decorative": 0.16504793845330404
+  },
+  "oldWireErrorM": {
+    "active": 0.13291856123185167,
+    "decorative": 0.16504793845330404
+  },
+  "newWireErrorM": {
+    "active": 0.13291856123185167,
+    "decorative": 0.16506201111365226
+  },
+  "wireErrorsOver20cm": {},
+  "supportChanges": {
+    "arm": 7,
+    "arm2": 6,
+    "poleRelocated": 1,
+    "decorativeArm": 3
+  },
+  "supportShiftMaxM": {
+    "arm": 0.569900210562916,
+    "arm2": 0.9333614787419097,
+    "decorativeArm": 0.255252913793616
+  },
+  "poleMinimumM": {
+    "enabledActive": 1.4928978759936853,
+    "enabledDecorative": 1.5373687157187954,
+    "fallbackActive": 2.0995531235673592,
+    "fallbackDecorative": 9999
+  },
+  "newUnsafe": [],
+  "repairedPolePositions": [
+    {
+      "before": [
+        -2368.0751,
+        -3094.3207
+      ],
+      "after": [
+        -2369.041025826289,
+        -3094.061880954898
+      ],
+      "oldClearanceM": 2.1003745510696588,
+      "shiftedClearanceM": 1.159659612520703,
+      "finalClearanceM": 2.1253127733530475,
+      "otherTrackClearanceM": 9999,
+      "spanM": 5.835745224457298,
+      "clearanceAudit": {
+        "p": [
+          -2369.041025826289,
+          -3094.061880954898
+        ],
+        "rail": 2.1253127733530475,
+        "decor": 9999,
+        "road": [
+          2.3377456905977123,
+          937074042880,
+          915111370
+        ],
+        "pole": 31.840006387207602,
+        "fixture": [
+          9.935687017501108,
+          "TrafficLight",
+          "1df7cffea8365703997671911a824fa8"
+        ],
+        "fillet": [
+          15.78410738669945,
+          "12158365163-997888185344-1405947524096"
+        ],
+        "buildingClear": true,
+        "span": 5.353802705731585
+      }
+    }
+  ],
+  "totalPoles": 751,
+  "fixtureUnsafe": [],
+  "fixtureClose": [],
+  "finalAssetSHA256": "e6ba7461bc6e4071e023c8555934855539893bdd18b55eabebc9f45bd4be64b3",
+  "finalLineCount": 15389
+}

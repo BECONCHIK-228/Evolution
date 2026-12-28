@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "source": "Native carriageway inner-edge cross sections, confirmed screenshot at Kuznetskiy Prospekt near frontage OSM 86188217. Roads OSM 34085446 and 76922957. Coordinates metres (KMC1).",
+  "origin": [-2340.0, -3067.0],
+  "along": [0.365, 0.931],
+  "corridors": [
+    {"name":"Kuznetskiy_wide_median_between_stops", "anchors": [[52,0],[88,1.9],[121,2.71],[153,3.05],[202,3.5],[235,3.84],[262,3.95],[285,2.8],[316,0]], "protection":"No modifications within the existing Кузбассэнерго and Кузбасскомплект platform/shelter/at-grade crossing precincts."},
+    {"name":"Kuznetskiy_frontage_screenshot", "anchors": [[470,0],[493,-1.09],[511,-1.68],[545,-1.94],[580,-2.20],[597,-2.38],[611,-2.06],[634,-1.26],[658,-0.75],[682,-0.55],[700,-0.39],[724,0]], "protection":"Existing stops south of corridor and river approach north of corridor remain fixed."}
+  ]
+}

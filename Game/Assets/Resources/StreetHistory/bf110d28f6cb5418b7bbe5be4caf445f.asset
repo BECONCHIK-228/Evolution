@@ -1,0 +1,234 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59e344ebe01a4d97b4f406589a76b25, type: 3}
+  m_Name: bf110d28f6cb5418b7bbe5be4caf445f
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.StreetRevision
+  author: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u0441\u0432\u0435\u0442\u043e\u0444\u043e\u0440\u044b \u0437\u0430 \u0441\u043a\u0440\u0443\u0433\u043b\u0451\u043d\u043d\u044b\u043c\u0438 \u0443\u0433\u043b\u0430\u043c\u0438"
+  created: 639341010000000004
+  changes:
+  - id: 65b71c6c403850b7a5982dedfa4f1edd
+    parents:
+    - e73d0715bf4055d28568cf0a074cc44f
+    deleted: 0
+    value:
+      id: 65b71c6c403850b7a5982dedfa4f1edd
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u0443\u043b\u0438\u0446\u0430 \u0420\u0443\u043a\u0430\u0432\u0438\u0448\u043d\u0438\u043a\u043e\u0432\u0430"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2504.05, y: 0.055, z: -4774.245}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 6.3611
+      scale: 1
+      locked: 0
+  - id: c5b0928918705d3198a8141ef5ccf095
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: c5b0928918705d3198a8141ef5ccf095
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442 \u041b\u0435\u043d\u0438\u043d\u0430"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -1975.689, y: 0.055, z: -4765.584}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 269.8159
+      scale: 1
+      locked: 0
+  - id: bfa6ecfebb725718b19166466ac0d43d
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: bfa6ecfebb725718b19166466ac0d43d
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u0443\u043b\u0438\u0446\u0430 \u041d\u0430\u0445\u0438\u043c\u043e\u0432\u0430"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: 889.733, y: 0.055, z: 3592.542}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 22.0298
+      scale: 1
+      locked: 0
+  - id: 9fb37c36fd2c57e2bb8fa0df1a63f7a1
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 9fb37c36fd2c57e2bb8fa0df1a63f7a1
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u0443\u043b\u0438\u0446\u0430 \u041d\u0430\u0445\u0438\u043c\u043e\u0432\u0430"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: 896.789, y: 0.055, z: 3577.07}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 202.0298
+      scale: 1
+      locked: 0
+  - id: cf7ca3a0ab2c5ff5aab2db6fc8bfca6b
+    parents:
+    - e73d0715bf4055d28568cf0a074cc44f
+    deleted: 0
+    value:
+      id: cf7ca3a0ab2c5ff5aab2db6fc8bfca6b
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0440\u0430\u0441\u043d\u043e\u0430\u0440\u043c\u0435\u0439\u0441\u043a\u0430\u044f \u0443\u043b\u0438\u0446\u0430"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2625.463, y: 0.055, z: -3780.696}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 292.0858
+      scale: 1
+      locked: 0
+  - id: 6fcadbe8fd3852ea92b70c88ec45ee22
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 6fcadbe8fd3852ea92b70c88ec45ee22
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u0443\u043b\u0438\u0446\u0430 \u0420\u0443\u043a\u0430\u0432\u0438\u0448\u043d\u0438\u043a\u043e\u0432\u0430"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2503.374, y: 0.055, z: -4744.177}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 358.2702
+      scale: 1
+      locked: 0
+  - id: 492bf8317b7a5984b20cf324c116f221
+    parents:
+    - cea56b8ea259524a9f65ef9c5c6e88fb
+    deleted: 0
+    value:
+      id: 492bf8317b7a5984b20cf324c116f221
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2751.778, y: 0.055, z: -4758.67}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 183.239
+      scale: 1
+      locked: 0
+  - id: 8b5846a0ac3e5def9e2fa2271a2ed0b3
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 8b5846a0ac3e5def9e2fa2271a2ed0b3
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u0443\u043b\u0438\u0446\u0430 \u041a\u0438\u0440\u043e\u0432\u0430"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -1957.388, y: 0.055, z: -3416.965}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 23.3457
+      scale: 1
+      locked: 0
+  - id: d25510d69b265e6682274be84ba495d8
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: d25510d69b265e6682274be84ba495d8
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u0443\u043b\u0438\u0446\u0430 \u0414\u0437\u0435\u0440\u0436\u0438\u043d\u0441\u043a\u043e\u0433\u043e"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -1941.62, y: 0.055, z: -3441.826}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 201.0776
+      scale: 1
+      locked: 0
+  - id: 2e71507c892057f49aa0907bc45c6a2e
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 2e71507c892057f49aa0907bc45c6a2e
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u0443\u043b\u0438\u0446\u0430 \u0414\u0437\u0435\u0440\u0436\u0438\u043d\u0441\u043a\u043e\u0433\u043e"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -1991.024, y: 0.055, z: -4020.139}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 2.7357
+      scale: 1
+      locked: 0
+  - id: f2c91a73933c5bfa8a0ed5b5eac4b251
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: f2c91a73933c5bfa8a0ed5b5eac4b251
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0440\u0430\u0441\u043d\u043e\u0430\u0440\u043c\u0435\u0439\u0441\u043a\u0430\u044f \u0443\u043b\u0438\u0446\u0430"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -1964.431, y: 0.055, z: -4018.669}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 110.2689
+      scale: 1
+      locked: 0
+  - id: 6b13c07abc08572b8cf871a246dcf3ee
+    parents:
+    - e73d0715bf4055d28568cf0a074cc44f
+    deleted: 0
+    value:
+      id: 6b13c07abc08572b8cf871a246dcf3ee
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2613.198, y: 0.055, z: -3754.076}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 22.813
+      scale: 1
+      locked: 0
+  models: []

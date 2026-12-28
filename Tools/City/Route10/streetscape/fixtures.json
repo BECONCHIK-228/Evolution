@@ -1,0 +1,2409 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-28T17:27:23Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 390613280,
+  "lat": 55.3441732,
+  "lon": 86.0664978,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 390613367,
+  "lat": 55.3924130,
+  "lon": 86.1098808,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 390613385,
+  "lat": 55.3919715,
+  "lon": 86.1094567,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 390613951,
+  "lat": 55.4086679,
+  "lon": 86.1254102,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 390614268,
+  "lat": 55.3442475,
+  "lon": 86.0748340,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 390614410,
+  "lat": 55.3875721,
+  "lon": 86.1029808,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 390614429,
+  "lat": 55.4192079,
+  "lon": 86.1201349,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 390614673,
+  "lat": 55.3627476,
+  "lon": 86.0712102,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 390616687,
+  "lat": 55.3531340,
+  "lon": 86.0644528,
+  "tags": {
+    "highway": "traffic_signals",
+    "source": "local_knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 390616751,
+  "lat": 55.3441404,
+  "lon": 86.0623477,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 390616881,
+  "lat": 55.3893052,
+  "lon": 86.1068917,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 890568926,
+  "lat": 55.3559343,
+  "lon": 86.0746477,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Стадион Химик",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 890568929,
+  "lat": 55.3551083,
+  "lon": 86.0749008,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Банк Москвы",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 893255184,
+  "lat": 55.3443247,
+  "lon": 86.0664941,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 893255197,
+  "lat": 55.3443438,
+  "lon": 86.0623726,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 899366365,
+  "lat": 55.4024327,
+  "lon": 86.1193954,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 904976003,
+  "lat": 55.3444109,
+  "lon": 86.0750624,
+  "tags": {
+    "highway": "traffic_signals",
+    "railway": "tram_level_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 906027252,
+  "lat": 55.3626726,
+  "lon": 86.0716013,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 906027253,
+  "lat": 55.3593727,
+  "lon": 86.0692185,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1000579459,
+  "lat": 55.3949854,
+  "lon": 86.1123225,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 1118281993,
+  "lat": 55.4060258,
+  "lon": 86.1230941,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 1118282372,
+  "lat": 55.4083292,
+  "lon": 86.1244912,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "yes",
+    "highway": "bus_stop",
+    "name": "Сельская больница",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1118282508,
+  "lat": 55.4091116,
+  "lon": 86.1260579,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "yes",
+    "highway": "bus_stop",
+    "name": "Сельская больница",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772515,
+  "lat": 55.4087526,
+  "lon": 86.1251278,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772524,
+  "lat": 55.3974123,
+  "lon": 86.1146266,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772592,
+  "lat": 55.3920380,
+  "lon": 86.1092437,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772620,
+  "lat": 55.3926057,
+  "lon": 86.1097860,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772645,
+  "lat": 55.4024985,
+  "lon": 86.1191837,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772697,
+  "lat": 55.3877040,
+  "lon": 86.1028932,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1143772744,
+  "lat": 55.3974029,
+  "lon": 86.1143435,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1176430358,
+  "lat": 55.3440892,
+  "lon": 86.0637965,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "no",
+    "highway": "bus_stop",
+    "name": "Железнодорожный вокзал",
+    "public_transport": "platform",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1176430360,
+  "lat": 55.3444094,
+  "lon": 86.0640095,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Железнодорожный вокзал",
+    "public_transport": "platform",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1313331024,
+  "lat": 55.3892786,
+  "lon": 86.1066090,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1477500329,
+  "lat": 55.3448799,
+  "lon": 86.0618873,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 1514831003,
+  "lat": 55.3562505,
+  "lon": 86.0750886,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 1514831035,
+  "lat": 55.3561818,
+  "lon": 86.0752820,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 1559839284,
+  "lat": 55.3448879,
+  "lon": 86.0751848,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "yes",
+    "highway": "bus_stop",
+    "name": "Парк Ангелов",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1559839361,
+  "lat": 55.3481922,
+  "lon": 86.0750796,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Площадь Волкова",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 1668774815,
+  "lat": 55.3854154,
+  "lon": 86.0892480,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 1668774855,
+  "lat": 55.3861554,
+  "lon": 86.0928865,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1668774977,
+  "lat": 55.3860279,
+  "lon": 86.0929173,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1668774988,
+  "lat": 55.3857150,
+  "lon": 86.0894877,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1712270748,
+  "lat": 55.3560406,
+  "lon": 86.0751862,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 1712270751,
+  "lat": 55.3560914,
+  "lon": 86.0749677,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 1749407273,
+  "lat": 55.3560898,
+  "lon": 86.0754706,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 1913972239,
+  "lat": 55.3968362,
+  "lon": 86.1136434,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Детская поликлиника",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 1913972241,
+  "lat": 55.3917084,
+  "lon": 86.1087498,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Территориальное управление Рудничного района",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 1913972246,
+  "lat": 55.4002495,
+  "lon": 86.1175060,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "МЖК",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 1913972248,
+  "lat": 55.3871040,
+  "lon": 86.1009445,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Художественное училище",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 1913972249,
+  "lat": 55.3889135,
+  "lon": 86.1060674,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 1913972255,
+  "lat": 55.3951984,
+  "lon": 86.1127124,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Школа № 24",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 1913972256,
+  "lat": 55.3896057,
+  "lon": 86.1073066,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Проспект Шахтёров",
+    "name:ru": "Проспект Шахтёров",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 1913972258,
+  "lat": 55.3929576,
+  "lon": 86.1105151,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Территориальное управление Рудничного района",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 1913972271,
+  "lat": 55.3875086,
+  "lon": 86.1015634,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Художественное училище",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 1913972290,
+  "lat": 55.4007765,
+  "lon": 86.1173975,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "МЖК",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 1966612716,
+  "lat": 55.4063152,
+  "lon": 86.1231486,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1972981954,
+  "lat": 55.3950512,
+  "lon": 86.1121208,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 1972981956,
+  "lat": 55.4000575,
+  "lon": 86.1168856,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1972981964,
+  "lat": 55.3999003,
+  "lon": 86.1170030,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1973615051,
+  "lat": 55.4063847,
+  "lon": 86.1228886,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 1975534578,
+  "lat": 55.4187728,
+  "lon": 86.1226141,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 1975534596,
+  "lat": 55.4153438,
+  "lon": 86.1260997,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 1975534597,
+  "lat": 55.4114105,
+  "lon": 86.1279941,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 2511411489,
+  "lat": 55.4181344,
+  "lon": 86.1243392,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 2511411491,
+  "lat": 55.4181628,
+  "lon": 86.1245466,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 3288514566,
+  "lat": 55.3594707,
+  "lon": 86.0688296,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3317024810,
+  "lat": 55.3447697,
+  "lon": 86.0614289,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "no",
+    "highway": "bus_stop",
+    "name": "Ж/Д вокзал (высадка)",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 3358473026,
+  "lat": 55.3724343,
+  "lon": 86.0795245,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "yes",
+    "highway": "bus_stop",
+    "name": "Набережная",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3580096496,
+  "lat": 55.3502372,
+  "lon": 86.0744093,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Площадь Волкова",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373598,
+  "lat": 55.3473720,
+  "lon": 86.0621843,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "yes",
+    "highway": "bus_stop",
+    "name": "Кемдор",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373599,
+  "lat": 55.3481832,
+  "lon": 86.0616489,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Кемдор",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373600,
+  "lat": 55.3517278,
+  "lon": 86.0638236,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Торгово-экономический университет",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373601,
+  "lat": 55.3525241,
+  "lon": 86.0639411,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Торгово-экономический университет",
+    "public_transport": "platform",
+    "shelter": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373605,
+  "lat": 55.3569917,
+  "lon": 86.0676806,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373607,
+  "lat": 55.3595499,
+  "lon": 86.0695861,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "no",
+    "name": "Кузбассэнерго",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373615,
+  "lat": 55.3774515,
+  "lon": 86.0848897,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "yes",
+    "highway": "bus_stop",
+    "name": "Бор",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373624,
+  "lat": 55.3846963,
+  "lon": 86.0886493,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "yes",
+    "highway": "bus_stop",
+    "name": "ДК Шахтёров",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373635,
+  "lat": 55.3944997,
+  "lon": 86.1113985,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Школа №24",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373648,
+  "lat": 55.4019500,
+  "lon": 86.1185000,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Серебряный бор",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373651,
+  "lat": 55.4029047,
+  "lon": 86.1201309,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373657,
+  "lat": 55.4057181,
+  "lon": 86.1219716,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Школа № 34",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373675,
+  "lat": 55.4142052,
+  "lon": 86.1263926,
+  "tags": {
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Линейная улица",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373679,
+  "lat": 55.4170364,
+  "lon": 86.1248006,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Училище № 77",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373681,
+  "lat": 55.4178512,
+  "lon": 86.1248498,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Училище № 77",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373682,
+  "lat": 55.4186863,
+  "lon": 86.1227166,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 3581373684,
+  "lat": 55.4188355,
+  "lon": 86.1228204,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 4031631536,
+  "lat": 55.3507500,
+  "lon": 86.0748754,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 4031631537,
+  "lat": 55.3508125,
+  "lon": 86.0746006,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 4031631538,
+  "lat": 55.3508591,
+  "lon": 86.0748675,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 4031631539,
+  "lat": 55.3509110,
+  "lon": 86.0746089,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 4037243920,
+  "lat": 55.3532335,
+  "lon": 86.0645211,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 4037246393,
+  "lat": 55.3531944,
+  "lon": 86.0641851,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 4037246394,
+  "lat": 55.3532935,
+  "lon": 86.0642593,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 4037254865,
+  "lat": 55.3533873,
+  "lon": 86.0646350,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 4070672490,
+  "lat": 55.3476825,
+  "lon": 86.0745329,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 4070757690,
+  "lat": 55.3445025,
+  "lon": 86.0721912,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 4421669395,
+  "lat": 55.3622008,
+  "lon": 86.0713683,
+  "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "no",
+    "name": "Улица Николая Островского",
+    "name:en": "Ostrovskogo",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4729106465,
+  "lat": 55.3444721,
+  "lon": 86.0736671,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "yes",
+    "highway": "bus_stop",
+    "name": "Парк Ангелов",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6749840711,
+  "lat": 55.3442472,
+  "lon": 86.0746667,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 6749840713,
+  "lat": 55.3444153,
+  "lon": 86.0753526,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 6749840714,
+  "lat": 55.3444071,
+  "lon": 86.0746573,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 6749840717,
+  "lat": 55.3441374,
+  "lon": 86.0748430,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 6749840718,
+  "lat": 55.3445273,
+  "lon": 86.0750585,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 6749840719,
+  "lat": 55.3445277,
+  "lon": 86.0747543,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 7539062959,
+  "lat": 55.3533430,
+  "lon": 86.0648137,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 8486415770,
+  "lat": 55.3892190,
+  "lon": 86.1068092,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 9066249373,
+  "lat": 55.3441964,
+  "lon": 86.0690352,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9066249376,
+  "lat": 55.3443461,
+  "lon": 86.0690226,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9066249377,
+  "lat": 55.3441213,
+  "lon": 86.0692332,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9066249387,
+  "lat": 55.3440815,
+  "lon": 86.0664798,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9066249388,
+  "lat": 55.3441713,
+  "lon": 86.0662960,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9066249391,
+  "lat": 55.3443232,
+  "lon": 86.0662938,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9066249393,
+  "lat": 55.3444756,
+  "lon": 86.0664906,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9066249395,
+  "lat": 55.3443290,
+  "lon": 86.0667362,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9066249398,
+  "lat": 55.3441754,
+  "lon": 86.0667455,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9085953825,
+  "lat": 55.3442952,
+  "lon": 86.0626901,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9085953828,
+  "lat": 55.3441424,
+  "lon": 86.0626937,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9085953837,
+  "lat": 55.3439726,
+  "lon": 86.0622761,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9085953838,
+  "lat": 55.3440404,
+  "lon": 86.0618109,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9085953843,
+  "lat": 55.3443864,
+  "lon": 86.0623537,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9085953844,
+  "lat": 55.3443416,
+  "lon": 86.0618077,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036759,
+  "lat": 55.3485047,
+  "lon": 86.0619835,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036760,
+  "lat": 55.3485023,
+  "lon": 86.0618042,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036763,
+  "lat": 55.3484067,
+  "lon": 86.0615994,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036766,
+  "lat": 55.3482971,
+  "lon": 86.0618127,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036767,
+  "lat": 55.3482958,
+  "lon": 86.0619889,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036782,
+  "lat": 55.3594341,
+  "lon": 86.0689748,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing",
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036783,
+  "lat": 55.3594434,
+  "lon": 86.0689380,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing",
+    "railway": "tram_crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036804,
+  "lat": 55.3625517,
+  "lon": 86.0715189,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036807,
+  "lat": 55.3626342,
+  "lon": 86.0711341,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036809,
+  "lat": 55.3627643,
+  "lon": 86.0711371,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036811,
+  "lat": 55.3628771,
+  "lon": 86.0712880,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036814,
+  "lat": 55.3627936,
+  "lon": 86.0716838,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086036816,
+  "lat": 55.3626423,
+  "lon": 86.0717269,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722559,
+  "lat": 55.3477079,
+  "lon": 86.0752026,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722566,
+  "lat": 55.3485751,
+  "lon": 86.0751407,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722572,
+  "lat": 55.3487491,
+  "lon": 86.0746328,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing",
+    "railway": "tram_crossing",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722579,
+  "lat": 55.3509474,
+  "lon": 86.0744390,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722580,
+  "lat": 55.3508598,
+  "lon": 86.0743832,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722582,
+  "lat": 55.3510170,
+  "lon": 86.0746084,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722585,
+  "lat": 55.3509771,
+  "lon": 86.0748589,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722587,
+  "lat": 55.3506984,
+  "lon": 86.0751024,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722588,
+  "lat": 55.3508106,
+  "lon": 86.0751011,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722590,
+  "lat": 55.3505929,
+  "lon": 86.0748867,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722593,
+  "lat": 55.3506457,
+  "lon": 86.0745834,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722604,
+  "lat": 55.3524841,
+  "lon": 86.0748011,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722607,
+  "lat": 55.3524815,
+  "lon": 86.0745756,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722610,
+  "lat": 55.3546819,
+  "lon": 86.0747599,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086722613,
+  "lat": 55.3546825,
+  "lon": 86.0745045,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086904017,
+  "lat": 55.3563943,
+  "lon": 86.0750565,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086904018,
+  "lat": 55.3562821,
+  "lon": 86.0749660,
+  "tags": {
+    "crossing": "unmarked",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9086904110,
+  "lat": 55.3577933,
+  "lon": 86.0683082,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9094236837,
+  "lat": 55.3572075,
+  "lon": 86.0713449,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9094236839,
+  "lat": 55.3570958,
+  "lon": 86.0714649,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9326596932,
+  "lat": 55.3923685,
+  "lon": 86.1100578,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9326596933,
+  "lat": 55.3920875,
+  "lon": 86.1098114,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9504372363,
+  "lat": 55.3547437,
+  "lon": 86.0653536,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 10292752101,
+  "lat": 55.3563668,
+  "lon": 86.0751742,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 10292772057,
+  "lat": 55.3563212,
+  "lon": 86.0753767,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 11034391299,
+  "lat": 55.3475994,
+  "lon": 86.0746778,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11034493707,
+  "lat": 55.3476011,
+  "lon": 86.0749702,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11034493734,
+  "lat": 55.3487542,
+  "lon": 86.0749249,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11104351312,
+  "lat": 55.4023802,
+  "lon": 86.1196393,
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:markings": "zebra",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11104351315,
+  "lat": 55.4022930,
+  "lon": 86.1195547,
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:markings": "zebra",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 11235609047,
+  "lat": 55.3885126,
+  "lon": 86.1065882,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12078841366,
+  "lat": 55.3886090,
+  "lon": 86.1066233,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12078925512,
+  "lat": 55.3876830,
+  "lon": 86.1027910,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12078925513,
+  "lat": 55.3875508,
+  "lon": 86.1028808,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12078925514,
+  "lat": 55.3877368,
+  "lon": 86.1028714,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12078925516,
+  "lat": 55.3877504,
+  "lon": 86.1031100,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12078925517,
+  "lat": 55.3876211,
+  "lon": 86.1032109,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12078925526,
+  "lat": 55.3858546,
+  "lon": 86.0895747,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 12158365163,
+  "lat": 55.3591996,
+  "lon": 86.0687096,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12158365165,
+  "lat": 55.3591295,
+  "lon": 86.0689587,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12165992591,
+  "lat": 55.3725555,
+  "lon": 86.0797218,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12165992664,
+  "lat": 55.3851284,
+  "lon": 86.0892110,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12165992665,
+  "lat": 55.3851517,
+  "lon": 86.0890866,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12166075123,
+  "lat": 55.3775680,
+  "lon": 86.0852530,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12166075124,
+  "lat": 55.3775358,
+  "lon": 86.0853339,
+  "tags": {
+    "crossing": "uncontrolled",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12581492155,
+  "lat": 55.3593123,
+  "lon": 86.0691397,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12581492156,
+  "lat": 55.3594037,
+  "lon": 86.0688086,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12723671031,
+  "lat": 55.3441521,
+  "lon": 86.0698516,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Улица Чкалова",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 12723671033,
+  "lat": 55.3444182,
+  "lon": 86.0685809,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Улица Чкалова",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 12723959235,
+  "lat": 55.3852052,
+  "lon": 86.0896798,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 12723959242,
+  "lat": 55.3777423,
+  "lon": 86.0857616,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Бор",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 12723959249,
+  "lat": 55.3647137,
+  "lon": 86.0723937,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 12723959255,
+  "lat": 55.3625630,
+  "lon": 86.0708643,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Улица Николая Островского",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 12761563206,
+  "lat": 55.4086322,
+  "lon": 86.1255336,
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:markings": "zebra",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 12761563216,
+  "lat": 55.3973388,
+  "lon": 86.1149022,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 13072216261,
+  "lat": 55.3974617,
+  "lon": 86.1141356,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 13331183602,
+  "lat": 55.3893642,
+  "lon": 86.1066915,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 13380824064,
+  "lat": 55.4022487,
+  "lon": 86.1192334,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 13380824065,
+  "lat": 55.4023116,
+  "lon": 86.1190167,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 13380824066,
+  "lat": 55.4025558,
+  "lon": 86.1189903,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 13380824067,
+  "lat": 55.4027034,
+  "lon": 86.1193643,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 13380824068,
+  "lat": 55.4026369,
+  "lon": 86.1195911,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14384466136,
+  "lat": 55.4026875,
+  "lon": 86.1194185,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14384466137,
+  "lat": 55.4026695,
+  "lon": 86.1194798,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14384466138,
+  "lat": 55.4023001,
+  "lon": 86.1190563,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14384466139,
+  "lat": 55.4022831,
+  "lon": 86.1191149,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14423752122,
+  "lat": 55.3443284,
+  "lon": 86.0747522,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14427236508,
+  "lat": 55.3445171,
+  "lon": 86.0611439,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Железнодорожный вокзал",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 14435948813,
+  "lat": 55.3894663,
+  "lon": 86.1067853,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14435948816,
+  "lat": 55.3894069,
+  "lon": 86.1069890,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14435948819,
+  "lat": 55.3891497,
+  "lon": 86.1070383,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14435948820,
+  "lat": 55.3892433,
+  "lon": 86.1070998,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14435948823,
+  "lat": 55.3891916,
+  "lon": 86.1065227,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14435948826,
+  "lat": 55.3891313,
+  "lon": 86.1067252,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14461103695,
+  "lat": 55.3538385,
+  "lon": 86.0646553,
+  "tags": {
+    "public_transport": "platform",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14472299335,
+  "lat": 55.3592946,
+  "lon": 86.0684663,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14472299336,
+  "lat": 55.3593672,
+  "lon": 86.0685207,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14472299348,
+  "lat": 55.3590334,
+  "lon": 86.0685988,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14472299349,
+  "lat": 55.3589781,
+  "lon": 86.0688412,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14472393418,
+  "lat": 55.3596519,
+  "lon": 86.0692022,
+  "tags": {
+    "name": "Кузбассэнерго",
+    "public_transport": "platform",
+    "tram": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14493130973,
+  "lat": 55.4064978,
+  "lon": 86.1229968,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493130976,
+  "lat": 55.4064226,
+  "lon": 86.1232518,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493130979,
+  "lat": 55.4062628,
+  "lon": 86.1227732,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493130982,
+  "lat": 55.4061842,
+  "lon": 86.1230319,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493130984,
+  "lat": 55.4148639,
+  "lon": 86.1265121,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Линейная улица",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 14493130990,
+  "lat": 55.4201563,
+  "lon": 86.1148447,
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:markings": "yes",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493130991,
+  "lat": 55.4202618,
+  "lon": 86.1146899,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 14493312330,
+  "lat": 55.4222200,
+  "lon": 86.1046679,
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:markings": "yes",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493312331,
+  "lat": 55.4191636,
+  "lon": 86.1203701,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493313108,
+  "lat": 55.4117812,
+  "lon": 86.1278024,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493313109,
+  "lat": 55.4118257,
+  "lon": 86.1280375,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493313125,
+  "lat": 55.4086291,
+  "lon": 86.1250145,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493313126,
+  "lat": 55.4087984,
+  "lon": 86.1249792,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493313129,
+  "lat": 55.4085452,
+  "lon": 86.1252922,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493313130,
+  "lat": 55.4088796,
+  "lon": 86.1252504,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 14493313133,
+  "lat": 55.4087948,
+  "lon": 86.1255306,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+}
+
+  ]
+}

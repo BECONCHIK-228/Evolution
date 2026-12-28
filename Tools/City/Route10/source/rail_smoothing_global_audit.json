@@ -1,0 +1,513 @@
+{
+  "totalEdges": 2403,
+  "changedEdgesActual": 63,
+  "thresholds": [
+    {
+      "threshold": 5,
+      "before": 16,
+      "after": 7,
+      "beforeNative": 16,
+      "afterNative": 7
+    },
+    {
+      "threshold": 8,
+      "before": 27,
+      "after": 15,
+      "beforeNative": 27,
+      "afterNative": 15
+    },
+    {
+      "threshold": 10,
+      "before": 36,
+      "after": 24,
+      "beforeNative": 35,
+      "afterNative": 23
+    },
+    {
+      "threshold": 12,
+      "before": 45,
+      "after": 31,
+      "beforeNative": 44,
+      "afterNative": 30
+    },
+    {
+      "threshold": 15,
+      "before": 72,
+      "after": 50,
+      "beforeNative": 71,
+      "afterNative": 49
+    }
+  ],
+  "fits": [
+    {
+      "name": "Lenina_Dzerzhinskogo",
+      "edges": 11,
+      "beforeMinRadiusM": 2.841,
+      "afterMinRadiusM": 16.294
+    },
+    {
+      "name": "Dzerzhinskogo_north",
+      "edges": 9,
+      "beforeMinRadiusM": 4.957,
+      "afterMinRadiusM": 15.457
+    },
+    {
+      "name": "KEMZ_approach_curve",
+      "edges": 17,
+      "beforeMinRadiusM": 6.224,
+      "afterMinRadiusM": 15.138
+    },
+    {
+      "name": "KEMZ_gentle_dogleg_full_crossing",
+      "edges": 23,
+      "beforeMinRadiusM": 2.997,
+      "afterMinRadiusM": 44.018
+    }
+  ],
+  "remaining": [
+    {
+      "edge": 8,
+      "beforeRadiusM": 0.9189,
+      "radiusM": 0.9189,
+      "start": [
+        -2809.828,
+        0.1,
+        -4748.188
+      ],
+      "length": 1.6822,
+      "reason": "real station turnback and close parallel turnout"
+    },
+    {
+      "edge": 9,
+      "beforeRadiusM": 2.0166,
+      "radiusM": 2.0166,
+      "start": [
+        -2809.892,
+        0.1,
+        -4749.869
+      ],
+      "length": 3.6879,
+      "reason": "real station turnback and close parallel turnout"
+    },
+    {
+      "edge": 15,
+      "beforeRadiusM": 2.8775,
+      "radiusM": 2.8775,
+      "start": [
+        -2789.727,
+        0.1,
+        -4763.283
+      ],
+      "length": 1.565,
+      "reason": "real station turnback and close parallel turnout"
+    },
+    {
+      "edge": 16,
+      "beforeRadiusM": 10.9762,
+      "radiusM": 10.9762,
+      "start": [
+        -2788.317,
+        0.1,
+        -4763.962
+      ],
+      "length": 5.0225,
+      "reason": "real station turnback and close parallel turnout"
+    },
+    {
+      "edge": 529,
+      "beforeRadiusM": 9.6329,
+      "radiusM": 9.6329,
+      "start": [
+        -1654.815,
+        5.54669,
+        -1548.923
+      ],
+      "length": 4.7451,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 530,
+      "beforeRadiusM": 8.4708,
+      "radiusM": 8.4708,
+      "start": [
+        -1651.612,
+        5.59924,
+        -1545.422
+      ],
+      "length": 4.1731,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 532,
+      "beforeRadiusM": 7.0514,
+      "radiusM": 7.0514,
+      "start": [
+        -1644.644,
+        5.67705,
+        -1540.828
+      ],
+      "length": 4.1731,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 533,
+      "beforeRadiusM": 8.0567,
+      "radiusM": 8.0567,
+      "start": [
+        -1641.16,
+        5.71794,
+        -1538.531
+      ],
+      "length": 4.7679,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 539,
+      "beforeRadiusM": 7.4455,
+      "radiusM": 7.4455,
+      "start": [
+        -1614.317,
+        5.79837,
+        -1529.91
+      ],
+      "length": 4.4013,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 540,
+      "beforeRadiusM": 7.4924,
+      "radiusM": 7.4924,
+      "start": [
+        -1610.346,
+        5.79981,
+        -1528.012
+      ],
+      "length": 4.4288,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 541,
+      "beforeRadiusM": 5.8509,
+      "radiusM": 5.8509,
+      "start": [
+        -1607.083,
+        5.79007,
+        -1525.0175
+      ],
+      "length": 4.4288,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 542,
+      "beforeRadiusM": 4.6331,
+      "radiusM": 4.6331,
+      "start": [
+        -1603.82,
+        5.76571,
+        -1522.023
+      ],
+      "length": 3.5068,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 1249,
+      "beforeRadiusM": 10.9544,
+      "radiusM": 10.9544,
+      "start": [
+        -34.614,
+        0.1,
+        3981.827
+      ],
+      "length": 4.8554,
+      "reason": "real northern terminal turnback"
+    },
+    {
+      "edge": 1526,
+      "beforeRadiusM": 3.2172,
+      "radiusM": 3.2172,
+      "start": [
+        673.7238,
+        0.1,
+        1415.4562
+      ],
+      "length": 0.3409,
+      "reason": "0.34m native connection at protected authored stage"
+    },
+    {
+      "edge": 1531,
+      "beforeRadiusM": 8.5219,
+      "radiusM": 8.5219,
+      "start": [
+        666.3073,
+        0.1,
+        1398.6082
+      ],
+      "length": 0.7894,
+      "reason": "authored stage"
+    },
+    {
+      "edge": 1820,
+      "beforeRadiusM": 4.5207,
+      "radiusM": 6.5623,
+      "start": [
+        -1004.996,
+        0.1,
+        -135.254
+      ],
+      "length": 0.9897,
+      "reason": "short actual Logovoe road seam, handles improved without moving nodes"
+    },
+    {
+      "edge": 1960,
+      "beforeRadiusM": 11.5384,
+      "radiusM": 11.5384,
+      "start": [
+        -1604.092,
+        5.6318,
+        -1514.108
+      ],
+      "length": 3.4353,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 1961,
+      "beforeRadiusM": 3.9082,
+      "radiusM": 3.9082,
+      "start": [
+        -1605.6285,
+        5.69562,
+        -1517.1805
+      ],
+      "length": 3.4353,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 1962,
+      "beforeRadiusM": 4.11,
+      "radiusM": 4.11,
+      "start": [
+        -1607.165,
+        5.74446,
+        -1520.253
+      ],
+      "length": 3.6131,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 1963,
+      "beforeRadiusM": 8.1306,
+      "radiusM": 8.1306,
+      "start": [
+        -1610.0105,
+        5.77036,
+        -1522.4795
+      ],
+      "length": 3.6131,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 1964,
+      "beforeRadiusM": 9.0034,
+      "radiusM": 9.0034,
+      "start": [
+        -1612.856,
+        5.78822,
+        -1524.706
+      ],
+      "length": 4.0003,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 1965,
+      "beforeRadiusM": 8.6805,
+      "radiusM": 8.6805,
+      "start": [
+        -1616.473,
+        5.79644,
+        -1526.4146
+      ],
+      "length": 4.0002,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 1966,
+      "beforeRadiusM": 9.0635,
+      "radiusM": 9.0635,
+      "start": [
+        -1620.09,
+        5.79988,
+        -1528.123
+      ],
+      "length": 4.177,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 1969,
+      "beforeRadiusM": 11.3719,
+      "radiusM": 11.3719,
+      "start": [
+        -1632.345,
+        5.7959,
+        -1530.739
+      ],
+      "length": 3.8978,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 1972,
+      "beforeRadiusM": 6.8995,
+      "radiusM": 6.8995,
+      "start": [
+        -1643.196,
+        5.76442,
+        -1535.0973
+      ],
+      "length": 3.8978,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 1973,
+      "beforeRadiusM": 6.0231,
+      "radiusM": 6.0231,
+      "start": [
+        -1646.813,
+        5.74708,
+        -1536.55
+      ],
+      "length": 3.4023,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 1975,
+      "beforeRadiusM": 10.022,
+      "radiusM": 10.022,
+      "start": [
+        -1652.1663,
+        5.67846,
+        -1540.7507
+      ],
+      "length": 3.4023,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 1976,
+      "beforeRadiusM": 10.069,
+      "radiusM": 10.069,
+      "start": [
+        -1654.843,
+        5.64144,
+        -1542.851
+      ],
+      "length": 3.4179,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 1978,
+      "beforeRadiusM": 11.1722,
+      "radiusM": 11.1722,
+      "start": [
+        -1659.4297,
+        5.56121,
+        -1547.9197
+      ],
+      "length": 3.4179,
+      "reason": "protected elevated viaduct / platform clearance"
+    },
+    {
+      "edge": 2279,
+      "beforeRadiusM": 6.2962,
+      "radiusM": 9.1293,
+      "start": [
+        -2392.755,
+        0.1,
+        -3275.836
+      ],
+      "length": 2.019,
+      "reason": "short actual branch heading, handles improved without moving turnout nodes"
+    },
+    {
+      "edge": 2280,
+      "beforeRadiusM": 3.5056,
+      "radiusM": 5.0483,
+      "start": [
+        -2391.37,
+        0.1,
+        -3277.305
+      ],
+      "length": 2.3198,
+      "reason": "short actual branch heading, handles improved without moving turnout nodes"
+    }
+  ],
+  "remainingCategories": {
+    "real station turnback and close parallel turnout": 4,
+    "protected elevated viaduct / platform clearance": 21,
+    "real northern terminal turnback": 1,
+    "0.34m native connection at protected authored stage": 1,
+    "authored stage": 1,
+    "short actual Logovoe road seam, handles improved without moving nodes": 1,
+    "short actual branch heading, handles improved without moving turnout nodes": 2
+  },
+  "newDegradedUnder12": [],
+  "actualPairedSpacing": [
+    {
+      "name": "Lenina_Dzerzhinskogo",
+      "beforeSpacingM": [
+        2.5429829032665503,
+        3.138100273886839,
+        4.336252551603132
+      ],
+      "afterSpacingM": [
+        2.939553776224429,
+        3.0890127855809304,
+        3.231109636243187
+      ],
+      "maxBidirectionalActiveDeltaM": 1.2025179779941169,
+      "maxBidirectionalOppositeDeltaM": 0.2970992461232399
+    },
+    {
+      "name": "Dzerzhinskogo_north",
+      "beforeSpacingM": [
+        2.8600933040186147,
+        3.302058827987604,
+        3.893605110566412
+      ],
+      "afterSpacingM": [
+        3.272769349029011,
+        3.4228919961215376,
+        3.4775917515388453
+      ],
+      "maxBidirectionalActiveDeltaM": 0.6241992231849735,
+      "maxBidirectionalOppositeDeltaM": 0.7399668152829215
+    },
+    {
+      "name": "KEMZ_approach_curve",
+      "beforeSpacingM": [
+        3.2581098769846757,
+        3.5251731320382254,
+        4.3434351056426195
+      ],
+      "afterSpacingM": [
+        3.5234575181041037,
+        3.8955134797580317,
+        4.355562406636564
+      ],
+      "maxBidirectionalActiveDeltaM": 0.4004167520838498,
+      "maxBidirectionalOppositeDeltaM": 0.35083340167909066
+    },
+    {
+      "name": "KEMZ_gentle_dogleg_full_crossing",
+      "beforeSpacingM": [
+        2.2803988031444087,
+        3.0639073949709195,
+        4.763333258073755
+      ],
+      "afterSpacingM": [
+        2.9885125598541356,
+        3.5408930906895995,
+        3.743380094246536
+      ],
+      "maxBidirectionalActiveDeltaM": 0.8898275708073301,
+      "maxBidirectionalOppositeDeltaM": 1.4305601502330483
+    }
+  ]
+}

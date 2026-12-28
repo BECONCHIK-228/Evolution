@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59e344ebe01a4d97b4f406589a76b25, type: 3}
+  m_Name: 4f1b9e7608ec5daebb29efef6ed4d739
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.StreetRevision
+  author: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u043f\u0435\u0440\u0435\u043d\u043e\u0441 \u0444\u043e\u043d\u0430\u0440\u0435\u0439 \u043e\u0442 \u0432\u0442\u043e\u0440\u043e\u0433\u043e \u043f\u0443\u0442\u0438"
+  created: 639341010000000001
+  changes:
+  - id: d2b72a335f3755c986c4ac2f197fc60c
+    parents:
+    - f37f215fb06f5fbfa6bfd4500e1b096a
+    deleted: 0
+    value:
+      id: d2b72a335f3755c986c4ac2f197fc60c
+      finishes: []
+      kind: RoadKit/Lamp
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u0441\u0432\u0435\u0449\u0435\u043d\u0438\u0435"
+      position: {x: -2478.526, y: 0.0, z: -3450.454}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      yaw: 201.7625
+      scale: 1
+      locked: 0
+  - id: aa09349a6a395fbd9a40de396c4f680d
+    parents:
+    - f37f215fb06f5fbfa6bfd4500e1b096a
+    deleted: 0
+    value:
+      id: aa09349a6a395fbd9a40de396c4f680d
+      finishes: []
+      kind: RoadKit/Lamp
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u0441\u0432\u0435\u0449\u0435\u043d\u0438\u0435"
+      position: {x: -2487.208, y: 0.0, z: -3472.205}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      yaw: 201.7625
+      scale: 1
+      locked: 0
+  - id: a014854ad73c5c7cacbbd9aff4f5dae4
+    parents:
+    - f37f215fb06f5fbfa6bfd4500e1b096a
+    deleted: 0
+    value:
+      id: a014854ad73c5c7cacbbd9aff4f5dae4
+      finishes: []
+      kind: RoadKit/Lamp
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u0441\u0432\u0435\u0449\u0435\u043d\u0438\u0435"
+      position: {x: -2502.195, y: 0.0, z: -3509.744}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      yaw: 201.7625
+      scale: 1
+      locked: 0
+  - id: c8c387424a00557c84e9ce61650f0eca
+    parents:
+    - f37f215fb06f5fbfa6bfd4500e1b096a
+    deleted: 0
+    value:
+      id: c8c387424a00557c84e9ce61650f0eca
+      finishes: []
+      kind: RoadKit/Lamp
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u0441\u0432\u0435\u0449\u0435\u043d\u0438\u0435"
+      position: {x: -2532.627, y: 0.0, z: -3553.085}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      yaw: 203.144
+      scale: 1
+      locked: 0
+  - id: fe487000cd475555b9b56bea9799c0ad
+    parents:
+    - f37f215fb06f5fbfa6bfd4500e1b096a
+    deleted: 0
+    value:
+      id: fe487000cd475555b9b56bea9799c0ad
+      finishes: []
+      kind: RoadKit/Lamp
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u0441\u0432\u0435\u0449\u0435\u043d\u0438\u0435"
+      position: {x: -2564.498, y: 0.0, z: -3631.499}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      yaw: 201.2744
+      scale: 1
+      locked: 0
+  - id: 44612e609f6f53959a6b5fa67e886be2
+    parents:
+    - f37f215fb06f5fbfa6bfd4500e1b096a
+    deleted: 0
+    value:
+      id: 44612e609f6f53959a6b5fa67e886be2
+      finishes: []
+      kind: RoadKit/Lamp
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u0441\u0432\u0435\u0449\u0435\u043d\u0438\u0435"
+      position: {x: -2799.426, y: 0.0, z: -4130.533}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      yaw: 202.473
+      scale: 1
+      locked: 0
+  - id: 1dc0291022be505aa8d864f02e2c60fc
+    parents:
+    - f37f215fb06f5fbfa6bfd4500e1b096a
+    deleted: 0
+    value:
+      id: 1dc0291022be505aa8d864f02e2c60fc
+      finishes: []
+      kind: RoadKit/Lamp
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u0441\u0432\u0435\u0449\u0435\u043d\u0438\u0435"
+      position: {x: -2809.117, y: 0.0, z: -4187.416}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      yaw: 186.4443
+      scale: 1
+      locked: 0
+  - id: ba4317f8f2f15a01b7b18aa8b2230b4c
+    parents:
+    - f37f215fb06f5fbfa6bfd4500e1b096a
+    deleted: 0
+    value:
+      id: ba4317f8f2f15a01b7b18aa8b2230b4c
+      finishes: []
+      kind: RoadKit/Lamp
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u0441\u0432\u0435\u0449\u0435\u043d\u0438\u0435"
+      position: {x: -2783.891, y: 0.0, z: -4636.784}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      yaw: 179.8031
+      scale: 1
+      locked: 0
+  models: []

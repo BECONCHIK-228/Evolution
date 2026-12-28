@@ -1,0 +1,3454 @@
+[
+  {
+    "nodeId": 390615305,
+    "x": 1157.179375977212,
+    "z": 3497.986096000158,
+    "main": "улица Ракитянского",
+    "side": "переулок Нартова",
+    "acuteAngle": 34.30740374159184,
+    "distanceToTrack": 1.27904599974125,
+    "host": [
+      {
+        "osmId": 1580238909,
+        "p": [
+          1157.179375977212,
+          3497.986096000158
+        ],
+        "q": [
+          1159.1648970326755,
+          3495.8264880002316
+        ],
+        "heading": 137.4048923079168,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "улица Ракитянского",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1618164642816,
+            "cell": [
+              1,
+              3
+            ],
+            "width": 9.0,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 98867943,
+        "p": [
+          1157.179375977212,
+          3497.986096000158
+        ],
+        "q": [
+          1155.0294487205392,
+          3499.410992000199
+        ],
+        "heading": 303.5350140247794,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "улица Ракитянского",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 101240773632,
+            "cell": [
+              1,
+              3
+            ],
+            "width": 9.0,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 89885006,
+      "p": [
+        1157.179375977212,
+        3497.986096000158
+      ],
+      "q": [
+        1158.6147685869885,
+        3497.65213600021
+      ],
+      "heading": 103.09748856632497,
+      "width": 5.5,
+      "tags": {
+        "highway": "residential",
+        "name": "переулок Нартова"
+      },
+      "loadedFragments": [
+        {
+          "id": 92042246144,
+          "cell": [
+            1,
+            3
+          ],
+          "width": 5.5,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 5.5
+    },
+    "clipLengthHint": 12.862984726972824
+  },
+  {
+    "nodeId": 390614417,
+    "x": -2.1056640483783085,
+    "z": 147.5323959997499,
+    "main": "проспект Шахтёров",
+    "side": "Гончарная улица",
+    "acuteAngle": 19.740806197158275,
+    "distanceToTrack": 3.3755067353891466,
+    "host": [
+      {
+        "osmId": 75552104,
+        "p": [
+          -2.1056640483783085,
+          147.5323959997499
+        ],
+        "q": [
+          45.85668372283466,
+          237.25631600022894
+        ],
+        "heading": 28.12694364540246,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "проспект Шахтёров",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 77365354496,
+            "cell": [
+              -1,
+              0
+            ],
+            "width": 9.0,
+            "status": "reused"
+          },
+          {
+            "id": 77365354496,
+            "cell": [
+              0,
+              0
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 75552104,
+        "p": [
+          -2.1056640483783085,
+          147.5323959997499
+        ],
+        "q": [
+          -8.340453092908676,
+          139.0498120002846
+        ],
+        "heading": 216.31628025344838,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "проспект Шахтёров",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 77365354496,
+            "cell": [
+              -1,
+              0
+            ],
+            "width": 9.0,
+            "status": "reused"
+          },
+          {
+            "id": 77365354496,
+            "cell": [
+              0,
+              0
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 34085594,
+      "p": [
+        -2.1056640483783085,
+        147.5323959997499
+      ],
+      "q": [
+        22.801875552518446,
+        170.06356399965625
+      ],
+      "heading": 47.867749842560734,
+      "width": 7,
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "name": "Гончарная улица",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 34903648256,
+          "cell": [
+            -1,
+            0
+          ],
+          "width": 7.0,
+          "status": "profile"
+        },
+        {
+          "id": 34903648256,
+          "cell": [
+            0,
+            0
+          ],
+          "width": 7.0,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 7.0
+    },
+    "clipLengthHint": 23.685058085940707
+  },
+  {
+    "nodeId": 1913989114,
+    "x": 1392.0652520887254,
+    "z": 2768.227835999646,
+    "main": "улица Ракитянского",
+    "side": "service",
+    "acuteAngle": 57.445626651419275,
+    "distanceToTrack": 5.615529588422411,
+    "host": [
+      {
+        "osmId": 34085592,
+        "p": [
+          1392.0652520887254,
+          2768.227835999646
+        ],
+        "q": [
+          1393.500644698502,
+          2763.596924000106
+        ],
+        "heading": 162.77870974165515,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "улица Ракитянского",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 34903646208,
+            "cell": [
+              1,
+              2
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 34085592,
+        "p": [
+          1392.0652520887254,
+          2768.227835999646
+        ],
+        "q": [
+          1380.1394791293676,
+          2805.5534320000083
+        ],
+        "heading": 342.2809776848227,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "улица Ракитянского",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 34903646208,
+            "cell": [
+              1,
+              2
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 180953739,
+      "p": [
+        1392.0652520887254,
+        2768.227835999646
+      ],
+      "q": [
+        1406.1725688819806,
+        2785.204136000288
+      ],
+      "heading": 39.72660433624199,
+      "width": 3.5,
+      "tags": {
+        "highway": "service",
+        "oneway": "yes"
+      },
+      "loadedFragments": [
+        {
+          "id": 185296628736,
+          "cell": [
+            1,
+            2
+          ],
+          "width": 3.5,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 3.5
+    },
+    "clipLengthHint": 7.415042840413004
+  },
+  {
+    "nodeId": 1143772524,
+    "x": 545.4871315507531,
+    "z": 1159.0972359998564,
+    "main": "проспект Шахтёров",
+    "side": "Цимлянская улица",
+    "acuteAngle": 59.460892621029814,
+    "distanceToTrack": 5.790925647331104,
+    "host": [
+      {
+        "osmId": 252258539,
+        "p": [
+          545.4871315507531,
+          1159.0972359998564
+        ],
+        "q": [
+          662.1649484357846,
+          1373.0765400001635
+        ],
+        "heading": 28.602582708907402,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "проспект Шахтёров",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 258312743936,
+            "cell": [
+              0,
+              1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 216909312,
+        "p": [
+          545.4871315507531,
+          1159.0972359998564
+        ],
+        "q": [
+          472.78165038164974,
+          1017.4536680001088
+        ],
+        "heading": 207.17137762094677,
+        "width": 9,
+        "tags": {
+          "hgv": "no",
+          "highway": "primary",
+          "lanes": "1",
+          "maxspeed": "RU:urban",
+          "name": "проспект Шахтёров",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 222115135488,
+            "cell": [
+              0,
+              1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 186561420,
+      "p": [
+        545.4871315507531,
+        1159.0972359998564
+      ],
+      "q": [
+        538.6769207992951,
+        1158.6964839999189
+      ],
+      "heading": 266.6322702419766,
+      "width": 7,
+      "tags": {
+        "highway": "tertiary",
+        "name": "Цимлянская улица"
+      },
+      "loadedFragments": [
+        {
+          "id": 191038894080,
+          "cell": [
+            0,
+            1
+          ],
+          "width": 7.0,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 7.0
+    },
+    "clipLengthHint": 9.288473463069321
+  },
+  {
+    "nodeId": 1143772524,
+    "x": 545.4871315507531,
+    "z": 1159.0972359998564,
+    "main": "Цимлянская улица",
+    "side": "проспект Шахтёров",
+    "acuteAngle": 59.460892621029814,
+    "distanceToTrack": 5.790925647331104,
+    "host": [
+      {
+        "osmId": 183977487,
+        "p": [
+          545.4871315507531,
+          1159.0972359998564
+        ],
+        "q": [
+          562.91418896159,
+          1150.9152159999485
+        ],
+        "heading": 115.15010001395231,
+        "width": 7,
+        "tags": {
+          "construction": "secondary",
+          "highway": "tertiary",
+          "maxspeed": "60",
+          "name": "Цимлянская улица"
+        },
+        "loadedFragments": [
+          {
+            "id": 188392946688,
+            "cell": [
+              0,
+              1
+            ],
+            "width": 7.0,
+            "status": "base"
+          }
+        ],
+        "renderWidth": 7.0
+      },
+      {
+        "osmId": 186561420,
+        "p": [
+          545.4871315507531,
+          1159.0972359998564
+        ],
+        "q": [
+          538.6769207992951,
+          1158.6964839999189
+        ],
+        "heading": 266.6322702419766,
+        "width": 7,
+        "tags": {
+          "highway": "tertiary",
+          "name": "Цимлянская улица"
+        },
+        "loadedFragments": [
+          {
+            "id": 191038894080,
+            "cell": [
+              0,
+              1
+            ],
+            "width": 7.0,
+            "status": "base"
+          }
+        ],
+        "renderWidth": 7.0
+      }
+    ],
+    "branch": {
+      "osmId": 216909312,
+      "p": [
+        545.4871315507531,
+        1159.0972359998564
+      ],
+      "q": [
+        472.78165038164974,
+        1017.4536680001088
+      ],
+      "heading": 207.17137762094677,
+      "width": 9,
+      "tags": {
+        "hgv": "no",
+        "highway": "primary",
+        "lanes": "1",
+        "maxspeed": "RU:urban",
+        "name": "проспект Шахтёров",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 222115135488,
+          "cell": [
+            0,
+            1
+          ],
+          "width": 9.0,
+          "status": "reused"
+        }
+      ],
+      "renderWidth": 9.0
+    },
+    "clipLengthHint": 9.288473463069321
+  },
+  {
+    "nodeId": 1143772744,
+    "x": 527.5858254815455,
+    "z": 1158.0508280002834,
+    "main": "проспект Шахтёров",
+    "side": "Цимлянская улица",
+    "acuteAngle": 57.82455642181567,
+    "distanceToTrack": 6.888835358745589,
+    "host": [
+      {
+        "osmId": 1331173811,
+        "p": [
+          527.5858254815455,
+          1158.0508280002834
+        ],
+        "q": [
+          580.7016753529683,
+          1254.6320600002182
+        ],
+        "heading": 28.80905032885775,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "проспект Шахтёров",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1363121982464,
+            "cell": [
+              0,
+              1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 252258540,
+        "p": [
+          527.5858254815455,
+          1158.0508280002834
+        ],
+        "q": [
+          492.7633272379951,
+          1091.4592039996169
+        ],
+        "heading": 207.60624234390036,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "проспект Шахтёров",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 258312744960,
+            "cell": [
+              0,
+              1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 186561420,
+      "p": [
+        527.5858254815455,
+        1158.0508280002834
+      ],
+      "q": [
+        535.5342330157893,
+        1158.5183720002103
+      ],
+      "heading": 86.63360675067342,
+      "width": 7,
+      "tags": {
+        "highway": "tertiary",
+        "name": "Цимлянская улица"
+      },
+      "loadedFragments": [
+        {
+          "id": 191038894080,
+          "cell": [
+            0,
+            1
+          ],
+          "width": 7.0,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 7.0
+    },
+    "clipLengthHint": 9.451556045211765
+  },
+  {
+    "nodeId": 1143772744,
+    "x": 527.5858254815455,
+    "z": 1158.0508280002834,
+    "main": "Цимлянская улица",
+    "side": "проспект Шахтёров",
+    "acuteAngle": 57.82455642181567,
+    "distanceToTrack": 6.888835358745589,
+    "host": [
+      {
+        "osmId": 186561420,
+        "p": [
+          527.5858254815455,
+          1158.0508280002834
+        ],
+        "q": [
+          535.5342330157893,
+          1158.5183720002103
+        ],
+        "heading": 86.63360675067342,
+        "width": 7,
+        "tags": {
+          "highway": "tertiary",
+          "name": "Цимлянская улица"
+        },
+        "loadedFragments": [
+          {
+            "id": 191038894080,
+            "cell": [
+              0,
+              1
+            ],
+            "width": 7.0,
+            "status": "base"
+          }
+        ],
+        "renderWidth": 7.0
+      },
+      {
+        "osmId": 86188208,
+        "p": [
+          527.5858254815455,
+          1158.0508280002834
+        ],
+        "q": [
+          514.4396526378988,
+          1164.5964440000514
+        ],
+        "heading": 296.469190307782,
+        "width": 7,
+        "tags": {
+          "highway": "tertiary",
+          "name": "Цимлянская улица"
+        },
+        "loadedFragments": [
+          {
+            "id": 88256724992,
+            "cell": [
+              0,
+              1
+            ],
+            "width": 7.0,
+            "status": "base"
+          }
+        ],
+        "renderWidth": 7.0
+      }
+    ],
+    "branch": {
+      "osmId": 1331173811,
+      "p": [
+        527.5858254815455,
+        1158.0508280002834
+      ],
+      "q": [
+        580.7016753529683,
+        1254.6320600002182
+      ],
+      "heading": 28.80905032885775,
+      "width": 9,
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "name": "проспект Шахтёров",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 1363121982464,
+          "cell": [
+            0,
+            1
+          ],
+          "width": 9.0,
+          "status": "reused"
+        }
+      ],
+      "renderWidth": 9.0
+    },
+    "clipLengthHint": 9.451556045211765
+  },
+  {
+    "nodeId": 986818473,
+    "x": -1710.4631554911707,
+    "z": -1614.1622640000578,
+    "main": "Логовое шоссе",
+    "side": "secondary",
+    "acuteAngle": 25.112958817464403,
+    "distanceToTrack": 7.933066258487122,
+    "host": [
+      {
+        "osmId": 1363200840,
+        "p": [
+          -1710.4631554911707,
+          -1614.1622640000578
+        ],
+        "q": [
+          -1699.681902630583,
+          -1596.2397440002221
+        ],
+        "heading": 31.028920561672493,
+        "width": 9,
+        "tags": {
+          "hgv": "no @ (06:00-10:00;16:00-21:00)",
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "60",
+          "name": "Логовое шоссе",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1395917660160,
+            "cell": [
+              -2,
+              -2
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 1363200840,
+        "p": [
+          -1710.4631554911707,
+          -1614.1622640000578
+        ],
+        "q": [
+          -1742.7879441267794,
+          -1673.217523999661
+        ],
+        "heading": 208.69475821858245,
+        "width": 9,
+        "tags": {
+          "hgv": "no @ (06:00-10:00;16:00-21:00)",
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "60",
+          "name": "Логовое шоссе",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1395917660160,
+            "cell": [
+              -2,
+              -2
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 85041466,
+      "p": [
+        -1710.4631554911707,
+        -1614.1622640000578
+      ],
+      "q": [
+        -1708.9012965724955,
+        -1599.089536000304
+      ],
+      "heading": 5.91596174420809,
+      "width": 8,
+      "tags": {
+        "highway": "secondary",
+        "maxspeed": "40",
+        "noname": "yes",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 87082461184,
+          "cell": [
+            -2,
+            -2
+          ],
+          "width": 8.0,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 8.0
+    },
+    "clipLengthHint": 20.028075684474235
+  },
+  {
+    "nodeId": 899366365,
+    "x": 847.0333992510865,
+    "z": 1717.9681639997862,
+    "main": "проспект Шахтёров",
+    "side": "Кузбасский проспект",
+    "acuteAngle": 59.50242840143312,
+    "distanceToTrack": 8.243438296486083,
+    "host": [
+      {
+        "osmId": 252258539,
+        "p": [
+          847.0333992510865,
+          1717.9681639997862
+        ],
+        "q": [
+          859.4081276075746,
+          1740.699707999661
+        ],
+        "heading": 28.563242175899802,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "проспект Шахтёров",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 258312743936,
+            "cell": [
+              0,
+              1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 252258539,
+        "p": [
+          847.0333992510865,
+          1717.9681639997862
+        ],
+        "q": [
+          836.7896282042175,
+          1697.485284000087
+        ],
+        "heading": 206.57026736058765,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "проспект Шахтёров",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 258312743936,
+            "cell": [
+              0,
+              1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 1196724730,
+      "p": [
+        847.0333992510865,
+        1717.9681639997862
+      ],
+      "q": [
+        857.1064407798638,
+        1702.4167599999755
+      ],
+      "heading": 147.06783895915453,
+      "width": 7,
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "3",
+        "maxspeed": "RU:urban",
+        "name": "Кузбасский проспект",
+        "oneway": "yes"
+      },
+      "loadedFragments": [
+        {
+          "id": 1225446123520,
+          "cell": [
+            0,
+            1
+          ],
+          "width": 7.0,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 7.0
+    },
+    "clipLengthHint": 9.284505043077367
+  },
+  {
+    "nodeId": 14462326454,
+    "x": -1956.3705704500003,
+    "z": -4736.031476000331,
+    "main": "улица Дзержинского",
+    "side": "tertiary",
+    "acuteAngle": 59.70444464439902,
+    "distanceToTrack": 8.660264970994415,
+    "host": [
+      {
+        "osmId": 1308064842,
+        "p": [
+          -1956.3705704500003,
+          -4736.031476000331
+        ],
+        "q": [
+          -1956.2820440343103,
+          -4741.018612000079
+        ],
+        "heading": 178.98305212598927,
+        "width": 7,
+        "tags": {
+          "highway": "tertiary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "улица Дзержинского",
+          "name:etymology:wikidata": "Q188570",
+          "name:ru": "улица Дзержинского",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1339458398208,
+            "cell": [
+              -2,
+              -5
+            ],
+            "width": 7.0,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 7.0
+      },
+      {
+        "osmId": 1590883546,
+        "p": [
+          -1956.3705704500003,
+          -4736.031476000331
+        ],
+        "q": [
+          -1956.5286533370224,
+          -4728.060963999731
+        ],
+        "heading": 358.863775014363,
+        "width": 7,
+        "tags": {
+          "highway": "tertiary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "улица Дзержинского",
+          "name:etymology:wikidata": "Q188570",
+          "name:ru": "улица Дзержинского",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1629064751104,
+            "cell": [
+              -2,
+              -5
+            ],
+            "width": 7.0,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 7.0
+      }
+    ],
+    "branch": {
+      "osmId": 1590883545,
+      "p": [
+        -1956.3705704500003,
+        -4736.031476000331
+      ],
+      "q": [
+        -1959.1338593068094,
+        -4737.7124080002
+      ],
+      "heading": 238.6874967703883,
+      "width": 7,
+      "tags": {
+        "highway": "tertiary",
+        "oneway": "yes"
+      },
+      "loadedFragments": [
+        {
+          "id": 1629064750080,
+          "cell": [
+            -2,
+            -5
+          ],
+          "width": 7.0,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 7.0
+    },
+    "clipLengthHint": 8.107156352310383
+  },
+  {
+    "nodeId": 9504372360,
+    "x": -2552.8678878246965,
+    "z": -3585.9956880003774,
+    "main": "Кузнецкий проспект",
+    "side": "service",
+    "acuteAngle": 53.35554325243854,
+    "distanceToTrack": 9.588131170683987,
+    "host": [
+      {
+        "osmId": 438363495,
+        "p": [
+          -2552.8678878246965,
+          -3585.9956880003774
+        ],
+        "q": [
+          -2521.6876192869595,
+          -3513.0588239999115
+        ],
+        "heading": 23.146547894254567,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "Кузнецкий проспект",
+          "name:ru": "Кузнецкий проспект",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 448884218880,
+            "cell": [
+              -3,
+              -4
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      },
+      {
+        "osmId": 438363495,
+        "p": [
+          -2552.8678878246965,
+          -3585.9956880003774
+        ],
+        "q": [
+          -2561.973462087881,
+          -3609.372887999888
+        ],
+        "heading": 201.28124316874292,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "Кузнецкий проспект",
+          "name:ru": "Кузнецкий проспект",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 448884218880,
+            "cell": [
+              -3,
+              -4
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      }
+    ],
+    "branch": {
+      "osmId": 1574902597,
+      "p": [
+        -2552.8678878246965,
+        -3585.9956880003774
+      ],
+      "q": [
+        -2559.431489272544,
+        -3587.7990720000953
+      ],
+      "heading": 254.63678642118145,
+      "width": 3.5,
+      "tags": {
+        "highway": "service"
+      },
+      "loadedFragments": [
+        {
+          "id": 1612700259328,
+          "cell": [
+            -3,
+            -4
+          ],
+          "width": 3.5,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 3.5
+    },
+    "clipLengthHint": 8.256947607038144
+  },
+  {
+    "nodeId": 986818466,
+    "x": -1655.5008975051514,
+    "z": -1531.0952799998565,
+    "main": "Логовое шоссе",
+    "side": "secondary",
+    "acuteAngle": 12.19550852487157,
+    "distanceToTrack": 9.654505283398459,
+    "host": [
+      {
+        "osmId": 1314423506,
+        "p": [
+          -1655.5008975051514,
+          -1531.0952799998565
+        ],
+        "q": [
+          -1630.6755610048592,
+          -1500.448884000032
+        ],
+        "heading": 39.009454557404695,
+        "width": 9,
+        "tags": {
+          "hgv": "no @ (06:00-10:00;16:00-21:00)",
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "40",
+          "name": "Логовое шоссе",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1345969670144,
+            "cell": [
+              -2,
+              -2
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 1314423506,
+        "p": [
+          -1655.5008975051514,
+          -1531.0952799998565
+        ],
+        "q": [
+          -1699.681902630583,
+          -1596.2397440002221
+        ],
+        "heading": 214.14513824424884,
+        "width": 9,
+        "tags": {
+          "hgv": "no @ (06:00-10:00;16:00-21:00)",
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "40",
+          "name": "Логовое шоссе",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1345969670144,
+            "cell": [
+              -2,
+              -2
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 85041465,
+      "p": [
+        -1655.5008975051514,
+        -1531.0952799998565
+      ],
+      "q": [
+        -1667.831362653345,
+        -1542.8618039997314
+      ],
+      "heading": 226.3406467691204,
+      "width": 8,
+      "tags": {
+        "highway": "secondary",
+        "maxspeed": "40",
+        "noname": "yes",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 87082460160,
+          "cell": [
+            -2,
+            -2
+          ],
+          "width": 8.0,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 8.0
+    },
+    "clipLengthHint": 28
+  },
+  {
+    "nodeId": 390614236,
+    "x": -1985.5210547248785,
+    "z": -3495.9712040003405,
+    "main": "улица Кирова",
+    "side": "улица Дзержинского",
+    "acuteAngle": 20.926573717633772,
+    "distanceToTrack": 9.782765486150218,
+    "host": [
+      {
+        "osmId": 983592076,
+        "p": [
+          -1985.5210547248785,
+          -3495.9712040003405
+        ],
+        "q": [
+          -1980.2663795770102,
+          -3483.46996799979
+        ],
+        "heading": 22.798595532352806,
+        "width": 7,
+        "tags": {
+          "highway": "tertiary",
+          "name": "улица Кирова",
+          "name:etymology:wikidata": "Q207682",
+          "name:ru": "улица Кирова",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1007198285824,
+            "cell": [
+              -2,
+              -4
+            ],
+            "width": 7.0,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 7.0
+      },
+      {
+        "osmId": 75422825,
+        "p": [
+          -1985.5210547248785,
+          -3495.9712040003405
+        ],
+        "q": [
+          -1996.7955261917893,
+          -3508.650551999809
+        ],
+        "heading": 221.64348336188155,
+        "width": 7,
+        "tags": {
+          "highway": "tertiary",
+          "lanes": "1",
+          "name": "улица Кирова",
+          "name:etymology:wikidata": "Q207682",
+          "name:ru": "улица Кирова",
+          "oneway": "yes"
+        },
+        "loadedFragments": [
+          {
+            "id": 77232972800,
+            "cell": [
+              -2,
+              -4
+            ],
+            "width": 7.0,
+            "status": "base"
+          }
+        ],
+        "renderWidth": 7.0
+      }
+    ],
+    "branch": {
+      "osmId": 34085646,
+      "p": [
+        -1985.5210547248785,
+        -3495.9712040003405
+      ],
+      "q": [
+        -1988.834472026476,
+        -3504.7320879998942
+      ],
+      "heading": 200.71690964424778,
+      "width": 7,
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "name": "улица Дзержинского",
+        "name:etymology:wikidata": "Q188570",
+        "name:ru": "улица Дзержинского",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 34903701504,
+          "cell": [
+            -2,
+            -4
+          ],
+          "width": 7.0,
+          "status": "profile"
+        }
+      ],
+      "renderWidth": 7.0
+    },
+    "clipLengthHint": 19.598442257913888
+  },
+  {
+    "nodeId": 14344107958,
+    "x": -2561.973462087881,
+    "z": -3609.372887999888,
+    "main": "Кузнецкий проспект",
+    "side": "service",
+    "acuteAngle": 45.14428647361848,
+    "distanceToTrack": 9.980430035562353,
+    "host": [
+      {
+        "osmId": 438363495,
+        "p": [
+          -2561.973462087881,
+          -3609.372887999888
+        ],
+        "q": [
+          -2552.8678878246965,
+          -3585.9956880003774
+        ],
+        "heading": 21.28124316874291,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "Кузнецкий проспект",
+          "name:ru": "Кузнецкий проспект",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 448884218880,
+            "cell": [
+              -3,
+              -4
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      },
+      {
+        "osmId": 438363495,
+        "p": [
+          -2561.973462087881,
+          -3609.372887999888
+        ],
+        "q": [
+          -2573.4882195424193,
+          -3638.9506119998796
+        ],
+        "heading": 201.27121473748372,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "Кузнецкий проспект",
+          "name:ru": "Кузнецкий проспект",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 448884218880,
+            "cell": [
+              -3,
+              -4
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      }
+    ],
+    "branch": {
+      "osmId": 1574902598,
+      "p": [
+        -2561.973462087881,
+        -3609.372887999888
+      ],
+      "q": [
+        -2565.267909443324,
+        -3601.925579999865
+      ],
+      "heading": 336.1369566951244,
+      "width": 3.5,
+      "tags": {
+        "highway": "service"
+      },
+      "loadedFragments": [
+        {
+          "id": 1612700260352,
+          "cell": [
+            -3,
+            -4
+          ],
+          "width": 3.5,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 3.5
+    },
+    "clipLengthHint": 9.34565957747112
+  },
+  {
+    "nodeId": 904976003,
+    "x": -1956.2820440343103,
+    "z": -4741.018612000079,
+    "main": "проспект Ленина",
+    "side": "улица Дзержинского",
+    "acuteAngle": 51.244535555441274,
+    "distanceToTrack": 10.265411002303699,
+    "host": [
+      {
+        "osmId": 1056564921,
+        "p": [
+          -1956.2820440343103,
+          -4741.018612000079
+        ],
+        "q": [
+          -1937.9317825661751,
+          -4740.528803999892
+        ],
+        "heading": 88.47101529502386,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "проспект Ленина",
+          "name:etymology:wikidata": "Q1394",
+          "name:ru": "проспект Ленина",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1081922479104,
+            "cell": [
+              -2,
+              -5
+            ],
+            "width": 9.0,
+            "status": "base"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 1016057124,
+        "p": [
+          -1956.2820440343103,
+          -4741.018612000079
+        ],
+        "q": [
+          -1962.2639004601442,
+          -4741.052007999679
+        ],
+        "heading": 269.6801277372767,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "проспект Ленина",
+          "name:etymology:wikidata": "Q1394",
+          "name:ru": "проспект Ленина",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1040442494976,
+            "cell": [
+              -2,
+              -5
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      }
+    ],
+    "branch": {
+      "osmId": 1585472882,
+      "p": [
+        -1956.2820440343103,
+        -4741.018612000079
+      ],
+      "q": [
+        -1958.729167117075,
+        -4744.102175999729
+      ],
+      "heading": 218.4355921818354,
+      "width": 7,
+      "tags": {
+        "access": "bus",
+        "bicycle": "yes",
+        "foot": "yes",
+        "highway": "tertiary",
+        "horse": "no",
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "motor_vehicle": "no",
+        "name": "улица Дзержинского",
+        "name:etymology:wikidata": "Q188570",
+        "name:ru": "улица Дзержинского",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 1623524231168,
+          "cell": [
+            -2,
+            -5
+          ],
+          "width": 7.0,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 7.0
+    },
+    "clipLengthHint": 10.258714736883126
+  },
+  {
+    "nodeId": 904976003,
+    "x": -1956.2820440343103,
+    "z": -4741.018612000079,
+    "main": "улица Дзержинского",
+    "side": "проспект Ленина",
+    "acuteAngle": 51.244535555441274,
+    "distanceToTrack": 10.265411002303699,
+    "host": [
+      {
+        "osmId": 1585472882,
+        "p": [
+          -1956.2820440343103,
+          -4741.018612000079
+        ],
+        "q": [
+          -1958.729167117075,
+          -4744.102175999729
+        ],
+        "heading": 218.4355921818354,
+        "width": 7,
+        "tags": {
+          "access": "bus",
+          "bicycle": "yes",
+          "foot": "yes",
+          "highway": "tertiary",
+          "horse": "no",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "motor_vehicle": "no",
+          "name": "улица Дзержинского",
+          "name:etymology:wikidata": "Q188570",
+          "name:ru": "улица Дзержинского",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1623524231168,
+            "cell": [
+              -2,
+              -5
+            ],
+            "width": 7.0,
+            "status": "base"
+          }
+        ],
+        "renderWidth": 7.0
+      },
+      {
+        "osmId": 1308064842,
+        "p": [
+          -1956.2820440343103,
+          -4741.018612000079
+        ],
+        "q": [
+          -1956.3705704500003,
+          -4736.031476000331
+        ],
+        "heading": 358.9830521259893,
+        "width": 7,
+        "tags": {
+          "highway": "tertiary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "улица Дзержинского",
+          "name:etymology:wikidata": "Q188570",
+          "name:ru": "улица Дзержинского",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1339458398208,
+            "cell": [
+              -2,
+              -5
+            ],
+            "width": 7.0,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 7.0
+      }
+    ],
+    "branch": {
+      "osmId": 1016057124,
+      "p": [
+        -1956.2820440343103,
+        -4741.018612000079
+      ],
+      "q": [
+        -1962.2639004601442,
+        -4741.052007999679
+      ],
+      "heading": 269.6801277372767,
+      "width": 9,
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "RU:urban",
+        "name": "проспект Ленина",
+        "name:etymology:wikidata": "Q1394",
+        "name:ru": "проспект Ленина",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 1040442494976,
+          "cell": [
+            -2,
+            -5
+          ],
+          "width": 9.75,
+          "status": "profile"
+        }
+      ],
+      "renderWidth": 9.75
+    },
+    "clipLengthHint": 10.739591990174523
+  },
+  {
+    "nodeId": 11158618461,
+    "x": -2573.00132425208,
+    "z": -4751.594012000272,
+    "main": "проспект Ленина",
+    "side": "service",
+    "acuteAngle": 57.31778748513358,
+    "distanceToTrack": 10.850076794676768,
+    "host": [
+      {
+        "osmId": 981600730,
+        "p": [
+          -2573.00132425208,
+          -4751.594012000272
+        ],
+        "q": [
+          -2554.6384161528754,
+          -4751.349107999783
+        ],
+        "heading": 89.23589805819954,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "проспект Ленина",
+          "name:etymology:wikidata": "Q1394",
+          "name:ru": "проспект Ленина",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1005159147520,
+            "cell": [
+              -3,
+              -5
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      },
+      {
+        "osmId": 981600730,
+        "p": [
+          -2573.00132425208,
+          -4751.594012000272
+        ],
+        "q": [
+          -2610.138155953512,
+          -4752.083819999669
+        ],
+        "heading": 269.24435384724467,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "проспект Ленина",
+          "name:etymology:wikidata": "Q1394",
+          "name:ru": "проспект Ленина",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1005159147520,
+            "cell": [
+              -3,
+              -5
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      }
+    ],
+    "branch": {
+      "osmId": 1203888492,
+      "p": [
+        -2573.00132425208,
+        -4751.594012000272
+      ],
+      "q": [
+        -2579.1539101951075,
+        -4742.276527999751
+      ],
+      "heading": 326.56214133237825,
+      "width": 3.5,
+      "tags": {
+        "highway": "service",
+        "oneway": "yes"
+      },
+      "loadedFragments": [
+        {
+          "id": 1232781815808,
+          "cell": [
+            -3,
+            -5
+          ],
+          "width": 3.5,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 3.5
+    },
+    "clipLengthHint": 7.871176847173159
+  },
+  {
+    "nodeId": 986818465,
+    "x": -1661.773626441992,
+    "z": -1577.7494920000797,
+    "main": "Логовое шоссе",
+    "side": "secondary",
+    "acuteAngle": 31.2720515215442,
+    "distanceToTrack": 11.103791013232836,
+    "host": [
+      {
+        "osmId": 1314423505,
+        "p": [
+          -1661.773626441992,
+          -1577.7494920000797
+        ],
+        "q": [
+          -1639.6040824357651,
+          -1544.69858399984
+        ],
+        "heading": 33.85250730636348,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "Логовое шоссе",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1345969669120,
+            "cell": [
+              -2,
+              -2
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 1314423505,
+        "p": [
+          -1661.773626441992,
+          -1577.7494920000797
+        ],
+        "q": [
+          -1688.1228819677508,
+          -1618.102992000233
+        ],
+        "heading": 213.1429639115763,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "Логовое шоссе",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1345969669120,
+            "cell": [
+              -2,
+              -2
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 85041464,
+      "p": [
+        -1661.773626441992,
+        -1577.7494920000797
+      ],
+      "q": [
+        -1662.3743414110588,
+        -1596.1395559998423
+      ],
+      "heading": 181.8709123900321,
+      "width": 8,
+      "tags": {
+        "highway": "secondary",
+        "maxspeed": "40",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 87082459136,
+          "cell": [
+            -2,
+            -2
+          ],
+          "width": 8.0,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 8.0
+    },
+    "clipLengthHint": 16.37442330937809
+  },
+  {
+    "nodeId": 9871403408,
+    "x": -1050.9666461796226,
+    "z": -172.28996400036294,
+    "main": "Логовое шоссе",
+    "side": "проспект Шахтёров",
+    "acuteAngle": 49.7375727479114,
+    "distanceToTrack": 11.550352141469924,
+    "host": [
+      {
+        "osmId": 1314423501,
+        "p": [
+          -1050.9666461796226,
+          -172.28996400036294
+        ],
+        "q": [
+          -1049.4743437313807,
+          -165.9781200001629
+        ],
+        "heading": 13.30211273793481,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "Логовое шоссе",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1345969665024,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 1587072405,
+        "p": [
+          -1050.9666461796226,
+          -172.28996400036294
+        ],
+        "q": [
+          -1055.5889897820978,
+          -187.9304240004234
+        ],
+        "heading": 196.4643899604013,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "Логовое шоссе",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1625162142720,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 1287255803,
+      "p": [
+        -1050.9666461796226,
+        -172.28996400036294
+      ],
+      "q": [
+        -1047.5963190395596,
+        -170.57563600010354
+      ],
+      "heading": 63.03968548584621,
+      "width": 9,
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "name": "проспект Шахтёров",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 1318149942272,
+          "cell": [
+            -2,
+            -1
+          ],
+          "width": 9.0,
+          "status": "reused"
+        }
+      ],
+      "renderWidth": 9.0
+    },
+    "clipLengthHint": 11.794117021158595
+  },
+  {
+    "nodeId": 9871403408,
+    "x": -1050.9666461796226,
+    "z": -172.28996400036294,
+    "main": "Логовое шоссе",
+    "side": "проспект Шахтёров",
+    "acuteAngle": 47.24613263648868,
+    "distanceToTrack": 11.550352141469924,
+    "host": [
+      {
+        "osmId": 1314423501,
+        "p": [
+          -1050.9666461796226,
+          -172.28996400036294
+        ],
+        "q": [
+          -1049.4743437313807,
+          -165.9781200001629
+        ],
+        "heading": 13.30211273793481,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "Логовое шоссе",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1345969665024,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 1587072405,
+        "p": [
+          -1050.9666461796226,
+          -172.28996400036294
+        ],
+        "q": [
+          -1055.5889897820978,
+          -187.9304240004234
+        ],
+        "heading": 196.4643899604013,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "Логовое шоссе",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1625162142720,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 1314423500,
+      "p": [
+        -1050.9666461796226,
+        -172.28996400036294
+      ],
+      "q": [
+        -1059.2818060112907,
+        -176.39767200011647
+      ],
+      "heading": 243.71052259688997,
+      "width": 9,
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "name": "проспект Шахтёров",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 1345969664000,
+          "cell": [
+            -2,
+            -1
+          ],
+          "width": 9.0,
+          "status": "reused"
+        }
+      ],
+      "renderWidth": 9.0
+    },
+    "clipLengthHint": 12.256959976524861
+  },
+  {
+    "nodeId": 9871403408,
+    "x": -1050.9666461796226,
+    "z": -172.28996400036294,
+    "main": "проспект Шахтёров",
+    "side": "Логовое шоссе",
+    "acuteAngle": 49.7375727479114,
+    "distanceToTrack": 11.550352141469924,
+    "host": [
+      {
+        "osmId": 1287255803,
+        "p": [
+          -1050.9666461796226,
+          -172.28996400036294
+        ],
+        "q": [
+          -1047.5963190395596,
+          -170.57563600010354
+        ],
+        "heading": 63.03968548584621,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "проспект Шахтёров",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1318149942272,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 1314423500,
+        "p": [
+          -1050.9666461796226,
+          -172.28996400036294
+        ],
+        "q": [
+          -1059.2818060112907,
+          -176.39767200011647
+        ],
+        "heading": 243.71052259688997,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "проспект Шахтёров",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1345969664000,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 1314423501,
+      "p": [
+        -1050.9666461796226,
+        -172.28996400036294
+      ],
+      "q": [
+        -1049.4743437313807,
+        -165.9781200001629
+      ],
+      "heading": 13.30211273793481,
+      "width": 9,
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "name": "Логовое шоссе",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 1345969665024,
+          "cell": [
+            -2,
+            -1
+          ],
+          "width": 9.0,
+          "status": "reused"
+        }
+      ],
+      "renderWidth": 9.0
+    },
+    "clipLengthHint": 11.794117021158595
+  },
+  {
+    "nodeId": 9871403408,
+    "x": -1050.9666461796226,
+    "z": -172.28996400036294,
+    "main": "проспект Шахтёров",
+    "side": "Логовое шоссе",
+    "acuteAngle": 47.24613263648868,
+    "distanceToTrack": 11.550352141469924,
+    "host": [
+      {
+        "osmId": 1287255803,
+        "p": [
+          -1050.9666461796226,
+          -172.28996400036294
+        ],
+        "q": [
+          -1047.5963190395596,
+          -170.57563600010354
+        ],
+        "heading": 63.03968548584621,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "проспект Шахтёров",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1318149942272,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 1314423500,
+        "p": [
+          -1050.9666461796226,
+          -172.28996400036294
+        ],
+        "q": [
+          -1059.2818060112907,
+          -176.39767200011647
+        ],
+        "heading": 243.71052259688997,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "проспект Шахтёров",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1345969664000,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.0,
+            "status": "reused"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 1587072405,
+      "p": [
+        -1050.9666461796226,
+        -172.28996400036294
+      ],
+      "q": [
+        -1055.5889897820978,
+        -187.9304240004234
+      ],
+      "heading": 196.4643899604013,
+      "width": 9,
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "RU:urban",
+        "name": "Логовое шоссе",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 1625162142720,
+          "cell": [
+            -2,
+            -1
+          ],
+          "width": 9.0,
+          "status": "reused"
+        }
+      ],
+      "renderWidth": 9.0
+    },
+    "clipLengthHint": 12.256959976524861
+  },
+  {
+    "nodeId": 11036695994,
+    "x": -2789.492675687164,
+    "z": -4657.651064000321,
+    "main": "Кузнецкий проспект",
+    "side": "service",
+    "acuteAngle": 18.409865625068647,
+    "distanceToTrack": 12.850507336701966,
+    "host": [
+      {
+        "osmId": 1487574833,
+        "p": [
+          -2789.492675687164,
+          -4657.651064000321
+        ],
+        "q": [
+          -2789.3851793244203,
+          -4688.809531999802
+        ],
+        "heading": 179.80233099193177,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "Кузнецкий проспект",
+          "name:uk": "Кузнецький проспект",
+          "oneway": "yes"
+        },
+        "loadedFragments": [
+          {
+            "id": 1523276628992,
+            "cell": [
+              -3,
+              -5
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      },
+      {
+        "osmId": 1487574833,
+        "p": [
+          -2789.492675687164,
+          -4657.651064000321
+        ],
+        "q": [
+          -2789.7203150437213,
+          -4592.462072000226
+        ],
+        "heading": 359.7999244816113,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "Кузнецкий проспект",
+          "name:uk": "Кузнецький проспект",
+          "oneway": "yes"
+        },
+        "loadedFragments": [
+          {
+            "id": 1523276628992,
+            "cell": [
+              -3,
+              -5
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      }
+    ],
+    "branch": {
+      "osmId": 1188576602,
+      "p": [
+        -2789.492675687164,
+        -4657.651064000321
+      ],
+      "q": [
+        -2787.3301017994218,
+        -4664.07422800024
+      ],
+      "heading": 161.39246536686312,
+      "width": 3.5,
+      "tags": {
+        "highway": "service",
+        "oneway": "yes"
+      },
+      "loadedFragments": [
+        {
+          "id": 1217102440448,
+          "cell": [
+            -3,
+            -5
+          ],
+          "width": 3.5,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 3.5
+    },
+    "clipLengthHint": 20.977642561295948
+  },
+  {
+    "nodeId": 390614268,
+    "x": -1970.7244965468662,
+    "z": -4759.208299999873,
+    "main": "проспект Ленина",
+    "side": "улица Дзержинского",
+    "acuteAngle": 50.380076868261575,
+    "distanceToTrack": 13.074446178323024,
+    "host": [
+      {
+        "osmId": 1016057122,
+        "p": [
+          -1970.7244965468662,
+          -4759.208299999873
+        ],
+        "q": [
+          -1937.14136813376,
+          -4758.529247999848
+        ],
+        "heading": 88.8416352358305,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "проспект Ленина",
+          "name:etymology:wikidata": "Q1394",
+          "name:ru": "проспект Ленина",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1040442492928,
+            "cell": [
+              -2,
+              -5
+            ],
+            "width": 9.0,
+            "status": "base"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 34085871,
+        "p": [
+          -1970.7244965468662,
+          -4759.208299999873
+        ],
+        "q": [
+          -1981.3034033130364,
+          -4759.241696000264
+        ],
+        "heading": 269.8191265353722,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "проспект Ленина",
+          "name:etymology:wikidata": "Q1394",
+          "name:ru": "проспект Ленина",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 34903931904,
+            "cell": [
+              -2,
+              -5
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      }
+    ],
+    "branch": {
+      "osmId": 1585472882,
+      "p": [
+        -1970.7244965468662,
+        -4759.208299999873
+      ],
+      "q": [
+        -1965.1536556258523,
+        -4752.195140000178
+      ],
+      "heading": 38.46155836756892,
+      "width": 7,
+      "tags": {
+        "access": "bus",
+        "bicycle": "yes",
+        "foot": "yes",
+        "highway": "tertiary",
+        "horse": "no",
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "motor_vehicle": "no",
+        "name": "улица Дзержинского",
+        "name:etymology:wikidata": "Q188570",
+        "name:ru": "улица Дзержинского",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 1623524231168,
+          "cell": [
+            -2,
+            -5
+          ],
+          "width": 7.0,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 7.0
+    },
+    "clipLengthHint": 10.38567801554009
+  },
+  {
+    "nodeId": 390614268,
+    "x": -1970.7244965468662,
+    "z": -4759.208299999873,
+    "main": "проспект Ленина",
+    "side": "улица Дзержинского",
+    "acuteAngle": 55.2709940480334,
+    "distanceToTrack": 13.074446178323024,
+    "host": [
+      {
+        "osmId": 1016057122,
+        "p": [
+          -1970.7244965468662,
+          -4759.208299999873
+        ],
+        "q": [
+          -1937.14136813376,
+          -4758.529247999848
+        ],
+        "heading": 88.8416352358305,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "проспект Ленина",
+          "name:etymology:wikidata": "Q1394",
+          "name:ru": "проспект Ленина",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1040442492928,
+            "cell": [
+              -2,
+              -5
+            ],
+            "width": 9.0,
+            "status": "base"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 34085871,
+        "p": [
+          -1970.7244965468662,
+          -4759.208299999873
+        ],
+        "q": [
+          -1981.3034033130364,
+          -4759.241696000264
+        ],
+        "heading": 269.8191265353722,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "проспект Ленина",
+          "name:etymology:wikidata": "Q1394",
+          "name:ru": "проспект Ленина",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 34903931904,
+            "cell": [
+              -2,
+              -5
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      }
+    ],
+    "branch": {
+      "osmId": 1585472881,
+      "p": [
+        -1970.7244965468662,
+        -4759.208299999873
+      ],
+      "q": [
+        -1975.890645278146,
+        -4751.805520000371
+      ],
+      "heading": 325.0901205834056,
+      "width": 7,
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "name": "улица Дзержинского",
+        "name:etymology:wikidata": "Q188570",
+        "name:ru": "улица Дзержинского",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 1623524230144,
+          "cell": [
+            -2,
+            -5
+          ],
+          "width": 7.0,
+          "status": "profile"
+        }
+      ],
+      "renderWidth": 7.0
+    },
+    "clipLengthHint": 9.734068434704998
+  },
+  {
+    "nodeId": 10669233808,
+    "x": -2789.265036330607,
+    "z": -4701.232844000233,
+    "main": "Кузнецкий проспект",
+    "side": "primary_link",
+    "acuteAngle": 26.993374465244642,
+    "distanceToTrack": 16.856782121690575,
+    "host": [
+      {
+        "osmId": 611033349,
+        "p": [
+          -2789.265036330607,
+          -4701.232844000233
+        ],
+        "q": [
+          -2788.9362239263914,
+          -4713.600496000014
+        ],
+        "heading": 178.4770653285618,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "4",
+          "maxspeed": "RU:urban",
+          "name": "Кузнецкий проспект",
+          "name:uk": "Кузнецький проспект",
+          "oneway": "yes"
+        },
+        "loadedFragments": [
+          {
+            "id": 625698149376,
+            "cell": [
+              -3,
+              -5
+            ],
+            "width": 12.0,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 12.0
+      },
+      {
+        "osmId": 1487574833,
+        "p": [
+          -2789.265036330607,
+          -4701.232844000233
+        ],
+        "q": [
+          -2789.3851793244203,
+          -4688.809531999802
+        ],
+        "heading": 359.4459229632798,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "Кузнецкий проспект",
+          "name:uk": "Кузнецький проспект",
+          "oneway": "yes"
+        },
+        "loadedFragments": [
+          {
+            "id": 1523276628992,
+            "cell": [
+              -3,
+              -5
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      }
+    ],
+    "branch": {
+      "osmId": 134365676,
+      "p": [
+        -2789.265036330607,
+        -4701.232844000233
+      ],
+      "q": [
+        -2787.576711102134,
+        -4697.8375840001045
+      ],
+      "heading": 26.439297428524494,
+      "width": 9,
+      "tags": {
+        "highway": "primary_link",
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "oneway": "yes"
+      },
+      "loadedFragments": [
+        {
+          "id": 137590452224,
+          "cell": [
+            -3,
+            -5
+          ],
+          "width": 9.0,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 9.0
+    },
+    "clipLengthHint": 23.133487604849538
+  },
+  {
+    "nodeId": 9871403404,
+    "x": -1044.6433307194022,
+    "z": -145.2726000002349,
+    "main": "улица Нахимова",
+    "side": "Логовое шоссе",
+    "acuteAngle": 13.00223919596121,
+    "distanceToTrack": 19.675687965162822,
+    "host": [
+      {
+        "osmId": 1374243040,
+        "p": [
+          -1044.6433307194022,
+          -145.2726000002349
+        ],
+        "q": [
+          -1044.1248188509398,
+          -143.04620000031917
+        ],
+        "heading": 13.110066387776513,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "maxspeed": "60",
+          "name": "улица Нахимова",
+          "oneway": "no",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1407224872960,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.0,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 459480474,
+        "p": [
+          -1044.6433307194022,
+          -145.2726000002349
+        ],
+        "q": [
+          -1046.1672497448687,
+          -148.378428000145
+        ],
+        "heading": 206.1355398503673,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "60",
+          "name": "улица Нахимова",
+          "oneway": "yes",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 470508005376,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.0,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 1314423501,
+      "p": [
+        -1044.6433307194022,
+        -145.2726000002349
+      ],
+      "q": [
+        -1049.4743437313807,
+        -165.9781200001629
+      ],
+      "heading": 193.1333006544061,
+      "width": 9,
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "name": "Логовое шоссе",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 1345969665024,
+          "cell": [
+            -2,
+            -1
+          ],
+          "width": 9.0,
+          "status": "reused"
+        }
+      ],
+      "renderWidth": 9.0
+    },
+    "clipLengthHint": 28
+  },
+  {
+    "nodeId": 1668774988,
+    "x": -1044.1248188509398,
+    "z": -143.04620000031917,
+    "main": "улица Нахимова",
+    "side": "проспект Шахтёров",
+    "acuteAngle": 35.35178276303854,
+    "distanceToTrack": 20.50591959706137,
+    "host": [
+      {
+        "osmId": 1076464653,
+        "p": [
+          -1044.1248188509398,
+          -143.04620000031917
+        ],
+        "q": [
+          -1043.5746904061514,
+          -140.7530080004139
+        ],
+        "heading": 13.490119160233943,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "lanes:backward": "1",
+          "lanes:forward": "2",
+          "maxspeed": "60",
+          "name": "улица Нахимова",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1102299804672,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      },
+      {
+        "osmId": 1374243040,
+        "p": [
+          -1044.1248188509398,
+          -143.04620000031917
+        ],
+        "q": [
+          -1044.6433307194022,
+          -145.2726000002349
+        ],
+        "heading": 193.11006638777653,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "maxspeed": "60",
+          "name": "улица Нахимова",
+          "oneway": "no",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1407224872960,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.0,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 216909311,
+      "p": [
+        -1044.1248188509398,
+        -143.04620000031917
+      ],
+      "q": [
+        -1040.4699425149558,
+        -139.85131600015933
+      ],
+      "heading": 48.84190192327249,
+      "width": 9,
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "RU:urban",
+        "name": "проспект Шахтёров",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 222115134464,
+          "cell": [
+            -2,
+            -1
+          ],
+          "width": 9.0,
+          "status": "reused"
+        }
+      ],
+      "renderWidth": 9.0
+    },
+    "clipLengthHint": 16.203043667189284
+  },
+  {
+    "nodeId": 1668774988,
+    "x": -1044.1248188509398,
+    "z": -143.04620000031917,
+    "main": "улица Нахимова",
+    "side": "улица Рутгерса",
+    "acuteAngle": 53.743308557297496,
+    "distanceToTrack": 20.50591959706137,
+    "host": [
+      {
+        "osmId": 1076464653,
+        "p": [
+          -1044.1248188509398,
+          -143.04620000031917
+        ],
+        "q": [
+          -1043.5746904061514,
+          -140.7530080004139
+        ],
+        "heading": 13.490119160233943,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "lanes:backward": "1",
+          "lanes:forward": "2",
+          "maxspeed": "60",
+          "name": "улица Нахимова",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1102299804672,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      },
+      {
+        "osmId": 1374243040,
+        "p": [
+          -1044.1248188509398,
+          -143.04620000031917
+        ],
+        "q": [
+          -1044.6433307194022,
+          -145.2726000002349
+        ],
+        "heading": 193.11006638777653,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "maxspeed": "60",
+          "name": "улица Нахимова",
+          "oneway": "no",
+          "surface": "asphalt"
+        },
+        "loadedFragments": [
+          {
+            "id": 1407224872960,
+            "cell": [
+              -2,
+              -1
+            ],
+            "width": 9.0,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 34085709,
+      "p": [
+        -1044.1248188509398,
+        -143.04620000031917
+      ],
+      "q": [
+        -1054.9313649736669,
+        -147.66597999972902
+      ],
+      "heading": 246.85337494507402,
+      "width": 8,
+      "tags": {
+        "highway": "secondary",
+        "name": "улица Рутгерса",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "loadedFragments": [
+        {
+          "id": 34903766016,
+          "cell": [
+            -2,
+            -1
+          ],
+          "width": 8.0,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 8.0
+    },
+    "clipLengthHint": 11.006038189381174
+  },
+  {
+    "nodeId": 11906761895,
+    "x": -2597.0109530569193,
+    "z": -3728.46302400026,
+    "main": "Кузнецкий проспект",
+    "side": "service",
+    "acuteAngle": 47.32595049763499,
+    "distanceToTrack": 22.50136385305943,
+    "host": [
+      {
+        "osmId": 983592030,
+        "p": [
+          -2597.0109530569193,
+          -3728.46302400026
+        ],
+        "q": [
+          -2577.990420150182,
+          -3681.140892000141
+        ],
+        "heading": 21.897037472768158,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "Кузнецкий проспект",
+          "oneway": "yes"
+        },
+        "loadedFragments": [
+          {
+            "id": 1007198238720,
+            "cell": [
+              -3,
+              -4
+            ],
+            "width": 9.0,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.0
+      },
+      {
+        "osmId": 983592030,
+        "p": [
+          -2597.0109530569193,
+          -3728.46302400026
+        ],
+        "q": [
+          -2604.339675675941,
+          -3746.697239999783
+        ],
+        "heading": 201.89625280260225,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "RU:urban",
+          "name": "Кузнецкий проспект",
+          "oneway": "yes"
+        },
+        "loadedFragments": [
+          {
+            "id": 1007198238720,
+            "cell": [
+              -3,
+              -4
+            ],
+            "width": 9.0,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.0
+      }
+    ],
+    "branch": {
+      "osmId": 1283218231,
+      "p": [
+        -2597.0109530569193,
+        -3728.46302400026
+      ],
+      "q": [
+        -2581.196341089036,
+        -3722.462875999747
+      ],
+      "heading": 69.22298797040315,
+      "width": 3.5,
+      "tags": {
+        "highway": "service",
+        "service": "parking_aisle"
+      },
+      "loadedFragments": [
+        {
+          "id": 1314015468544,
+          "cell": [
+            -3,
+            -4
+          ],
+          "width": 3.5,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 3.5
+    },
+    "clipLengthHint": 8.500837543326073
+  },
+  {
+    "nodeId": 11036695999,
+    "x": -2775.100809697988,
+    "z": -4664.586299999896,
+    "main": "Кузнецкий проспект",
+    "side": "service",
+    "acuteAngle": 37.62223163797816,
+    "distanceToTrack": 27.595502073088934,
+    "host": [
+      {
+        "osmId": 983592028,
+        "p": [
+          -2775.100809697988,
+          -4664.586299999896
+        ],
+        "q": [
+          -2772.8750026557964,
+          -4684.779748000167
+        ],
+        "heading": 173.71000858456532,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "Кузнецкий проспект",
+          "oneway": "yes"
+        },
+        "loadedFragments": [
+          {
+            "id": 1007198236672,
+            "cell": [
+              -3,
+              -5
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      },
+      {
+        "osmId": 983592028,
+        "p": [
+          -2775.100809697988,
+          -4664.586299999896
+        ],
+        "q": [
+          -2779.356401003039,
+          -4625.958260000132
+        ],
+        "heading": 353.713165580469,
+        "width": 9,
+        "tags": {
+          "highway": "primary",
+          "lanes": "3",
+          "maxspeed": "RU:urban",
+          "name": "Кузнецкий проспект",
+          "oneway": "yes"
+        },
+        "loadedFragments": [
+          {
+            "id": 1007198236672,
+            "cell": [
+              -3,
+              -5
+            ],
+            "width": 9.75,
+            "status": "profile"
+          }
+        ],
+        "renderWidth": 9.75
+      }
+    ],
+    "branch": {
+      "osmId": 1188576602,
+      "p": [
+        -2775.100809697988,
+        -4664.586299999896
+      ],
+      "q": [
+        -2778.218204220253,
+        -4669.707020000414
+      ],
+      "heading": 211.33224022254348,
+      "width": 3.5,
+      "tags": {
+        "highway": "service",
+        "oneway": "yes"
+      },
+      "loadedFragments": [
+        {
+          "id": 1217102440448,
+          "cell": [
+            -3,
+            -5
+          ],
+          "width": 3.5,
+          "status": "base"
+        }
+      ],
+      "renderWidth": 3.5
+    },
+    "clipLengthHint": 10.852604555965414
+  }
+]
