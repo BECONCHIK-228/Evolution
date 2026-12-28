@@ -235,7 +235,7 @@ if __name__ == "__main__":
             bpy.context.view_layer.objects.active = obj
             obj.select_set(True)
         bpy.ops.wm.save_as_mainfile(filepath=str(Path(directory) / "House.blend"))
-    elif mode == "prop":
+    elif mode in {"prop", "house-model"}:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         bpy.ops.import_scene.fbx(filepath=args[0])
         meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
@@ -244,6 +244,16 @@ if __name__ == "__main__":
         bpy.context.view_layer.objects.active = meshes[0]
         for obj in meshes:
             obj.select_set(True)
+        if mode == "house-model":
+            points = [obj.matrix_world @ Vector(corner) for obj in meshes for corner in obj.bound_box]
+            low = Vector(tuple(min(p[i] for p in points) for i in range(3)))
+            high = Vector(tuple(max(p[i] for p in points) for i in range(3)))
+            for screen in bpy.data.screens:
+                for area in screen.areas:
+                    if area.type == "VIEW_3D":
+                        region = area.spaces.active.region_3d
+                        region.view_location = (low + high) / 2
+                        region.view_distance = max(high - low) * 2.2
         bpy.ops.wm.save_as_mainfile(filepath=str(Path(directory) / "House.blend"))
     elif mode == "create":
         create_house(Path(directory))

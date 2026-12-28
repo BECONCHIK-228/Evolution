@@ -15,10 +15,13 @@ namespace Panos.CityEditor
         public const string ScenePath = "Assets/Scenes/Kemerovo.unity";
         private const string Root = "Assets/City";
 
+        [MenuItem("pAnos/Кемерово/Открыть карту", true, 0)]
+        internal static bool CanOpen() => !EditorApplication.isPlayingOrWillChangePlaymode;
+
         [MenuItem("pAnos/Кемерово/Открыть карту", false, 0)]
         public static void Open()
         {
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            if (!CanOpen() || !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             EditorSceneManager.OpenScene(ScenePath);
             CityEditorWindow.Open();
         }

@@ -15,9 +15,53 @@ namespace Panos.CityEditor
         private const string BlenderPreference = "Panos.Kemerovo.BlenderExecutable";
         private static string Root => Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
         private static string Folder(string id) => Path.Combine(Root, "work", "Blender", "House_" + id);
+        private static string DraftFolder(string id)
+        {
+            var root = Folder(id);
+            var pointer = Path.Combine(root, "active-draft.txt");
+            if (File.Exists(pointer) && Guid.TryParseExact(File.ReadAllText(pointer).Trim(), "N", out var revision))
+                return Path.Combine(root, "revisions", revision.ToString("N"));
+            return root;
+        }
+
+        private static bool Mirrored(string id, CityOverrides.Building edit) =>
+            edit != null && edit.model && (edit.blenderModel || edit.model.name == $"House_{id}");
+
+        private static string ModelStamp(GameObject model, bool mirrored)
+        {
+            if (!model) return "base";
+            string path = AssetDatabase.GetAssetPath(model);
+            if (string.IsNullOrEmpty(path)) throw new InvalidDataException("Модель дома не сохранена в проекте.");
+            return path + "\n" + AssetDatabase.GetAssetDependencyHash(path) + "\n" + mirrored;
+        }
+
+        private static bool Matches(string folder, GameObject model, bool mirrored)
+        {
+            if (!File.Exists(Path.Combine(folder, "House.blend"))) return false;
+            var stampFile = Path.Combine(folder, "model-source.txt");
+            if (File.Exists(stampFile)) return File.ReadAllText(stampFile) == ModelStamp(model, mirrored);
+            // Legacy local drafts can be retained if their last exported FBX is byte-for-byte the model on the map.
+            if (!model) return File.Exists(Path.Combine(folder, "source.json"));
+            var exported = Path.Combine(folder, "House.fbx");
+            string asset = AssetDatabase.GetAssetPath(model);
+            if (!mirrored || !File.Exists(exported) || !File.Exists(asset) || new FileInfo(exported).Length != new FileInfo(asset).Length) return false;
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            using var a = File.OpenRead(exported);
+            using var b = File.OpenRead(asset);
+            return sha.ComputeHash(a).SequenceEqual(sha.ComputeHash(b));
+        }
+
+        internal static bool DraftMatches(string id, CityOverrides.Building edit) =>
+            Matches(DraftFolder(id), edit?.model, Mirrored(id, edit));
+
+        internal static bool DraftMirrored(string id)
+        {
+            var stampFile = Path.Combine(DraftFolder(id), "model-source.txt");
+            return !File.Exists(stampFile) || !File.ReadAllText(stampFile).EndsWith("\nFalse", StringComparison.Ordinal);
+        }
         internal static long SavedAt(string id)
         {
-            string path = Path.Combine(Folder(id), "House.blend");
+            string path = Path.Combine(DraftFolder(id), "House.blend");
             return File.Exists(path) ? File.GetLastWriteTimeUtc(path).Ticks : 0;
         }
 
@@ -35,9 +79,9 @@ namespace Panos.CityEditor
             public Vector2[] roof;
         }
 
-        public static void Open(CityChunk.House house, float mapHeight)
+        public static void Open(CityChunk.House house, float mapHeight, CityOverrides.Building edit = null)
         {
-            Launch(CreateDraft(house), mapHeight);
+            Launch(CreateDraft(house, edit), mapHeight);
         }
 
         public static void OpenProp(CityOverrides.Prop prop, GameObject model = null) => Launch(PropDraft(prop,model));
@@ -114,12 +158,42 @@ namespace Panos.CityEditor
             Process.Start(LaunchInfo(blend, mapHeight))?.Dispose();
         }
 
-        internal static string CreateDraft(CityChunk.House house)
+        internal static string CreateDraft(CityChunk.House house, CityOverrides.Building edit = null)
         {
-            string folder = Folder(house.Id);
+            string root = Folder(house.Id);
+            string folder = DraftFolder(house.Id);
+            var model = edit?.model;
+            bool mirrored = Mirrored(house.Id, edit);
+            string stamp = ModelStamp(model, mirrored);
+            if (Matches(folder, model, mirrored))
+            {
+                File.WriteAllText(Path.Combine(folder, "model-source.txt"), stamp);
+                return Path.Combine(folder, "House.blend");
+            }
+            // A stale local draft may contain unsaved-to-Unity work. Never replace or move it.
+            // Use a new revision folder; the old Blender window can save its own file safely.
+            bool legacyEmpty = !Directory.Exists(root) || !Directory.EnumerateFileSystemEntries(root).Any();
+            string revision = legacyEmpty ? null : Guid.NewGuid().ToString("N");
+            folder = revision == null ? root : Path.Combine(root, "revisions", revision);
             Directory.CreateDirectory(folder);
             string blend = Path.Combine(folder, "House.blend");
-            if (!File.Exists(blend))
+            if (model)
+            {
+                string path = AssetDatabase.GetAssetPath(model);
+                if (path.EndsWith(".fbx", StringComparison.OrdinalIgnoreCase) && File.Exists(path))
+                {
+                    var start = StartInfo(Executable(), folder, "--factory-startup", "house-model");
+                    start.ArgumentList.Add(Path.GetFullPath(path));
+                    Run(start);
+                }
+                else
+                {
+                    WriteGeometry(model, folder);
+                    var start = StartInfo(Executable(), folder, "--factory-startup", "geometry");
+                    Run(start);
+                }
+            }
+            else
             {
                 var source = new Source
                 {
@@ -130,12 +204,15 @@ namespace Panos.CityEditor
                 File.WriteAllText(Path.Combine(folder, "source.json"), JsonUtility.ToJson(source));
                 Run(Executable(), folder, "--factory-startup", "create");
             }
+            if (!File.Exists(blend)) throw new IOException("Blender не создал черновик дома.");
+            File.WriteAllText(Path.Combine(folder, "model-source.txt"), stamp);
+            if (revision != null) File.WriteAllText(Path.Combine(root, "active-draft.txt"), revision);
             return blend;
         }
 
         public static GameObject Apply(string id)
         {
-            string folder = Folder(id);
+            string folder = DraftFolder(id);
             string blend = Path.Combine(folder, "House.blend");
             if (!File.Exists(blend)) throw new FileNotFoundException("Сначала открой дом в Blender.");
             long stamp = SavedAt(id);
@@ -145,7 +222,7 @@ namespace Panos.CityEditor
 
         internal static Task ExportAsync(string id, string output)
         {
-            var folder = Folder(id);
+            var folder = DraftFolder(id);
             var start = StartInfo(Executable(), folder, Path.Combine(folder, "House.blend"), "export");
             start.ArgumentList.Add(output);
             return Task.Run(() => Run(start));
@@ -158,11 +235,18 @@ namespace Panos.CityEditor
             string parent = variant == null ? "Assets/City" : "Assets/Resources";
             string folder = variant == null ? "Buildings" : "StreetVariants";
             if (!AssetDatabase.IsValidFolder(parent + "/" + folder)) AssetDatabase.CreateFolder(parent, folder);
-            string target = $"{parent}/{folder}/{variant ?? "House_" + id}.fbx";
+            // Shared models already use their authored Unity orientation; do not mirror them on import.
+            // A distinct native filename keeps the historical House_<id> mirroring fallback unambiguous.
+            bool mirrored = variant == null && DraftMirrored(id);
+            string target = $"{parent}/{folder}/{variant ?? ("House_" + id + (mirrored ? "" : "_native"))}.fbx";
             if (!File.Exists(generated) || new FileInfo(generated).Length < 100)
                 throw new InvalidDataException("Blender не создал модель.");
 
             string previous = target + ".bak";
+            var stampFile = Path.Combine(DraftFolder(id), "model-source.txt");
+            string sourcePath = variant == null && File.Exists(stampFile) ? File.ReadLines(stampFile).FirstOrDefault() : null;
+            var sourceImporter = !string.IsNullOrEmpty(sourcePath) && sourcePath != "base" && sourcePath != target ? AssetImporter.GetAtPath(sourcePath) as ModelImporter : null;
+            var remaps = sourceImporter?.GetExternalObjectMap();
             if (File.Exists(target)) File.Copy(target, previous, true);
             try
             {
@@ -171,6 +255,14 @@ namespace Panos.CityEditor
                 var importer = AssetImporter.GetAtPath(target) as ModelImporter;
                 if (importer == null) throw new InvalidDataException("Unity не распознала модель Blender.");
                 importer.addCollider = variant == null;
+                if (sourceImporter)
+                {
+                    importer.bakeAxisConversion = sourceImporter.bakeAxisConversion;
+                    importer.globalScale = sourceImporter.globalScale;
+                }
+                if (remaps != null)
+                    foreach (var remap in remaps)
+                        if (remap.Value is Material) importer.AddRemap(remap.Key, remap.Value);
                 if (variant != null)
                 {
                     foreach (var material in AssetDatabase.LoadAllAssetsAtPath(target).OfType<Material>())
@@ -186,6 +278,7 @@ namespace Panos.CityEditor
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(target);
                 if (!prefab || !prefab.GetComponentInChildren<MeshFilter>())
                     throw new InvalidDataException("В импортированной модели нет геометрии.");
+                if (variant == null) File.WriteAllText(stampFile, ModelStamp(prefab, mirrored));
                 return prefab;
             }
             catch

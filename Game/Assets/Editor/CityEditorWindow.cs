@@ -338,7 +338,7 @@ namespace Panos.CityEditor
                 if (!world || EditorApplication.isPlayingOrWillChangePlaymode) return;
                 var edit = world.Edits.buildings.Find(e => e.id == house.Id);
                 float mapHeight = edit == null ? 0f : edit.model ? edit.modelHeight : edit.height;
-                CityBlender.Open(house, mapHeight);
+                CityBlender.Open(house, mapHeight, edit);
                 WatchBlender(house.Id, target);
                 ShowNotification(new GUIContent("Сохрани дом в Blender для обновления карты."));
             });
@@ -364,8 +364,8 @@ namespace Panos.CityEditor
                 return prop!=null && !prop.locked && CanPick(prop) && prop.kind==file.kind && (prop.variant??"")==(file.variant??"");
             }
             var edit = world.Edits.buildings.Find(e => e.id == file.id);
-            if (edit == null) return !file.model && !file.id.StartsWith("manual-");
-            return !edit.deleted && edit.model == file.model;
+            if (edit == null) return !file.model && !file.id.StartsWith("manual-") && CityBlender.DraftMatches(file.id, null);
+            return !edit.deleted && edit.model == file.model && CityBlender.DraftMatches(file.id, edit);
         }
 
         private void OnInspectorUpdate()
@@ -437,6 +437,9 @@ namespace Panos.CityEditor
             EditorApplication.delayCall += () => Handle(() =>
             {
                 if (!world || EditorApplication.isPlayingOrWillChangePlaymode) return;
+                var edit = world.Edits.buildings.Find(e => e.id == id);
+                if (!CityBlender.DraftMatches(id, edit))
+                    throw new InvalidOperationException("Модель дома изменилась. Сначала снова открой дом в Blender.");
                 AttachModel(id, requestedCell, CityBlender.Apply(id));
                 WatchBlender(id, requestedCell);
             });
@@ -447,7 +450,7 @@ namespace Panos.CityEditor
             Undo.RecordObject(world.Edits, "Импорт Blender");
             var stored = world.Edits.buildings.Find(e => e.id == id) ?? AddHouseEdit(id);
             stored.model = prefab;
-            stored.blenderModel = true;
+            stored.blenderModel = CityBlender.DraftMirrored(id);
             var target = stored.copy == null ? requestedCell : world.CellAt(stored.copy.pivot + stored.offset);
             Save(target);
             // Copies can reference the same FBX in other loaded chunks.
@@ -1141,23 +1144,33 @@ namespace Panos.CityEditor
 
         private void Paint(Vector3 p, Vector2 size, bool round)
         {
-            Undo.RecordObject(world.Edits, "Покрытие участка");
-            var affected = world.LoadedChunks.Where(chunk =>
-                p.x + size.x / 2 >= chunk.transform.position.x &&
-                p.x - size.x / 2 < chunk.transform.position.x + 1024 &&
-                p.z + size.y / 2 >= chunk.transform.position.z &&
-                p.z - size.y / 2 < chunk.transform.position.z + 1024).ToArray();
-            foreach (var chunk in affected)
+            // The first corner may be many cells behind the Scene camera by the second click.
+            // Persist every intersecting map cell, including those outside the streaming radius.
+            const int cellSize = 1024;
+            var center = world.transform.InverseTransformPoint(p);
+            var half = new Vector3(size.x, 0, size.y) * .5f;
+            var min = world.CellAt(center - half);
+            var max = world.CellAt(center + half);
+            var affected = new List<Vector2Int>();
+            for (int z = min.y; z <= max.y; z++)
+            for (int x = min.x; x <= max.x; x++)
             {
-                var local = p - chunk.transform.position;
+                var tile = new Vector2Int(x, z);
+                if (world.HasCell(tile)) affected.Add(tile);
+            }
+            if (affected.Count == 0) return;
+            Undo.RecordObject(world.Edits, "Покрытие участка");
+            foreach (var tile in affected)
+            {
+                var local = center - new Vector3(tile.x * cellSize, 0, tile.y * cellSize);
                 world.Edits.surfaces.Add(new CityOverrides.Surface
                 {
-                    cell = chunk.Cell, center = new Vector2(local.x, local.z), size = size, round = round, material = material, finish = brushFinish
+                    cell = tile, center = new Vector2(local.x, local.z), size = size, round = round, material = material, finish = brushFinish
                 });
             }
             EditorUtility.SetDirty(world.Edits);
             AssetDatabase.SaveAssetIfDirty(world.Edits);
-            foreach (var chunk in affected) world.Rebuild(chunk.Cell);
+            foreach (var tile in affected) world.Rebuild(tile);
         }
 
         private static void DrawRectangle(Vector3 a, Vector3 b)
