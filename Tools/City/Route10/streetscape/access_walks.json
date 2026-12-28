@@ -1,0 +1,676 @@
+{
+  "revision": "cea56b8ea259524a9f65ef9c5c6e88fb",
+  "parent": "b69dfca4646b559cb2fd0af5bfafbb77",
+  "source": "OSM/KMC axis survey. Short inferred access links; no road edits.",
+  "links": [
+    {
+      "stop": "Железнодорожный вокзал",
+      "sourceId": 3336729976,
+      "footway": 982448133,
+      "status": "connected",
+      "lengthM": 1.419,
+      "widthM": 1.25,
+      "slope": 0.0983,
+      "minRoadClearance": 14.245,
+      "minRailClearance": 3.888,
+      "curbOpenM": 1.481,
+      "start": [
+        -2808.519,
+        0.182,
+        -4689.357
+      ],
+      "end": [
+        -2809.937,
+        0.043,
+        -4689.327
+      ],
+      "revisedCurb": "354be1ec9db35a3eb91a6b6d23b0e3bb",
+      "newCurb": "5a6b35af74f15c68926df0acaff077c1"
+    },
+    {
+      "stop": "Кемдор",
+      "sourceId": 1142982605,
+      "footway": 982457797,
+      "status": "connected",
+      "lengthM": 1.607,
+      "widthM": 1.25,
+      "slope": 0.0868,
+      "minRoadClearance": 5.983,
+      "minRailClearance": 2.733,
+      "curbOpenM": 1.785,
+      "start": [
+        -2805.777,
+        0.182,
+        -4274.403
+      ],
+      "end": [
+        -2807.071,
+        0.043,
+        -4273.451
+      ],
+      "revisedCurb": "942a67458371561b91c40d9d5450634a",
+      "newCurb": "2c6250a740ea5c129be38bbba37ef780"
+    },
+    {
+      "stop": "Бор",
+      "sourceId": 3338626359,
+      "footway": 1314429776,
+      "status": "connected",
+      "lengthM": 2.378,
+      "widthM": 1.25,
+      "slope": 0.0586,
+      "minRoadClearance": 7.902,
+      "minRailClearance": 2.846,
+      "curbOpenM": 2.157,
+      "start": [
+        -1297.637,
+        0.182,
+        -1062.817
+      ],
+      "end": [
+        -1295.334,
+        0.043,
+        -1062.224
+      ],
+      "revisedCurb": "5fdbb8fbbd1f5607a8940e4ddc497aac",
+      "newCurb": "e6df51ab5a37584caa3d5cb286fa1130"
+    },
+    {
+      "stop": "Дворец культуры шахтёров",
+      "sourceId": 3170777598,
+      "footway": 1374243045,
+      "status": "not-safe-short-link"
+    }
+  ],
+  "changes": [
+    {
+      "object": {
+        "id": "4217c248ad1153f3ad03b4fafe543ecd",
+        "kind": "AccessWalk",
+        "position": [
+          -2808.519,
+          0.182,
+          -4689.357
+        ],
+        "yaw": 271.2101,
+        "tilt": 5.6123,
+        "stretch": [
+          0.39062,
+          1,
+          0.28508
+        ],
+        "group": "Трамвай №10 · Железнодорожный вокзал",
+        "sourceId": 3336729976,
+        "source": "Short inferred pedestrian connection from existing OSM footway 982448133",
+        "detail": "station-access",
+        "stop": "Железнодорожный вокзал",
+        "direction": 0
+      },
+      "parents": []
+    },
+    {
+      "object": {
+        "id": "354be1ec9db35a3eb91a6b6d23b0e3bb",
+        "kind": "Curb",
+        "position": [
+          -2806.846,
+          0.012,
+          -4677.474
+        ],
+        "yaw": 188.6844,
+        "stretch": [
+          1,
+          1,
+          5.63901
+        ],
+        "group": "Трамвай №10 · Железнодорожный вокзал",
+        "sourceId": 3336729976,
+        "source": "Outer edge of fitted boarding pad",
+        "detail": "access-curb-first",
+        "stop": "Железнодорожный вокзал",
+        "direction": 0
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "5a6b35af74f15c68926df0acaff077c1",
+        "kind": "Curb",
+        "position": [
+          -2808.772,
+          0.012,
+          -4690.086
+        ],
+        "yaw": 188.6844,
+        "stretch": [
+          1,
+          1,
+          0.62064
+        ],
+        "group": "Трамвай №10 · Железнодорожный вокзал",
+        "sourceId": 3336729976,
+        "source": "Outer edge of fitted boarding pad",
+        "detail": "access-curb-second",
+        "stop": "Железнодорожный вокзал",
+        "direction": 0
+      },
+      "parents": []
+    },
+    {
+      "object": {
+        "id": "5637475978ce5a28a6a3fde32c9d961d",
+        "kind": "AccessWalk",
+        "position": [
+          -2805.777,
+          0.182,
+          -4274.403
+        ],
+        "yaw": 306.3597,
+        "tilt": 4.958,
+        "stretch": [
+          0.39062,
+          1,
+          0.32259
+        ],
+        "group": "Трамвай №10 · Кемдор",
+        "sourceId": 1142982605,
+        "source": "Short inferred pedestrian connection from existing OSM footway 982457797",
+        "detail": "station-access",
+        "stop": "Кемдор",
+        "direction": 1
+      },
+      "parents": []
+    },
+    {
+      "object": {
+        "id": "942a67458371561b91c40d9d5450634a",
+        "kind": "Curb",
+        "position": [
+          -2806.054,
+          0.012,
+          -4262.405
+        ],
+        "yaw": 179.3447,
+        "stretch": [
+          1,
+          1,
+          5.50085
+        ],
+        "group": "Трамвай №10 · Кемдор",
+        "sourceId": 1142982605,
+        "source": "Outer edge of fitted boarding pad",
+        "detail": "access-curb-first",
+        "stop": "Кемдор",
+        "direction": 1
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "2c6250a740ea5c129be38bbba37ef780",
+        "kind": "Curb",
+        "position": [
+          -2805.908,
+          0.012,
+          -4275.191
+        ],
+        "yaw": 179.3447,
+        "stretch": [
+          1,
+          1,
+          0.60641
+        ],
+        "group": "Трамвай №10 · Кемдор",
+        "sourceId": 1142982605,
+        "source": "Outer edge of fitted boarding pad",
+        "detail": "access-curb-second",
+        "stop": "Кемдор",
+        "direction": 1
+      },
+      "parents": []
+    },
+    {
+      "object": {
+        "id": "72a84b858ec55749bbde30de7dfc1e9f",
+        "kind": "AccessWalk",
+        "position": [
+          -1297.637,
+          0.182,
+          -1062.817
+        ],
+        "yaw": 75.5591,
+        "tilt": 3.3551,
+        "stretch": [
+          0.39062,
+          1,
+          0.47639
+        ],
+        "group": "Трамвай №10 · Бор",
+        "sourceId": 3338626359,
+        "source": "Short inferred pedestrian connection from existing OSM footway 1314429776",
+        "detail": "station-access",
+        "stop": "Бор",
+        "direction": 0
+      },
+      "parents": []
+    },
+    {
+      "object": {
+        "id": "5fdbb8fbbd1f5607a8940e4ddc497aac",
+        "kind": "Curb",
+        "position": [
+          -1304.179,
+          0.012,
+          -1072.276
+        ],
+        "yaw": 35.364,
+        "stretch": [
+          1,
+          1,
+          5.29365
+        ],
+        "group": "Трамвай №10 · Бор",
+        "sourceId": 3338626359,
+        "source": "Outer edge of fitted boarding pad",
+        "detail": "access-curb-first",
+        "stop": "Бор",
+        "direction": 0
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "e6df51ab5a37584caa3d5cb286fa1130",
+        "kind": "Curb",
+        "position": [
+          -1296.803,
+          0.012,
+          -1061.883
+        ],
+        "yaw": 35.364,
+        "stretch": [
+          1,
+          1,
+          0.62795
+        ],
+        "group": "Трамвай №10 · Бор",
+        "sourceId": 3338626359,
+        "source": "Outer edge of fitted boarding pad",
+        "detail": "access-curb-second",
+        "stop": "Бор",
+        "direction": 0
+      },
+      "parents": []
+    },
+    {
+      "object": {
+        "id": "ac800b7f72da5e8eae5f06da26e03d4e",
+        "kind": "Zebra",
+        "position": [
+          -2765.07,
+          0.095,
+          -4791.489
+        ],
+        "yaw": 9.1221,
+        "stretch": [
+          1.36311,
+          1,
+          0.85
+        ],
+        "group": "Маршрут №10 · Кузнецкий проспект",
+        "sourceId": 9085953837,
+        "source": "OSM crossing; orientation and painted width fitted to carriageway; refitted to final verified four-lane road width",
+        "detail": "crossing"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "e194390947ed56ec81999ffef402b143",
+        "kind": "Zebra",
+        "position": [
+          -2794.272,
+          0.095,
+          -4780.564
+        ],
+        "yaw": 178.1038,
+        "stretch": [
+          1.36311,
+          1,
+          0.85
+        ],
+        "group": "Маршрут №10 · Кузнецкий проспект",
+        "sourceId": 9085953838,
+        "source": "OSM crossing; orientation and painted width fitted to carriageway; refitted to final verified four-lane road width",
+        "detail": "crossing"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "2ec67ee118375715b0d926f146dc5f7f",
+        "kind": "Zebra",
+        "position": [
+          -2759.478,
+          0.095,
+          -4745.394
+        ],
+        "yaw": 345.8652,
+        "stretch": [
+          1.36311,
+          1,
+          0.85
+        ],
+        "group": "Маршрут №10 · Кузнецкий проспект",
+        "sourceId": 9085953843,
+        "source": "OSM crossing; orientation and painted width fitted to carriageway; refitted to final verified four-lane road width",
+        "detail": "crossing"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "2344d008013652e8806e8e43e908b3da",
+        "kind": "TrafficLight",
+        "position": [
+          -2768.3,
+          0.055,
+          -4776.133
+        ],
+        "yaw": 269.4108,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · проспект Ленина",
+        "sourceId": 390616751,
+        "source": "OSM traffic_signals; oriented towards approaching traffic; moved to exterior of refined road",
+        "detail": "side-1"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "492bf8317b7a5984b20cf324c116f221",
+        "kind": "TrafficLight",
+        "position": [
+          -2752.421,
+          0.055,
+          -4757.904
+        ],
+        "yaw": 183.239,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · Кузнецкий проспект",
+        "sourceId": 893255197,
+        "source": "OSM traffic_signals; oriented towards approaching traffic; moved to exterior of refined road",
+        "detail": "side-1"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "5b885191a0f257308fa9d55cd0c35c44",
+        "kind": "TrafficLight",
+        "position": [
+          -2758.407,
+          0.055,
+          -4792.885
+        ],
+        "yaw": 189.1221,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · Кузнецкий проспект",
+        "sourceId": 9085953837,
+        "source": "OSM crossing; oriented towards approaching traffic; moved to exterior of refined road",
+        "detail": "side-1"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "575808247ded5f2eac88c7652d1e8b4d",
+        "kind": "TrafficLight",
+        "position": [
+          -2801.079,
+          0.055,
+          -4780.439
+        ],
+        "yaw": 358.1038,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · Кузнецкий проспект",
+        "sourceId": 9085953838,
+        "source": "OSM crossing; oriented towards approaching traffic; moved to exterior of refined road",
+        "detail": "side-1"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "32cceff08fc6568fab5285f312799dd9",
+        "kind": "TrafficLight",
+        "position": [
+          -2752.816,
+          0.055,
+          -4744.003
+        ],
+        "yaw": 165.8652,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Маршрут №10 · Кузнецкий проспект",
+        "sourceId": 9085953843,
+        "source": "OSM crossing; oriented towards approaching traffic; moved to exterior of refined road",
+        "detail": "side-1"
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    }
+  ],
+  "counts": {
+    "AccessWalk": 3,
+    "Curb": 6,
+    "Zebra": 3,
+    "TrafficLight": 5
+  },
+  "roadFixtureUpdates": [
+    {
+      "id": "ac800b7f72da5e8eae5f06da26e03d4e",
+      "kind": "Zebra",
+      "sourceId": 9085953837,
+      "before": [
+        -2765.07,
+        0.095,
+        -4791.489
+      ],
+      "after": [
+        -2765.07,
+        0.095,
+        -4791.489
+      ],
+      "way": 52034580,
+      "oldCarriagewayWidth": 9.0,
+      "newCarriagewayWidth": 12.0,
+      "paintWidth": 11.75,
+      "maxAsphaltOverhang": -0.01,
+      "minRailClearance": 21.72
+    },
+    {
+      "id": "e194390947ed56ec81999ffef402b143",
+      "kind": "Zebra",
+      "sourceId": 9085953838,
+      "before": [
+        -2794.272,
+        0.095,
+        -4780.564
+      ],
+      "after": [
+        -2794.272,
+        0.095,
+        -4780.564
+      ],
+      "way": 289026104,
+      "oldCarriagewayWidth": 9.0,
+      "newCarriagewayWidth": 12.0,
+      "paintWidth": 11.75,
+      "maxAsphaltOverhang": -0.122,
+      "minRailClearance": 16.169
+    },
+    {
+      "id": "2ec67ee118375715b0d926f146dc5f7f",
+      "kind": "Zebra",
+      "sourceId": 9085953843,
+      "before": [
+        -2759.478,
+        0.095,
+        -4745.394
+      ],
+      "after": [
+        -2759.478,
+        0.095,
+        -4745.394
+      ],
+      "way": 983592027,
+      "oldCarriagewayWidth": 9.0,
+      "newCarriagewayWidth": 12.0,
+      "paintWidth": 11.75,
+      "maxAsphaltOverhang": -0.125,
+      "minRailClearance": 18.696
+    },
+    {
+      "id": "2344d008013652e8806e8e43e908b3da",
+      "kind": "TrafficLight",
+      "sourceId": 390616751,
+      "before": [
+        -2766.714,
+        0.055,
+        -4776.873
+      ],
+      "after": [
+        -2768.3,
+        0.055,
+        -4776.133
+      ],
+      "widenedWay": 52034580,
+      "displacementM": 1.75,
+      "oldClearance": 0.408,
+      "newClearance": 0.623,
+      "minRailClearance": 10.635
+    },
+    {
+      "id": "492bf8317b7a5984b20cf324c116f221",
+      "kind": "TrafficLight",
+      "sourceId": 893255197,
+      "before": [
+        -2753.915,
+        0.055,
+        -4757.773
+      ],
+      "after": [
+        -2752.421,
+        0.055,
+        -4757.904
+      ],
+      "widenedWay": 1564672801,
+      "displacementM": 1.5,
+      "oldClearance": 0.8,
+      "newClearance": 0.799,
+      "minRailClearance": 7.448
+    },
+    {
+      "id": "5b885191a0f257308fa9d55cd0c35c44",
+      "kind": "TrafficLight",
+      "sourceId": 9085953837,
+      "before": [
+        -2759.884,
+        0.055,
+        -4792.625
+      ],
+      "after": [
+        -2758.407,
+        0.055,
+        -4792.885
+      ],
+      "widenedWay": 52034580,
+      "displacementM": 1.5,
+      "oldClearance": 0.8,
+      "newClearance": 0.8,
+      "minRailClearance": 27.335
+    },
+    {
+      "id": "575808247ded5f2eac88c7652d1e8b4d",
+      "kind": "TrafficLight",
+      "sourceId": 9085953838,
+      "before": [
+        -2799.579,
+        0.055,
+        -4780.439
+      ],
+      "after": [
+        -2801.079,
+        0.055,
+        -4780.439
+      ],
+      "widenedWay": 289026104,
+      "displacementM": 1.5,
+      "oldClearance": 0.8,
+      "newClearance": 0.799,
+      "minRailClearance": 20.385
+    },
+    {
+      "id": "32cceff08fc6568fab5285f312799dd9",
+      "kind": "TrafficLight",
+      "sourceId": 9085953843,
+      "before": [
+        -2754.265,
+        0.055,
+        -4744.391
+      ],
+      "after": [
+        -2752.816,
+        0.055,
+        -4744.003
+      ],
+      "widenedWay": 983592027,
+      "displacementM": 1.5,
+      "oldClearance": 0.404,
+      "newClearance": 0.8,
+      "minRailClearance": 21.355
+    }
+  ],
+  "refinementFailures": []
+}

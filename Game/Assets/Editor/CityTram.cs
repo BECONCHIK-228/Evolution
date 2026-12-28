@@ -18,10 +18,13 @@ namespace Panos.CityEditor
         int rail, railTool, snapFrom = -1, snapTo = -1;
         float offsetRails, intervalRails = 3.4f, liftRails = .1f, forkRadius = 35, forkAngle = 35, forkAt = .5f;
         bool pairRails, forkLeft, handlesCurve, editEnd;
+        float tangentArm=.33f;
+        int pairedRail=-1;float pairDistance=3.4f;
         static readonly string[] Beds = { "Асфальт", "Бетонные плиты", "Щебень", "Трава", "Депо", "Обособленный" };
 
         void DropRailPreview()
         {
+            if(tracks) tracks.InvalidateCaches();
             trackPreview?.Dispose();
             trackPreview = null;
             paths = null;
@@ -34,7 +37,7 @@ namespace Panos.CityEditor
             if (paths == null)
             {
                 paths = tracks.Bake();
-                trackPreview = new TramVisual(tracks);
+                trackPreview = new TramVisual(tracks,paths);
             }
             rail = Mathf.Clamp(rail, 0, Mathf.Max(0, paths.Length - 1));
         }
@@ -67,6 +70,7 @@ namespace Panos.CityEditor
         void RailProfile(Edge edge)
         {
             edge.bed = (TramNetwork.Bed)EditorGUILayout.Popup("Основание", (int)edge.bed, Beds);
+            edge.surfaceTransition=EditorGUILayout.Slider("Переход основания, м",edge.SurfaceTransition,.5f,8f);
             edge.limit = EditorGUILayout.Slider("Скорость, км/ч", edge.limit, 5, 80);
             edge.width = EditorGUILayout.Slider("Головка, мм", edge.width * 1000, 45, 95) / 1000;
             edge.rust = EditorGUILayout.Slider("Ржавчина", edge.rust, 0, 1);
@@ -144,9 +148,23 @@ namespace Panos.CityEditor
                 return;
             }
             int pick = EditorGUILayout.IntSlider("Участок", rail + 1, 1, paths.Length) - 1;
-            if (pick != rail) { rail = pick; SceneView.RepaintAll(); }
+            if (pick != rail) { rail = pick; pairedRail=-1; SceneView.RepaintAll(); }
             var edge = tracks.edges[rail];
             var curve = paths[rail];
+            if(edge.route==TramNetwork.KemerovoRoute)
+                GUILayout.Label("Маршрут №10 · редактируемый путь",EditorStyles.boldLabel);
+            if(edge.crossings is {Length:>0})
+                EditorGUILayout.HelpBox("Здесь встроенный переезд: головка рельса плавно опускается до полотна дороги, балласт и шпалы утоплены под ним.",MessageType.Info);
+            if(edge.authoredStage!=0)
+            {
+                string layer=edge.authoredStage switch
+                {
+                    1=>"Радуга — южный участок 243 м",
+                    2=>"Цимлянская — перекрёсток 157 м",
+                    _=>"Шахтёров — южное продолжение 275 м"
+                };
+                EditorGUILayout.HelpBox("Здесь видимые рельсы совпадают с готовой детализацией дороги. Для правки формы и профиля отключи «"+layer+"» в pAnos → Кемерово → Детализация. Контактная сеть — отдельный слой по исходной геометрии маршрута.",MessageType.Info);
+            }
             string radiusText = curve.radius > 10000 ? "прямой" : $"R ≈ {curve.radius:F1} м";
             GUILayout.Label($"{curve.Length:F1} м   ·   {radiusText}   ·   уклон до {curve.grade * 100:F1}%");
             if (curve.radius < 18 || curve.grade > .08f)
@@ -176,6 +194,44 @@ namespace Panos.CityEditor
             {
                 BeginTrackEdit("Профиль пути"); tracks.edges[rail] = settings; ChangedRails(); return;
             }
+            GUILayout.Label("Согласование двух путей",EditorStyles.boldLabel);
+            using(new EditorGUILayout.HorizontalScope())
+            {
+                pairedRail=EditorGUILayout.IntField("Соседний участок №",pairedRail+1)-1;
+                if(GUILayout.Button("Найти встречный"))
+                {
+                    pairedRail=-1;float best=12f;
+                    var p=curve.At(curve.Length*.5f);
+                    for(int i=0;i<paths.Length;i++)
+                    {
+                        if(i==rail)continue;var other=paths[i];float d=float.PositiveInfinity;
+                        for(int j=1;j<other.points.Length;j++)d=Mathf.Min(d,HandleUtility.DistancePointToLineSegment(p,other.points[j-1],other.points[j]));
+                        if(d>=best||!tracks.CanAlignPair(rail,i))continue;best=d;pairedRail=i;
+                    }
+                    if(pairedRail<0)ShowNotification(new GUIContent("Нет безопасного соседнего участка."));
+                }
+            }
+            pairDistance=EditorGUILayout.Slider("Междупутье, м",pairDistance,2.9f,8);
+            bool safePair=pairedRail>=0&&pairedRail<paths.Length&&pairedRail!=rail&&tracks.CanAlignPair(rail,pairedRail);
+            using(new EditorGUI.DisabledScope(!safePair))
+            {
+                if(GUILayout.Button("Выровнять пару"))
+                {
+                    BeginTrackEdit("Одинаковое междупутье");
+                    if(tracks.AlignPair(rail,pairedRail,pairDistance)){ChangedRails();return;}
+                    ShowNotification(new GUIContent("Нельзя выровнять этот стык без нарушения соседних путей."));
+                }
+                bool flat= safePair && edge.authoredStage==0 && tracks.edges[pairedRail].authoredStage==0 &&
+                    Mathf.Abs(tracks.nodes[edge.a].point.y-.1f)<.15f&&Mathf.Abs(tracks.nodes[edge.b].point.y-.1f)<.15f&&
+                    Mathf.Abs(tracks.nodes[tracks.edges[pairedRail].a].point.y-.1f)<.15f&&Mathf.Abs(tracks.nodes[tracks.edges[pairedRail].b].point.y-.1f)<.15f;
+                using(new EditorGUI.DisabledScope(!flat))
+                    if(GUILayout.Button("Одинаковое основание пары"))
+                    {
+                        BeginTrackEdit("Согласовать основание встречных путей");
+                        var mate=tracks.edges[pairedRail];mate.bed=edge.bed;mate.surfaceTransition=edge.SurfaceTransition;ChangedRails();return;
+                    }
+            }
+            if(!safePair)GUILayout.Label("Выбери обычный соседний встречный путь. Стрелки, тупики и небезопасные стыки не меняются.",EditorStyles.wordWrappedMiniLabel);
             editEnd = GUILayout.Toolbar(editEnd ? 1 : 0, new[] { "Начало", "Конец" }) == 1;
             int id = editEnd ? edge.b : edge.a;
             var point = tracks.nodes[id].point;
@@ -185,6 +241,17 @@ namespace Panos.CityEditor
                 BeginTrackEdit("Координаты пути"); tracks.nodes[id].point = pos; ChangedRails(); return;
             }
             handlesCurve = EditorGUILayout.ToggleLeft("Редактировать изгиб за оранжевые точки", handlesCurve);
+            GUILayout.Label("Плавный стык",EditorStyles.boldLabel);
+            tangentArm=EditorGUILayout.Slider("Длина касательных, %",tangentArm*100,15,45)/100;
+            bool simpleJoint=tracks.edges.Count(e=>e.a==id)==1&&tracks.edges.Count(e=>e.b==id)==1;
+            using(new EditorGUI.DisabledScope(!simpleJoint))
+                if(GUILayout.Button("Сгладить стык"))
+                {
+                    BeginTrackEdit("Плавный стык трамвайных путей");
+                    if(tracks.SmoothJoint(id,tangentArm)){ChangedRails();return;}
+                    ShowNotification(new GUIContent("Стык нельзя сгладить без изменения развилки."));
+                }
+            if(!simpleJoint)GUILayout.Label("Сглаживание касательных доступно в обычном стыке двух участков, не на стрелке или тупике.",EditorStyles.wordWrappedMiniLabel);
             if (GUILayout.Button("Выпрямить участок"))
             {
                 BeginTrackEdit("Прямой путь");

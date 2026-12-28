@@ -1,0 +1,95 @@
+{
+  "props": 308,
+  "minActive": {
+    "TramPlatform": 1.977,
+    "Curb": 3.127,
+    "TramSign": 2.05,
+    "TrafficLight": 3.113,
+    "BusSign": 2.1,
+    "Zebra": 1.424,
+    "Shelter": 12.54,
+    "CrossingSign": 1.779,
+    "AccessWalk": 2.741
+  },
+  "minDecorative": {
+    "TramPlatform": 4.616,
+    "Curb": 6.333,
+    "TramSign": 5.602,
+    "TrafficLight": 2.543,
+    "BusSign": 5.914,
+    "Zebra": 0.003,
+    "Shelter": 11.859,
+    "CrossingSign": 9.282,
+    "AccessWalk": 5.908
+  },
+  "conflictsRail": [],
+  "conflictsFillet": [],
+  "zebrasCrossingRail": [
+    {
+      "id": "d940475d594a5340a843039e6aaf777a",
+      "p": [
+        -2349.735,
+        0.095,
+        -3062.998
+      ],
+      "source": 3288514566,
+      "active": 1.424,
+      "decorative": 1000000.0
+    },
+    {
+      "id": "4b4d659a81fe50028c34c030ced73abf",
+      "p": [
+        -2614.991,
+        0.095,
+        -3740.194
+      ],
+      "source": 4037254865,
+      "active": 4.412,
+      "decorative": 0.599
+    },
+    {
+      "id": "14f37f0c56f35e67bad520f77f30b392",
+      "p": [
+        -1980.2,
+        0.095,
+        -4741.353
+      ],
+      "source": 6749840714,
+      "active": 2.976,
+      "decorative": 0.043
+    },
+    {
+      "id": "c2f74ddb99735b3b8b3627b912f02a51",
+      "p": [
+        -2336.498,
+        0.095,
+        -4748.21
+      ],
+      "source": 9066249376,
+      "active": 4.99,
+      "decorative": 1.28
+    },
+    {
+      "id": "8e50a4b10eaf56f7bc773d010b5134d8",
+      "p": [
+        -2794.627,
+        0.095,
+        -4283.864
+      ],
+      "source": 9086036760,
+      "active": 3.257,
+      "decorative": 0.003
+    },
+    {
+      "id": "cc33b0e4dd905fbc9a08c46c282c0f5b",
+      "p": [
+        -2794.145,
+        0.095,
+        -4306.707
+      ],
+      "source": 9086036766,
+      "active": 3.365,
+      "decorative": 0.241
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59e344ebe01a4d97b4f406589a76b25, type: 3}
+  m_Name: e73d0715bf4055d28568cf0a074cc44f
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.StreetRevision
+  author: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u043e\u0441\u0432\u043e\u0431\u043e\u0436\u0434\u0435\u043d\u0438\u0435 \u0432\u0442\u043e\u0440\u043e\u0439 \u043a\u043e\u043b\u0435\u0438"
+  created: 639341010000000003
+  changes:
+  - id: 65b71c6c403850b7a5982dedfa4f1edd
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 65b71c6c403850b7a5982dedfa4f1edd
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u0443\u043b\u0438\u0446\u0430 \u0420\u0443\u043a\u0430\u0432\u0438\u0448\u043d\u0438\u043a\u043e\u0432\u0430"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2503.15, y: 0.055, z: -4773.173}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 6.3611
+      scale: 1
+      locked: 0
+  - id: cf7ca3a0ab2c5ff5aab2db6fc8bfca6b
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: cf7ca3a0ab2c5ff5aab2db6fc8bfca6b
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0440\u0430\u0441\u043d\u043e\u0430\u0440\u043c\u0435\u0439\u0441\u043a\u0430\u044f \u0443\u043b\u0438\u0446\u0430"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2624.3, y: 0.055, z: -3777.501}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 292.0858
+      scale: 1
+      locked: 0
+  - id: e9e0f1627234543fb54bbb4a0e9763cf
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: e9e0f1627234543fb54bbb4a0e9763cf
+      finishes: []
+      kind: R10_BusSign
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2805.623, y: 0.055, z: -4321.007}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 359.0637
+      scale: 1
+      locked: 0
+  - id: 9e8e0bccd382584788572c0ec8dc651a
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 9e8e0bccd382584788572c0ec8dc651a
+      finishes: []
+      kind: R10_BusSign
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2669.246, y: 0.055, z: -3833.398}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 22.2212
+      scale: 1
+      locked: 0
+  - id: 6b13c07abc08572b8cf871a246dcf3ee
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 6b13c07abc08572b8cf871a246dcf3ee
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2614.128, y: 0.055, z: -3756.07}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 22.813
+      scale: 1
+      locked: 0
+  - id: 29f35e8a410154dd951af57fe6205b7d
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: 29f35e8a410154dd951af57fe6205b7d
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2608.7, y: 0.055, z: -3743.135}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 22.418
+      scale: 1
+      locked: 0
+  - id: ef8b671e5608550cb46de8bd04240694
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: ef8b671e5608550cb46de8bd04240694
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2788.843, y: 0.055, z: -4284.521}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 0.4541
+      scale: 1
+      locked: 0
+  - id: ac70e32224305f95a6f0084c6f096a6f
+    parents:
+    - b69dfca4646b559cb2fd0af5bfafbb77
+    deleted: 0
+    value:
+      id: ac70e32224305f95a6f0084c6f096a6f
+      finishes: []
+      kind: R10_TrafficLight
+      group: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u041a\u0443\u0437\u043d\u0435\u0446\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2788.618, y: 0.055, z: -4307.531}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 358.5628
+      scale: 1
+      locked: 0
+  models: []

@@ -303,6 +303,7 @@ namespace Panos.City
                         float sin = Mathf.Abs(det) / (length * w.magnitude);
                         // Rounding at a tangent seam must not cut a gap in the curbs.
                         if (sin < .014f && AtEnd(path, i, a + t*v) && AtEnd(route, j, b + u*w)) continue;
+                        if (AtEnd(path, i, a + t*v) && AtEnd(route, j, b + u*w) && Route10Continuation(road, other, a+t*v)) continue;
                         float radius = (other.Width * .5f + .35f) / Mathf.Max(.35f, sin);
                         float center = at + t * length;
                         gaps.Add((center - radius, center + radius));
@@ -442,7 +443,7 @@ namespace Panos.City
             }
         }
 
-        private void RoadEdges(Road road, Vector3[] path, MeshBuffer walks, MeshBuffer lines)
+        private void RoadEdges(Road road, Vector3[] path, MeshBuffer walks, MeshBuffer lines, bool geometry=true, bool paint=true, int geometrySide=0)
         {
             var style = road.Profile;
             float half = road.Width * .5f;
@@ -450,21 +451,24 @@ namespace Panos.City
             float verge = style.Boulevard ? style.verge : 0;
             float lip = style.Boulevard && style.curbs ? .18f : 0;
             float curbHeight = style.Boulevard ? .23f : .19f;
+            bool Allowed(int sign)=>geometrySide==0||geometrySide==sign;
+            if (geometry)
+            {
             if (verge > 0)
                 foreach (int sign in new[] { -1, 1 })
                 {
-                    if (style.carriageway && sign > 0) continue;
+                    if (!Allowed(sign) || (style.carriageway && sign > 0)) continue;
                     Strip(avenueGrass, path, verge / 2, .19f, sign * (half + lip + verge / 2));
                     Strip(avenueGutter, path, .14f, .081f, sign * (half - .14f));
                 }
-            if (left > 0)
+            if (left > 0 && Allowed(1))
                 Strip(walks, path, left / 2, style.Boulevard ? .2f : .055f, half + (style.carriageway ? 0 : lip + verge) + left / 2);
-            if (right > 0)
+            if (right > 0 && Allowed(-1))
                 Strip(walks, path, right / 2, style.Boulevard ? .2f : .055f, -half - lip - verge - right / 2);
             if (style.curbs)
                 foreach (int side in new[] { -1, 1 })
                 {
-                    if (style.carriageway && side > 0) continue;
+                    if (!Allowed(side) || (style.carriageway && side > 0)) continue;
                     float edge = side * (half + lip * .5f);
                     Strip(curbs, path, .09f, curbHeight, edge);
                     for (int i = 1; i < path.Length; i++)
@@ -478,14 +482,15 @@ namespace Panos.City
                 }
             if (style.guardrail && style.Boulevard)
             {
-                if (style.carriageway) AvenueGuard(path, half + .2f);
+                if (style.carriageway) { if(Allowed(1))AvenueGuard(path, half + .2f); }
                 else
                 {
-                    AvenueGuard(path, style.BedWidth / 2 - .2f);
-                    AvenueGuard(path, -style.BedWidth / 2 + .2f);
+                    if(Allowed(1))AvenueGuard(path, style.BedWidth / 2 - .2f);
+                    if(Allowed(-1))AvenueGuard(path, -style.BedWidth / 2 + .2f);
                 }
             }
-            if (!style.markings) return;
+            }
+            if (!paint || !style.markings) return;
             if (style.carriageway) Strip(lines, path, .07f, .095f, half - .22f);
             float median = style.avenue ? style.BedWidth : 0;
             if (style.avenue)
@@ -524,6 +529,11 @@ namespace Panos.City
             }
             if (style.avenue) AvenueSurface(path, half, style.BedWidth * .5f, streets);
             else Strip(streets, path, half, .075f);
+            Route10JoinFill(road, streets);
+            Route10StationCorners(road, streets);
+            Route10GaugeInfill(road, streets);
+            Route10LeninaConflict(road, streets);
+            Route10LeninaStopBars(road, lines);
             float left = style.left, right = style.right;
             var gaps = Junctions(road, path);
             if (style.guardrail && style.crossing)
@@ -534,8 +544,20 @@ namespace Panos.City
                 gaps.Add((distance - 4, distance + 4));
                 gaps.Sort((a,b) => a.start.CompareTo(b.start));
             }
-            foreach (var span in OpenSpans(path, gaps))
-                RoadEdges(road, span, walks, lines);
+            Route10CrossingGaps(road,path,gaps);
+            var paintGaps=Route10WithApproach(Route10PaintGaps(road,path,gaps),Route10PairApproach(road,path,0));
+            var sidePlus=Route10PairApproach(road,path,1);var sideMinus=Route10PairApproach(road,path,-1);
+            if(sidePlus.Count==0&&sideMinus.Count==0)
+            {
+                foreach(var span in OpenSpans(path,gaps))RoadEdges(road,span,walks,lines,true,paintGaps==gaps);
+                if(paintGaps!=gaps)foreach(var span in OpenSpans(path,paintGaps))RoadEdges(road,span,walks,lines,false,true);
+            }
+            else
+            {
+                foreach(var span in OpenSpans(path,Route10WithApproach(gaps,sidePlus)))RoadEdges(road,span,walks,lines,true,false,1);
+                foreach(var span in OpenSpans(path,Route10WithApproach(gaps,sideMinus)))RoadEdges(road,span,walks,lines,true,false,-1);
+                foreach(var span in OpenSpans(path,paintGaps))RoadEdges(road,span,walks,lines,false,true);
+            }
             bool AtJunction(float distance) => gaps.Exists(g => distance >= g.start && distance <= g.end);
             float length = 0;
             for (int i = 1; i < path.Length; i++)
@@ -595,5 +617,85 @@ namespace Panos.City
                 travelled = end;
             }
         }
+        // Route №10: exact same-name, equal-lane OSM continuations. Never affect other road profiles.
+        private sealed class Route10Join
+        {
+            public readonly string a,b; public readonly Vector2Int cell; public readonly Vector2 xz,dirA,dirB; public readonly float width; public readonly int lanes; public readonly bool oneWay; public readonly int endA,endB; public readonly Vector2[] fill;
+            public Route10Join(string a,string b,int cx,int cz,float x,float z,float width,int lanes,bool oneWay,int endA,int endB,float ax,float az,float bx,float bz,params Vector2[] fill) { this.a=a;this.b=b;cell=new(cx,cz);xz=new(x,z);this.width=width;this.lanes=lanes;this.oneWay=oneWay;this.endA=endA;this.endB=endB;dirA=new(ax,az);dirB=new(bx,bz);this.fill=fill; }
+        }
+        private static readonly Route10Join[] route10Joins = {
+            new("332830229504","295962730496",-3,-5,-2794.7980f,-4764.3180f,12.0000f,4,true,-1,0,0.0255f,0.9997f,0.0296f,-0.9996f,new Vector2(-2794.7980f,-4764.3180f),new Vector2(-2800.7960f,-4764.1650f),new Vector2(-2800.7950f,-4764.4960f)),
+            new("332830229504","769596689408",-3,-5,-2793.8240f,-4724.1980f,12.0000f,4,true,0,-1,-0.0242f,-0.9997f,0.4188f,0.9081f),
+            new("1363123831808","1523276628992",-3,-5,-2790.6180f,-4521.4290f,9.7500f,3,true,-1,0,-0.0164f,0.9999f,0.0126f,-0.9999f),
+            new("625698149376","769596689408",-3,-5,-2788.9360f,-4713.6000f,12.0000f,4,true,-1,0,-0.0267f,0.9996f,-0.4188f,-0.9081f),
+            new("1523276630016","53283414016",-3,-5,-2781.2600f,-4433.0960f,9.7500f,3,true,-1,0,0.0308f,-0.9995f,-0.0138f,0.9999f,new Vector2(-2781.2600f,-4433.0960f),new Vector2(-2786.1330f,-4433.2460f),new Vector2(-2786.1350f,-4433.1630f)),
+            new("1523276630016","1523276631040",-3,-5,-2778.5470f,-4521.4060f,9.7500f,3,true,0,-1,-0.0307f,0.9995f,0.0136f,-0.9999f),
+            new("1007198236672","1523276631040",-3,-5,-2778.2500f,-4543.2920f,9.7500f,3,true,-1,0,-0.0134f,-0.9999f,-0.0136f,0.9999f),
+            new("1363123831808","295962729472",-3,-5,-2760.3990f,-4096.0310f,9.7500f,3,true,0,-1,-0.3822f,-0.9241f,0.3610f,0.9326f),
+            new("53283409920","1602224948224",-3,-5,-2760.2730f,-4771.1310f,12.0000f,4,true,-1,0,-0.2355f,-0.9719f,0.1076f,0.9942f),
+            new("1007198235648","1602224948224",-3,-5,-2758.6980f,-4748.4880f,12.0000f,4,true,0,-1,-0.2444f,0.9697f,-0.0565f,-0.9984f),
+            new("1363123829760","53283414016",-3,-5,-2750.2690f,-4100.0270f,9.7500f,3,true,0,-1,0.3784f,0.9257f,-0.3884f,-0.9215f),
+            new("1012049265664","1220332477440",-3,-5,-2685.4170f,-4753.2420f,9.7500f,3,true,-1,0,0.9998f,0.0189f,-0.9999f,-0.0123f),
+            new("1012049266688","1602627134464",-3,-5,-2667.9080f,-4770.2180f,9.7500f,3,true,-1,0,-0.9999f,-0.0102f,0.9999f,0.0162f),
+            new("1005159147520","1012049265664",-3,-5,-2655.3370f,-4752.6740f,9.7500f,3,true,-1,0,0.9999f,0.0131f,-0.9998f,-0.0189f),
+            new("1005159147520","1340939713536",-3,-5,-2498.0830f,-4750.6140f,9.7500f,3,true,0,-1,-0.9999f,-0.0133f,0.9995f,0.0312f),
+            new("1602627134464","34903931904",-3,-5,-2324.8550f,-4764.6960f,9.7500f,3,true,-1,0,-0.9999f,-0.0161f,0.9999f,0.0163f),
+            new("1340939713536","77477235712",-3,-5,-2324.7230f,-4748.0540f,9.7500f,3,true,0,-1,-0.9999f,-0.0132f,0.9999f,0.0164f),
+            new("1246192400384","77477235712",-3,-5,-2136.8700f,-4744.9700f,9.7500f,3,true,-1,0,0.9999f,0.0158f,-0.9999f,-0.0165f),
+            new("410922758144","410922759168",-3,-4,-2625.0360f,-3764.4970f,9.7500f,3,false,0,-1,-0.3623f,-0.9320f,0.3642f,0.9313f),
+            new("767259726848","1407210543104",-3,-4,-2622.8420f,-3758.8870f,9.0000f,2,true,-1,0,0.9209f,-0.3898f,-0.9271f,0.3748f),
+            new("1214600506368","767259727872",-3,-4,-2512.1710f,-3516.6540f,9.7500f,3,true,-1,0,-0.3711f,-0.9286f,0.3749f,0.9271f),
+            new("448884218880","997888185344",-3,-4,-2467.1490f,-3376.8030f,9.7500f,3,true,0,-1,-0.3763f,-0.9265f,0.3625f,0.9320f),
+            new("1405947523072","767259727872",-3,-4,-2403.0940f,-3242.7520f,9.7500f,3,true,0,-1,0.3974f,0.9176f,-0.3655f,-0.9308f),
+            new("1405947521024","997888185344",-3,-4,-2357.9900f,-3094.7410f,9.7500f,3,true,-1,0,0.3698f,0.9291f,-0.3542f,-0.9352f),
+            new("1405947521024","34903496704",-3,-4,-2353.3290f,-3083.0300f,9.7500f,3,true,0,-1,-0.3697f,-0.9291f,0.1248f,0.9922f),
+            new("1405947522048","1405947523072",-3,-4,-2342.2380f,-3102.5440f,9.7500f,3,true,0,-1,0.4036f,0.9150f,-0.4034f,-0.9150f),
+            new("1405947522048","78769107968",-3,-4,-2336.7430f,-3090.0870f,9.7500f,3,true,-1,0,-0.4036f,-0.9149f,0.6020f,0.7985f),
+            new("1210750901248","1603400482816",-2,-5,-1981.1070f,-4376.4900f,7.0000f,2,true,0,-1,0.0526f,-0.9986f,-0.0185f,0.9998f),
+            new("1040442494976","1246192400384",-2,-5,-1975.9220f,-4741.1300f,9.7500f,3,true,-1,0,1.0000f,0.0063f,-0.9986f,-0.0521f),
+            new("1623524230144","1629064752128",-2,-5,-1975.9220f,-4741.1300f,7.0000f,2,true,0,-1,0.0024f,-1.0000f,0.0311f,0.9995f),
+            new("1623524229120","1629064752128",-2,-5,-1975.7580f,-4735.8530f,7.0000f,2,true,-1,0,-0.0008f,1.0000f,-0.0311f,-0.9995f),
+            new("1210750901248","1623524229120",-2,-5,-1975.7640f,-4728.0160f,7.0000f,2,true,-1,0,-0.0137f,0.9999f,0.0008f,-1.0000f),
+            new("1361424433152","1623945510912",-2,-5,-1964.5660f,-4277.6940f,7.0000f,2,true,-1,0,0.0237f,-0.9997f,-0.0204f,0.9998f),
+            new("1361424433152","1629064751104",-2,-5,-1962.2890f,-4374.0300f,7.0000f,2,true,0,-1,-0.0236f,0.9997f,0.0148f,-0.9999f),
+            new("1339458398208","1629064751104",-2,-5,-1956.3710f,-4736.0310f,7.0000f,2,true,-1,0,0.0178f,-0.9998f,-0.0198f,0.9998f),
+            new("1603400482816","34903701504",-2,-4,-1985.4830f,-4028.3930f,7.0000f,2,true,0,-1,-0.0585f,-0.9983f,0.0477f,0.9989f),
+            new("1264133540864","1603400481792",-2,-4,-1985.4830f,-4028.3930f,8.0000f,3,true,-1,0,-0.9338f,0.3577f,0.9287f,-0.3708f),
+            new("1040442493952","1623945510912",-2,-4,-1969.3080f,-4006.1730f,7.0000f,2,true,0,-1,-0.0296f,0.9996f,0.0405f,-0.9992f),
+            new("1040442493952","1007198286848",-2,-4,-1942.3960f,-3430.6820f,7.0000f,2,true,-1,0,-0.3596f,-0.9331f,0.3600f,0.9330f),
+            new("101240768512","1102299803648",0,3,295.5260f,3772.0890f,8.0000f,2,false,0,-1,-0.9546f,0.2980f,0.9546f,-0.2979f),
+            new("1102299802624","1102299803648",0,3,599.4190f,3678.2580f,8.0000f,2,false,-1,0,0.9558f,-0.2939f,-0.9523f,0.3050f),
+        };
+        private bool Route10Valid(Route10Join j,Road a,Road b)
+        {
+            if (j.cell!=Cell || a==null || b==null || a.Profile==null || b.Profile==null || a.Profile.smooth || b.Profile.smooth || a.Kind==0 || b.Kind==0 || a.Points.Length<2 || b.Points.Length<2) return false;
+            if (a.Profile.lanes!=j.lanes || b.Profile.lanes!=j.lanes || a.Profile.oneWay!=j.oneWay || b.Profile.oneWay!=j.oneWay || Mathf.Abs(a.Width-j.width)>.05f || Mathf.Abs(b.Width-j.width)>.05f) return false;
+            var x=a.Points[j.endA==0?0:a.Points.Length-1];var y=b.Points[j.endB==0?0:b.Points.Length-1];
+            var p=new Vector3(j.xz.x-Cell.x*CityData.CellSize,0,j.xz.y-Cell.y*CityData.CellSize);
+            var aa=(a.Points[j.endA==0?1:a.Points.Length-2]-x).normalized;var bb=(b.Points[j.endB==0?1:b.Points.Length-2]-y).normalized;
+            return (x-p).sqrMagnitude<.015f && (y-p).sqrMagnitude<.015f && Vector2.Dot(new(aa.x,aa.z),j.dirA)>.999f && Vector2.Dot(new(bb.x,bb.z),j.dirB)>.999f;
+        }
+        private bool Route10Continuation(Road a,Road b,Vector3 position)
+        {
+            foreach(var j in route10Joins)
+            {
+                if (Cell!=j.cell || (new Vector2(position.x+Cell.x*CityData.CellSize,position.z+Cell.y*CityData.CellSize)-j.xz).sqrMagnitude>.015f) continue;
+                if (a.Id==j.a && b.Id==j.b && Route10Valid(j,a,b)) return true;
+                if (a.Id==j.b && b.Id==j.a && Route10Valid(j,b,a)) return true;
+            }
+            return false;
+        }
+        private void Route10JoinFill(Road road,MeshBuffer streets)
+        {
+            foreach(var j in route10Joins)
+            {
+                if (j.cell!=Cell || j.a!=road.Id || j.fill.Length==0) continue;
+                var other=Roads.Find(r=>r.Id==j.b);
+                if(!Route10Valid(j,road,other))continue;
+                Vector3 P(Vector2 p)=>new(p.x-Cell.x*CityData.CellSize,.075f,p.y-Cell.y*CityData.CellSize);
+                for(int i=0;i<j.fill.Length;i+=3)streets.Triangle(P(j.fill[i]),P(j.fill[i+1]),P(j.fill[i+2]),true);
+            }
+        }
+
     }
 }

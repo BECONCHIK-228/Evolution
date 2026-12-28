@@ -1,0 +1,1320 @@
+{
+  "revision": "0c4be872ac2b5534b4092151ba4f8763",
+  "source": "Native route 10 cubic graph 248fd11d; OSM stop anchors unchanged.",
+  "audit": [
+    {
+      "stop": "Железнодорожный вокзал",
+      "sourceId": 3336729976,
+      "status": "realigned",
+      "yawDelta": -3.0,
+      "lateralShiftM": 0,
+      "addedWidthM": 0.8,
+      "before": {
+        "edgeMin": 2.257,
+        "edgeMax": 2.976,
+        "edgeSpan": 0.719,
+        "maxTangentErrorDeg": 6.33,
+        "edgeMean": 2.753
+      },
+      "after": {
+        "edgeMin": 2.063,
+        "edgeMax": 2.326,
+        "edgeSpan": 0.263,
+        "maxTangentErrorDeg": 3.567,
+        "edgeMean": 2.214
+      },
+      "minRoadClearance": 11.141,
+      "minRailClearance": 2.063,
+      "preservedAccess": true
+    },
+    {
+      "stop": "Парк Ангелов",
+      "sourceId": 3336825770,
+      "status": "retained-good",
+      "before": {
+        "edgeMin": 2.049,
+        "edgeMax": 2.209,
+        "edgeSpan": 0.16,
+        "maxTangentErrorDeg": 1.737,
+        "edgeMean": 2.096
+      },
+      "after": {
+        "edgeMin": 2.049,
+        "edgeMax": 2.209,
+        "edgeSpan": 0.16,
+        "maxTangentErrorDeg": 1.737,
+        "edgeMean": 2.096
+      }
+    },
+    {
+      "stop": "Площадь Волкова",
+      "sourceId": 3290361644,
+      "status": "retained-good",
+      "before": {
+        "edgeMin": 1.996,
+        "edgeMax": 2.079,
+        "edgeSpan": 0.083,
+        "maxTangentErrorDeg": 0.733,
+        "edgeMean": 2.054
+      },
+      "after": {
+        "edgeMin": 1.996,
+        "edgeMax": 2.079,
+        "edgeSpan": 0.083,
+        "maxTangentErrorDeg": 0.733,
+        "edgeMean": 2.054
+      }
+    },
+    {
+      "stop": "КЭМЗ",
+      "sourceId": 3336761739,
+      "status": "retained-good",
+      "before": {
+        "edgeMin": 2.068,
+        "edgeMax": 2.07,
+        "edgeSpan": 0.002,
+        "maxTangentErrorDeg": 0.017,
+        "edgeMean": 2.069
+      },
+      "after": {
+        "edgeMin": 2.068,
+        "edgeMax": 2.07,
+        "edgeSpan": 0.002,
+        "maxTangentErrorDeg": 0.017,
+        "edgeMean": 2.069
+      }
+    },
+    {
+      "stop": "Кузбасскомплект",
+      "sourceId": 3286618230,
+      "status": "retained-good",
+      "before": {
+        "edgeMin": 2.212,
+        "edgeMax": 2.471,
+        "edgeSpan": 0.259,
+        "maxTangentErrorDeg": 2.707,
+        "edgeMean": 2.385
+      },
+      "after": {
+        "edgeMin": 2.212,
+        "edgeMax": 2.471,
+        "edgeSpan": 0.259,
+        "maxTangentErrorDeg": 2.707,
+        "edgeMean": 2.385
+      }
+    },
+    {
+      "stop": "Бор",
+      "sourceId": 3338626359,
+      "status": "realigned",
+      "yawDelta": 1.5,
+      "lateralShiftM": 0,
+      "addedWidthM": 0.1,
+      "before": {
+        "edgeMin": 2.12,
+        "edgeMax": 2.508,
+        "edgeSpan": 0.388,
+        "maxTangentErrorDeg": 3.321,
+        "edgeMean": 2.391
+      },
+      "after": {
+        "edgeMin": 2.085,
+        "edgeMax": 2.252,
+        "edgeSpan": 0.167,
+        "maxTangentErrorDeg": 2.138,
+        "edgeMean": 2.173
+      },
+      "minRoadClearance": 7.173,
+      "minRailClearance": 2.085,
+      "preservedAccess": true
+    },
+    {
+      "stop": "Дворец культуры шахтёров",
+      "sourceId": 3170777598,
+      "status": "realigned",
+      "yawDelta": 1.5,
+      "lateralShiftM": -0.25,
+      "addedWidthM": 0,
+      "before": {
+        "edgeMin": 2.098,
+        "edgeMax": 2.506,
+        "edgeSpan": 0.408,
+        "maxTangentErrorDeg": 4.674,
+        "edgeMean": 2.395
+      },
+      "after": {
+        "edgeMin": 2.031,
+        "edgeMax": 2.22,
+        "edgeSpan": 0.189,
+        "maxTangentErrorDeg": 3.174,
+        "edgeMean": 2.145
+      },
+      "minRoadClearance": 9.171,
+      "minRailClearance": 2.031,
+      "preservedAccess": false
+    },
+    {
+      "stop": "Сады",
+      "sourceId": 3344151073,
+      "status": "retained-good",
+      "before": {
+        "edgeMin": 2.066,
+        "edgeMax": 2.149,
+        "edgeSpan": 0.083,
+        "maxTangentErrorDeg": 0.911,
+        "edgeMean": 2.091
+      },
+      "after": {
+        "edgeMin": 2.066,
+        "edgeMax": 2.149,
+        "edgeSpan": 0.083,
+        "maxTangentErrorDeg": 0.911,
+        "edgeMean": 2.091
+      }
+    },
+    {
+      "stop": "Улица Олега Кошевого",
+      "sourceId": 3344151074,
+      "status": "retained-good",
+      "before": {
+        "edgeMin": 2.07,
+        "edgeMax": 2.072,
+        "edgeSpan": 0.002,
+        "maxTangentErrorDeg": 0.02,
+        "edgeMean": 2.071
+      },
+      "after": {
+        "edgeMin": 2.07,
+        "edgeMax": 2.072,
+        "edgeSpan": 0.002,
+        "maxTangentErrorDeg": 0.02,
+        "edgeMean": 2.071
+      }
+    },
+    {
+      "stop": "Шахта «Северная»",
+      "sourceId": 1143772569,
+      "status": "realigned",
+      "yawDelta": -1.5,
+      "lateralShiftM": -0.25,
+      "addedWidthM": 0,
+      "before": {
+        "edgeMin": 2.179,
+        "edgeMax": 2.51,
+        "edgeSpan": 0.331,
+        "maxTangentErrorDeg": 5.297,
+        "edgeMean": 2.419
+      },
+      "after": {
+        "edgeMin": 2.057,
+        "edgeMax": 2.228,
+        "edgeSpan": 0.171,
+        "maxTangentErrorDeg": 3.797,
+        "edgeMean": 2.169
+      },
+      "minRoadClearance": 46.345,
+      "minRailClearance": 2.057,
+      "preservedAccess": false
+    },
+    {
+      "stop": "Улица Олега Кошевого",
+      "sourceId": 1143772678,
+      "status": "retained-good",
+      "before": {
+        "edgeMin": 2.063,
+        "edgeMax": 2.071,
+        "edgeSpan": 0.008,
+        "maxTangentErrorDeg": 0.077,
+        "edgeMean": 2.069
+      },
+      "after": {
+        "edgeMin": 2.063,
+        "edgeMax": 2.071,
+        "edgeSpan": 0.008,
+        "maxTangentErrorDeg": 0.077,
+        "edgeMean": 2.069
+      }
+    },
+    {
+      "stop": "Сады",
+      "sourceId": 1143772689,
+      "status": "retained-good",
+      "before": {
+        "edgeMin": 2.068,
+        "edgeMax": 2.104,
+        "edgeSpan": 0.036,
+        "maxTangentErrorDeg": 0.387,
+        "edgeMean": 2.079
+      },
+      "after": {
+        "edgeMin": 2.068,
+        "edgeMax": 2.104,
+        "edgeSpan": 0.036,
+        "maxTangentErrorDeg": 0.387,
+        "edgeMean": 2.079
+      }
+    },
+    {
+      "stop": "ТУРР",
+      "sourceId": 3344141199,
+      "status": "retained-good",
+      "before": {
+        "edgeMin": 2.004,
+        "edgeMax": 2.072,
+        "edgeSpan": 0.068,
+        "maxTangentErrorDeg": 0.735,
+        "edgeMean": 2.052
+      },
+      "after": {
+        "edgeMin": 2.004,
+        "edgeMax": 2.072,
+        "edgeSpan": 0.068,
+        "maxTangentErrorDeg": 0.735,
+        "edgeMean": 2.052
+      }
+    },
+    {
+      "stop": "КЭМЗ",
+      "sourceId": 1142982551,
+      "status": "retained-good",
+      "before": {
+        "edgeMin": 2.07,
+        "edgeMax": 2.151,
+        "edgeSpan": 0.081,
+        "maxTangentErrorDeg": 0.932,
+        "edgeMean": 2.096
+      },
+      "after": {
+        "edgeMin": 2.07,
+        "edgeMax": 2.151,
+        "edgeSpan": 0.081,
+        "maxTangentErrorDeg": 0.932,
+        "edgeMean": 2.096
+      }
+    },
+    {
+      "stop": "Кемдор",
+      "sourceId": 1142982605,
+      "status": "retained-good",
+      "before": {
+        "edgeMin": 1.977,
+        "edgeMax": 2.075,
+        "edgeSpan": 0.098,
+        "maxTangentErrorDeg": 0.931,
+        "edgeMean": 2.046
+      },
+      "after": {
+        "edgeMin": 1.977,
+        "edgeMax": 2.075,
+        "edgeSpan": 0.098,
+        "maxTangentErrorDeg": 0.931,
+        "edgeMean": 2.046
+      }
+    },
+    {
+      "stop": "Набережная",
+      "sourceId": 3338626360,
+      "status": "bridge-tangent-aligned",
+      "before": [
+        {
+          "edgeMin": 2.138,
+          "edgeMax": 2.303,
+          "edgeSpan": 0.165,
+          "maxTangentErrorDeg": 2.977,
+          "edgeMean": 2.221
+        },
+        {
+          "edgeMin": 2.303,
+          "edgeMax": 2.47,
+          "edgeSpan": 0.167,
+          "maxTangentErrorDeg": 3.618,
+          "edgeMean": 2.398
+        },
+        {
+          "edgeMin": 2.288,
+          "edgeMax": 2.47,
+          "edgeSpan": 0.182,
+          "maxTangentErrorDeg": 4.029,
+          "edgeMean": 2.395
+        },
+        {
+          "edgeMin": 2.161,
+          "edgeMax": 2.288,
+          "edgeSpan": 0.127,
+          "maxTangentErrorDeg": 3.909,
+          "edgeMean": 2.208
+        }
+      ],
+      "after": [
+        {
+          "edgeMin": 2.469,
+          "edgeMax": 2.469,
+          "edgeSpan": 0.0,
+          "maxTangentErrorDeg": 0.001,
+          "edgeMean": 2.469
+        },
+        {
+          "edgeMin": 2.47,
+          "edgeMax": 2.494,
+          "edgeSpan": 0.024,
+          "maxTangentErrorDeg": 2.335,
+          "edgeMean": 2.482
+        },
+        {
+          "edgeMin": 2.47,
+          "edgeMax": 2.499,
+          "edgeSpan": 0.029,
+          "maxTangentErrorDeg": 2.341,
+          "edgeMean": 2.486
+        },
+        {
+          "edgeMin": 2.438,
+          "edgeMax": 2.47,
+          "edgeSpan": 0.032,
+          "maxTangentErrorDeg": 1.853,
+          "edgeMean": 2.453
+        }
+      ],
+      "minRailClearance": 2.437,
+      "grade": "native bridge deck + river approach"
+    },
+    {
+      "stop": "Набережная",
+      "sourceId": 906027271,
+      "status": "bridge-tangent-aligned",
+      "before": [
+        {
+          "edgeMin": 2.874,
+          "edgeMax": 3.3,
+          "edgeSpan": 0.426,
+          "maxTangentErrorDeg": 7.391,
+          "edgeMean": 3.088
+        },
+        {
+          "edgeMin": 2.469,
+          "edgeMax": 2.874,
+          "edgeSpan": 0.405,
+          "maxTangentErrorDeg": 8.363,
+          "edgeMean": 2.646
+        },
+        {
+          "edgeMin": 2.455,
+          "edgeMax": 2.567,
+          "edgeSpan": 0.111,
+          "maxTangentErrorDeg": 3.262,
+          "edgeMean": 2.493
+        },
+        {
+          "edgeMin": 2.566,
+          "edgeMax": 2.69,
+          "edgeSpan": 0.124,
+          "maxTangentErrorDeg": 3.118,
+          "edgeMean": 2.633
+        }
+      ],
+      "after": [
+        {
+          "edgeMin": 2.47,
+          "edgeMax": 2.472,
+          "edgeSpan": 0.002,
+          "maxTangentErrorDeg": 0.393,
+          "edgeMean": 2.471
+        },
+        {
+          "edgeMin": 2.421,
+          "edgeMax": 2.472,
+          "edgeSpan": 0.051,
+          "maxTangentErrorDeg": 4.76,
+          "edgeMean": 2.444
+        },
+        {
+          "edgeMin": 2.427,
+          "edgeMax": 2.471,
+          "edgeSpan": 0.044,
+          "maxTangentErrorDeg": 3.404,
+          "edgeMean": 2.446
+        },
+        {
+          "edgeMin": 2.47,
+          "edgeMax": 2.479,
+          "edgeSpan": 0.01,
+          "maxTangentErrorDeg": 1.08,
+          "edgeMean": 2.474
+        }
+      ],
+      "minRailClearance": 2.42,
+      "grade": "native bridge deck + river approach"
+    }
+  ],
+  "changes": [
+    {
+      "object": {
+        "id": "5a37da8809a45d739dae1b23873ab4f6",
+        "kind": "TramPlatform",
+        "position": [
+          -2806.415,
+          0.012,
+          -4677.507
+        ],
+        "yaw": 185.6844,
+        "stretch": [
+          2.30589,
+          0.71,
+          2.8
+        ],
+        "group": "Трамвай №10 · Железнодорожный вокзал",
+        "sourceId": 3336729976,
+        "source": "OSM tram stop; footprint inferred from safe clearances",
+        "detail": "island",
+        "stop": "Железнодорожный вокзал",
+        "direction": 0
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "354be1ec9db35a3eb91a6b6d23b0e3bb",
+        "kind": "Curb",
+        "position": [
+          -2807.47,
+          0.012,
+          -4677.403
+        ],
+        "yaw": 185.6844,
+        "stretch": [
+          1,
+          1,
+          5.63901
+        ],
+        "group": "Трамвай №10 · Железнодорожный вокзал",
+        "sourceId": 3336729976,
+        "source": "Outer edge of fitted boarding pad",
+        "detail": "access-curb-first",
+        "stop": "Железнодорожный вокзал",
+        "direction": 0
+      },
+      "parents": [
+        "cea56b8ea259524a9f65ef9c5c6e88fb"
+      ]
+    },
+    {
+      "object": {
+        "id": "4790107ddb555b1fa52de6cb47c7b0eb",
+        "kind": "TramSign",
+        "position": [
+          -2808.28,
+          0.183,
+          -4690.286
+        ],
+        "yaw": 5.6844,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Трамвай №10 · Железнодорожный вокзал",
+        "sourceId": 3336729976,
+        "source": "OSM stop position; right boarding side",
+        "detail": "marker",
+        "stop": "Железнодорожный вокзал",
+        "direction": 0
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "5a6b35af74f15c68926df0acaff077c1",
+        "kind": "Curb",
+        "position": [
+          -2808.734,
+          0.012,
+          -4690.098
+        ],
+        "yaw": 185.6844,
+        "stretch": [
+          1,
+          1,
+          0.62064
+        ],
+        "group": "Трамвай №10 · Железнодорожный вокзал",
+        "sourceId": 3336729976,
+        "source": "Outer edge of fitted boarding pad",
+        "detail": "access-curb-second",
+        "stop": "Железнодорожный вокзал",
+        "direction": 0
+      },
+      "parents": [
+        "cea56b8ea259524a9f65ef9c5c6e88fb"
+      ]
+    },
+    {
+      "object": {
+        "id": "8abd0fd1429756f48915b31d7e5ae259",
+        "kind": "TramPlatform",
+        "position": [
+          -1304.992,
+          0.012,
+          -1071.676
+        ],
+        "yaw": 36.864,
+        "stretch": [
+          1.48236,
+          0.71,
+          2.8
+        ],
+        "group": "Трамвай №10 · Бор",
+        "sourceId": 3338626359,
+        "source": "OSM tram stop; footprint inferred from safe clearances",
+        "detail": "island",
+        "stop": "Бор",
+        "direction": 0
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "5fdbb8fbbd1f5607a8940e4ddc497aac",
+        "kind": "Curb",
+        "position": [
+          -1304.424,
+          0.012,
+          -1072.102
+        ],
+        "yaw": 36.864,
+        "stretch": [
+          1,
+          1,
+          5.29365
+        ],
+        "group": "Трамвай №10 · Бор",
+        "sourceId": 3338626359,
+        "source": "Outer edge of fitted boarding pad",
+        "detail": "access-curb-first",
+        "stop": "Бор",
+        "direction": 0
+      },
+      "parents": [
+        "cea56b8ea259524a9f65ef9c5c6e88fb"
+      ]
+    },
+    {
+      "object": {
+        "id": "6a415ca9fd25550398af9cfd2c0bc253",
+        "kind": "TramSign",
+        "position": [
+          -1297.061,
+          0.183,
+          -1061.499
+        ],
+        "yaw": 216.864,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Трамвай №10 · Бор",
+        "sourceId": 3338626359,
+        "source": "OSM stop position; right boarding side",
+        "detail": "marker",
+        "stop": "Бор",
+        "direction": 0
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "e6df51ab5a37584caa3d5cb286fa1130",
+        "kind": "Curb",
+        "position": [
+          -1296.779,
+          0.012,
+          -1061.905
+        ],
+        "yaw": 36.864,
+        "stretch": [
+          1,
+          1,
+          0.62795
+        ],
+        "group": "Трамвай №10 · Бор",
+        "sourceId": 3338626359,
+        "source": "Outer edge of fitted boarding pad",
+        "detail": "access-curb-second",
+        "stop": "Бор",
+        "direction": 0
+      },
+      "parents": [
+        "cea56b8ea259524a9f65ef9c5c6e88fb"
+      ]
+    },
+    {
+      "object": {
+        "id": "a92c7b4630b3552799abd3e84ab28b0f",
+        "kind": "TramPlatform",
+        "position": [
+          -1052.937,
+          0.012,
+          -226.904
+        ],
+        "yaw": 21.5555,
+        "stretch": [
+          1.36471,
+          0.71,
+          2.8
+        ],
+        "group": "Трамвай №10 · Дворец культуры шахтёров",
+        "sourceId": 3170777598,
+        "source": "OSM tram stop; footprint inferred from safe clearances",
+        "detail": "island",
+        "stop": "Дворец культуры шахтёров",
+        "direction": 0
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "f413a75d78d75b61b6b889dccc4549f8",
+        "kind": "Curb",
+        "position": [
+          -1052.323,
+          0.012,
+          -227.147
+        ],
+        "yaw": 21.5555,
+        "stretch": [
+          1,
+          1,
+          7.0
+        ],
+        "group": "Трамвай №10 · Дворец культуры шахтёров",
+        "sourceId": 3170777598,
+        "source": "Outer edge of fitted boarding pad",
+        "detail": "outer-curb",
+        "stop": "Дворец культуры шахтёров",
+        "direction": 0
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "a400a9be6d48502892567494ef37a393",
+        "kind": "TramSign",
+        "position": [
+          -1048.021,
+          0.183,
+          -214.977
+        ],
+        "yaw": 201.5555,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Трамвай №10 · Дворец культуры шахтёров",
+        "sourceId": 3170777598,
+        "source": "OSM stop position; right boarding side",
+        "detail": "marker",
+        "stop": "Дворец культуры шахтёров",
+        "direction": 0
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "797420836b7155ddb3fd54c07383d087",
+        "kind": "TramPlatform",
+        "position": [
+          -30.858,
+          0.012,
+          3928.528
+        ],
+        "yaw": 9.0176,
+        "stretch": [
+          1.36471,
+          0.71,
+          2.8
+        ],
+        "group": "Трамвай №10 · Шахта «Северная»",
+        "sourceId": 1143772569,
+        "source": "OSM tram stop; footprint inferred from safe clearances",
+        "detail": "island",
+        "stop": "Шахта «Северная»",
+        "direction": 1
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "1aeb0d6909cf5d0ea43179014ceaa685",
+        "kind": "Curb",
+        "position": [
+          -30.206,
+          0.012,
+          3928.424
+        ],
+        "yaw": 9.0176,
+        "stretch": [
+          1,
+          1,
+          7.0
+        ],
+        "group": "Трамвай №10 · Шахта «Северная»",
+        "sourceId": 1143772569,
+        "source": "Outer edge of fitted boarding pad",
+        "detail": "outer-curb",
+        "stop": "Шахта «Северная»",
+        "direction": 1
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "621094f2de885dd98fad974682a6329c",
+        "kind": "TramSign",
+        "position": [
+          -28.648,
+          0.183,
+          3941.238
+        ],
+        "yaw": 189.0176,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Трамвай №10 · Шахта «Северная»",
+        "sourceId": 1143772569,
+        "source": "OSM stop position; right boarding side",
+        "detail": "marker",
+        "stop": "Шахта «Северная»",
+        "direction": 1
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "31295bfceef25012af15006be6febd68",
+        "kind": "TramPlatform",
+        "position": [
+          -1659.834,
+          5.41,
+          -1559.968
+        ],
+        "yaw": 36.6747,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.69928
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated tram stop; matching native bridge grade",
+        "detail": "bridge-pad-0",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -0.5086,
+        "roll": -0.3659
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "93008e3ca0115034929558f4f18b079a",
+        "kind": "Curb",
+        "position": [
+          -1659.304,
+          5.406,
+          -1560.363
+        ],
+        "yaw": 36.6747,
+        "stretch": [
+          1,
+          1,
+          1.7482
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated stop; grade-following curb",
+        "detail": "bridge-curb-0",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -0.5037,
+        "roll": -0.3625
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "85883ef266bf5f60b6445e58288747d7",
+        "kind": "TramPlatform",
+        "position": [
+          -1657.745,
+          5.441,
+          -1557.164
+        ],
+        "yaw": 36.6248,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.69913
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated tram stop; matching native bridge grade",
+        "detail": "bridge-pad-1",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -0.546,
+        "roll": -0.3916
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "38531f3527a65a1a8c93b9788baafd22",
+        "kind": "Curb",
+        "position": [
+          -1657.216,
+          5.437,
+          -1557.558
+        ],
+        "yaw": 36.6248,
+        "stretch": [
+          1,
+          1,
+          1.74781
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated stop; grade-following curb",
+        "detail": "bridge-curb-1",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -0.5406,
+        "roll": -0.3878
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "cc905f4fa4a15de29e9bdc024eba3c23",
+        "kind": "TramPlatform",
+        "position": [
+          -1655.66,
+          5.475,
+          -1554.359
+        ],
+        "yaw": 42.3683,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.69851
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated tram stop; matching native bridge grade",
+        "detail": "bridge-pad-2",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -0.5392,
+        "roll": -0.4753
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "d8e388f7d46e572cb6cd142b3bda870b",
+        "kind": "Curb",
+        "position": [
+          -1655.172,
+          5.469,
+          -1554.804
+        ],
+        "yaw": 42.3683,
+        "stretch": [
+          1,
+          1,
+          1.74628
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated stop; grade-following curb",
+        "detail": "bridge-curb-2",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -0.5329,
+        "roll": -0.4698
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "98c8a69f8c705d7db8f2a6193da54756",
+        "kind": "TramPlatform",
+        "position": [
+          -1653.307,
+          5.508,
+          -1551.779
+        ],
+        "yaw": 41.423,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.70186
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated tram stop; matching native bridge grade",
+        "detail": "bridge-pad-3",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -0.5874,
+        "roll": -0.4998
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "bf307cd5e68c55a4b89de8dc36443760",
+        "kind": "Curb",
+        "position": [
+          -1652.812,
+          5.502,
+          -1552.215
+        ],
+        "yaw": 41.423,
+        "stretch": [
+          1,
+          1,
+          1.75465
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated stop; grade-following curb",
+        "detail": "bridge-curb-3",
+        "stop": "Набережная",
+        "direction": 0,
+        "tilt": -0.5804,
+        "roll": -0.4939
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "8f52efb0fe3d586099afc8eb8a0fb75c",
+        "kind": "TramSign",
+        "position": [
+          -1651.593,
+          5.702,
+          -1550.078
+        ],
+        "yaw": 221.423,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 3338626360,
+        "source": "Mapped elevated platform marker",
+        "detail": "marker",
+        "stop": "Набережная",
+        "direction": 0
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "ec90d8bf123c596ca5f120550703b0ef",
+        "kind": "TramPlatform",
+        "position": [
+          -1659.57,
+          5.63,
+          -1543.529
+        ],
+        "yaw": 222.1818,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.6956
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated tram stop; matching native bridge grade",
+        "detail": "bridge-pad-0",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 0.6828,
+        "roll": 0.643
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "0cfd588eae7d5af5b8a881764f6f84af",
+        "kind": "Curb",
+        "position": [
+          -1660.059,
+          5.637,
+          -1543.086
+        ],
+        "yaw": 222.1818,
+        "stretch": [
+          1,
+          1,
+          1.739
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated stop; grade-following curb",
+        "detail": "bridge-curb-0",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 0.6919,
+        "roll": 0.6517
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "544ef40176ec5aabb734d98de4546fc2",
+        "kind": "TramPlatform",
+        "position": [
+          -1661.905,
+          5.589,
+          -1546.106
+        ],
+        "yaw": 221.7549,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.69443
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated tram stop; matching native bridge grade",
+        "detail": "bridge-pad-1",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 0.6372,
+        "roll": 0.5905
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "7bc0873b7d7a5923aaaa457b99780916",
+        "kind": "Curb",
+        "position": [
+          -1662.398,
+          5.595,
+          -1545.666
+        ],
+        "yaw": 221.7549,
+        "stretch": [
+          1,
+          1,
+          1.73608
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated stop; grade-following curb",
+        "detail": "bridge-curb-1",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 0.6454,
+        "roll": 0.5982
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "4860aeb2bdf45be685241fd5a2e3a59e",
+        "kind": "TramPlatform",
+        "position": [
+          -1664.217,
+          5.55,
+          -1548.696
+        ],
+        "yaw": 213.5913,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.69911
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated tram stop; matching native bridge grade",
+        "detail": "bridge-pad-2",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 0.6582,
+        "roll": 0.4553
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "7b853f401e605e3593a1399354319019",
+        "kind": "Curb",
+        "position": [
+          -1664.767,
+          5.555,
+          -1548.331
+        ],
+        "yaw": 213.5913,
+        "stretch": [
+          1,
+          1,
+          1.74778
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated stop; grade-following curb",
+        "detail": "bridge-curb-2",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 0.665,
+        "roll": 0.46
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "8bd2a244b7ca5f54b26c06ff8b0d72d0",
+        "kind": "TramPlatform",
+        "position": [
+          -1666.151,
+          5.51,
+          -1551.608
+        ],
+        "yaw": 213.1461,
+        "stretch": [
+          1.36471,
+          0.71,
+          0.70017
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated tram stop; matching native bridge grade",
+        "detail": "bridge-pad-3",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 0.6111,
+        "roll": 0.415
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "7d9e0efe159b5c3b9e9f1608615d5ecb",
+        "kind": "Curb",
+        "position": [
+          -1666.704,
+          5.515,
+          -1551.247
+        ],
+        "yaw": 213.1461,
+        "stretch": [
+          1,
+          1,
+          1.75042
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated stop; grade-following curb",
+        "detail": "bridge-curb-3",
+        "stop": "Набережная",
+        "direction": 1,
+        "tilt": 0.617,
+        "roll": 0.4191
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    },
+    {
+      "object": {
+        "id": "93f87453bd325aaea5af3f758781def3",
+        "kind": "TramSign",
+        "position": [
+          -1667.598,
+          5.657,
+          -1553.53
+        ],
+        "yaw": 33.1461,
+        "stretch": [
+          1,
+          1,
+          1
+        ],
+        "group": "Трамвай №10 · Набережная",
+        "sourceId": 906027271,
+        "source": "Mapped elevated platform marker",
+        "detail": "marker",
+        "stop": "Набережная",
+        "direction": 1
+      },
+      "parents": [
+        "b69dfca4646b559cb2fd0af5bfafbb77"
+      ]
+    }
+  ],
+  "counts": {
+    "TramPlatform": 12,
+    "Curb": 14,
+    "TramSign": 6
+  }
+}

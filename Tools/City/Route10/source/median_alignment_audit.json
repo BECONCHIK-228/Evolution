@@ -1,0 +1,140 @@
+{
+  "routeCurves": 2403,
+  "changedCurves": 116,
+  "nodeCount": 2407,
+  "graphPreserved": true,
+  "allNonChangedEdgesByteEqual": true,
+  "allElevationExact": true,
+  "allBedAndCrossingMetadataExact": true,
+  "geometry": {
+    "before": {
+      "minRadiusM": 39.74978651186678,
+      "tightestEdge": 2206,
+      "maxSeamHeadingDeg": 3.078324659199975e-06,
+      "tightRadiusUnder15": 0
+    },
+    "after": {
+      "minRadiusM": 41.59023918188612,
+      "tightestEdge": 2206,
+      "maxSeamHeadingDeg": 3.306651113363206e-06,
+      "tightRadiusUnder15": 0
+    }
+  },
+  "sections": [
+    {
+      "name": "wide main",
+      "range": [
+        121,
+        262
+      ],
+      "before": {
+        "samples": 44,
+        "medianOffsetM": 3.4041969838440074,
+        "maxOffsetM": 4.116531897918219,
+        "minRailAxisRoadEdgeM": 3.040031239247811,
+        "minPairSpacingM": 3.527509685851931,
+        "maxPairSpacingM": 3.874672386233156
+      },
+      "after": {
+        "samples": 44,
+        "medianOffsetM": 0.009381609600534802,
+        "maxOffsetM": 0.1717853451110587,
+        "minRailAxisRoadEdgeM": 6.980379792039631,
+        "minPairSpacingM": 3.527401179342824,
+        "maxPairSpacingM": 3.874564148628994
+      }
+    },
+    {
+      "name": "wide all including tapers",
+      "range": [
+        52,
+        316
+      ],
+      "before": {
+        "samples": 78,
+        "medianOffsetM": 3.6172584406396227,
+        "maxOffsetM": 4.478096448582486,
+        "minRailAxisRoadEdgeM": 2.6992208283144423,
+        "minPairSpacingM": 3.2175209154161077,
+        "maxPairSpacingM": 3.874672386233156
+      },
+      "after": {
+        "samples": 78,
+        "medianOffsetM": 0.03129374142018593,
+        "maxOffsetM": 4.369862485857712,
+        "minRailAxisRoadEdgeM": 2.6952865373920742,
+        "minPairSpacingM": 3.216688039365701,
+        "maxPairSpacingM": 3.874564148628994
+      }
+    },
+    {
+      "name": "screenshot main",
+      "range": [
+        493,
+        658
+      ],
+      "before": {
+        "samples": 55,
+        "medianOffsetM": 1.8116952028395916,
+        "maxOffsetM": 2.4056575259987154,
+        "minRailAxisRoadEdgeM": 0.5096611120713281,
+        "minPairSpacingM": 3.6923306723300033,
+        "maxPairSpacingM": 3.955752365960808
+      },
+      "after": {
+        "samples": 55,
+        "medianOffsetM": 0.024559201043452994,
+        "maxOffsetM": 0.14376442238034048,
+        "minRailAxisRoadEdgeM": 2.7375349794284216,
+        "minPairSpacingM": 3.6965282718214656,
+        "maxPairSpacingM": 3.9580340266343725
+      }
+    },
+    {
+      "name": "screenshot center",
+      "range": [
+        510,
+        597
+      ],
+      "before": {
+        "samples": 25,
+        "medianOffsetM": 1.9930246756718146,
+        "maxOffsetM": 2.3261825739076,
+        "minRailAxisRoadEdgeM": 0.608951256669058,
+        "minPairSpacingM": 3.847986476542689,
+        "maxPairSpacingM": 3.8877043533540614
+      },
+      "after": {
+        "samples": 25,
+        "medianOffsetM": 0.008294549454668676,
+        "maxOffsetM": 0.05076227859433935,
+        "minRailAxisRoadEdgeM": 2.8975399327178835,
+        "minPairSpacingM": 3.8492168827809827,
+        "maxPairSpacingM": 3.8854534882891016
+      }
+    },
+    {
+      "name": "screenshot all including tapers",
+      "range": [
+        470,
+        724
+      ],
+      "before": {
+        "samples": 89,
+        "medianOffsetM": 1.2592472762463345,
+        "maxOffsetM": 2.4056575259987154,
+        "minRailAxisRoadEdgeM": 0.5096611120713281,
+        "minPairSpacingM": 3.6923306723300033,
+        "maxPairSpacingM": 4.302845377270877
+      },
+      "after": {
+        "samples": 89,
+        "medianOffsetM": 0.03923008798939165,
+        "maxOffsetM": 0.44864733810729707,
+        "minRailAxisRoadEdgeM": 2.540300366189864,
+        "minPairSpacingM": 3.6965282718214656,
+        "maxPairSpacingM": 4.304444730612002
+      }
+    }
+  ]
+}

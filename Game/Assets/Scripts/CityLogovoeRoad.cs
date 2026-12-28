@@ -14,6 +14,34 @@ namespace Panos.City
         private CityOverrides logovoeSourceEdits;
         private const float LogovoeDash = 3f, LogovoePeriod = 9f;
 
+        // Replace only a longitudinal author wire when a current route-10 native
+        // conductor of the same original renderer mode actually occupies its corridor.
+        // Exact presence, tangent and 4m horizontal bounds retain unrelated wires and fallbacks.
+        private bool Route10NativeConductorReplaces(int mode,Transform root,Vector3 a,Vector3 b)
+        {
+            var net=Resources.Load<TramNetwork>(TramNetwork.Resource);
+            if(!net||!net.HasRoute(TramNetwork.KemerovoRoute))return false;
+            var world=root.TransformPoint((a+b)*.5f);var tangent=root.TransformDirection(b-a);
+            Vector2 p=new(world.x,world.z),dir=new(tangent.x,tangent.z);dir=dir.normalized;
+            if(dir.sqrMagnitude<.5f)return false;
+            var cell=new Vector2Int(Mathf.FloorToInt(world.x/CityData.CellSize),Mathf.FloorToInt(world.z/CityData.CellSize));
+            // The authored old segment can straddle the tile seam while its native replacement belongs
+            // to a neighbouring tile. Never choose another mode or a crossed branch.
+            for(int x=cell.x-1;x<=cell.x+1;x++)for(int z=cell.y-1;z<=cell.y+1;z++)
+            {
+                if(!TryRoute10ContactTile(new Vector2Int(x,z),out var t)||t.lines==null)continue;
+                foreach(var row in t.lines)
+                {
+                    if(row.legacy!=mode)continue;
+                    Vector2 u=new(row.a.x,row.a.z),v=new(row.b.x-row.a.x,row.b.z-row.a.z);
+                    if(v.sqrMagnitude<.0001f||Mathf.Abs(Vector2.Dot(dir,v.normalized))<.90f)continue;
+                    float q=Mathf.Clamp01(Vector2.Dot(p-u,v)/v.sqrMagnitude);
+                    if((p-u-v*q).sqrMagnitude<=16f&&Mathf.Abs(world.y-Mathf.Lerp(row.a.y,row.b.y,q))<1.0f)return true;
+                }
+            }
+            return false;
+        }
+
         // Explicit source way IDs, never a spatial wildcard or a replacement of
         // ManualEdits. Only the two shared Raduga ways are partially selected.
         private static readonly Dictionary<long, int> LogovoeLanes = new()
@@ -112,6 +140,7 @@ namespace Panos.City
             Strip(streets,path,half,.075f);
             var original=Roads.Find(r=>r.Id==road.Id)??road;
             var gaps=Junctions(original,path);
+            Route10LegacyGaugeGap(road,path,gaps);
             bool shared=LogovoeShared(way);
             bool bridge=LogovoeBridge(way);
             bool shakhterov=ShakhterovSouth(way);
@@ -120,7 +149,8 @@ namespace Panos.City
             bool outerWalk=shakhterov || (shared && (way==105161343 || way==1314423502));
             if(bridge || (!shared && !shakhterov))
                 Strip(sidewalks,path,half+1.4f,.035f); // preserve unverified approach/deck
-            foreach(var span in LogovoeOpen(length,gaps))
+            var walkGaps=Route10WithApproach(gaps,Route10PairApproach(road,path,-1));
+            foreach(var span in LogovoeOpen(length,walkGaps))
             {
                 var piece=LogovoeSlice(path,distances,span.start,span.end);
                 if(piece.Length<2)continue;
@@ -136,6 +166,12 @@ namespace Panos.City
                         curbs.Quad(b+Vector3.up*.075f,a+Vector3.up*.075f,a+Vector3.up*.18f,b+Vector3.up*.18f);
                     }
                 }
+            }
+            var paintGaps=Route10WithApproach(gaps,Route10PairApproach(road,path,0));
+            foreach(var span in LogovoeOpen(length,paintGaps))
+            {
+                var piece=LogovoeSlice(path,distances,span.start,span.end);
+                if(piece.Length<2)continue;
                 // Visible edge paint; on the joined highway the inner edges are
                 // represented by the single double centre line below instead.
                 Strip(lines,piece,.055f,.092f,-half+.22f);
@@ -177,7 +213,7 @@ namespace Panos.City
                     for(int i=0;i<=n;i++)
                     {
                         var p=LogovoeAt(forward.Points,dist,Mathf.Lerp(span.start,span.end,(float)i/n));
-                        float best=81f;Vector3 q=default;
+                        float best=169f;Vector3 q=default;
                         foreach(var r in others)
                         for(int j=1;j<r.Points.Length;j++)
                         {
@@ -187,7 +223,8 @@ namespace Panos.City
                             float dd=(k-p).sqrMagnitude;
                             if(dd<best){best=dd;q=k;}
                         }
-                        if(best>=81f || best<4f) {Emit();continue;}
+                        if(best>=169f || best<4f ||
+                            (best>=81f && !Route10JoinedCenterAllowed((p+q)*.5f))) {Emit();continue;}
                         var centre=(p+q)*.5f;
                         if(mid.Count>0 && (mid[^1]-centre).sqrMagnitude>36f)Emit();
                         mid.Add(centre);
@@ -415,18 +452,50 @@ namespace Panos.City
             {
                 var dist=LogovoeDistances(piece);
                 if(dist[^1]<.02f)continue;
-                Strip(rails,piece,.033f,.105f,-.762f);
-                Strip(rails,piece,.033f,.105f,.762f);
+                // Leave any non-route branch intact; where №10 exists, avoid a second steel mesh.
+                var uncovered=new List<Vector3>();
+                void DrawLegacy()
+                {
+                    if(uncovered.Count>1)
+                    {
+                        var pts=uncovered.ToArray(); Strip(rails,pts,.033f,.105f,-.762f); Strip(rails,pts,.033f,.105f,.762f);
+                    }
+                    uncovered.Clear();
+                }
+                for(int j=1;j<piece.Length;j++)
+                {
+                    var p0=piece[j-1];var p1=piece[j];int n=Mathf.Max(1,Mathf.CeilToInt(Vector3.Distance(p0,p1)/4f));
+                    for(int k=0;k<n;k++)
+                    {
+                        var a=Vector3.Lerp(p0,p1,(float)k/n);var b=Vector3.Lerp(p0,p1,(float)(k+1)/n);
+                        if(TramNetwork.CoversLegacy((a+b)*.5f+origin,b-a,1.35f)||TramNetwork.Covers((a+b)*.5f+origin,b-a,1.35f)){DrawLegacy();continue;}
+                        if(uncovered.Count==0)uncovered.Add(a);
+                        uncovered.Add(b);
+                    }
+                }
+                DrawLegacy();
                 if(edits.raduga.contactWires)
                     for(int j=1;j<piece.Length;j++)
-                        Tube(wires,piece[j-1]+Vector3.up*5.8f,piece[j]+Vector3.up*5.8f,.012f,5);
+                    {
+                        var p0=piece[j-1];var p1=piece[j];int n=Mathf.Max(1,Mathf.CeilToInt(Vector3.Distance(p0,p1)/4f));
+                        for(int k=0;k<n;k++)
+                        {
+                            var a=Vector3.Lerp(p0,p1,(float)k/n);var b=Vector3.Lerp(p0,p1,(float)(k+1)/n);
+                            if(!TramNetwork.CoversLegacy((a+b)*.5f+origin,b-a,1.35f))Tube(wires,a+Vector3.up*5.8f,b+Vector3.up*5.8f,.012f,5);
+                        }
+                    }
                 // Different confirmed surfaces; the unknown transition stays neutral.
                 int samples=Mathf.Max(1,Mathf.CeilToInt(dist[^1]/3f));
                 for(int i=0;i<samples;i++)
                 {
                     float a=dist[^1]*i/samples,b=dist[^1]*(i+1)/samples;
                     var span=LogovoeSlice(piece,dist,a,b);
-                    float x=LogovoeAt(piece,dist,(a+b)*.5f).x+origin.x;
+                    var mid=LogovoeAt(piece,dist,(a+b)*.5f);
+                    var tangent=(LogovoeAt(piece,dist,b)-LogovoeAt(piece,dist,a)).normalized;
+                    // The corrected native stage-0 paired paths own their bedding. Don't leave
+                    // old offset white strips under them; never mask true authored/deck stages.
+                    if(TramNetwork.CoversLegacy(mid+origin,tangent,1.35f))continue;
+                    float x=mid.x+origin.x;
                     if(track<2 && x>=pavedUntil)Strip(bed,span,1.42f,.069f);
                     else if(track>=2 || x<=greenAfter)Strip(gravel,span,1.15f,.035f);
                 }
@@ -435,6 +504,7 @@ namespace Panos.City
                     var p=LogovoeAt(piece,dist,t);float x=p.x+origin.x;
                     if(track<2&&x>greenAfter)continue;
                     var tangent=(LogovoeAt(piece,dist,t+.15f)-LogovoeAt(piece,dist,t-.15f)).normalized;
+                    if(TramNetwork.CoversLegacy(p+origin,tangent,1.35f)||TramNetwork.Covers(p+origin,tangent,1.35f))continue;
                     var side=Vector3.Cross(tangent,Vector3.up)*1.03f;
                     Box(ties,p-side+Vector3.up*.037f,p+side+Vector3.up*.037f,.19f,.032f);
                 }

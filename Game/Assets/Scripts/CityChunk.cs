@@ -151,25 +151,7 @@ namespace Panos.City
             logovoeSourceEdits = edits;
             // Keep the original elevations in the file; the editable city uses a common ground plane.
             reader.BaseStream.Position += (CityData.TerrainSteps + 1) * (CityData.TerrainSteps + 1) * sizeof(float);
-            var ground = new MeshBuffer();
-            // Keep ground triangles below the physics mesh edge-length limit.
-            const int groundDivisions = 4;
-            const float step = (float)CityData.CellSize / groundDivisions;
-            for (int z = 0; z < groundDivisions; z++)
-            for (int x = 0; x < groundDivisions; x++)
-            {
-                var corner = new Vector3(x * step, GroundHeight, z * step);
-                ground.Quad(corner, corner + Vector3.forward * step, corner + new Vector3(step, 0, step),
-                    corner + Vector3.right * step, true);
-            }
-            AddMesh("Рельеф", ground, materials[0], collision, physics[0]);
-
-            var water = new MeshBuffer();
-            int waterTriangles = reader.ReadInt32();
-            for (int i = 0; i < waterTriangles; i++)
-                water.Triangle(OnPlane(ReadPoint(reader), .02f), OnPlane(ReadPoint(reader), .02f),
-                    OnPlane(ReadPoint(reader), .02f), true);
-            AddMesh("Вода", water, materials[1], false);
+            BuildTerrainAndWater(reader, materials, physics, collision);
 
             var streets = new MeshBuffer();
             var sidewalks = new MeshBuffer();
@@ -190,6 +172,7 @@ namespace Panos.City
                     road.Profile = changed.profile;
                     if (changed.width > 0) road.Width = changed.width;
                 }
+                if (changed == null || changed.points == null || changed.points.Length < 2) ApplyRoute10ApproachElevation(road);
                 Roads.Add(road);
             }
             foreach (var changed in changedRoads.Values)
@@ -222,6 +205,9 @@ namespace Panos.City
                 if (!TryDetailedRoad(road, edits, walkMesh, roadMesh, lines))
                     RenderRoad(road, walkMesh, roadMesh, lines);
             }
+            BuildRoute10JoinedHighway(streets, sidewalks);
+            BuildRoute10JunctionFillets(streets, sidewalks);
+            BuildRoute10WalkwayConnections(sidewalks, streets, materials, physics, collision);
             FinishAvenues(materials, collision, physics[2]);
             AddMesh("Бордюры", curbs, materials[2], collision, tint: CityRoadKit.Tint(CityRoadKit.Style.Concrete));
             AddMesh("Тротуары и дорожки", sidewalks, materials[2], collision, physics[2]);
@@ -231,6 +217,8 @@ namespace Panos.City
             BuildLongShakhterov(data, edits, materials, physics, collision);
             BuildRakitRoad(data, edits, materials, physics, collision);
             BuildLogovoeDetails(edits, materials, physics, collision);
+            BuildRoute10Bridges(materials, physics, collision);
+            BuildRoute10ContactWires(edits, materials);
 
             var walls = new MeshBuffer();
             var roofs = new MeshBuffer();
@@ -431,6 +419,8 @@ namespace Panos.City
                 return;
             }
             if (TryRenderLogovoeRoad(road, sidewalks, streets, lines)) return;
+            if (TryRoute10StockApproach(road, sidewalks, streets, lines)) return;
+            if (TryRoute10RoundedFrontageWalk(road, sidewalks)) return;
             if (road.Kind == 0)
             {
                 Strip(sidewalks, road.Points, road.Width * .5f, .04f);

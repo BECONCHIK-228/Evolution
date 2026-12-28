@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "revision": "4f1b9e7608ec5daebb29efef6ed4d739",
+  "parent": "f37f215fb06f5fbfa6bfd4500e1b096a",
+  "source": "Decorative opposing tracks exact native OSM geometry; existing eight lamp positions refitted without changing their IDs. Native parent StreetRevision unchanged.",
+  "relocations": [
+    {
+      "id": "d2b72a335f3755c986c4ac2f197fc60c",
+      "before": [
+        -2501.019,
+        0.055,
+        -3444.71
+      ],
+      "after": [
+        -2478.526,
+        0.0,
+        -3450.454
+      ],
+      "value": {
+        "id": "d2b72a335f3755c986c4ac2f197fc60c",
+        "kind": "RoadKit/Lamp",
+        "position": [
+          -2478.526,
+          0.0,
+          -3450.454
+        ],
+        "yaw": 201.7625,
+        "scale": 1,
+        "group": "Трамвай №10 · Кузнецкий проспект",
+        "sourceRoad": "448884218880",
+        "cell": [
+          -3,
+          -4
+        ],
+        "osmId": 438363495,
+        "side": "left",
+        "station": 72.62,
+        "roadWidth": 9.75,
+        "clearanceRoad": 1.501,
+        "clearanceRail": 27.122,
+        "clearanceDecorativeRail": 23.533,
+        "clearanceWirePole": 25.762,
+        "heightSource": "ground contact, no new raised footing"
+      },
+      "distance": 23.215
+    },
+    {
+      "id": "aa09349a6a395fbd9a40de396c4f680d",
+      "before": [
+        -2508.588,
+        0.055,
+        -3463.671
+      ],
+      "after": [
+        -2487.208,
+        0.0,
+        -3472.205
+      ],
+      "value": {
+        "id": "aa09349a6a395fbd9a40de396c4f680d",
+        "kind": "RoadKit/Lamp",
+        "position": [
+          -2487.208,
+          0.0,
+          -3472.205
+        ],
+        "yaw": 201.7625,
+        "scale": 1,
+        "group": "Трамвай №10 · Кузнецкий проспект",
+        "sourceRoad": "448884218880",
+        "cell": [
+          -3,
+          -4
+        ],
+        "osmId": 438363495,
+        "side": "left",
+        "station": 96.04,
+        "roadWidth": 9.75,
+        "clearanceRoad": 1.605,
+        "clearanceRail": 27.314,
+        "clearanceDecorativeRail": 23.635,
+        "clearanceWirePole": 26.261,
+        "heightSource": "ground contact, no new raised footing"
+      },
+      "distance": 23.02
+    },
+    {
+      "id": "a014854ad73c5c7cacbbd9aff4f5dae4",
+      "before": [
+        -2523.573,
+        0.055,
+        -3501.207
+      ],
+      "after": [
+        -2502.195,
+        0.0,
+        -3509.744
+      ],
+      "value": {
+        "id": "a014854ad73c5c7cacbbd9aff4f5dae4",
+        "kind": "RoadKit/Lamp",
+        "position": [
+          -2502.195,
+          0.0,
+          -3509.744
+        ],
+        "yaw": 201.7625,
+        "scale": 1,
+        "group": "Трамвай №10 · Кузнецкий проспект",
+        "sourceRoad": "448884218880",
+        "cell": [
+          -3,
+          -4
+        ],
+        "osmId": 438363495,
+        "side": "left",
+        "station": 136.46,
+        "roadWidth": 9.75,
+        "clearanceRoad": 1.783,
+        "clearanceRail": 27.645,
+        "clearanceDecorativeRail": 23.811,
+        "clearanceWirePole": 25.827,
+        "heightSource": "ground contact, no new raised footing"
+      },
+      "distance": 23.02
+    },
+    {
+      "id": "c8c387424a00557c84e9ce61650f0eca",
+      "before": [
+        -2541.139,
+        0.055,
+        -3542.926
+      ],
+      "after": [
+        -2532.627,
+        0.0,
+        -3553.085
+      ],
+      "value": {
+        "id": "c8c387424a00557c84e9ce61650f0eca",
+        "kind": "RoadKit/Lamp",
+        "position": [
+          -2532.627,
+          0.0,
+          -3553.085
+        ],
+        "yaw": 203.144,
+        "scale": 1,
+        "group": "Трамвай №10 · Кузнецкий проспект",
+        "sourceRoad": "448884218880",
+        "cell": [
+          -3,
+          -4
+        ],
+        "osmId": 438363495,
+        "side": "left",
+        "station": 187.87,
+        "roadWidth": 9.75,
+        "clearanceRoad": 0.602,
+        "clearanceRail": 15.873,
+        "clearanceDecorativeRail": 11.84,
+        "clearanceWirePole": 17.591,
+        "heightSource": "ground contact, no new raised footing"
+      },
+      "distance": 13.253
+    },
+    {
+      "id": "fe487000cd475555b9b56bea9799c0ad",
+      "before": [
+        -2575.512,
+        0.055,
+        -3627.208
+      ],
+      "after": [
+        -2564.498,
+        0.0,
+        -3631.499
+      ],
+      "value": {
+        "id": "fe487000cd475555b9b56bea9799c0ad",
+        "kind": "RoadKit/Lamp",
+        "position": [
+          -2564.498,
+          0.0,
+          -3631.499
+        ],
+        "yaw": 201.2744,
+        "scale": 1,
+        "group": "Трамвай №10 · Кузнецкий проспект",
+        "sourceRoad": "448884218880",
+        "cell": [
+          -3,
+          -4
+        ],
+        "osmId": 438363495,
+        "side": "left",
+        "station": 272.71,
+        "roadWidth": 9.75,
+        "clearanceRoad": 0.8,
+        "clearanceRail": 15.987,
+        "clearanceDecorativeRail": 12.01,
+        "clearanceWirePole": 20.476,
+        "heightSource": "ground contact, no new raised footing"
+      },
+      "distance": 11.821
+    },
+    {
+      "id": "44612e609f6f53959a6b5fa67e886be2",
+      "before": [
+        -2788.427,
+        0.2,
+        -4148.378
+      ],
+      "after": [
+        -2799.426,
+        0.0,
+        -4130.533
+      ],
+      "value": {
+        "id": "44612e609f6f53959a6b5fa67e886be2",
+        "kind": "RoadKit/Lamp",
+        "position": [
+          -2799.426,
+          0.0,
+          -4130.533
+        ],
+        "yaw": 202.473,
+        "scale": 1,
+        "group": "Трамвай №10 · Кузнецкий проспект",
+        "sourceRoad": "1363123831808",
+        "cell": [
+          -3,
+          -5
+        ],
+        "osmId": 1331175617,
+        "side": "right",
+        "station": 46.8,
+        "roadWidth": 9.75,
+        "clearanceRoad": 4.659,
+        "clearanceRail": 12.679,
+        "clearanceDecorativeRail": 16.366,
+        "clearanceWirePole": 20.505,
+        "heightSource": "ground contact, no new raised footing"
+      },
+      "distance": 20.962
+    },
+    {
+      "id": "1dc0291022be505aa8d864f02e2c60fc",
+      "before": [
+        -2797.96,
+        0.2,
+        -4182.637
+      ],
+      "after": [
+        -2809.117,
+        0.0,
+        -4187.416
+      ],
+      "value": {
+        "id": "1dc0291022be505aa8d864f02e2c60fc",
+        "kind": "RoadKit/Lamp",
+        "position": [
+          -2809.117,
+          0.0,
+          -4187.416
+        ],
+        "yaw": 186.4443,
+        "scale": 1,
+        "group": "Трамвай №10 · Кузнецкий проспект",
+        "sourceRoad": "1363123831808",
+        "cell": [
+          -3,
+          -5
+        ],
+        "osmId": 1331175617,
+        "side": "right",
+        "station": 99.01,
+        "roadWidth": 9.75,
+        "clearanceRoad": 4.792,
+        "clearanceRail": 6.151,
+        "clearanceDecorativeRail": 10.504,
+        "clearanceWirePole": 4.105,
+        "heightSource": "ground contact, no new raised footing"
+      },
+      "distance": 12.137
+    },
+    {
+      "id": "ba4317f8f2f15a01b7b18aa8b2230b4c",
+      "before": [
+        -2795.901,
+        0.2,
+        -4633.827
+      ],
+      "after": [
+        -2783.891,
+        0.0,
+        -4636.784
+      ],
+      "value": {
+        "id": "ba4317f8f2f15a01b7b18aa8b2230b4c",
+        "kind": "RoadKit/Lamp",
+        "position": [
+          -2783.891,
+          0.0,
+          -4636.784
+        ],
+        "yaw": 179.8031,
+        "scale": 1,
+        "group": "Трамвай №10 · Кузнецкий проспект",
+        "sourceRoad": "1523276628992",
+        "cell": [
+          -3,
+          -5
+        ],
+        "osmId": 1487574833,
+        "side": "left",
+        "station": 115.38,
+        "roadWidth": 9.75,
+        "clearanceRoad": 0.8,
+        "clearanceRail": 17.319,
+        "clearanceDecorativeRail": 13.885,
+        "clearanceWirePole": 16.392,
+        "heightSource": "ground contact, no new raised footing"
+      },
+      "distance": 12.369
+    }
+  ],
+  "failed": [],
+  "count": 8
+}

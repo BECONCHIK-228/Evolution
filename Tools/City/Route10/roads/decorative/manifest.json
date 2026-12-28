@@ -1,0 +1,1341 @@
+{
+  "schema": 1,
+  "junction": "Ленина × Дзержинского",
+  "patch": {
+    "owner": "1040442494976",
+    "cell": [
+      -2,
+      -5
+    ],
+    "vertices": [
+      [
+        -1972.535,
+        -4750.829
+      ],
+      [
+        -1970.689,
+        -4753.431
+      ],
+      [
+        -1970.08,
+        -4752.985
+      ],
+      [
+        -1966.518,
+        -4748.513
+      ],
+      [
+        -1964.88,
+        -4746.394
+      ],
+      [
+        -1964.733,
+        -4745.94
+      ],
+      [
+        -1972.514,
+        -4745.936
+      ]
+    ],
+    "sourceHoleAreaM2": 32.873,
+    "patchAreaM2": 35.453,
+    "guard": [
+      [
+        "1040442494976",
+        9.75,
+        -1975.922,
+        -4741.13
+      ],
+      [
+        "1623524230144",
+        7.0,
+        -1970.724,
+        -4759.208
+      ],
+      [
+        "1623524231168",
+        7.0,
+        -1956.282,
+        -4741.019
+      ]
+    ]
+  },
+  "masks": [
+    {
+      "id": "1040442494976",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 9.75,
+      "profile": true,
+      "p": [
+        -1966.102,
+        -4741.074
+      ],
+      "radius": 9.94,
+      "mode": 0,
+      "reason": "no raised sidewalks/longitudinal strip across enclosed junction"
+    },
+    {
+      "id": "1623524230144",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 7.0,
+      "profile": true,
+      "p": [
+        -1975.894,
+        -4750.981
+      ],
+      "radius": 9.972,
+      "mode": 0,
+      "reason": "no raised sidewalks/longitudinal strip across enclosed junction"
+    },
+    {
+      "id": "1623524231168",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 7.0,
+      "profile": true,
+      "p": [
+        -1963.504,
+        -4750.113
+      ],
+      "radius": 11.733,
+      "mode": 0,
+      "reason": "no raised sidewalks/longitudinal strip across enclosed junction"
+    },
+    {
+      "id": "1339458398208",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 7.0,
+      "profile": true,
+      "p": [
+        -1956.327,
+        -4738.525
+      ],
+      "radius": 2.614,
+      "mode": 0,
+      "reason": "no raised sidewalks/longitudinal strip across enclosed junction"
+    },
+    {
+      "id": "1623524229120",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 7.0,
+      "profile": true,
+      "p": [
+        -1975.761,
+        -4731.934
+      ],
+      "radius": 4.039,
+      "mode": 0,
+      "reason": "no raised sidewalks/longitudinal strip across enclosed junction"
+    },
+    {
+      "id": "1629064752128",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 7.0,
+      "profile": true,
+      "p": [
+        -1975.84,
+        -4738.492
+      ],
+      "radius": 2.76,
+      "mode": 0,
+      "reason": "no raised sidewalks/longitudinal strip across enclosed junction"
+    },
+    {
+      "id": "1629064750080",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 7.0,
+      "profile": false,
+      "p": [
+        -1966.003,
+        -4738.471
+      ],
+      "radius": 10.339,
+      "mode": 0,
+      "reason": "no raised sidewalks/longitudinal strip across enclosed junction"
+    },
+    {
+      "id": "34903931904",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 9.75,
+      "profile": true,
+      "p": [
+        -1977.024,
+        -4759.228
+      ],
+      "radius": 6.42,
+      "mode": 5,
+      "reason": "paint ends at pedestrian crossing/clear conflict boundary"
+    },
+    {
+      "id": "1246192400384",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 9.75,
+      "profile": true,
+      "p": [
+        -2044.001,
+        -4743.501
+      ],
+      "radius": 4.12,
+      "mode": 5,
+      "reason": "paint ends at pedestrian crossing/clear conflict boundary"
+    },
+    {
+      "id": "1210750901248",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 7.0,
+      "profile": true,
+      "p": [
+        -1975.78,
+        -4726.816
+      ],
+      "radius": 1.32,
+      "mode": 5,
+      "reason": "paint ends at pedestrian crossing/clear conflict boundary"
+    },
+    {
+      "id": "1629064751104",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 7.0,
+      "profile": true,
+      "p": [
+        -1956.471,
+        -4730.982
+      ],
+      "radius": 5.17,
+      "mode": 5,
+      "reason": "paint ends at pedestrian crossing/clear conflict boundary"
+    },
+    {
+      "id": "1040442492928",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 9.0,
+      "profile": false,
+      "p": [
+        -1960.976,
+        -4759.012
+      ],
+      "radius": 9.87,
+      "mode": 5,
+      "reason": "paint ends at pedestrian crossing/clear conflict boundary"
+    },
+    {
+      "id": "1081922479104",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 9.0,
+      "profile": false,
+      "p": [
+        -1946.286,
+        -4740.752
+      ],
+      "radius": 10.12,
+      "mode": 5,
+      "reason": "paint ends at pedestrian crossing/clear conflict boundary"
+    },
+    {
+      "id": "34903857152",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 7.0,
+      "profile": false,
+      "p": [
+        -1970.391,
+        -4766.4
+      ],
+      "radius": 7.32,
+      "mode": 5,
+      "reason": "paint ends at pedestrian crossing/clear conflict boundary"
+    },
+    {
+      "id": "1100558607360",
+      "cell": [
+        -3,
+        -4
+      ],
+      "width": 5.5,
+      "profile": false,
+      "p": [
+        -2197.624,
+        -3331.54
+      ],
+      "radius": 3.92,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1007198285824",
+      "cell": [
+        -2,
+        -4
+      ],
+      "width": 7.0,
+      "profile": true,
+      "p": [
+        -1959.102,
+        -3433.409
+      ],
+      "radius": 4.246,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1360586047488",
+      "cell": [
+        -2,
+        -4
+      ],
+      "width": 3.5,
+      "profile": false,
+      "p": [
+        -1973.5,
+        -3483.002
+      ],
+      "radius": 3.926,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "840976343040",
+      "cell": [
+        -2,
+        -4
+      ],
+      "width": 8.0,
+      "profile": false,
+      "p": [
+        -1979.249,
+        -4019.343
+      ],
+      "radius": 2.148,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1603400483840",
+      "cell": [
+        -2,
+        -4
+      ],
+      "width": 8.0,
+      "profile": false,
+      "p": [
+        -1975.402,
+        -4020.696
+      ],
+      "radius": 2.17,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1603400481792",
+      "cell": [
+        -2,
+        -4
+      ],
+      "width": 8.0,
+      "profile": true,
+      "p": [
+        -1977.649,
+        -4031.521
+      ],
+      "radius": 4.145,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1629064750080",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 7.0,
+      "profile": false,
+      "p": [
+        -1970.522,
+        -4738.057
+      ],
+      "radius": 3.92,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1040442494976",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 9.75,
+      "profile": true,
+      "p": [
+        -1971.88,
+        -4741.105
+      ],
+      "radius": 4.162,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1623524230144",
+      "cell": [
+        -2,
+        -5
+      ],
+      "width": 7.0,
+      "profile": true,
+      "p": [
+        -1975.912,
+        -4744.598
+      ],
+      "radius": 3.588,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1602627135488",
+      "cell": [
+        -3,
+        -5
+      ],
+      "width": 5.5,
+      "profile": false,
+      "p": [
+        -2324.659,
+        -4754.132
+      ],
+      "radius": 3.92,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1005159146496",
+      "cell": [
+        -3,
+        -5
+      ],
+      "width": 7.0,
+      "profile": false,
+      "p": [
+        -2497.887,
+        -4757.104
+      ],
+      "radius": 3.922,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "496820406272",
+      "cell": [
+        -3,
+        -5
+      ],
+      "width": 3.5,
+      "profile": false,
+      "p": [
+        -2685.405,
+        -4760.155
+      ],
+      "radius": 3.92,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1602224948224",
+      "cell": [
+        -3,
+        -5
+      ],
+      "width": 12.0,
+      "profile": true,
+      "p": [
+        -2759.432,
+        -4761.457
+      ],
+      "radius": 3.929,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "332830229504",
+      "cell": [
+        -3,
+        -5
+      ],
+      "width": 12.0,
+      "profile": true,
+      "p": [
+        -2794.646,
+        -4758.195
+      ],
+      "radius": 4.227,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "259485109248",
+      "cell": [
+        -3,
+        -5
+      ],
+      "width": 3.5,
+      "profile": false,
+      "p": [
+        -2806.256,
+        -4723.608
+      ],
+      "radius": 3.946,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "769587613696",
+      "cell": [
+        -3,
+        -5
+      ],
+      "width": 3.5,
+      "profile": false,
+      "p": [
+        -2805.718,
+        -4714.602
+      ],
+      "radius": 3.945,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "250121772032",
+      "cell": [
+        -3,
+        -5
+      ],
+      "width": 3.5,
+      "profile": false,
+      "p": [
+        -2795.462,
+        -4521.629
+      ],
+      "radius": 3.925,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1306059522048",
+      "cell": [
+        -3,
+        -5
+      ],
+      "width": 3.5,
+      "profile": false,
+      "p": [
+        -2797.631,
+        -4412.157
+      ],
+      "radius": 3.92,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1306059824128",
+      "cell": [
+        -3,
+        -5
+      ],
+      "width": 3.5,
+      "profile": false,
+      "p": [
+        -2798.321,
+        -4350.54
+      ],
+      "radius": 3.391,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "77232983040",
+      "cell": [
+        -3,
+        -5
+      ],
+      "width": 7.0,
+      "profile": false,
+      "p": [
+        -2799.085,
+        -4296.696
+      ],
+      "radius": 3.923,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1363534356480",
+      "cell": [
+        -3,
+        -5
+      ],
+      "width": 3.5,
+      "profile": false,
+      "p": [
+        -2799.073,
+        -4194.115
+      ],
+      "radius": 3.923,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1607266695168",
+      "cell": [
+        -3,
+        -4
+      ],
+      "width": 3.5,
+      "profile": false,
+      "p": [
+        -2766.545,
+        -4093.437
+      ],
+      "radius": 3.92,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "769551918080",
+      "cell": [
+        -3,
+        -4
+      ],
+      "width": 9.0,
+      "profile": false,
+      "p": [
+        -2633.149,
+        -3767.581
+      ],
+      "radius": 3.92,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1407210543104",
+      "cell": [
+        -3,
+        -4
+      ],
+      "width": 9.0,
+      "profile": true,
+      "p": [
+        -2628.653,
+        -3756.538
+      ],
+      "radius": 3.92,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "410923667456",
+      "cell": [
+        -3,
+        -4
+      ],
+      "width": 3.5,
+      "profile": false,
+      "p": [
+        -2594.146,
+        -3671.779
+      ],
+      "radius": 3.92,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1612700260352",
+      "cell": [
+        -3,
+        -4
+      ],
+      "width": 3.5,
+      "profile": false,
+      "p": [
+        -2565.268,
+        -3601.926
+      ],
+      "radius": 5.244,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "1612700259328",
+      "cell": [
+        -3,
+        -4
+      ],
+      "width": 3.5,
+      "profile": false,
+      "p": [
+        -2559.431,
+        -3587.799
+      ],
+      "radius": 4.837,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "448884218880",
+      "cell": [
+        -3,
+        -4
+      ],
+      "width": 9.75,
+      "profile": true,
+      "p": [
+        -2475.578,
+        -3397.553
+      ],
+      "radius": 5.564,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "767259727872",
+      "cell": [
+        -3,
+        -4
+      ],
+      "width": 9.75,
+      "profile": true,
+      "p": [
+        -2461.281,
+        -3390.796
+      ],
+      "radius": 5.558,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    },
+    {
+      "id": "139417415680",
+      "cell": [
+        -3,
+        -4
+      ],
+      "width": 5.5,
+      "profile": false,
+      "p": [
+        -2455.533,
+        -3388.518
+      ],
+      "radius": 4.608,
+      "mode": 0,
+      "reason": "mapped opposing decorative track crossing"
+    }
+  ],
+  "stopBars": [
+    {
+      "id": "34903931904",
+      "width": 9.75,
+      "cell": [
+        -2,
+        -5
+      ],
+      "profile": true,
+      "vertices": [
+        [
+          -1983.931,
+          -4763.952
+        ],
+        [
+          -1984.055,
+          -4754.603
+        ],
+        [
+          -1984.375,
+          -4754.607
+        ],
+        [
+          -1984.251,
+          -4763.956
+        ]
+      ],
+      "zebra": "83615ca5661156aea65531fc5e4b3e04"
+    },
+    {
+      "id": "1081922479104",
+      "width": 9.0,
+      "cell": [
+        -2,
+        -5
+      ],
+      "profile": false,
+      "vertices": [
+        [
+          -1935.258,
+          -4736.219
+        ],
+        [
+          -1935.226,
+          -4744.819
+        ],
+        [
+          -1934.906,
+          -4744.817
+        ],
+        [
+          -1934.938,
+          -4736.218
+        ]
+      ],
+      "zebra": "32cd7d813fec56458f0c1f04bd532db7"
+    },
+    {
+      "id": "1210750901248",
+      "width": 7.0,
+      "cell": [
+        -2,
+        -5
+      ],
+      "profile": true,
+      "vertices": [
+        [
+          -1979.103,
+          -4725.329
+        ],
+        [
+          -1972.503,
+          -4725.324
+        ],
+        [
+          -1972.503,
+          -4725.004
+        ],
+        [
+          -1979.103,
+          -4725.009
+        ]
+      ],
+      "zebra": "42ddd76a0a4c57c6b89cbffd5f27c643"
+    },
+    {
+      "id": "34903857152",
+      "width": 7.0,
+      "cell": [
+        -2,
+        -5
+      ],
+      "profile": false,
+      "vertices": [
+        [
+          -1966.832,
+          -4773.998
+        ],
+        [
+          -1969.969,
+          -4774.143
+        ],
+        [
+          -1969.954,
+          -4774.463
+        ],
+        [
+          -1966.817,
+          -4774.317
+        ]
+      ],
+      "zebra": "a850009971585f1e903d04c4aea4184c"
+    }
+  ],
+  "roadProbes": [
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1970.575,
+      "z": -4746.675,
+      "radius": 0,
+      "id": "1040442494976"
+    },
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1970.425,
+      "z": -4752.075,
+      "radius": 0,
+      "id": "1040442494976"
+    },
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1970.425,
+      "z": -4746.525,
+      "radius": 0,
+      "id": "1040442494976"
+    },
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1971.325,
+      "z": -4751.775,
+      "radius": 0,
+      "id": "1040442494976"
+    },
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1971.475,
+      "z": -4748.325,
+      "radius": 0,
+      "id": "1040442494976"
+    },
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1971.775,
+      "z": -4746.825,
+      "radius": 0,
+      "id": "1040442494976"
+    },
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1972.375,
+      "z": -4746.075,
+      "radius": 0,
+      "id": "1040442494976"
+    },
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1969.675,
+      "z": -4750.575,
+      "radius": 0,
+      "id": "1040442494976"
+    },
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1969.375,
+      "z": -4749.675,
+      "radius": 0,
+      "id": "1040442494976"
+    },
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1968.625,
+      "z": -4746.675,
+      "radius": 0,
+      "id": "1040442494976"
+    },
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1968.475,
+      "z": -4746.675,
+      "radius": 0,
+      "id": "1040442494976"
+    },
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1967.725,
+      "z": -4746.675,
+      "radius": 0,
+      "id": "1040442494976"
+    },
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1966.975,
+      "z": -4746.975,
+      "radius": 0,
+      "id": "1040442494976"
+    },
+    {
+      "kind": "road",
+      "name": "Lenina/Dzerzhinsky enclosed conflict paving",
+      "x": -1965.625,
+      "z": -4746.375,
+      "radius": 0,
+      "id": "1040442494976"
+    }
+  ],
+  "medianProbes": [
+    {
+      "x": -2010.0,
+      "z": -4752.0,
+      "reason": "western tram median outside junction"
+    },
+    {
+      "x": -1966.5,
+      "z": -4690.0,
+      "reason": "northern tram median outside junction"
+    }
+  ],
+  "decorativeCrossings": [
+    {
+      "id": "1100558607360",
+      "cell": [
+        -3,
+        -4
+      ],
+      "point": [
+        -2197.6241443525355,
+        -3331.5403403476757
+      ]
+    },
+    {
+      "id": "1007198285824",
+      "cell": [
+        -2,
+        -4
+      ],
+      "point": [
+        -1959.1021812774663,
+        -3433.4094202990077
+      ]
+    },
+    {
+      "id": "1360586047488",
+      "cell": [
+        -2,
+        -4
+      ],
+      "point": [
+        -1973.50019200565,
+        -3483.0019287451014
+      ]
+    },
+    {
+      "id": "840976343040",
+      "cell": [
+        -2,
+        -4
+      ],
+      "point": [
+        -1977.3259898165709,
+        -4019.9880034171592
+      ]
+    },
+    {
+      "id": "1603400483840",
+      "cell": [
+        -2,
+        -4
+      ],
+      "point": [
+        -1977.3259897996913,
+        -4019.988003754334
+      ]
+    },
+    {
+      "id": "1603400481792",
+      "cell": [
+        -2,
+        -4
+      ],
+      "point": [
+        -1977.6485165830795,
+        -4031.5211930212063
+      ]
+    },
+    {
+      "id": "1629064750080",
+      "cell": [
+        -2,
+        -5
+      ],
+      "point": [
+        -1970.5219881328446,
+        -4738.057004995266
+      ]
+    },
+    {
+      "id": "1040442494976",
+      "cell": [
+        -2,
+        -5
+      ],
+      "point": [
+        -1972.425714269473,
+        -4741.10800373878
+      ]
+    },
+    {
+      "id": "1623524230144",
+      "cell": [
+        -2,
+        -5
+      ],
+      "point": [
+        -1975.916000326293,
+        -4743.645863174412
+      ]
+    },
+    {
+      "id": "1602627135488",
+      "cell": [
+        -3,
+        -5
+      ],
+      "point": [
+        -2324.658999006684,
+        -4754.132094333994
+      ]
+    },
+    {
+      "id": "1005159146496",
+      "cell": [
+        -3,
+        -5
+      ],
+      "point": [
+        -2497.886987957395,
+        -4757.104398757689
+      ]
+    },
+    {
+      "id": "496820406272",
+      "cell": [
+        -3,
+        -5
+      ],
+      "point": [
+        -2685.4050008562217,
+        -4760.154506745126
+      ]
+    },
+    {
+      "id": "1602224948224",
+      "cell": [
+        -3,
+        -5
+      ],
+      "point": [
+        -2759.432000353907,
+        -4761.457006172732
+      ]
+    },
+    {
+      "id": "332830229504",
+      "cell": [
+        -3,
+        -5
+      ],
+      "point": [
+        -2794.6460093028095,
+        -4758.195387767324
+      ]
+    },
+    {
+      "id": "259485109248",
+      "cell": [
+        -3,
+        -5
+      ],
+      "point": [
+        -2806.255791070702,
+        -4723.607982864571
+      ]
+    },
+    {
+      "id": "769587613696",
+      "cell": [
+        -3,
+        -5
+      ],
+      "point": [
+        -2805.7182771139996,
+        -4714.602016545598
+      ]
+    },
+    {
+      "id": "250121772032",
+      "cell": [
+        -3,
+        -5
+      ],
+      "point": [
+        -2795.4618973891825,
+        -4521.628995763384
+      ]
+    },
+    {
+      "id": "1306059522048",
+      "cell": [
+        -3,
+        -5
+      ],
+      "point": [
+        -2797.630802031549,
+        -4412.156997460485
+      ]
+    },
+    {
+      "id": "1306059824128",
+      "cell": [
+        -3,
+        -5
+      ],
+      "point": [
+        -2798.851193882591,
+        -4350.564008744705
+      ]
+    },
+    {
+      "id": "77232983040",
+      "cell": [
+        -3,
+        -5
+      ],
+      "point": [
+        -2799.0851000195876,
+        -4296.6960035652655
+      ]
+    },
+    {
+      "id": "1363534356480",
+      "cell": [
+        -3,
+        -5
+      ],
+      "point": [
+        -2799.0725218858856,
+        -4194.115006894387
+      ]
+    },
+    {
+      "id": "1607266695168",
+      "cell": [
+        -3,
+        -4
+      ],
+      "point": [
+        -2766.5454113411283,
+        -4093.4368276879054
+      ]
+    },
+    {
+      "id": "769551918080",
+      "cell": [
+        -3,
+        -4
+      ],
+      "point": [
+        -2633.1487768245074,
+        -3767.5810887099237
+      ]
+    },
+    {
+      "id": "1407210543104",
+      "cell": [
+        -3,
+        -4
+      ],
+      "point": [
+        -2628.6528632226837,
+        -3756.538055289953
+      ]
+    },
+    {
+      "id": "410923667456",
+      "cell": [
+        -3,
+        -4
+      ],
+      "point": [
+        -2594.1464665940694,
+        -3671.7788179395566
+      ]
+    },
+    {
+      "id": "1612700260352",
+      "cell": [
+        -3,
+        -4
+      ],
+      "point": [
+        -2565.268033748503,
+        -3601.9259235189493
+      ]
+    },
+    {
+      "id": "1612700259328",
+      "cell": [
+        -3,
+        -4
+      ],
+      "point": [
+        -2559.431389389773,
+        -3587.798832277538
+      ]
+    },
+    {
+      "id": "448884218880",
+      "cell": [
+        -3,
+        -4
+      ],
+      "point": [
+        -2475.578100544674,
+        -3397.5532474288143
+      ]
+    },
+    {
+      "id": "767259727872",
+      "cell": [
+        -3,
+        -4
+      ],
+      "point": [
+        -2461.2810499861585,
+        -3390.7961236246397
+      ]
+    },
+    {
+      "id": "139417415680",
+      "cell": [
+        -3,
+        -4
+      ],
+      "point": [
+        -2456.033239279599,
+        -3388.3139023800786
+      ]
+    }
+  ]
+}

@@ -1,0 +1,718 @@
+{
+  "source": "southern_counter_loop.json",
+  "sourceAssetSHA256": "239efcabd4eae7b5b91a42987f133df2b598742c3e06074062b1e4f9f1e42d88",
+  "mappedLengthM": 4194.673,
+  "renderLengthM": 4194.475,
+  "samples": 7052,
+  "closed": true,
+  "minActiveM": 1.6061,
+  "maxActiveM": 9999,
+  "closeNarrowBedPoints": 128,
+  "mergedInnerHeadPoints": 6,
+  "zeroBedPoints": 128,
+  "crossings": [
+    {
+      "point": {
+        "x": -2197.6646,
+        "y": -3331.6477
+      },
+      "normal": {
+        "x": 0.9357727,
+        "y": -0.3526038
+      },
+      "halfWidth": 2.95,
+      "sine": 0.9998346,
+      "top": 0.1,
+      "chainM": 115.8939,
+      "roadWay": 1074764265,
+      "roadKmc": 1100558607360,
+      "roadWidth": 5.5,
+      "roadName": "Кузбасская улица",
+      "roadClass": "residential",
+      "cell": [
+        -3,
+        -4
+      ],
+      "osmRailWay": 327623033
+    },
+    {
+      "point": {
+        "x": -1959.1512,
+        "y": -3433.523
+      },
+      "normal": {
+        "x": 0.9180541,
+        "y": -0.3964552
+      },
+      "halfWidth": 3.7,
+      "sine": 0.8126829,
+      "top": 0.1,
+      "chainM": 376.1348,
+      "roadWay": 983592076,
+      "roadKmc": 1007198285824,
+      "roadWidth": 7.0,
+      "roadName": "улица Кирова",
+      "roadClass": "tertiary",
+      "cell": [
+        -2,
+        -4
+      ],
+      "osmRailWay": 327623033
+    },
+    {
+      "point": {
+        "x": -1973.521,
+        "y": -3483.0026
+      },
+      "normal": {
+        "x": 0.0306202,
+        "y": -0.9995311
+      },
+      "halfWidth": 1.95,
+      "sine": 0.91323,
+      "top": 0.1,
+      "chainM": 429.1445,
+      "roadWay": 1328697312,
+      "roadKmc": 1360586047488,
+      "roadWidth": 3.5,
+      "roadName": null,
+      "roadClass": "service",
+      "cell": [
+        -2,
+        -4
+      ],
+      "osmRailWay": 327623033
+    },
+    {
+      "point": {
+        "x": -1978.5315,
+        "y": -4019.5835
+      },
+      "normal": {
+        "x": -0.3181277,
+        "y": -0.9480479
+      },
+      "halfWidth": 4.2,
+      "sine": 0.9453058,
+      "top": 0.1,
+      "chainM": 967.8212,
+      "roadWay": 821265960,
+      "roadKmc": 840976343040,
+      "roadWidth": 8.0,
+      "roadName": "Красноармейская улица",
+      "roadClass": "secondary",
+      "cell": [
+        -2,
+        -4
+      ],
+      "osmRailWay": 327623033
+    },
+    {
+      "point": {
+        "x": -1978.6291,
+        "y": -4031.1296
+      },
+      "normal": {
+        "x": 0.3708183,
+        "y": 0.9287054
+      },
+      "halfWidth": 4.2,
+      "sine": 0.9281745,
+      "top": 0.1,
+      "chainM": 979.368,
+      "roadWay": 1565820783,
+      "roadKmc": 1603400481792,
+      "roadWidth": 8.0,
+      "roadName": "Красноармейская улица",
+      "roadClass": "secondary",
+      "cell": [
+        -2,
+        -4
+      ],
+      "osmRailWay": 1565820786
+    },
+    {
+      "point": {
+        "x": -1970.5945,
+        "y": -4738.0265
+      },
+      "normal": {
+        "x": 0.3879626,
+        "y": 0.9216751
+      },
+      "halfWidth": 3.7,
+      "sine": 0.995321,
+      "top": 0.1,
+      "chainM": 1686.7013,
+      "roadWay": 1590883545,
+      "roadKmc": 1629064750080,
+      "roadWidth": 7.0,
+      "roadName": null,
+      "roadClass": "tertiary",
+      "cell": [
+        -2,
+        -5
+      ],
+      "osmRailWay": 76823812
+    },
+    {
+      "point": {
+        "x": -1972.7755,
+        "y": -4741.1102
+      },
+      "normal": {
+        "x": 0.006291,
+        "y": -0.9999802
+      },
+      "halfWidth": 5.075,
+      "sine": 0.7304222,
+      "top": 0.1,
+      "chainM": 1690.4887,
+      "roadWay": 1016057124,
+      "roadKmc": 1040442494976,
+      "roadWidth": 9.75,
+      "roadName": "проспект Ленина",
+      "roadClass": "primary",
+      "cell": [
+        -2,
+        -5
+      ],
+      "osmRailWay": 1188307350
+    },
+    {
+      "point": {
+        "x": -1975.915,
+        "y": -4743.8835
+      },
+      "normal": {
+        "x": 0.9999917,
+        "y": 0.0040829
+      },
+      "halfWidth": 3.7,
+      "sine": 0.8063656,
+      "top": 0.1,
+      "chainM": 1694.6849,
+      "roadWay": 1585472881,
+      "roadKmc": 1623524230144,
+      "roadWidth": 7.0,
+      "roadName": "улица Дзержинского",
+      "roadClass": "tertiary",
+      "cell": [
+        -2,
+        -5
+      ],
+      "osmRailWay": 1188307350
+    },
+    {
+      "point": {
+        "x": -2324.6584,
+        "y": -4754.2219
+      },
+      "normal": {
+        "x": 0.9999792,
+        "y": 0.0064531
+      },
+      "halfWidth": 2.95,
+      "sine": 0.9999518,
+      "top": 0.1,
+      "chainM": 2044.5559,
+      "roadWay": 1565065562,
+      "roadKmc": 1602627135488,
+      "roadWidth": 5.5,
+      "roadName": "улица Чкалова",
+      "roadClass": "residential",
+      "cell": [
+        -3,
+        -5
+      ],
+      "osmRailWay": 327617187
+    },
+    {
+      "point": {
+        "x": -2497.8819,
+        "y": -4757.3758
+      },
+      "normal": {
+        "x": 0.9998232,
+        "y": 0.0188039
+      },
+      "halfWidth": 3.7,
+      "sine": 0.9999643,
+      "top": 0.1,
+      "chainM": 2217.8122,
+      "roadWay": 981600729,
+      "roadKmc": 1005159146496,
+      "roadWidth": 7.0,
+      "roadName": "улица Рукавишникова",
+      "roadClass": "tertiary",
+      "cell": [
+        -3,
+        -5
+      ],
+      "osmRailWay": 327617187
+    },
+    {
+      "point": {
+        "x": -2685.4051,
+        "y": -4760.0843
+      },
+      "normal": {
+        "x": 0.9999985,
+        "y": 0.0017359
+      },
+      "halfWidth": 1.95,
+      "sine": 0.9999439,
+      "top": 0.1,
+      "chainM": 2405.3575,
+      "roadWay": 485176178,
+      "roadKmc": 496820406272,
+      "roadWidth": 3.5,
+      "roadName": null,
+      "roadClass": "service",
+      "cell": [
+        -3,
+        -5
+      ],
+      "osmRailWay": 327617187
+    },
+    {
+      "point": {
+        "x": -2759.4183,
+        "y": -4761.2154
+      },
+      "normal": {
+        "x": -0.998402,
+        "y": 0.0565104
+      },
+      "halfWidth": 6.2,
+      "sine": 0.9936182,
+      "top": 0.1,
+      "chainM": 2479.3916,
+      "roadWay": 1564672801,
+      "roadKmc": 1602224948224,
+      "roadWidth": 12.0,
+      "roadName": "Кузнецкий проспект",
+      "roadClass": "primary",
+      "cell": [
+        -3,
+        -5
+      ],
+      "osmRailWay": 327617187
+    },
+    {
+      "point": {
+        "x": -2794.646,
+        "y": -4758.1954
+      },
+      "normal": {
+        "x": 0.9997167,
+        "y": -0.0238028
+      },
+      "halfWidth": 6.2,
+      "sine": 0.9046399,
+      "top": 0.1,
+      "chainM": 2515.1768,
+      "roadWay": 325029521,
+      "roadKmc": 332830229504,
+      "roadWidth": 12.0,
+      "roadName": "Кузнецкий проспект",
+      "roadClass": "primary",
+      "cell": [
+        -3,
+        -5
+      ],
+      "osmRailWay": 326966340
+    },
+    {
+      "point": {
+        "x": -2806.2545,
+        "y": -4723.6081
+      },
+      "normal": {
+        "x": 0.0474048,
+        "y": 0.9988758
+      },
+      "halfWidth": 1.95,
+      "sine": 0.9999957,
+      "top": 0.1,
+      "chainM": 2556.4851,
+      "roadWay": 253403427,
+      "roadKmc": 259485109248,
+      "roadWidth": 3.5,
+      "roadName": null,
+      "roadClass": "service",
+      "cell": [
+        -3,
+        -5
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2805.6885,
+        "y": -4714.6002
+      },
+      "normal": {
+        "x": 0.0596007,
+        "y": -0.9982223
+      },
+      "halfWidth": 1.95,
+      "sine": 0.9853439,
+      "top": 0.1,
+      "chainM": 2565.5121,
+      "roadWay": 751550404,
+      "roadKmc": 769587613696,
+      "roadWidth": 3.5,
+      "roadName": null,
+      "roadClass": "service",
+      "cell": [
+        -3,
+        -5
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2795.4619,
+        "y": -4521.629
+      },
+      "normal": {
+        "x": 0.041253,
+        "y": -0.9991487
+      },
+      "halfWidth": 1.95,
+      "sine": 0.9993055,
+      "top": 0.1,
+      "chainM": 2759.0242,
+      "roadWay": 244259543,
+      "roadKmc": 250121772032,
+      "roadWidth": 3.5,
+      "roadName": null,
+      "roadClass": "service",
+      "cell": [
+        -3,
+        -5
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2797.6308,
+        "y": -4412.157
+      },
+      "normal": {
+        "x": 0.0128268,
+        "y": -0.9999177
+      },
+      "halfWidth": 1.95,
+      "sine": 0.9999762,
+      "top": 0.1,
+      "chainM": 2868.5181,
+      "roadWay": 1275448752,
+      "roadKmc": 1306059522048,
+      "roadWidth": 3.5,
+      "roadName": null,
+      "roadClass": "service",
+      "cell": [
+        -3,
+        -5
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2798.8512,
+        "y": -4350.564
+      },
+      "normal": {
+        "x": 0.0445139,
+        "y": -0.9990088
+      },
+      "halfWidth": 1.95,
+      "sine": 0.9996925,
+      "top": 0.1,
+      "chainM": 2930.1232,
+      "roadWay": 1275449047,
+      "roadKmc": 1306059824128,
+      "roadWidth": 3.5,
+      "roadName": null,
+      "roadClass": "service",
+      "cell": [
+        -3,
+        -5
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2799.0851,
+        "y": -4296.696
+      },
+      "normal": {
+        "x": -0.0270008,
+        "y": -0.9996354
+      },
+      "halfWidth": 3.7,
+      "sine": 0.9992644,
+      "top": 0.1,
+      "chainM": 2983.999,
+      "roadWay": 75422835,
+      "roadKmc": 77232983040,
+      "roadWidth": 7.0,
+      "roadName": "Коммунистическая улица",
+      "roadClass": "tertiary",
+      "cell": [
+        -3,
+        -5
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2799.0725,
+        "y": -4194.115
+      },
+      "normal": {
+        "x": -0.0144185,
+        "y": -0.999896
+      },
+      "halfWidth": 1.95,
+      "sine": 0.999182,
+      "top": 0.1,
+      "chainM": 3086.6046,
+      "roadWay": 1331576520,
+      "roadKmc": 1363534356480,
+      "roadWidth": 3.5,
+      "roadName": null,
+      "roadClass": "service",
+      "cell": [
+        -3,
+        -5
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2766.5454,
+        "y": -4093.4368
+      },
+      "normal": {
+        "x": 0.3863723,
+        "y": 0.9223429
+      },
+      "halfWidth": 1.95,
+      "sine": 0.9999698,
+      "top": 0.1,
+      "chainM": 3193.0565,
+      "roadWay": 1569596382,
+      "roadKmc": 1607266695168,
+      "roadWidth": 3.5,
+      "roadName": null,
+      "roadClass": "service",
+      "cell": [
+        -3,
+        -4
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2633.1488,
+        "y": -3767.5811
+      },
+      "normal": {
+        "x": 0.3696242,
+        "y": 0.9291813
+      },
+      "halfWidth": 4.7,
+      "sine": 0.9999676,
+      "top": 0.1,
+      "chainM": 3545.1598,
+      "roadWay": 751515545,
+      "roadKmc": 769551918080,
+      "roadWidth": 9.0,
+      "roadName": "Красноармейская улица",
+      "roadClass": "primary",
+      "cell": [
+        -3,
+        -4
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2628.6529,
+        "y": -3756.5381
+      },
+      "normal": {
+        "x": -0.3747717,
+        "y": -0.9271171
+      },
+      "halfWidth": 4.7,
+      "sine": 0.9999968,
+      "top": 0.1,
+      "chainM": 3557.0829,
+      "roadWay": 1374229046,
+      "roadKmc": 1407210543104,
+      "roadWidth": 9.0,
+      "roadName": "Красноармейская улица",
+      "roadClass": "primary",
+      "cell": [
+        -3,
+        -4
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2594.1465,
+        "y": -3671.7788
+      },
+      "normal": {
+        "x": -0.3622386,
+        "y": -0.9320854
+      },
+      "halfWidth": 1.95,
+      "sine": 0.9998259,
+      "top": 0.1,
+      "chainM": 3648.597,
+      "roadWay": 401292644,
+      "roadKmc": 410923667456,
+      "roadWidth": 3.5,
+      "roadName": null,
+      "roadClass": "service",
+      "cell": [
+        -3,
+        -4
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2565.268,
+        "y": -3601.9259
+      },
+      "normal": {
+        "x": 0.9148875,
+        "y": 0.4037089
+      },
+      "halfWidth": 1.95,
+      "sine": 0.722516,
+      "top": 0.1,
+      "chainM": 3724.184,
+      "roadWay": 1574902598,
+      "roadKmc": 1612700260352,
+      "roadWidth": 3.5,
+      "roadName": null,
+      "roadClass": "service",
+      "cell": [
+        -3,
+        -4
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2559.4314,
+        "y": -3587.7988
+      },
+      "normal": {
+        "x": 0.2648697,
+        "y": -0.9642842
+      },
+      "halfWidth": 1.95,
+      "sine": 0.7924563,
+      "top": 0.1,
+      "chainM": 3739.4693,
+      "roadWay": 1574902597,
+      "roadKmc": 1612700259328,
+      "roadWidth": 3.5,
+      "roadName": null,
+      "roadClass": "service",
+      "cell": [
+        -3,
+        -4
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2475.5781,
+        "y": -3397.5532
+      },
+      "normal": {
+        "x": 0.9287288,
+        "y": -0.3707598
+      },
+      "halfWidth": 5.075,
+      "sine": 0.689688,
+      "top": 0.1,
+      "chainM": 3949.1058,
+      "roadWay": 438363495,
+      "roadKmc": 448884218880,
+      "roadWidth": 9.75,
+      "roadName": "Кузнецкий проспект",
+      "roadClass": "primary",
+      "cell": [
+        -3,
+        -4
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2461.281,
+        "y": -3390.7961
+      },
+      "normal": {
+        "x": -0.9270834,
+        "y": 0.3748552
+      },
+      "halfWidth": 5.075,
+      "sine": 0.6779552,
+      "top": 0.1,
+      "chainM": 3964.9192,
+      "roadWay": 749277078,
+      "roadKmc": 767259727872,
+      "roadWidth": 9.75,
+      "roadName": "Кузнецкий проспект",
+      "roadClass": "primary",
+      "cell": [
+        -3,
+        -4
+      ],
+      "osmRailWay": 309267476
+    },
+    {
+      "point": {
+        "x": -2456.0332,
+        "y": -3388.3139
+      },
+      "normal": {
+        "x": -0.3779324,
+        "y": -0.9258332
+      },
+      "halfWidth": 2.95,
+      "sine": 0.7379492,
+      "top": 0.1,
+      "chainM": 3970.7244,
+      "roadWay": 136149820,
+      "roadKmc": 139417415680,
+      "roadWidth": 5.5,
+      "roadName": "Кузбасская улица",
+      "roadClass": "residential",
+      "cell": [
+        -3,
+        -4
+      ],
+      "osmRailWay": 309267476
+    }
+  ],
+  "forceWays": [
+    980068603,
+    76823812,
+    1188307350,
+    326966340
+  ],
+  "maxControlNormalOffsetM": 0.22
+}

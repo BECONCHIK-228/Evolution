@@ -304,7 +304,7 @@ namespace Panos.CityEditor
                 return "Дороги";
             if (name is "Бордюры" or "Тротуары и дорожки")
                 return "Тротуары";
-            return name == "Вода" ? "Вода" : null;
+            return name is "Вода" or "Томь · вода" ? "Вода" : null;
         }
         private bool hadHidden;
         private void ApplyLayers()

@@ -1,0 +1,6455 @@
+{
+  "revision": "b69dfca4646b559cb2fd0af5bfafbb77",
+  "source": "OpenStreetMap contributors (ODbL), route relation 4581087 and corridor feature nodes. Sign models, placement offsets and platform form are inferred, not a street survey. No map tiles copied.",
+  "stops": [
+    {
+      "stopId": 3336729976,
+      "name": "Железнодорожный вокзал",
+      "osmName": "Железнодорожный вокзал",
+      "direction": 0,
+      "anchor": [
+        -2803.84,
+        -4685.014
+      ],
+      "status": "inferred-pad",
+      "offset": 3.45
+    },
+    {
+      "stopId": 3336782844,
+      "name": "Улица Чкалова",
+      "osmName": "Улица Чкалова",
+      "direction": 0,
+      "anchor": [
+        -2354.322,
+        -4758.407
+      ],
+      "status": "marker-only",
+      "offset": 12.3,
+      "along": 0
+    },
+    {
+      "stopId": 3336825770,
+      "name": "Парк Ангелов",
+      "osmName": "Парк Ангелов",
+      "direction": 0,
+      "anchor": [
+        -1964.977,
+        -4712.643
+      ],
+      "status": "inferred-pad",
+      "offset": 2.65
+    },
+    {
+      "stopId": 3290361644,
+      "name": "Площадь Волкова",
+      "osmName": "Площадь Волкова",
+      "direction": 0,
+      "anchor": [
+        -1972.836,
+        -4239.533
+      ],
+      "status": "inferred-pad",
+      "offset": 2.65
+    },
+    {
+      "stopId": 904975936,
+      "name": "Стадион «Химик»",
+      "osmName": "Стадион «Химик»",
+      "direction": 0,
+      "anchor": [
+        -1996.385,
+        -3408.919
+      ],
+      "status": "marker-only",
+      "offset": 8.1,
+      "along": 0
+    },
+    {
+      "stopId": 3336761739,
+      "name": "КЭМЗ",
+      "osmName": "КЭМЗ",
+      "direction": 0,
+      "anchor": [
+        -2369.808,
+        -3278.096
+      ],
+      "status": "inferred-pad",
+      "offset": 2.65
+    },
+    {
+      "stopId": 3288675646,
+      "name": "Кузбассэнерго",
+      "osmName": "Кузбассэнерго",
+      "direction": 0,
+      "anchor": [
+        -2329.37,
+        -3042.765
+      ],
+      "status": "mapped-platform-marker",
+      "platformId": 14472393418
+    },
+    {
+      "stopId": 3286618230,
+      "name": "Кузбасскомплект",
+      "osmName": "Кузбасскомплект",
+      "direction": 0,
+      "anchor": [
+        -2202.126,
+        -2732.617
+      ],
+      "status": "inferred-pad",
+      "offset": 3.05
+    },
+    {
+      "stopId": 3338626360,
+      "name": "Набережная",
+      "osmName": "Набережная",
+      "direction": 0,
+      "anchor": [
+        -1658.018,
+        -1552.424
+      ],
+      "status": "inferred-pad-on-native-flyover",
+      "offset": 3.05
+    },
+    {
+      "stopId": 3338626359,
+      "name": "Бор",
+      "osmName": "Бор",
+      "direction": 0,
+      "anchor": [
+        -1303.153,
+        -1064.42
+      ],
+      "status": "inferred-pad",
+      "offset": 3.05
+    },
+    {
+      "stopId": 3170777598,
+      "name": "Дворец культуры шахтёров",
+      "osmName": "Дворец культуры шахтёров",
+      "direction": 0,
+      "anchor": [
+        -1052.996,
+        -219.434
+      ],
+      "status": "inferred-pad",
+      "offset": 3.05
+    },
+    {
+      "stopId": 3338627367,
+      "name": "Художественное училище",
+      "osmName": "Художественное училище",
+      "direction": 0,
+      "anchor": [
+        -227.734,
+        57.107
+      ],
+      "status": "marker-only",
+      "offset": 12.0,
+      "along": 0
+    },
+    {
+      "stopId": 3344141197,
+      "name": "Проспект Шахтёров",
+      "osmName": "Проспект Шахтёров",
+      "direction": 0,
+      "anchor": [
+        35.752,
+        228.418
+      ],
+      "status": "marker-only",
+      "offset": 9.9,
+      "along": 0
+    },
+    {
+      "stopId": 3344141198,
+      "name": "ТУРР",
+      "osmName": "ТУРР",
+      "direction": 0,
+      "anchor": [
+        202.782,
+        531.308
+      ],
+      "status": "marker-only",
+      "offset": 8.7,
+      "along": 0
+    },
+    {
+      "stopId": 3344141194,
+      "name": "Детская поликлиника",
+      "osmName": "Детская поликлиника",
+      "direction": 0,
+      "anchor": [
+        520.017,
+        1120.447
+      ],
+      "status": "existing-authored-platform",
+      "station": -314.2
+    },
+    {
+      "stopId": 3344141195,
+      "name": "Молодёжный жилищный комплекс",
+      "osmName": "Молодёжный жилищный комплекс",
+      "direction": 0,
+      "anchor": [
+        691.695,
+        1440.058
+      ],
+      "status": "marker-only",
+      "offset": 10.8,
+      "along": 0
+    },
+    {
+      "stopId": 3344140690,
+      "name": "Серебряный бор",
+      "osmName": "Серебряный бор",
+      "direction": 0,
+      "anchor": [
+        821.538,
+        1685.908
+      ],
+      "status": "existing-authored-platform",
+      "station": 326.5
+    },
+    {
+      "stopId": 3344140686,
+      "name": "Школа №34",
+      "osmName": "Кемсоцинбанк",
+      "direction": 0,
+      "anchor": [
+        1059.649,
+        2122.527
+      ],
+      "status": "marker-only",
+      "offset": 14.4,
+      "along": 0
+    },
+    {
+      "stopId": 3344140688,
+      "name": "Сельская больница",
+      "osmName": "Сельская больница",
+      "direction": 0,
+      "anchor": [
+        1206.615,
+        2389.205
+      ],
+      "status": "existing-authored-platform",
+      "station": 1127.9
+    },
+    {
+      "stopId": 3344151072,
+      "name": "Линейная улица",
+      "osmName": "Линейная улица",
+      "direction": 0,
+      "anchor": [
+        1311.209,
+        3008.568
+      ],
+      "status": "existing-authored-platform",
+      "station": 1727.5
+    },
+    {
+      "stopId": 3344151073,
+      "name": "Сады",
+      "osmName": "Сады",
+      "direction": 0,
+      "anchor": [
+        1069.601,
+        3552.299
+      ],
+      "status": "inferred-pad",
+      "offset": 2.65
+    },
+    {
+      "stopId": 3344151074,
+      "name": "Улица Олега Кошевого",
+      "osmName": "Улица Олега Кошевого",
+      "direction": 0,
+      "anchor": [
+        550.312,
+        3712.756
+      ],
+      "status": "inferred-pad",
+      "offset": 2.65
+    },
+    {
+      "stopId": 1143772569,
+      "name": "Шахта «Северная»",
+      "osmName": "Шахта «Северная»",
+      "direction": 1,
+      "anchor": [
+        -32.514,
+        3935.952
+      ],
+      "status": "inferred-pad",
+      "offset": 3.05
+    },
+    {
+      "stopId": 1143772678,
+      "name": "Улица Олега Кошевого",
+      "osmName": "Улица Олега Кошевого",
+      "direction": 1,
+      "anchor": [
+        553.341,
+        3708.637
+      ],
+      "status": "inferred-pad",
+      "offset": 2.65
+    },
+    {
+      "stopId": 1143772689,
+      "name": "Сады",
+      "osmName": "Сады",
+      "direction": 1,
+      "anchor": [
+        1067.648,
+        3549.138
+      ],
+      "status": "inferred-pad",
+      "offset": 2.65
+    },
+    {
+      "stopId": 3344151071,
+      "name": "Линейная улица",
+      "osmName": "Линейная улица",
+      "direction": 1,
+      "anchor": [
+        1308.831,
+        3006.364
+      ],
+      "status": "existing-authored-platform",
+      "station": 1724.5
+    },
+    {
+      "stopId": 3344140689,
+      "name": "Сельская больница",
+      "osmName": "Сельская больница",
+      "direction": 1,
+      "anchor": [
+        1243.859,
+        2463.033
+      ],
+      "status": "existing-authored-platform",
+      "station": 1210.6
+    },
+    {
+      "stopId": 3344140687,
+      "name": "Школа №34",
+      "osmName": "Кемсоцинбанк",
+      "direction": 1,
+      "anchor": [
+        1061.735,
+        2130.899
+      ],
+      "status": "marker-only",
+      "offset": 12.6,
+      "along": 0
+    },
+    {
+      "stopId": 3170742175,
+      "name": "Серебряный бор",
+      "osmName": "Серебряный бор",
+      "direction": 1,
+      "anchor": [
+        854.539,
+        1757.286
+      ],
+      "status": "existing-authored-platform",
+      "station": 405.1
+    },
+    {
+      "stopId": 3344141196,
+      "name": "Молодёжный жилищный комплекс",
+      "osmName": "Молодёжный жилищный комплекс",
+      "direction": 1,
+      "anchor": [
+        691.847,
+        1449.153
+      ],
+      "status": "marker-only",
+      "offset": 10.2,
+      "along": 0
+    },
+    {
+      "stopId": 1143772709,
+      "name": "Детская поликлиника",
+      "osmName": "Детская поликлиника",
+      "direction": 1,
+      "anchor": [
+        518.101,
+        1123.898
+      ],
+      "status": "existing-authored-platform",
+      "station": -312.0
+    },
+    {
+      "stopId": 3344141199,
+      "name": "ТУРР",
+      "osmName": "ТУРР",
+      "direction": 1,
+      "anchor": [
+        268.937,
+        661.296
+      ],
+      "status": "inferred-pad",
+      "offset": 2.65
+    },
+    {
+      "stopId": 1143772739,
+      "name": "Проспект Шахтёров",
+      "osmName": "Проспект Шахтёров",
+      "direction": 1,
+      "anchor": [
+        30.472,
+        226.225
+      ],
+      "status": "marker-only",
+      "offset": 11.7,
+      "along": 0
+    },
+    {
+      "stopId": 1143772685,
+      "name": "Художественное училище",
+      "osmName": "Художественное училище",
+      "direction": 1,
+      "anchor": [
+        -238.446,
+        56.807
+      ],
+      "status": "marker-only",
+      "offset": 10.8,
+      "along": 0
+    },
+    {
+      "stopId": 1141232654,
+      "name": "Дворец культуры шахтёров",
+      "osmName": "Дворец культуры шахтёров",
+      "direction": 1,
+      "anchor": [
+        -1059.693,
+        -221.215
+      ],
+      "status": "marker-only",
+      "offset": 19.2,
+      "along": 0
+    },
+    {
+      "stopId": 1141231328,
+      "name": "Бор",
+      "osmName": "Бор",
+      "direction": 1,
+      "anchor": [
+        -1307.516,
+        -1062.594
+      ],
+      "status": "marker-only",
+      "offset": 16.5,
+      "along": 0
+    },
+    {
+      "stopId": 906027271,
+      "name": "Набережная",
+      "osmName": "Набережная",
+      "direction": 1,
+      "anchor": [
+        -1661.723,
+        -1550.454
+      ],
+      "status": "inferred-pad-on-native-flyover",
+      "offset": 3.05
+    },
+    {
+      "stopId": 3338622398,
+      "name": "Кузбасскомплект",
+      "osmName": "Кузбасскомплект",
+      "direction": 1,
+      "anchor": [
+        -2182.758,
+        -2676.856
+      ],
+      "status": "marker-only",
+      "offset": 2.4,
+      "along": 0
+    },
+    {
+      "stopId": 1142982551,
+      "name": "КЭМЗ",
+      "osmName": "КЭМЗ",
+      "direction": 1,
+      "anchor": [
+        -2394.791,
+        -3315.121
+      ],
+      "status": "inferred-pad",
+      "offset": 2.65
+    },
+    {
+      "stopId": 3336814681,
+      "name": "Торгово-экономический университет",
+      "osmName": "Торгово-экономический университет",
+      "direction": 1,
+      "anchor": [
+        -2607.64,
+        -3695.0
+      ],
+      "status": "mapped-platform-marker",
+      "platformId": 14461103695
+    },
+    {
+      "stopId": 1142982605,
+      "name": "Кемдор",
+      "osmName": "Кемдор",
+      "direction": 1,
+      "anchor": [
+        -2802.664,
+        -4269.367
+      ],
+      "status": "inferred-pad",
+      "offset": 2.65
+    }
+  ],
+  "objects": [
+    {
+      "id": "5a37da8809a45d739dae1b23873ab4f6",
+      "kind": "TramPlatform",
+      "position": [
+        -2806.193,
+        0.012,
+        -4677.573
+      ],
+      "yaw": 188.6844,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · Железнодорожный вокзал",
+      "sourceId": 3336729976,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "Железнодорожный вокзал",
+      "direction": 0
+    },
+    {
+      "id": "354be1ec9db35a3eb91a6b6d23b0e3bb",
+      "kind": "Curb",
+      "position": [
+        -2806.846,
+        0.012,
+        -4677.474
+      ],
+      "yaw": 188.6844,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · Железнодорожный вокзал",
+      "sourceId": 3336729976,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "Железнодорожный вокзал",
+      "direction": 0
+    },
+    {
+      "id": "4790107ddb555b1fa52de6cb47c7b0eb",
+      "kind": "TramSign",
+      "position": [
+        -2808.329,
+        0.183,
+        -4690.297
+      ],
+      "yaw": 8.6844,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Железнодорожный вокзал",
+      "sourceId": 3336729976,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "Железнодорожный вокзал",
+      "direction": 0
+    },
+    {
+      "id": "0ed565280a2c572a9126a70aa4919cc0",
+      "kind": "TramSign",
+      "position": [
+        -2354.081,
+        0.055,
+        -4770.705
+      ],
+      "yaw": 268.879,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Улица Чкалова",
+      "sourceId": 3336782844,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "Улица Чкалова",
+      "direction": 0
+    },
+    {
+      "id": "a6ee37607f6551e6b0b0620543df4bc0",
+      "kind": "TramPlatform",
+      "position": [
+        -1962.227,
+        0.012,
+        -4719.604
+      ],
+      "yaw": 359.1793,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · Парк Ангелов",
+      "sourceId": 3336825770,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "Парк Ангелов",
+      "direction": 0
+    },
+    {
+      "id": "970cb1ee679b511faac79d1d1f3c42be",
+      "kind": "Curb",
+      "position": [
+        -1961.567,
+        0.012,
+        -4719.595
+      ],
+      "yaw": 359.1793,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · Парк Ангелов",
+      "sourceId": 3336825770,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "Парк Ангелов",
+      "direction": 0
+    },
+    {
+      "id": "c35818d058155f0cad04d10647cd5ad4",
+      "kind": "TramSign",
+      "position": [
+        -1962.222,
+        0.183,
+        -4706.703
+      ],
+      "yaw": 179.1793,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Парк Ангелов",
+      "sourceId": 3336825770,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "Парк Ангелов",
+      "direction": 0
+    },
+    {
+      "id": "1bfd067e68785759bd55f083ab120568",
+      "kind": "TramPlatform",
+      "position": [
+        -1970.066,
+        0.012,
+        -4246.486
+      ],
+      "yaw": 359.0168,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · Площадь Волкова",
+      "sourceId": 3290361644,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "Площадь Волкова",
+      "direction": 0
+    },
+    {
+      "id": "a225ea5d08255573a8f0f1f1de570f82",
+      "kind": "Curb",
+      "position": [
+        -1969.406,
+        0.012,
+        -4246.475
+      ],
+      "yaw": 359.0168,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · Площадь Волкова",
+      "sourceId": 3290361644,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "Площадь Волкова",
+      "direction": 0
+    },
+    {
+      "id": "8739c9d38a925d47a64ba2955f08a341",
+      "kind": "TramSign",
+      "position": [
+        -1970.098,
+        0.183,
+        -4233.585
+      ],
+      "yaw": 179.0168,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Площадь Волкова",
+      "sourceId": 3290361644,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "Площадь Волкова",
+      "direction": 0
+    },
+    {
+      "id": "9e5065d9516852c78a59e99120998e69",
+      "kind": "TramSign",
+      "position": [
+        -1993.339,
+        0.055,
+        -3401.414
+      ],
+      "yaw": 112.0898,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Стадион «Химик»",
+      "sourceId": 904975936,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "Стадион «Химик»",
+      "direction": 0
+    },
+    {
+      "id": "143d53215386567fb4cbd854db4bfef6",
+      "kind": "TramPlatform",
+      "position": [
+        -2362.324,
+        0.012,
+        -3278.181
+      ],
+      "yaw": 291.3838,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · КЭМЗ",
+      "sourceId": 3336761739,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "КЭМЗ",
+      "direction": 0
+    },
+    {
+      "id": "1e24478b86b153898ac09e4452382433",
+      "kind": "Curb",
+      "position": [
+        -2362.083,
+        0.012,
+        -3277.566
+      ],
+      "yaw": 291.3838,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · КЭМЗ",
+      "sourceId": 3336761739,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "КЭМЗ",
+      "direction": 0
+    },
+    {
+      "id": "db5c3e16dec052ee860c4f7460b974eb",
+      "kind": "TramSign",
+      "position": [
+        -2374.266,
+        0.183,
+        -3273.3
+      ],
+      "yaw": 111.3838,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · КЭМЗ",
+      "sourceId": 3336761739,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "КЭМЗ",
+      "direction": 0
+    },
+    {
+      "id": "181425b347dd5bb7b1e87568aec93ab5",
+      "kind": "TramSign",
+      "position": [
+        -2326.841,
+        0.08,
+        -3044.39
+      ],
+      "yaw": 203.2116,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Кузбассэнерго",
+      "sourceId": 3288675646,
+      "source": "Mapped tram platform node 14472393418",
+      "detail": "marker",
+      "stop": "Кузбассэнерго",
+      "direction": 0
+    },
+    {
+      "id": "aeeb2c938f6a5e1e83869d1e6453bfac",
+      "kind": "TramPlatform",
+      "position": [
+        -2202.009,
+        0.012,
+        -2740.252
+      ],
+      "yaw": 22.6637,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · Кузбасскомплект",
+      "sourceId": 3286618230,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "Кузбасскомплект",
+      "direction": 0
+    },
+    {
+      "id": "0d48cc2ae3015278b82ee4fefd05605f",
+      "kind": "Curb",
+      "position": [
+        -2201.4,
+        0.012,
+        -2740.506
+      ],
+      "yaw": 22.6637,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · Кузбасскомплект",
+      "sourceId": 3286618230,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "Кузбасскомплект",
+      "direction": 0
+    },
+    {
+      "id": "18450751fadf5ecab0fe87f98fa9f54e",
+      "kind": "TramSign",
+      "position": [
+        -2196.863,
+        0.183,
+        -2728.421
+      ],
+      "yaw": 202.6637,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Кузбасскомплект",
+      "sourceId": 3286618230,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "Кузбасскомплект",
+      "direction": 0
+    },
+    {
+      "id": "31295bfceef25012af15006be6febd68",
+      "kind": "TramPlatform",
+      "position": [
+        -1660.1,
+        5.412,
+        -1559.77
+      ],
+      "yaw": 39.3679,
+      "stretch": [
+        1.36471,
+        0.71,
+        0.70003
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 3338626360,
+      "source": "Mapped elevated tram stop; matching native bridge grade",
+      "detail": "bridge-pad-0",
+      "stop": "Набережная",
+      "direction": 0,
+      "tilt": -0.492,
+      "roll": -0.3905
+    },
+    {
+      "id": "93008e3ca0115034929558f4f18b079a",
+      "kind": "Curb",
+      "position": [
+        -1659.59,
+        5.408,
+        -1560.189
+      ],
+      "yaw": 39.3679,
+      "stretch": [
+        1,
+        1,
+        1.75006
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 3338626360,
+      "source": "Mapped elevated stop; grade-following curb",
+      "detail": "bridge-curb-0",
+      "stop": "Набережная",
+      "direction": 0,
+      "tilt": -0.487,
+      "roll": -0.3905
+    },
+    {
+      "id": "85883ef266bf5f60b6445e58288747d7",
+      "kind": "TramPlatform",
+      "position": [
+        -1657.88,
+        5.442,
+        -1557.064
+      ],
+      "yaw": 39.3679,
+      "stretch": [
+        1.36471,
+        0.71,
+        0.70003
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 3338626360,
+      "source": "Mapped elevated tram stop; matching native bridge grade",
+      "detail": "bridge-pad-1",
+      "stop": "Набережная",
+      "direction": 0,
+      "tilt": -0.5266,
+      "roll": -0.4174
+    },
+    {
+      "id": "38531f3527a65a1a8c93b9788baafd22",
+      "kind": "Curb",
+      "position": [
+        -1657.37,
+        5.438,
+        -1557.483
+      ],
+      "yaw": 39.3679,
+      "stretch": [
+        1,
+        1,
+        1.75007
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 3338626360,
+      "source": "Mapped elevated stop; grade-following curb",
+      "detail": "bridge-curb-1",
+      "stop": "Набережная",
+      "direction": 0,
+      "tilt": -0.521,
+      "roll": -0.4174
+    },
+    {
+      "id": "cc905f4fa4a15de29e9bdc024eba3c23",
+      "kind": "TramPlatform",
+      "position": [
+        -1655.66,
+        5.475,
+        -1554.359
+      ],
+      "yaw": 39.3679,
+      "stretch": [
+        1.36471,
+        0.71,
+        0.70003
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 3338626360,
+      "source": "Mapped elevated tram stop; matching native bridge grade",
+      "detail": "bridge-pad-2",
+      "stop": "Набережная",
+      "direction": 0,
+      "tilt": -0.5652,
+      "roll": -0.4473
+    },
+    {
+      "id": "d8e388f7d46e572cb6cd142b3bda870b",
+      "kind": "Curb",
+      "position": [
+        -1655.15,
+        5.47,
+        -1554.777
+      ],
+      "yaw": 39.3679,
+      "stretch": [
+        1,
+        1,
+        1.75008
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 3338626360,
+      "source": "Mapped elevated stop; grade-following curb",
+      "detail": "bridge-curb-2",
+      "stop": "Набережная",
+      "direction": 0,
+      "tilt": -0.559,
+      "roll": -0.4473
+    },
+    {
+      "id": "98c8a69f8c705d7db8f2a6193da54756",
+      "kind": "TramPlatform",
+      "position": [
+        -1653.44,
+        5.509,
+        -1551.653
+      ],
+      "yaw": 39.3679,
+      "stretch": [
+        1.36471,
+        0.71,
+        0.70004
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 3338626360,
+      "source": "Mapped elevated tram stop; matching native bridge grade",
+      "detail": "bridge-pad-3",
+      "stop": "Набережная",
+      "direction": 0,
+      "tilt": -0.6084,
+      "roll": -0.4808
+    },
+    {
+      "id": "bf307cd5e68c55a4b89de8dc36443760",
+      "kind": "Curb",
+      "position": [
+        -1652.93,
+        5.504,
+        -1552.071
+      ],
+      "yaw": 39.3679,
+      "stretch": [
+        1,
+        1,
+        1.7501
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 3338626360,
+      "source": "Mapped elevated stop; grade-following curb",
+      "detail": "bridge-curb-3",
+      "stop": "Набережная",
+      "direction": 0,
+      "tilt": -0.6014,
+      "roll": -0.4808
+    },
+    {
+      "id": "8f52efb0fe3d586099afc8eb8a0fb75c",
+      "kind": "TramSign",
+      "position": [
+        -1651.794,
+        5.705,
+        -1549.899
+      ],
+      "yaw": 219.3679,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 3338626360,
+      "source": "Mapped elevated platform marker",
+      "detail": "marker",
+      "stop": "Набережная",
+      "direction": 0
+    },
+    {
+      "id": "8abd0fd1429756f48915b31d7e5ae259",
+      "kind": "TramPlatform",
+      "position": [
+        -1304.717,
+        0.012,
+        -1071.894
+      ],
+      "yaw": 35.364,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · Бор",
+      "sourceId": 3338626359,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "Бор",
+      "direction": 0
+    },
+    {
+      "id": "5fdbb8fbbd1f5607a8940e4ddc497aac",
+      "kind": "Curb",
+      "position": [
+        -1304.179,
+        0.012,
+        -1072.276
+      ],
+      "yaw": 35.364,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · Бор",
+      "sourceId": 3338626359,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "Бор",
+      "direction": 0
+    },
+    {
+      "id": "6a415ca9fd25550398af9cfd2c0bc253",
+      "kind": "TramSign",
+      "position": [
+        -1297.096,
+        0.183,
+        -1061.484
+      ],
+      "yaw": 215.364,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Бор",
+      "sourceId": 3338626359,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "Бор",
+      "direction": 0
+    },
+    {
+      "id": "a92c7b4630b3552799abd3e84ab28b0f",
+      "kind": "TramPlatform",
+      "position": [
+        -1052.531,
+        0.012,
+        -227.055
+      ],
+      "yaw": 20.0555,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · Дворец культуры шахтёров",
+      "sourceId": 3170777598,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "Дворец культуры шахтёров",
+      "direction": 0
+    },
+    {
+      "id": "f413a75d78d75b61b6b889dccc4549f8",
+      "kind": "Curb",
+      "position": [
+        -1051.911,
+        0.012,
+        -227.282
+      ],
+      "yaw": 20.0555,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · Дворец культуры шахтёров",
+      "sourceId": 3170777598,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "Дворец культуры шахтёров",
+      "direction": 0
+    },
+    {
+      "id": "a400a9be6d48502892567494ef37a393",
+      "kind": "TramSign",
+      "position": [
+        -1047.929,
+        0.183,
+        -215.003
+      ],
+      "yaw": 200.0555,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Дворец культуры шахтёров",
+      "sourceId": 3170777598,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "Дворец культуры шахтёров",
+      "direction": 0
+    },
+    {
+      "id": "282d97244edd5123b6c7cda90e8abdcd",
+      "kind": "TramSign",
+      "position": [
+        -223.636,
+        0.055,
+        45.828
+      ],
+      "yaw": 250.0334,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Художественное училище",
+      "sourceId": 3338627367,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "Художественное училище",
+      "direction": 0
+    },
+    {
+      "id": "20d0948b3dcb560eb47a0fef006835c8",
+      "kind": "TramSign",
+      "position": [
+        44.566,
+        0.055,
+        223.911
+      ],
+      "yaw": 207.0825,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Проспект Шахтёров",
+      "sourceId": 3344141197,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "Проспект Шахтёров",
+      "direction": 0
+    },
+    {
+      "id": "53e06fde3b7a504db679da5cc22f772c",
+      "kind": "TramSign",
+      "position": [
+        210.378,
+        0.055,
+        527.066
+      ],
+      "yaw": 209.182,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · ТУРР",
+      "sourceId": 3344141198,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "ТУРР",
+      "direction": 0
+    },
+    {
+      "id": "1df5c853889451a585cf7a9c70b2f2fc",
+      "kind": "TramSign",
+      "position": [
+        701.194,
+        0.055,
+        1434.919
+      ],
+      "yaw": 208.4154,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Молодёжный жилищный комплекс",
+      "sourceId": 3344141195,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "Молодёжный жилищный комплекс",
+      "direction": 0
+    },
+    {
+      "id": "5914920d17385c2a8f6ef220c5b63c69",
+      "kind": "TramSign",
+      "position": [
+        1072.275,
+        0.055,
+        2115.603
+      ],
+      "yaw": 208.738,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Школа №34",
+      "sourceId": 3344140686,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "Школа №34",
+      "direction": 0
+    },
+    {
+      "id": "fb3d1086d4e3569495cb3f331c791605",
+      "kind": "TramPlatform",
+      "position": [
+        1077.073,
+        0.012,
+        3552.73
+      ],
+      "yaw": 287.4308,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · Сады",
+      "sourceId": 3344151073,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "Сады",
+      "direction": 0
+    },
+    {
+      "id": "168b096e46845194b500395ccfd9c3b1",
+      "kind": "Curb",
+      "position": [
+        1077.271,
+        0.012,
+        3553.36
+      ],
+      "yaw": 287.4308,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · Сады",
+      "sourceId": 3344151073,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "Сады",
+      "direction": 0
+    },
+    {
+      "id": "f30e64ec6d485a058ba7996bd7465527",
+      "kind": "TramSign",
+      "position": [
+        1064.823,
+        0.183,
+        3556.776
+      ],
+      "yaw": 107.4308,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Сады",
+      "sourceId": 3344151073,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "Сады",
+      "direction": 0
+    },
+    {
+      "id": "0f0d3189f5b15dbf909f233829b2179d",
+      "kind": "TramPlatform",
+      "position": [
+        557.782,
+        0.012,
+        3713.223
+      ],
+      "yaw": 287.1617,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · Улица Олега Кошевого",
+      "sourceId": 3344151074,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "Улица Олега Кошевого",
+      "direction": 0
+    },
+    {
+      "id": "9f73ce15afa3502c8230559575752b4c",
+      "kind": "Curb",
+      "position": [
+        557.977,
+        0.012,
+        3713.853
+      ],
+      "yaw": 287.1617,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · Улица Олега Кошевого",
+      "sourceId": 3344151074,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "Улица Олега Кошевого",
+      "direction": 0
+    },
+    {
+      "id": "2823cd95218e5f889e5aa885848a9b47",
+      "kind": "TramSign",
+      "position": [
+        545.513,
+        0.183,
+        3717.21
+      ],
+      "yaw": 107.1617,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Улица Олега Кошевого",
+      "sourceId": 3344151074,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "Улица Олега Кошевого",
+      "direction": 0
+    },
+    {
+      "id": "797420836b7155ddb3fd54c07383d087",
+      "kind": "TramPlatform",
+      "position": [
+        -30.793,
+        0.012,
+        3928.513
+      ],
+      "yaw": 10.5176,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · Шахта «Северная»",
+      "sourceId": 1143772569,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "Шахта «Северная»",
+      "direction": 1
+    },
+    {
+      "id": "1aeb0d6909cf5d0ea43179014ceaa685",
+      "kind": "Curb",
+      "position": [
+        -30.144,
+        0.012,
+        3928.392
+      ],
+      "yaw": 10.5176,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · Шахта «Северная»",
+      "sourceId": 1143772569,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "Шахта «Северная»",
+      "direction": 1
+    },
+    {
+      "id": "621094f2de885dd98fad974682a6329c",
+      "kind": "TramSign",
+      "position": [
+        -28.251,
+        0.183,
+        3941.161
+      ],
+      "yaw": 190.5176,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Шахта «Северная»",
+      "sourceId": 1143772569,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "Шахта «Северная»",
+      "direction": 1
+    },
+    {
+      "id": "fed572487d025ad692b9f903548a1948",
+      "kind": "TramPlatform",
+      "position": [
+        545.871,
+        0.012,
+        3708.162
+      ],
+      "yaw": 107.099,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · Улица Олега Кошевого",
+      "sourceId": 1143772678,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "Улица Олега Кошевого",
+      "direction": 1
+    },
+    {
+      "id": "def521bea4175de88ef37d259077a66b",
+      "kind": "Curb",
+      "position": [
+        545.677,
+        0.012,
+        3707.531
+      ],
+      "yaw": 107.099,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · Улица Олега Кошевого",
+      "sourceId": 1143772678,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "Улица Олега Кошевого",
+      "direction": 1
+    },
+    {
+      "id": "d7b0a06206a7544d966e7c4fea2e8835",
+      "kind": "TramSign",
+      "position": [
+        558.145,
+        0.183,
+        3704.188
+      ],
+      "yaw": 287.099,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Улица Олега Кошевого",
+      "sourceId": 1143772678,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "Улица Олега Кошевого",
+      "direction": 1
+    },
+    {
+      "id": "42a09d20f3155255b5b088bb6a27467c",
+      "kind": "TramPlatform",
+      "position": [
+        1060.176,
+        0.012,
+        3548.699
+      ],
+      "yaw": 107.3719,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · Сады",
+      "sourceId": 1143772689,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "Сады",
+      "direction": 1
+    },
+    {
+      "id": "80d1fdece61c57f3a88c4dc5deef5af7",
+      "kind": "Curb",
+      "position": [
+        1059.979,
+        0.012,
+        3548.069
+      ],
+      "yaw": 107.3719,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · Сады",
+      "sourceId": 1143772689,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "Сады",
+      "direction": 1
+    },
+    {
+      "id": "4ab590ce7df45987b4e633a0ae81d0be",
+      "kind": "TramSign",
+      "position": [
+        1072.431,
+        0.183,
+        3544.666
+      ],
+      "yaw": 287.3719,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Сады",
+      "sourceId": 1143772689,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "Сады",
+      "direction": 1
+    },
+    {
+      "id": "4f193ad870c054569f82d3aea2faa9bd",
+      "kind": "TramSign",
+      "position": [
+        1050.715,
+        0.055,
+        2137.008
+      ],
+      "yaw": 29.0009,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Школа №34",
+      "sourceId": 3344140687,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "Школа №34",
+      "direction": 1
+    },
+    {
+      "id": "e32a8798177d56eab4bf22a7c91a26d7",
+      "kind": "TramSign",
+      "position": [
+        682.844,
+        0.055,
+        1453.947
+      ],
+      "yaw": 28.0361,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Молодёжный жилищный комплекс",
+      "sourceId": 3344141196,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "Молодёжный жилищный комплекс",
+      "direction": 1
+    },
+    {
+      "id": "f90eedd900505702b2e5bf2a3a61e7c1",
+      "kind": "TramPlatform",
+      "position": [
+        269.875,
+        0.012,
+        668.722
+      ],
+      "yaw": 207.9315,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · ТУРР",
+      "sourceId": 3344141199,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "ТУРР",
+      "direction": 1
+    },
+    {
+      "id": "fae290dccc6c592782db8df568cceea6",
+      "kind": "Curb",
+      "position": [
+        269.291,
+        0.012,
+        669.031
+      ],
+      "yaw": 207.9315,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · ТУРР",
+      "sourceId": 3344141199,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "ТУРР",
+      "direction": 1
+    },
+    {
+      "id": "b1787e7751b055e1a2c3b4b4ad25bdc2",
+      "kind": "TramSign",
+      "position": [
+        263.664,
+        0.183,
+        657.414
+      ],
+      "yaw": 27.9315,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · ТУРР",
+      "sourceId": 3344141199,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "ТУРР",
+      "direction": 1
+    },
+    {
+      "id": "fb2ed50bf6725f62ab59e219c26b4357",
+      "kind": "TramSign",
+      "position": [
+        20.053,
+        0.055,
+        231.547
+      ],
+      "yaw": 27.0592,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Проспект Шахтёров",
+      "sourceId": 1143772739,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "Проспект Шахтёров",
+      "direction": 1
+    },
+    {
+      "id": "0d4a88a0e6db53c68b096b55f53dbda2",
+      "kind": "TramSign",
+      "position": [
+        -242.125,
+        0.055,
+        66.961
+      ],
+      "yaw": 70.0831,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Художественное училище",
+      "sourceId": 1143772685,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "Художественное училище",
+      "direction": 1
+    },
+    {
+      "id": "a50d7e8754bd57f58c1b60b9bafaeb3b",
+      "kind": "TramSign",
+      "position": [
+        -1077.856,
+        0.055,
+        -214.992
+      ],
+      "yaw": 18.9128,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Дворец культуры шахтёров",
+      "sourceId": 1141232654,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "Дворец культуры шахтёров",
+      "direction": 1
+    },
+    {
+      "id": "6a52d02afa365aa8a5b59f12c6fe667f",
+      "kind": "TramSign",
+      "position": [
+        -1321.078,
+        0.055,
+        -1053.197
+      ],
+      "yaw": 34.7183,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Бор",
+      "sourceId": 1141231328,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "Бор",
+      "direction": 1
+    },
+    {
+      "id": "ec90d8bf123c596ca5f120550703b0ef",
+      "kind": "TramPlatform",
+      "position": [
+        -1660.182,
+        5.639,
+        -1542.975
+      ],
+      "yaw": 215.184,
+      "stretch": [
+        1.36471,
+        0.71,
+        0.70006
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 906027271,
+      "source": "Mapped elevated tram stop; matching native bridge grade",
+      "detail": "bridge-pad-0",
+      "stop": "Набережная",
+      "direction": 1,
+      "tilt": 0.7625,
+      "roll": 0.5611
+    },
+    {
+      "id": "0cfd588eae7d5af5b8a881764f6f84af",
+      "kind": "Curb",
+      "position": [
+        -1660.722,
+        5.646,
+        -1542.595
+      ],
+      "yaw": 215.184,
+      "stretch": [
+        1,
+        1,
+        1.75016
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 906027271,
+      "source": "Mapped elevated stop; grade-following curb",
+      "detail": "bridge-curb-0",
+      "stop": "Набережная",
+      "direction": 1,
+      "tilt": 0.7713,
+      "roll": 0.5611
+    },
+    {
+      "id": "544ef40176ec5aabb734d98de4546fc2",
+      "kind": "TramPlatform",
+      "position": [
+        -1662.199,
+        5.593,
+        -1545.836
+      ],
+      "yaw": 215.184,
+      "stretch": [
+        1.36471,
+        0.71,
+        0.70005
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 906027271,
+      "source": "Mapped elevated tram stop; matching native bridge grade",
+      "detail": "bridge-pad-1",
+      "stop": "Набережная",
+      "direction": 1,
+      "tilt": 0.7009,
+      "roll": 0.515
+    },
+    {
+      "id": "7bc0873b7d7a5923aaaa457b99780916",
+      "kind": "Curb",
+      "position": [
+        -1662.738,
+        5.599,
+        -1545.456
+      ],
+      "yaw": 215.184,
+      "stretch": [
+        1,
+        1,
+        1.75013
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 906027271,
+      "source": "Mapped elevated stop; grade-following curb",
+      "detail": "bridge-curb-1",
+      "stop": "Набережная",
+      "direction": 1,
+      "tilt": 0.7087,
+      "roll": 0.515
+    },
+    {
+      "id": "4860aeb2bdf45be685241fd5a2e3a59e",
+      "kind": "TramPlatform",
+      "position": [
+        -1664.216,
+        5.55,
+        -1548.697
+      ],
+      "yaw": 215.184,
+      "stretch": [
+        1.36471,
+        0.71,
+        0.70004
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 906027271,
+      "source": "Mapped elevated tram stop; matching native bridge grade",
+      "detail": "bridge-pad-2",
+      "stop": "Набережная",
+      "direction": 1,
+      "tilt": 0.6463,
+      "roll": 0.4741
+    },
+    {
+      "id": "7b853f401e605e3593a1399354319019",
+      "kind": "Curb",
+      "position": [
+        -1664.755,
+        5.555,
+        -1548.316
+      ],
+      "yaw": 215.184,
+      "stretch": [
+        1,
+        1,
+        1.75011
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 906027271,
+      "source": "Mapped elevated stop; grade-following curb",
+      "detail": "bridge-curb-2",
+      "stop": "Набережная",
+      "direction": 1,
+      "tilt": 0.6532,
+      "roll": 0.4741
+    },
+    {
+      "id": "8bd2a244b7ca5f54b26c06ff8b0d72d0",
+      "kind": "TramPlatform",
+      "position": [
+        -1666.232,
+        5.51,
+        -1551.557
+      ],
+      "yaw": 215.184,
+      "stretch": [
+        1.36471,
+        0.71,
+        0.70004
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 906027271,
+      "source": "Mapped elevated tram stop; matching native bridge grade",
+      "detail": "bridge-pad-3",
+      "stop": "Набережная",
+      "direction": 1,
+      "tilt": 0.5978,
+      "roll": 0.4379
+    },
+    {
+      "id": "7d9e0efe159b5c3b9e9f1608615d5ecb",
+      "kind": "Curb",
+      "position": [
+        -1666.772,
+        5.516,
+        -1551.177
+      ],
+      "yaw": 215.184,
+      "stretch": [
+        1,
+        1,
+        1.7501
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 906027271,
+      "source": "Mapped elevated stop; grade-following curb",
+      "detail": "bridge-curb-3",
+      "stop": "Набережная",
+      "direction": 1,
+      "tilt": 0.604,
+      "roll": 0.4379
+    },
+    {
+      "id": "93f87453bd325aaea5af3f758781def3",
+      "kind": "TramSign",
+      "position": [
+        -1667.746,
+        5.658,
+        -1553.426
+      ],
+      "yaw": 35.184,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Набережная",
+      "sourceId": 906027271,
+      "source": "Mapped elevated platform marker",
+      "detail": "marker",
+      "stop": "Набережная",
+      "direction": 1
+    },
+    {
+      "id": "28e4cdfa755f55d587e70f5c2fc670d4",
+      "kind": "TramSign",
+      "position": [
+        -2184.981,
+        0.055,
+        -2675.951
+      ],
+      "yaw": 22.1623,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Кузбасскомплект",
+      "sourceId": 3338622398,
+      "source": "OSM stop position; non-obstructing roadside marker",
+      "detail": "marker",
+      "stop": "Кузбасскомплект",
+      "direction": 1
+    },
+    {
+      "id": "0f49156885e954ec910fc480977409ef",
+      "kind": "TramPlatform",
+      "position": [
+        -2395.127,
+        0.012,
+        -3307.644
+      ],
+      "yaw": 198.159,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · КЭМЗ",
+      "sourceId": 1142982551,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "КЭМЗ",
+      "direction": 1
+    },
+    {
+      "id": "c983404cf60e5576938162e365df0c2e",
+      "kind": "Curb",
+      "position": [
+        -2395.755,
+        0.012,
+        -3307.438
+      ],
+      "yaw": 198.159,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · КЭМЗ",
+      "sourceId": 1142982551,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "КЭМЗ",
+      "direction": 1
+    },
+    {
+      "id": "3e6a6a01174f5a2fa80080fffbab4747",
+      "kind": "TramSign",
+      "position": [
+        -2399.328,
+        0.183,
+        -3319.842
+      ],
+      "yaw": 18.159,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · КЭМЗ",
+      "sourceId": 1142982551,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "КЭМЗ",
+      "direction": 1
+    },
+    {
+      "id": "f87ee085f8675c1bb986691ce988085b",
+      "kind": "TramSign",
+      "position": [
+        -2614.356,
+        0.08,
+        -3691.538
+      ],
+      "yaw": 22.224,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Торгово-экономический университет",
+      "sourceId": 3336814681,
+      "source": "Mapped tram platform node 14461103695",
+      "detail": "marker",
+      "stop": "Торгово-экономический университет",
+      "direction": 1
+    },
+    {
+      "id": "70cdb42901db56b5bdcfe03ddac14215",
+      "kind": "TramPlatform",
+      "position": [
+        -2805.394,
+        0.012,
+        -4262.398
+      ],
+      "yaw": 179.3447,
+      "stretch": [
+        1.36471,
+        0.71,
+        2.8
+      ],
+      "group": "Трамвай №10 · Кемдор",
+      "sourceId": 1142982605,
+      "source": "OSM tram stop; footprint inferred from safe clearances",
+      "detail": "island",
+      "stop": "Кемдор",
+      "direction": 1
+    },
+    {
+      "id": "942a67458371561b91c40d9d5450634a",
+      "kind": "Curb",
+      "position": [
+        -2806.054,
+        0.012,
+        -4262.405
+      ],
+      "yaw": 179.3447,
+      "stretch": [
+        1,
+        1,
+        7.0
+      ],
+      "group": "Трамвай №10 · Кемдор",
+      "sourceId": 1142982605,
+      "source": "Outer edge of fitted boarding pad",
+      "detail": "outer-curb",
+      "stop": "Кемдор",
+      "direction": 1
+    },
+    {
+      "id": "97a56f90adb85ca689813cbfd7c48398",
+      "kind": "TramSign",
+      "position": [
+        -2805.436,
+        0.183,
+        -4275.299
+      ],
+      "yaw": 359.3447,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Трамвай №10 · Кемдор",
+      "sourceId": 1142982605,
+      "source": "OSM stop position; right boarding side",
+      "detail": "marker",
+      "stop": "Кемдор",
+      "direction": 1
+    },
+    {
+      "id": "65b71c6c403850b7a5982dedfa4f1edd",
+      "kind": "TrafficLight",
+      "position": [
+        -2501.821,
+        0.055,
+        -4757.981
+      ],
+      "yaw": 6.3611,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Рукавишникова",
+      "sourceId": 390613280,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "9e78a65e0d01567f9bdfe57a913b67c5",
+      "kind": "TrafficLight",
+      "position": [
+        -2494.296,
+        0.055,
+        -4774.416
+      ],
+      "yaw": 186.3611,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Рукавишникова",
+      "sourceId": 390613280,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side--1"
+    },
+    {
+      "id": "65f8a1485f9e54daa80d3f09cee2a7fa",
+      "kind": "TrafficLight",
+      "position": [
+        248.202,
+        0.055,
+        596.557
+      ],
+      "yaw": 207.9557,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 390613367,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "9539981075465433b2d03a16036a75fe",
+      "kind": "TrafficLight",
+      "position": [
+        222.271,
+        0.055,
+        549.131
+      ],
+      "yaw": 208.6451,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 390613385,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "c5b0928918705d3198a8141ef5ccf095",
+      "kind": "TrafficLight",
+      "position": [
+        -1974.706,
+        0.055,
+        -4764.896
+      ],
+      "yaw": 269.8159,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 390614268,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "4d6b5a27680954c08c41ef72cdc7e12e",
+      "kind": "TrafficLight",
+      "position": [
+        -192.798,
+        0.055,
+        57.319
+      ],
+      "yaw": 249.4448,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 390614410,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "bfa6ecfebb725718b19166466ac0d43d",
+      "kind": "TrafficLight",
+      "position": [
+        889.733,
+        0.055,
+        3591.342
+      ],
+      "yaw": 22.0298,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Нахимова",
+      "sourceId": 390614429,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "9fb37c36fd2c57e2bb8fa0df1a63f7a1",
+      "kind": "TrafficLight",
+      "position": [
+        896.269,
+        0.055,
+        3577.37
+      ],
+      "yaw": 202.0298,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Нахимова",
+      "sourceId": 390614429,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side--1"
+    },
+    {
+      "id": "7c95a9f937935b9797de841ba7a3bc0e",
+      "kind": "TrafficLight",
+      "position": [
+        -2183.58,
+        0.055,
+        -2701.592
+      ],
+      "yaw": 108.8664,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Николая Островского",
+      "sourceId": 390614673,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "79954dc5c399560ebde9abca815eeaf5",
+      "kind": "TrafficLight",
+      "position": [
+        -2207.167,
+        0.055,
+        -2701.034
+      ],
+      "yaw": 288.8664,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Николая Островского",
+      "sourceId": 390614673,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side--1"
+    },
+    {
+      "id": "cf7ca3a0ab2c5ff5aab2db6fc8bfca6b",
+      "kind": "TrafficLight",
+      "position": [
+        -2635.176,
+        0.055,
+        -3772.43
+      ],
+      "yaw": 292.0858,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 390616687,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "2344d008013652e8806e8e43e908b3da",
+      "kind": "TrafficLight",
+      "position": [
+        -2766.714,
+        0.055,
+        -4776.873
+      ],
+      "yaw": 269.4108,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 390616751,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "14a2a29b7b7b5e358a32099185493398",
+      "kind": "TrafficLight",
+      "position": [
+        53.4,
+        0.055,
+        240.026
+      ],
+      "yaw": 208.5267,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 390616881,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "bd5bc12a7be8595497e91447c547ce4e",
+      "kind": "BusSign",
+      "position": [
+        -1975.511,
+        0.055,
+        -3461.214
+      ],
+      "yaw": 23.0823,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Кирова",
+      "sourceId": 890568926,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Стадион Химик"
+    },
+    {
+      "id": "6102acc11ac355889775290959584483",
+      "kind": "BusSign",
+      "position": [
+        -1971.474,
+        0.055,
+        -3550.219
+      ],
+      "yaw": 179.5919,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 890568929,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Банк Москвы"
+    },
+    {
+      "id": "6fcadbe8fd3852ea92b70c88ec45ee22",
+      "kind": "TrafficLight",
+      "position": [
+        -2502.577,
+        0.055,
+        -4744.247
+      ],
+      "yaw": 358.2702,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Рукавишникова",
+      "sourceId": 893255184,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "492bf8317b7a5984b20cf324c116f221",
+      "kind": "TrafficLight",
+      "position": [
+        -2753.915,
+        0.055,
+        -4757.773
+      ],
+      "yaw": 183.239,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 893255197,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "dbfb965ed06a5c1ea5cbc0c281cba516",
+      "kind": "TrafficLight",
+      "position": [
+        -1951.867,
+        0.055,
+        -4747.441
+      ],
+      "yaw": 178.9778,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 904976003,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "55570251d355502cb7d00563dcc591af",
+      "kind": "TrafficLight",
+      "position": [
+        -2171.291,
+        0.055,
+        -2713.906
+      ],
+      "yaw": 201.1703,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 906027252,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "06e17b409c2d55af9a5ceb076d3bf1da",
+      "kind": "Zebra",
+      "position": [
+        -2326.822,
+        0.095,
+        -3076.837
+      ],
+      "yaw": 36.5413,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 906027253,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "0319f5a1015d5c7db9ebbb47bdc0385e",
+      "kind": "TrafficLight",
+      "position": [
+        -2322.441,
+        0.055,
+        -3080.457
+      ],
+      "yaw": 216.5413,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 906027253,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "92da4ece17655fd6838c9c7cf072c221",
+      "kind": "TrafficLight",
+      "position": [
+        202.359,
+        0.055,
+        566.874
+      ],
+      "yaw": 28.4868,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 1143772592,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "5042d75458205428b950bffbfbdd6870",
+      "kind": "TrafficLight",
+      "position": [
+        236.65,
+        0.055,
+        630.07
+      ],
+      "yaw": 28.4868,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 1143772620,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "fb8c1c6a38f85570bfdbc6d5ea66c325",
+      "kind": "TrafficLight",
+      "position": [
+        -194.578,
+        0.055,
+        84.739
+      ],
+      "yaw": 69.3533,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 1143772697,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "ac355779a4a650af98f704c2e84c315c",
+      "kind": "BusSign",
+      "position": [
+        -2668.669,
+        0.055,
+        -4775.951
+      ],
+      "yaw": 269.4138,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 1176430358,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Железнодорожный вокзал"
+    },
+    {
+      "id": "63ae81dafc5156acba8eafa10541f5e5",
+      "kind": "BusSign",
+      "position": [
+        -2655.116,
+        0.055,
+        -4746.946
+      ],
+      "yaw": 89.2481,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 1176430360,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Железнодорожный вокзал"
+    },
+    {
+      "id": "988f199b6381535983629e9cb877392b",
+      "kind": "TrafficLight",
+      "position": [
+        34.873,
+        0.055,
+        257.998
+      ],
+      "yaw": 29.401,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 1313331024,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "881c4802ceff58ca81559cc6c7ecef80",
+      "kind": "TrafficLight",
+      "position": [
+        -2795.067,
+        0.055,
+        -4686.829
+      ],
+      "yaw": 359.8014,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 1477500329,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "8b5846a0ac3e5def9e2fa2271a2ed0b3",
+      "kind": "TrafficLight",
+      "position": [
+        -1956.988,
+        0.055,
+        -3417.658
+      ],
+      "yaw": 23.3457,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Кирова",
+      "sourceId": 1514831003,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "d25510d69b265e6682274be84ba495d8",
+      "kind": "TrafficLight",
+      "position": [
+        -1941.62,
+        0.055,
+        -3440.626
+      ],
+      "yaw": 201.0776,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 1514831035,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "e392ff31fedc5504a0ff17b93ccc7622",
+      "kind": "BusSign",
+      "position": [
+        -1952.805,
+        0.055,
+        -4687.986
+      ],
+      "yaw": 179.1043,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 1559839284,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Парк Ангелов"
+    },
+    {
+      "id": "6a6650370b9e5a0cb884ac8896753c01",
+      "kind": "Shelter",
+      "position": [
+        -1951.902,
+        0.06,
+        -4691.372
+      ],
+      "yaw": 269.1043,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 1559839284,
+      "source": "OSM shelter=yes; approximate roadside footprint",
+      "detail": "shelter"
+    },
+    {
+      "id": "b9047b69f897552ea95b5734a4ee5f79",
+      "kind": "BusSign",
+      "position": [
+        -1959.209,
+        0.055,
+        -4320.179
+      ],
+      "yaw": 178.6475,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 1559839361,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Площадь Волкова"
+    },
+    {
+      "id": "68c9bff3f29f5a418222254de212068f",
+      "kind": "TrafficLight",
+      "position": [
+        -1063.223,
+        0.055,
+        -172.328
+      ],
+      "yaw": 25.2425,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Нахимова",
+      "sourceId": 1668774815,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "14f68375f1dd5fbcbafdc272c17c9003",
+      "kind": "TrafficLight",
+      "position": [
+        -826.229,
+        0.055,
+        -88.087
+      ],
+      "yaw": 79.6128,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 1668774855,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "621e146b5e205c27ad10aa6e7e25d540",
+      "kind": "TrafficLight",
+      "position": [
+        -828.293,
+        0.055,
+        -113.784
+      ],
+      "yaw": 259.8237,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 1668774977,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "452df8077d935521b472b86af550a6df",
+      "kind": "TrafficLight",
+      "position": [
+        -1058.158,
+        0.055,
+        -142.649
+      ],
+      "yaw": 293.8006,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 1668774988,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "fa5be859a4345fdba32b38dd7f4cfa4d",
+      "kind": "TrafficLight",
+      "position": [
+        -1965.471,
+        0.055,
+        -3437.246
+      ],
+      "yaw": 22.6096,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Кирова",
+      "sourceId": 1712270751,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "8857132b013d551286d73fcdc71de58f",
+      "kind": "TrafficLight",
+      "position": [
+        -1926.419,
+        0.055,
+        -3436.19
+      ],
+      "yaw": 111.8304,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Ноградская улица",
+      "sourceId": 1749407273,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "e61f6bdbe2ee5980a7eeebb1979347d1",
+      "kind": "BusSign",
+      "position": [
+        177.929,
+        0.055,
+        521.942
+      ],
+      "yaw": 28.4799,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 1913972241,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Территориальное управление Рудничного района"
+    },
+    {
+      "id": "1ac07b36a7c159679039f1b64e42cb8d",
+      "kind": "BusSign",
+      "position": [
+        -319.188,
+        0.055,
+        10.152
+      ],
+      "yaw": 251.1244,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 1913972248,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Художественное училище"
+    },
+    {
+      "id": "b2a5424f84475717b0a4eb21f1044b7d",
+      "kind": "BusSign",
+      "position": [
+        8.22,
+        0.055,
+        210.781
+      ],
+      "yaw": 29.3918,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 1913972249,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "bus"
+    },
+    {
+      "id": "0fe6594cdf77507db724c78d136ce3af",
+      "kind": "BusSign",
+      "position": [
+        81.41,
+        0.055,
+        290.743
+      ],
+      "yaw": 209.1909,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 1913972256,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Проспект Шахтёров"
+    },
+    {
+      "id": "e4fd9eac5d5850efa827fbb96f67323f",
+      "kind": "BusSign",
+      "position": [
+        284.412,
+        0.055,
+        663.79
+      ],
+      "yaw": 208.3814,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 1913972258,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Территориальное управление Рудничного района"
+    },
+    {
+      "id": "6512515b9dcc5c0883691bdce9fe0891",
+      "kind": "BusSign",
+      "position": [
+        -279.373,
+        0.055,
+        53.461
+      ],
+      "yaw": 69.7081,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 1913972271,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Художественное училище"
+    },
+    {
+      "id": "d2b794259c9653848363c5b30195a8c5",
+      "kind": "Zebra",
+      "position": [
+        1052.187,
+        0.095,
+        3536.45
+      ],
+      "yaw": 287.0486,
+      "stretch": [
+        1.01508,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Ракитянского",
+      "sourceId": 1975534578,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "0615d4bbf3195b4ab7a7726b016cc003",
+      "kind": "CrossingSign",
+      "position": [
+        1054.028,
+        0.055,
+        3541.429
+      ],
+      "yaw": 107.0486,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Ракитянского",
+      "sourceId": 1975534578,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "5d9f8cacd6c4508bb8ad1d3a99fd29ac",
+      "kind": "CrossingSign",
+      "position": [
+        1047.096,
+        0.055,
+        3532.467
+      ],
+      "yaw": 287.0486,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Ракитянского",
+      "sourceId": 1975534578,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side--1"
+    },
+    {
+      "id": "d940475d594a5340a843039e6aaf777a",
+      "kind": "Zebra",
+      "position": [
+        -2349.735,
+        0.095,
+        -3062.998
+      ],
+      "yaw": 203.0804,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 3288514566,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "a1158429e5355d4fa8c034388f55dbe7",
+      "kind": "TrafficLight",
+      "position": [
+        -2354.839,
+        0.055,
+        -3060.497
+      ],
+      "yaw": 23.0804,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 3288514566,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "a3d182c081a95281bd1efeda6934f95b",
+      "kind": "BusSign",
+      "position": [
+        -1674.129,
+        0.055,
+        -1621.454
+      ],
+      "yaw": 215.8987,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Логовое шоссе",
+      "sourceId": 3358473026,
+      "source": "Mapped ground-level bus platform beside footway 1280746682",
+      "detail": "Набережная"
+    },
+    {
+      "id": "a9de146dde045aa48a376cf2e6d8e207",
+      "kind": "Shelter",
+      "position": [
+        -1672.136,
+        0.06,
+        -1618.7
+      ],
+      "yaw": 305.8987,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Логовое шоссе",
+      "sourceId": 3358473026,
+      "source": "OSM shelter=yes at ground-level mapped platform; approximate adjacent footprint",
+      "detail": "shelter"
+    },
+    {
+      "id": "df64cf5d8b2d58549a8abb18f4630978",
+      "kind": "BusSign",
+      "position": [
+        -1989.99,
+        0.055,
+        -4092.334
+      ],
+      "yaw": 359.2366,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 3580096496,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Площадь Волкова"
+    },
+    {
+      "id": "6758292e458b5159be531bd2053a1a4a",
+      "kind": "Shelter",
+      "position": [
+        -1990.885,
+        0.06,
+        -4088.945
+      ],
+      "yaw": 89.2366,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 3580096496,
+      "source": "OSM shelter=yes; approximate roadside footprint",
+      "detail": "shelter"
+    },
+    {
+      "id": "52686dbe1979532ab5de2c0a58605110",
+      "kind": "BusSign",
+      "position": [
+        -2775.832,
+        0.055,
+        -4411.46
+      ],
+      "yaw": 179.2199,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 3581373598,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Кемдор"
+    },
+    {
+      "id": "c3d3e30362dc5a17af439d5dfad6116f",
+      "kind": "Shelter",
+      "position": [
+        -2774.936,
+        0.06,
+        -4414.848
+      ],
+      "yaw": 269.2199,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 3581373598,
+      "source": "OSM shelter=yes; approximate roadside footprint",
+      "detail": "shelter"
+    },
+    {
+      "id": "e9e0f1627234543fb54bbb4a0e9763cf",
+      "kind": "BusSign",
+      "position": [
+        -2799.623,
+        0.055,
+        -4321.007
+      ],
+      "yaw": 359.0637,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 3581373599,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Кемдор"
+    },
+    {
+      "id": "1ac1d872fb3356448a9d6b01b31a654a",
+      "kind": "BusSign",
+      "position": [
+        -2670.952,
+        0.055,
+        -3924.831
+      ],
+      "yaw": 202.6357,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 3581373600,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Торгово-экономический университет"
+    },
+    {
+      "id": "9e8e0bccd382584788572c0ec8dc651a",
+      "kind": "BusSign",
+      "position": [
+        -2660.863,
+        0.055,
+        -3837.307
+      ],
+      "yaw": 22.2212,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 3581373601,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Торгово-экономический университет"
+    },
+    {
+      "id": "a15db7da96f25160ab00bf06fc98740e",
+      "kind": "BusSign",
+      "position": [
+        -2433.704,
+        0.055,
+        -3336.341
+      ],
+      "yaw": 201.4492,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 3581373605,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "bus"
+    },
+    {
+      "id": "cb5d383fde1c5110bafc03ce085260fd",
+      "kind": "BusSign",
+      "position": [
+        -2309.572,
+        0.055,
+        -3052.847
+      ],
+      "yaw": 202.4747,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 3581373607,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Кузбассэнерго"
+    },
+    {
+      "id": "182cdd42ed055f3089e506633b5ddd3f",
+      "kind": "Shelter",
+      "position": [
+        -2310.087,
+        0.06,
+        -3056.313
+      ],
+      "yaw": 292.4747,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 3581373607,
+      "source": "OSM shelter=yes; approximate roadside footprint",
+      "detail": "shelter"
+    },
+    {
+      "id": "4ace009301c25167aec6e5264e0c1e73",
+      "kind": "BusSign",
+      "position": [
+        -1331.487,
+        0.055,
+        -1065.677
+      ],
+      "yaw": 38.9778,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Логовое шоссе",
+      "sourceId": 3581373615,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Бор"
+    },
+    {
+      "id": "f262497073e358669515806b31bf0a2b",
+      "kind": "BusSign",
+      "position": [
+        -1092.286,
+        0.055,
+        -258.056
+      ],
+      "yaw": 18.333,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Логовое шоссе",
+      "sourceId": 3581373624,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "ДК Шахтёров"
+    },
+    {
+      "id": "cd0617850551516c9d14c8efde8c3874",
+      "kind": "Shelter",
+      "position": [
+        -1092.024,
+        0.06,
+        -254.561
+      ],
+      "yaw": 108.333,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Логовое шоссе",
+      "sourceId": 3581373624,
+      "source": "OSM shelter=yes; approximate roadside footprint",
+      "detail": "shelter"
+    },
+    {
+      "id": "abb9e7f76ed4571eac13e122884550c0",
+      "kind": "BusSign",
+      "position": [
+        1057.599,
+        0.055,
+        3529.022
+      ],
+      "yaw": 288.0836,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Ракитянского",
+      "sourceId": 3581373682,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "bus"
+    },
+    {
+      "id": "f72e55b1b9515b51b16208d2311f2307",
+      "kind": "TrafficLight",
+      "position": [
+        -1972.007,
+        0.055,
+        -4039.713
+      ],
+      "yaw": 291.8097,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 4031631536,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "2e71507c892057f49aa0907bc45c6a2e",
+      "kind": "TrafficLight",
+      "position": [
+        -1989.468,
+        0.055,
+        -4021.695
+      ],
+      "yaw": 2.7357,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 4031631537,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "f2c91a73933c5bfa8a0ed5b5eac4b251",
+      "kind": "TrafficLight",
+      "position": [
+        -1964.825,
+        0.055,
+        -4018.738
+      ],
+      "yaw": 110.2689,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 4031631538,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "6b13c07abc08572b8cf871a246dcf3ee",
+      "kind": "TrafficLight",
+      "position": [
+        -2626.59,
+        0.055,
+        -3750.259
+      ],
+      "yaw": 22.813,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 4037243920,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "9aa6c2de97d9506d9170caf0a6259bff",
+      "kind": "Zebra",
+      "position": [
+        -2645.668,
+        0.095,
+        -3762.612
+      ],
+      "yaw": 111.636,
+      "stretch": [
+        1.01508,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 4037246393,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "dce4ae7d8f0555d8b1dd7702fd57d974",
+      "kind": "TrafficLight",
+      "position": [
+        -2647.901,
+        0.055,
+        -3767.428
+      ],
+      "yaw": 291.636,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 4037246393,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "f567a6c79e4350d6a9be0aa1f7573b4d",
+      "kind": "Zebra",
+      "position": [
+        -2637.82,
+        0.095,
+        -3752.844
+      ],
+      "yaw": 291.9629,
+      "stretch": [
+        1.01508,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 4037246394,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "4b4d659a81fe50028c34c030ced73abf",
+      "kind": "Zebra",
+      "position": [
+        -2614.991,
+        0.095,
+        -3740.194
+      ],
+      "yaw": 202.418,
+      "stretch": [
+        1.36311,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 4037254865,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "29f35e8a410154dd951af57fe6205b7d",
+      "kind": "TrafficLight",
+      "position": [
+        -2621.162,
+        0.055,
+        -3737.324
+      ],
+      "yaw": 22.418,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 4037254865,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "87540375655d571fa2b1c48662d3f24d",
+      "kind": "Zebra",
+      "position": [
+        -1988.064,
+        0.095,
+        -4376.802
+      ],
+      "yaw": 269.2562,
+      "stretch": [
+        0.60905,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Коммунистическая улица",
+      "sourceId": 4070672490,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "d70cf83be2c659fbb35b940e9f3fe6a5",
+      "kind": "CrossingSign",
+      "position": [
+        -1987.81,
+        0.055,
+        -4373.248
+      ],
+      "yaw": 89.2562,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Коммунистическая улица",
+      "sourceId": 4070672490,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "f6670f35a4a65f0ca8c924239aaa7a30",
+      "kind": "Zebra",
+      "position": [
+        -2137.909,
+        0.095,
+        -4729.123
+      ],
+      "yaw": 177.5857,
+      "stretch": [
+        0.60905,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Черняховского",
+      "sourceId": 4070757690,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "fe3688a841045967a3f096dd999b9c55",
+      "kind": "CrossingSign",
+      "position": [
+        -2141.468,
+        0.055,
+        -4728.973
+      ],
+      "yaw": 357.5857,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Черняховского",
+      "sourceId": 4070757690,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "1512a963baf05de3a00ed54b047ebcdd",
+      "kind": "BusSign",
+      "position": [
+        -2189.575,
+        0.055,
+        -2760.763
+      ],
+      "yaw": 201.4285,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 4421669395,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Улица Николая Островского"
+    },
+    {
+      "id": "e179a864d67154fa871e644fa64031f2",
+      "kind": "Shelter",
+      "position": [
+        -2190.026,
+        0.06,
+        -2764.239
+      ],
+      "yaw": 291.4285,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 4421669395,
+      "source": "OSM shelter=yes; approximate roadside footprint",
+      "detail": "shelter"
+    },
+    {
+      "id": "33a49afdfe1954f6b322678a9c920314",
+      "kind": "BusSign",
+      "position": [
+        -2044.454,
+        0.055,
+        -4737.783
+      ],
+      "yaw": 89.0893,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 4729106465,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Парк Ангелов"
+    },
+    {
+      "id": "f7ba27c57f9354e58018f51178adaf02",
+      "kind": "Shelter",
+      "position": [
+        -2041.068,
+        0.06,
+        -4736.879
+      ],
+      "yaw": 179.0893,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 4729106465,
+      "source": "OSM shelter=yes; approximate roadside footprint",
+      "detail": "shelter"
+    },
+    {
+      "id": "83615ca5661156aea65531fc5e4b3e04",
+      "kind": "Zebra",
+      "position": [
+        -1983.003,
+        0.095,
+        -4759.265
+      ],
+      "yaw": 89.2414,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 6749840711,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "32cd7d813fec56458f0c1f04bd532db7",
+      "kind": "Zebra",
+      "position": [
+        -1936.232,
+        0.095,
+        -4740.522
+      ],
+      "yaw": 269.7808,
+      "stretch": [
+        1.01508,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 6749840713,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "5a2b5936cee05eec852c49225c1326af",
+      "kind": "TrafficLight",
+      "position": [
+        -1935.952,
+        0.055,
+        -4735.221
+      ],
+      "yaw": 89.7808,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 6749840713,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "14f37f0c56f35e67bad520f77f30b392",
+      "kind": "Zebra",
+      "position": [
+        -1980.2,
+        0.095,
+        -4741.353
+      ],
+      "yaw": 267.0114,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 6749840714,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "711c82a014225a0dad9384835aed1037",
+      "kind": "TrafficLight",
+      "position": [
+        -1980.196,
+        0.055,
+        -4735.67
+      ],
+      "yaw": 87.0114,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 6749840714,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "a850009971585f1e903d04c4aea4184c",
+      "kind": "Zebra",
+      "position": [
+        -1970.234,
+        0.095,
+        -4769.766
+      ],
+      "yaw": 177.3377,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Пролетарская улица",
+      "sourceId": 6749840717,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "8737ff2ad4a1559da63d83ea3a3cfa8a",
+      "kind": "TrafficLight",
+      "position": [
+        -1965.767,
+        0.055,
+        -4773.263
+      ],
+      "yaw": 177.3377,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Пролетарская улица",
+      "sourceId": 6749840717,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side--1"
+    },
+    {
+      "id": "42336940855a5e9b83f35acdd01bc5e2",
+      "kind": "Zebra",
+      "position": [
+        -1956.502,
+        0.095,
+        -4729.761
+      ],
+      "yaw": 359.1043,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 6749840718,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "821096eddec2599ca0c1f0cd4d4aab4b",
+      "kind": "TrafficLight",
+      "position": [
+        -1952.198,
+        0.055,
+        -4729.994
+      ],
+      "yaw": 179.1043,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 6749840718,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "42ddd76a0a4c57c6b89cbffd5f27c643",
+      "kind": "Zebra",
+      "position": [
+        -1975.765,
+        0.095,
+        -4726.316
+      ],
+      "yaw": 179.9561,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 6749840719,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "495bf337a8bf569fbc278ea4d130b36d",
+      "kind": "Zebra",
+      "position": [
+        -2604.974,
+        0.095,
+        -3748.274
+      ],
+      "yaw": 21.9053,
+      "stretch": [
+        1.01508,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 7539062959,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "da424d7582765c088cc83b7523406592",
+      "kind": "TrafficLight",
+      "position": [
+        -2600.169,
+        0.055,
+        -3750.53
+      ],
+      "yaw": 201.9053,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 7539062959,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "65149c4f155f5ddd94e8ef6daa12b368",
+      "kind": "Zebra",
+      "position": [
+        -2339.101,
+        0.095,
+        -4764.924
+      ],
+      "yaw": 89.0867,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 9066249373,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "d7914e80754c51e5ab4e5f3ae4b07ccd",
+      "kind": "CrossingSign",
+      "position": [
+        -2339.31,
+        0.055,
+        -4770.603
+      ],
+      "yaw": 269.0867,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 9066249373,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "c2f74ddb99735b3b8b3627b912f02a51",
+      "kind": "Zebra",
+      "position": [
+        -2336.498,
+        0.095,
+        -4748.21
+      ],
+      "yaw": 269.2432,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 9066249376,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "3187e9bcb8e95e43846a17dc576c33e6",
+      "kind": "CrossingSign",
+      "position": [
+        -2336.273,
+        0.055,
+        -4742.531
+      ],
+      "yaw": 89.2432,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 9066249376,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "646d8a68ee58598888bf324f7f5d4c59",
+      "kind": "Zebra",
+      "position": [
+        -2324.876,
+        0.095,
+        -4771.557
+      ],
+      "yaw": 180.174,
+      "stretch": [
+        0.60905,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Чкалова",
+      "sourceId": 9066249377,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "1dfe11326e505f778536be396f83e9b0",
+      "kind": "CrossingSign",
+      "position": [
+        -2321.337,
+        0.055,
+        -4775.268
+      ],
+      "yaw": 180.174,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Чкалова",
+      "sourceId": 9066249377,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side--1"
+    },
+    {
+      "id": "c91054737317505398ee170f96408eec",
+      "kind": "Zebra",
+      "position": [
+        -2499.023,
+        0.095,
+        -4775.988
+      ],
+      "yaw": 178.8006,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Рукавишникова",
+      "sourceId": 9066249387,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "694bd05ef3ef510f9f623ea61c1498e7",
+      "kind": "TrafficLight",
+      "position": [
+        -2512.518,
+        0.055,
+        -4773.397
+      ],
+      "yaw": 269.078,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 9066249388,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "c3ba00c0ab885ba498a3c44a19b0d013",
+      "kind": "Zebra",
+      "position": [
+        -2509.048,
+        0.095,
+        -4750.758
+      ],
+      "yaw": 269.2252,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 9066249391,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "fe40031c21a7597295a88ddcfc084aea",
+      "kind": "Zebra",
+      "position": [
+        -2498.326,
+        0.095,
+        -4732.116
+      ],
+      "yaw": 179.2428,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Рукавишникова",
+      "sourceId": 9066249393,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "5593b7168580540a94ed979cafbeeeb2",
+      "kind": "TrafficLight",
+      "position": [
+        -2502.63,
+        0.055,
+        -4731.873
+      ],
+      "yaw": 359.2428,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Рукавишникова",
+      "sourceId": 9066249393,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "cca27e2670d15cd9a5aa595249a3f0fb",
+      "kind": "Zebra",
+      "position": [
+        -2481.074,
+        0.095,
+        -4750.113
+      ],
+      "yaw": 269.2146,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 9066249395,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "4782ae4f7ebb5e499e4c85509587dab1",
+      "kind": "TrafficLight",
+      "position": [
+        -2480.852,
+        0.055,
+        -4744.434
+      ],
+      "yaw": 89.2146,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 9066249395,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "348506fac8b556f78d4f19d3e864c693",
+      "kind": "Zebra",
+      "position": [
+        -2736.922,
+        0.095,
+        -4753.877
+      ],
+      "yaw": 269.2958,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 9085953825,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "e2f92cd9d557549a8f8dd7819d040f30",
+      "kind": "TrafficLight",
+      "position": [
+        -2736.692,
+        0.055,
+        -4748.199
+      ],
+      "yaw": 89.2958,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 9085953825,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "278b4d8bea87523a86c066f4784d0768",
+      "kind": "TrafficLight",
+      "position": [
+        -2740.339,
+        0.055,
+        -4776.602
+      ],
+      "yaw": 269.4496,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 9085953828,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "ac800b7f72da5e8eae5f06da26e03d4e",
+      "kind": "Zebra",
+      "position": [
+        -2765.07,
+        0.095,
+        -4791.489
+      ],
+      "yaw": 9.1221,
+      "stretch": [
+        1.01508,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9085953837,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "5b885191a0f257308fa9d55cd0c35c44",
+      "kind": "TrafficLight",
+      "position": [
+        -2759.884,
+        0.055,
+        -4792.625
+      ],
+      "yaw": 189.1221,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9085953837,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "e194390947ed56ec81999ffef402b143",
+      "kind": "Zebra",
+      "position": [
+        -2794.272,
+        0.095,
+        -4780.564
+      ],
+      "yaw": 178.1038,
+      "stretch": [
+        1.01508,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9085953838,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "575808247ded5f2eac88c7652d1e8b4d",
+      "kind": "TrafficLight",
+      "position": [
+        -2799.579,
+        0.055,
+        -4780.439
+      ],
+      "yaw": 358.1038,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9085953838,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "2ec67ee118375715b0d926f146dc5f7f",
+      "kind": "Zebra",
+      "position": [
+        -2759.478,
+        0.095,
+        -4745.394
+      ],
+      "yaw": 345.8652,
+      "stretch": [
+        1.01508,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9085953843,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "32cceff08fc6568fab5285f312799dd9",
+      "kind": "TrafficLight",
+      "position": [
+        -2754.265,
+        0.055,
+        -4744.391
+      ],
+      "yaw": 165.8652,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9085953843,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "b116724b69a05bccb4fcd64dd99486f3",
+      "kind": "Zebra",
+      "position": [
+        -2794.378,
+        0.095,
+        -4747.034
+      ],
+      "yaw": 181.3743,
+      "stretch": [
+        1.36311,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9085953844,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "ddd1fbfb379d596685251a7b48253882",
+      "kind": "TrafficLight",
+      "position": [
+        -2801.169,
+        0.055,
+        -4746.571
+      ],
+      "yaw": 1.3743,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9085953844,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "6f16f4bb636d5bd995a513dd1ca966c4",
+      "kind": "Zebra",
+      "position": [
+        -2783.276,
+        0.095,
+        -4286.997
+      ],
+      "yaw": 359.1127,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036759,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "d058f1eb04d958f8a2252b40853b7432",
+      "kind": "TrafficLight",
+      "position": [
+        -2777.597,
+        0.055,
+        -4287.209
+      ],
+      "yaw": 179.1127,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036759,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "8e50a4b10eaf56f7bc773d010b5134d8",
+      "kind": "Zebra",
+      "position": [
+        -2794.627,
+        0.095,
+        -4283.864
+      ],
+      "yaw": 180.4541,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036760,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "ef8b671e5608550cb46de8bd04240694",
+      "kind": "TrafficLight",
+      "position": [
+        -2800.299,
+        0.055,
+        -4283.519
+      ],
+      "yaw": 0.4541,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036760,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "80b8e50d76a253ff9b34c98224e6bb71",
+      "kind": "TrafficLight",
+      "position": [
+        -2809.914,
+        0.055,
+        -4300.34
+      ],
+      "yaw": 274.4012,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Коммунистическая улица",
+      "sourceId": 9086036763,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side--1"
+    },
+    {
+      "id": "cc33b0e4dd905fbc9a08c46c282c0f5b",
+      "kind": "Zebra",
+      "position": [
+        -2794.145,
+        0.095,
+        -4306.707
+      ],
+      "yaw": 178.5628,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036766,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "ac70e32224305f95a6f0084c6f096a6f",
+      "kind": "TrafficLight",
+      "position": [
+        -2799.825,
+        0.055,
+        -4306.55
+      ],
+      "yaw": 358.5628,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036766,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "bcd69839c7855079bff7d981acc57a5c",
+      "kind": "Zebra",
+      "position": [
+        -2782.938,
+        0.095,
+        -4310.251
+      ],
+      "yaw": 359.2083,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036767,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "a4db1f0d4fe4543da3652703409a9462",
+      "kind": "TrafficLight",
+      "position": [
+        -2777.259,
+        0.055,
+        -4310.473
+      ],
+      "yaw": 179.2083,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036767,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "25b76b667be05170bad213aeaa966d22",
+      "kind": "Zebra",
+      "position": [
+        -2180.963,
+        0.095,
+        -2723.17
+      ],
+      "yaw": 21.1601,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036804,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "6da1cae8254b548babcacaae9d16efc6",
+      "kind": "TrafficLight",
+      "position": [
+        -2175.778,
+        0.055,
+        -2725.498
+      ],
+      "yaw": 201.1601,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036804,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "87f472ea0b365acda22d65488360589f",
+      "kind": "Zebra",
+      "position": [
+        -2204.075,
+        0.095,
+        -2710.812
+      ],
+      "yaw": 200.8658,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036807,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "e242a676ea755ec1a80108441fd1c2bb",
+      "kind": "Zebra",
+      "position": [
+        -2202.891,
+        0.095,
+        -2698.493
+      ],
+      "yaw": 289.7595,
+      "stretch": [
+        0.60905,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Станционная улица",
+      "sourceId": 9086036809,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "fcd4aa7a34c95954b0a296956c8229f4",
+      "kind": "Zebra",
+      "position": [
+        -2194.4,
+        0.095,
+        -2683.752
+      ],
+      "yaw": 198.8441,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036811,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "3f645d80517a5240b99927714fdb316a",
+      "kind": "TrafficLight",
+      "position": [
+        -2199.674,
+        0.055,
+        -2681.635
+      ],
+      "yaw": 18.8441,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036811,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "7a731f51ce5e56bb9ef89b6311cb2338",
+      "kind": "Zebra",
+      "position": [
+        -2170.536,
+        0.095,
+        -2696.242
+      ],
+      "yaw": 21.1679,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036814,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "bc167914bbe85e97b8f573bc263081d2",
+      "kind": "TrafficLight",
+      "position": [
+        -2165.352,
+        0.055,
+        -2698.571
+      ],
+      "yaw": 201.1679,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 9086036814,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "7fb7415e884c563b959d805703ad2c74",
+      "kind": "Zebra",
+      "position": [
+        -2165.631,
+        0.095,
+        -2712.163
+      ],
+      "yaw": 293.0111,
+      "stretch": [
+        0.60905,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Николая Островского",
+      "sourceId": 9086036816,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "cb838097d66556758a0d78e6fae32312",
+      "kind": "Zebra",
+      "position": [
+        -1949.117,
+        0.095,
+        -4374.013
+      ],
+      "yaw": 89.4447,
+      "stretch": [
+        0.60905,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Демьяна Бедного",
+      "sourceId": 9086722559,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "d009239f7c115452b26e9c093e3ba600",
+      "kind": "CrossingSign",
+      "position": [
+        -1949.382,
+        0.055,
+        -4377.566
+      ],
+      "yaw": 269.4447,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Демьяна Бедного",
+      "sourceId": 9086722559,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "912aaf7673eb5ebaa3441b454b969f79",
+      "kind": "Zebra",
+      "position": [
+        -1949.631,
+        0.095,
+        -4277.453
+      ],
+      "yaw": 269.7666,
+      "stretch": [
+        0.60905,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · остановки и переходы",
+      "sourceId": 9086722566,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "e03335aba131555eadec38fb1ed6733f",
+      "kind": "CrossingSign",
+      "position": [
+        -1949.345,
+        0.055,
+        -4273.902
+      ],
+      "yaw": 89.7666,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · остановки и переходы",
+      "sourceId": 9086722566,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "eca09888817f5361a34e041ade18cd00",
+      "kind": "Zebra",
+      "position": [
+        -1983.488,
+        0.095,
+        -4256.391
+      ],
+      "yaw": 178.6332,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722572,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "8d32bbcea3d552d0930030a08c3c0c09",
+      "kind": "CrossingSign",
+      "position": [
+        -1987.793,
+        0.055,
+        -4256.193
+      ],
+      "yaw": 358.6332,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722572,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "c9e6af7bac355be684f7ef8ccdf2b0e9",
+      "kind": "Zebra",
+      "position": [
+        -1994.111,
+        0.095,
+        -4013.975
+      ],
+      "yaw": 290.6635,
+      "stretch": [
+        0.89907,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 9086722579,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "c3e3a29dc976549fba056644c923c5ad",
+      "kind": "TrafficLight",
+      "position": [
+        -1992.136,
+        0.055,
+        -4009.59
+      ],
+      "yaw": 110.6635,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 9086722579,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "1a3ce9326242562fb44c8e7f9f040ef4",
+      "kind": "Zebra",
+      "position": [
+        -2000.817,
+        0.095,
+        -4022.519
+      ],
+      "yaw": 110.9615,
+      "stretch": [
+        0.89907,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 9086722580,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "64582a036d4052ec829da8c841d3a0ba",
+      "kind": "TrafficLight",
+      "position": [
+        -2002.815,
+        0.055,
+        -4026.894
+      ],
+      "yaw": 290.9615,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 9086722580,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "dbaac65138af53b6b9ced9e8fab86798",
+      "kind": "Zebra",
+      "position": [
+        -1985.012,
+        0.095,
+        -4003.928
+      ],
+      "yaw": 179.2711,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722582,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "c3f5d33a8f8258bf843cad313abee030",
+      "kind": "Zebra",
+      "position": [
+        -1969.08,
+        0.095,
+        -4011.768
+      ],
+      "yaw": 357.6286,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722585,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "b21710ea38445821a470a6839dfa8c66",
+      "kind": "Zebra",
+      "position": [
+        -1955.323,
+        0.095,
+        -4040.442
+      ],
+      "yaw": 112.556,
+      "stretch": [
+        0.89907,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 9086722587,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "a52c58f39156507d9a94bcf509b18c9e",
+      "kind": "TrafficLight",
+      "position": [
+        -1957.441,
+        0.055,
+        -4044.76
+      ],
+      "yaw": 292.556,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 9086722587,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "1ec126a685df5bf0a5965cbbd77cd155",
+      "kind": "Zebra",
+      "position": [
+        -1952.266,
+        0.095,
+        -4029.258
+      ],
+      "yaw": 292.614,
+      "stretch": [
+        0.89907,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 9086722588,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "8afca44f2cb150519fb77e8ba7dd4b8d",
+      "kind": "TrafficLight",
+      "position": [
+        -1950.143,
+        0.055,
+        -4024.942
+      ],
+      "yaw": 112.614,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Красноармейская улица",
+      "sourceId": 9086722588,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "1b2eed97dee356949fa11a256d0c240a",
+      "kind": "Zebra",
+      "position": [
+        -1967.374,
+        0.095,
+        -4054.538
+      ],
+      "yaw": 359.3894,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722590,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "eb8a616083ec523c8a34cd8756a226c0",
+      "kind": "TrafficLight",
+      "position": [
+        -1963.071,
+        0.055,
+        -4054.792
+      ],
+      "yaw": 179.3894,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722590,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "c01f7d3878ab5a43820c4f41d18f63e9",
+      "kind": "Zebra",
+      "position": [
+        -1986.472,
+        0.095,
+        -4045.264
+      ],
+      "yaw": 183.3534,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722593,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "f83271b109b358bc8b46eecd98e785cd",
+      "kind": "TrafficLight",
+      "position": [
+        -1990.747,
+        0.055,
+        -4044.713
+      ],
+      "yaw": 3.3534,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722593,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "1e55bb618d085b749151a6b37473b169",
+      "kind": "CrossingSign",
+      "position": [
+        -1968.5,
+        0.055,
+        -3844.299
+      ],
+      "yaw": 179.8513,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722604,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "d917a307622f512aabb1c0d3f97d82bc",
+      "kind": "Zebra",
+      "position": [
+        -1987.086,
+        0.095,
+        -3840.9
+      ],
+      "yaw": 179.2711,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722607,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "336329878c2d501cb4a0717ffe94f39b",
+      "kind": "CrossingSign",
+      "position": [
+        -1991.389,
+        0.055,
+        -3840.654
+      ],
+      "yaw": 359.2711,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722607,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "09bab501ddd959829f47b6133652f700",
+      "kind": "Zebra",
+      "position": [
+        -1975.393,
+        0.095,
+        -3599.351
+      ],
+      "yaw": 359.4251,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722610,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "1ed6ef34a9f75aadb2c58d2069ce3c5c",
+      "kind": "CrossingSign",
+      "position": [
+        -1971.09,
+        0.055,
+        -3599.608
+      ],
+      "yaw": 179.4251,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722610,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "e0690a831326526191061f11337888c0",
+      "kind": "Zebra",
+      "position": [
+        -1991.6,
+        0.095,
+        -3595.885
+      ],
+      "yaw": 178.6565,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722613,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "6bfa307cdc2e58038ad8995a7074ea60",
+      "kind": "CrossingSign",
+      "position": [
+        -1995.906,
+        0.055,
+        -3595.685
+      ],
+      "yaw": 358.6565,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 9086722613,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "70bbf890be1f577aa8213889af5e7a6c",
+      "kind": "Zebra",
+      "position": [
+        -2381.811,
+        0.095,
+        -3251.965
+      ],
+      "yaw": 293.4055,
+      "stretch": [
+        0.60905,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Ноградская улица",
+      "sourceId": 9086904110,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "785e725f48d95a0dac07098c5c7a37ae",
+      "kind": "CrossingSign",
+      "position": [
+        -2380.126,
+        0.055,
+        -3248.826
+      ],
+      "yaw": 113.4055,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Ноградская улица",
+      "sourceId": 9086904110,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "2dce83b5369756e0908e02cfecd82372",
+      "kind": "Zebra",
+      "position": [
+        -2190.714,
+        0.095,
+        -3314.925
+      ],
+      "yaw": 202.0223,
+      "stretch": [
+        0.60905,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузбасская улица",
+      "sourceId": 9094236837,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "f6a85ae6bae755408aba0117447e971d",
+      "kind": "CrossingSign",
+      "position": [
+        -2193.892,
+        0.055,
+        -3313.316
+      ],
+      "yaw": 22.0223,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузбасская улица",
+      "sourceId": 9094236837,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "c00315b9fe485233accc3c298d460f3d",
+      "kind": "CrossingSign",
+      "position": [
+        -2180.586,
+        0.055,
+        -3326.385
+      ],
+      "yaw": 111.8505,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Ноградская улица",
+      "sourceId": 9094236839,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "cc423d3d53e9571fb9167a0d9b68c56a",
+      "kind": "Zebra",
+      "position": [
+        258.09,
+        0.095,
+        596.826
+      ],
+      "yaw": 297.8771,
+      "stretch": [
+        0.60905,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · 2-й Тульский переулок",
+      "sourceId": 9326596932,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "aecf6ad50b48579b994ebc04e4ceb7be",
+      "kind": "CrossingSign",
+      "position": [
+        260.015,
+        0.055,
+        599.824
+      ],
+      "yaw": 117.8771,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · 2-й Тульский переулок",
+      "sourceId": 9326596932,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "f8cd34584a295c24b2cff099253a91b2",
+      "kind": "Zebra",
+      "position": [
+        239.503,
+        0.095,
+        567.134
+      ],
+      "yaw": 117.8102,
+      "stretch": [
+        0.60905,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · 2-й Тульский переулок",
+      "sourceId": 9326596933,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "a4d239e6a9b758c2b133bcfb62fc713f",
+      "kind": "CrossingSign",
+      "position": [
+        237.582,
+        0.055,
+        564.134
+      ],
+      "yaw": 297.8102,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · 2-й Тульский переулок",
+      "sourceId": 9326596933,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "ee954ced75655f33ab96f26fb14a81c5",
+      "kind": "TrafficLight",
+      "position": [
+        -1952.284,
+        0.055,
+        -3406.474
+      ],
+      "yaw": 24.7019,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Кирова",
+      "sourceId": 10292752101,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "0bba8593efbf5aaab5ac7d374601d188",
+      "kind": "TrafficLight",
+      "position": [
+        -1933.135,
+        0.055,
+        -3418.596
+      ],
+      "yaw": 201.4092,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 10292772057,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "8fbce00a018b5010a43868f89fbca11f",
+      "kind": "Zebra",
+      "position": [
+        -1980.691,
+        0.095,
+        -4384.377
+      ],
+      "yaw": 176.9841,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 11034391299,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "e757bcbd05f4550ba86e132b512b2e74",
+      "kind": "CrossingSign",
+      "position": [
+        -1985.001,
+        0.055,
+        -4384.304
+      ],
+      "yaw": 356.9841,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 11034391299,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "16b8b6ecc34254e3a4cab0b2e011e15d",
+      "kind": "Zebra",
+      "position": [
+        -1962.086,
+        0.095,
+        -4387.585
+      ],
+      "yaw": 359.1399,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 11034493707,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "7034a88d18f85589996be31f0b4456e4",
+      "kind": "CrossingSign",
+      "position": [
+        -1957.782,
+        0.055,
+        -4387.821
+      ],
+      "yaw": 179.1399,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 11034493707,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "cb77ecf37784537495c57321eb75609a",
+      "kind": "Zebra",
+      "position": [
+        -1964.942,
+        0.095,
+        -4259.222
+      ],
+      "yaw": 358.8328,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 11034493734,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "a2eb97d3e5cb5207bddc9df7aeb5aa83",
+      "kind": "CrossingSign",
+      "position": [
+        -1960.637,
+        0.055,
+        -4259.434
+      ],
+      "yaw": 178.8328,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Дзержинского",
+      "sourceId": 11034493734,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "bbfd1d93657e5448a7fee17de90f7a13",
+      "kind": "Zebra",
+      "position": [
+        37.838,
+        0.095,
+        178.476
+      ],
+      "yaw": 67.9375,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Гончарная улица",
+      "sourceId": 12078841366,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "c751768d66605a8ca9a7e8845a0d81e0",
+      "kind": "CrossingSign",
+      "position": [
+        39.175,
+        0.055,
+        174.378
+      ],
+      "yaw": 247.9375,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Гончарная улица",
+      "sourceId": 12078841366,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "a4aeab5fc7f457c1a6683d792d38dc7b",
+      "kind": "CrossingSign",
+      "position": [
+        -202.878,
+        0.055,
+        81.697
+      ],
+      "yaw": 69.7027,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 12078925512,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "9d36fecb51ba50918e60a001f5f161ba",
+      "kind": "CrossingSign",
+      "position": [
+        -197.249,
+        0.055,
+        55.65
+      ],
+      "yaw": 249.4449,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 12078925513,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "75a05fe0c82f5f9abc74a50bf32f46e8",
+      "kind": "Zebra",
+      "position": [
+        -197.231,
+        0.095,
+        80.43
+      ],
+      "yaw": 339.3271,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Юрия Смирнова",
+      "sourceId": 12078925514,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "d42bb42e7cb45297a094fc6ab7c419a3",
+      "kind": "CrossingSign",
+      "position": [
+        -182.678,
+        0.055,
+        89.199
+      ],
+      "yaw": 69.9939,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 12078925516,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "3ffc7c19ed2151b7be000705bb8b61f6",
+      "kind": "CrossingSign",
+      "position": [
+        -176.331,
+        0.055,
+        63.476
+      ],
+      "yaw": 248.9937,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 12078925517,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "bd73f9f8d9d25d72a46d62ad304ee19c",
+      "kind": "TrafficLight",
+      "position": [
+        -1043.239,
+        0.055,
+        -123.645
+      ],
+      "yaw": 20.503,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Нахимова",
+      "sourceId": 12078925526,
+      "source": "OSM traffic_signals; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "edd41b18aa0154ffbb2ce39c7babde42",
+      "kind": "Zebra",
+      "position": [
+        -2343.761,
+        0.095,
+        -3101.789
+      ],
+      "yaw": 116.3552,
+      "stretch": [
+        1.36311,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Советский проспект",
+      "sourceId": 12158365165,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "1c6a501f9efa5a118b3b5ea7e8ebc7b6",
+      "kind": "CrossingSign",
+      "position": [
+        -2351.081,
+        0.055,
+        -3105.752
+      ],
+      "yaw": 296.3552,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Советский проспект",
+      "sourceId": 12158365165,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "564c393abe5c5b1598259af6c35e2fe8",
+      "kind": "Zebra",
+      "position": [
+        -1661.549,
+        0.095,
+        -1609.659
+      ],
+      "yaw": 356.5051,
+      "stretch": [
+        0.89907,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · остановки и переходы",
+      "sourceId": 12165992591,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "681ae65ae2645138b544570a0a516c80",
+      "kind": "CrossingSign",
+      "position": [
+        -1656.041,
+        0.055,
+        -1609.623
+      ],
+      "yaw": 176.5051,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · остановки и переходы",
+      "sourceId": 12165992591,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "ab3a47548f8e56dba80d348761051692",
+      "kind": "Zebra",
+      "position": [
+        -1068.929,
+        0.095,
+        -204.147
+      ],
+      "yaw": 199.178,
+      "stretch": [
+        1.01508,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Логовое шоссе",
+      "sourceId": 12165992665,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "c58f513730315751b148fbb1f6f1c832",
+      "kind": "TrafficLight",
+      "position": [
+        -1073.837,
+        0.055,
+        -202.123
+      ],
+      "yaw": 19.178,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Логовое шоссе",
+      "sourceId": 12165992665,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "04aaea5b018c5a5498ec2cfed91d64cd",
+      "kind": "Zebra",
+      "position": [
+        -1310.829,
+        0.095,
+        -1048.649
+      ],
+      "yaw": 218.9738,
+      "stretch": [
+        1.01508,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Логовое шоссе",
+      "sourceId": 12166075123,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "f2a80a02c719580193257039e22c5792",
+      "kind": "CrossingSign",
+      "position": [
+        -1314.761,
+        0.055,
+        -1045.082
+      ],
+      "yaw": 38.9738,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Логовое шоссе",
+      "sourceId": 12166075123,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "cfe98149e1e15f9b80169a5ca2f4bc43",
+      "kind": "CrossingSign",
+      "position": [
+        -1302.476,
+        0.055,
+        -1059.304
+      ],
+      "yaw": 216.9992,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Логовое шоссе",
+      "sourceId": 12166075124,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "fc606f320306524b8fe1270cb80c6c58",
+      "kind": "CrossingSign",
+      "position": [
+        -2327.424,
+        0.055,
+        -3087.181
+      ],
+      "yaw": 216.5413,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 12581492155,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "5034275b629358729f83ce6390fce180",
+      "kind": "CrossingSign",
+      "position": [
+        -2357.009,
+        0.055,
+        -3069.133
+      ],
+      "yaw": 9.2629,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 12581492156,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "7712ae405a5b5b798eecd8bf3f5dd7ee",
+      "kind": "BusSign",
+      "position": [
+        -2285.752,
+        0.055,
+        -4771.227
+      ],
+      "yaw": 268.9682,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Ленина",
+      "sourceId": 12723671031,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Улица Чкалова"
+    },
+    {
+      "id": "106655732d26580ea277d5b0822dfe14",
+      "kind": "BusSign",
+      "position": [
+        -1280.509,
+        0.055,
+        -1029.986
+      ],
+      "yaw": 216.9939,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Логовое шоссе",
+      "sourceId": 12723959242,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Бор"
+    },
+    {
+      "id": "4474caf17fb75eefb0239db2af15d986",
+      "kind": "BusSign",
+      "position": [
+        -2121.059,
+        0.055,
+        -2482.47
+      ],
+      "yaw": 21.4265,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 12723959249,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "bus"
+    },
+    {
+      "id": "51c20186e08c54a0b38cbc9486f2f8ef",
+      "kind": "BusSign",
+      "position": [
+        -2215.536,
+        0.055,
+        -2722.915
+      ],
+      "yaw": 22.6424,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 12723959255,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "Улица Николая Островского"
+    },
+    {
+      "id": "250e83ebd1615902abdeb989f768b30b",
+      "kind": "TrafficLight",
+      "position": [
+        45.884,
+        0.055,
+        278.774
+      ],
+      "yaw": 27.5604,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 14435948813,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "812c2c5c85c75556b96b7080655bd186",
+      "kind": "TrafficLight",
+      "position": [
+        66.239,
+        0.055,
+        263.648
+      ],
+      "yaw": 208.526,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 14435948816,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "7ec93f33c1215834b6fadc399e0f6069",
+      "kind": "Zebra",
+      "position": [
+        64.16,
+        0.095,
+        240.113
+      ],
+      "yaw": 118.4003,
+      "stretch": [
+        1.01508,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Терешковой",
+      "sourceId": 14435948819,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "7c7fc589e1d0509a9a3cf181fbc9f98e",
+      "kind": "Zebra",
+      "position": [
+        71.05,
+        0.095,
+        248.935
+      ],
+      "yaw": 297.6414,
+      "stretch": [
+        1.01508,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Терешковой",
+      "sourceId": 14435948820,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "7ea916b9a3e65b69b79dfe91dd22b642",
+      "kind": "TrafficLight",
+      "position": [
+        73.774,
+        0.055,
+        253.491
+      ],
+      "yaw": 117.6414,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Терешковой",
+      "sourceId": 14435948820,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "3d6f260038a058e88a73350243b41298",
+      "kind": "TrafficLight",
+      "position": [
+        29.415,
+        0.055,
+        248.312
+      ],
+      "yaw": 29.3889,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · проспект Шахтёров",
+      "sourceId": 14435948823,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "527e06259b5c571c9ecb831d31c7fc5e",
+      "kind": "Zebra",
+      "position": [
+        -2374.947,
+        0.095,
+        -3083.52
+      ],
+      "yaw": 112.2965,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Советский проспект",
+      "sourceId": 14472299335,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "1df7cffea8365703997671911a824fa8",
+      "kind": "TrafficLight",
+      "position": [
+        -2377.378,
+        0.055,
+        -3088.657
+      ],
+      "yaw": 292.2965,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Советский проспект",
+      "sourceId": 14472299335,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "5c54be671208517bbeb844d560d4459b",
+      "kind": "Zebra",
+      "position": [
+        -2368.361,
+        0.095,
+        -3076.728
+      ],
+      "yaw": 292.3019,
+      "stretch": [
+        0.89907,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Советский проспект",
+      "sourceId": 14472299336,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "461b002b7ac85e2d906edaf0193366d4",
+      "kind": "TrafficLight",
+      "position": [
+        -2366.262,
+        0.055,
+        -3072.401
+      ],
+      "yaw": 112.3019,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Советский проспект",
+      "sourceId": 14472299336,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "ed04e12f36865d8e95c009385195e9ed",
+      "kind": "Zebra",
+      "position": [
+        -2350.354,
+        0.095,
+        -3120.954
+      ],
+      "yaw": 23.79,
+      "stretch": [
+        1.10209,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 14472299349,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "5365e2d9c5d8574dad3edb867bcb9b33",
+      "kind": "TrafficLight",
+      "position": [
+        -2345.282,
+        0.055,
+        -3123.517
+      ],
+      "yaw": 203.79,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Кузнецкий проспект",
+      "sourceId": 14472299349,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "5cec19de2a36593f8b04b6d09a06bb5e",
+      "kind": "Zebra",
+      "position": [
+        560.905,
+        0.095,
+        3690.465
+      ],
+      "yaw": 286.891,
+      "stretch": [
+        0.89907,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Ракитянского",
+      "sourceId": 14493130990,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "c1fbb57b6ca35ad1968caab2ef7477c0",
+      "kind": "CrossingSign",
+      "position": [
+        562.587,
+        0.055,
+        3694.971
+      ],
+      "yaw": 106.891,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Ракитянского",
+      "sourceId": 14493130990,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "c5ab3aa5d0605c59913d74e728209aba",
+      "kind": "BusSign",
+      "position": [
+        548.458,
+        0.055,
+        3699.296
+      ],
+      "yaw": 106.8494,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Ракитянского",
+      "sourceId": 14493130991,
+      "source": "OSM highway=bus_stop + projected roadside offset",
+      "detail": "bus"
+    },
+    {
+      "id": "5ae31d8f3a72506a920c53afc38b95b3",
+      "kind": "Zebra",
+      "position": [
+        -83.395,
+        0.095,
+        3919.211
+      ],
+      "yaw": 330.4625,
+      "stretch": [
+        0.78306,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · Узкоколейная улица",
+      "sourceId": 14493312330,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "3d3aec2748da501fa32394979456bd17",
+      "kind": "CrossingSign",
+      "position": [
+        -79.506,
+        0.055,
+        3921.07
+      ],
+      "yaw": 150.4625,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · Узкоколейная улица",
+      "sourceId": 14493312330,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    },
+    {
+      "id": "af5c5f207cee5bbc8670f085e6d74949",
+      "kind": "Zebra",
+      "position": [
+        910.28,
+        0.095,
+        3579.917
+      ],
+      "yaw": 288.3471,
+      "stretch": [
+        1.01508,
+        1,
+        0.85
+      ],
+      "group": "Маршрут №10 · улица Ракитянского",
+      "sourceId": 14493312331,
+      "source": "OSM crossing; orientation and painted width fitted to carriageway",
+      "detail": "crossing"
+    },
+    {
+      "id": "a85000ef7f285a249ccb9c9453878716",
+      "kind": "TrafficLight",
+      "position": [
+        912.233,
+        0.055,
+        3584.853
+      ],
+      "yaw": 108.3471,
+      "stretch": [
+        1,
+        1,
+        1
+      ],
+      "group": "Маршрут №10 · улица Ракитянского",
+      "sourceId": 14493312331,
+      "source": "OSM crossing; oriented towards approaching traffic",
+      "detail": "side-1"
+    }
+  ],
+  "skippedFeatures": {
+    "authored/bridge feeds": 56
+  },
+  "counts": {
+    "TramPlatform": 23,
+    "Curb": 23,
+    "TramSign": 33,
+    "TrafficLight": 78,
+    "BusSign": 30,
+    "Zebra": 72,
+    "Shelter": 8,
+    "CrossingSign": 35
+  }
+}

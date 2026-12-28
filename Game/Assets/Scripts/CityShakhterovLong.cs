@@ -329,14 +329,18 @@ namespace Panos.City
                 if(!p.tramTracks)continue;
                 float sw=Vector3.Distance(T(s,0,0),T(s,1,0)),tw=Vector3.Distance(T(t,0,0),T(t,1,0));
                 if(Mathf.Min(sw,tw)<4.2f)continue;
+                if (!TramNetwork.Covers(root.TransformPoint(T((s+t)*.5f,.5f,0)),root.TransformDirection(T(t,.5f,0)-T(s,.5f,0)),4.5f))
                 foreach(float d in new[]{-2f,-.48f,.48f,2f})
                 {
                     Box(grooves,T(s,.5f+d/sw,.076f),T(t,.5f+d/tw,.076f),.18f,.008f);
                     Box(rails,T(s,.5f+d/sw,.085f),T(t,.5f+d/tw,.085f),.065f,.018f);
                 }
                 if(p.contactWires)foreach(float d in new[]{-1.24f,1.24f})
-                    Tube(wires,T(s,Mathf.Lerp(d<0?.27f:.73f,.5f+d/sw,Mathf.Clamp01((s-p.extensionEnd)/20)),5.8f),
-                        T(t,Mathf.Lerp(d<0?.27f:.73f,.5f+d/tw,Mathf.Clamp01((t-p.extensionEnd)/20)),5.8f),.017f,5);
+                {
+                    var wa=T(s,Mathf.Lerp(d<0?.27f:.73f,.5f+d/sw,Mathf.Clamp01((s-p.extensionEnd)/20)),5.8f);
+                    var wb=T(t,Mathf.Lerp(d<0?.27f:.73f,.5f+d/tw,Mathf.Clamp01((t-p.extensionEnd)/20)),5.8f);
+                    if(!Route10NativeConductorReplaces(7,root,wa,wb))Tube(wires,wa,wb,.017f,5);
+                }
             }
             if(p.markings&&p.junctionDetails&&Own(SchoolCross))
             {
