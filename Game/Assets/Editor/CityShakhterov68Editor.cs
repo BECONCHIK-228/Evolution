@@ -309,6 +309,59 @@ namespace Panos.CityEditor
                     throw new InvalidDataException($"Вывеска оторвана от выпрямленного наружного фриза: {x}, {d}.");
             }
             Debug.Log("SHAKHTEROV_68_CENTRAL_GALLERY_PASS: 7 aligned fascia probes, complete floor, 2 step levels, landing, solid canopy, 10 posts, 3 signs and traversable 24m corridor.");
+            // Second recess at BirMa: straight outside edge from the exact V13
+            // endpoint to the next bow, without altering the recessed building shell.
+            float BirmaD(float x)=>Mathf.LerpUnclamped(29.35872287f,29.36848302f,(x-5.06991243f)/(32.01496154f-5.06991243f));
+            foreach(float x in new[]{5.35f,6.6f,8f,10f,12f,14f,16f,18f,21f,24f,27f,30f})
+            {
+                float d=BirmaD(x);var origin=Central(x,d+2,3.11f);
+                var hit=Physics.RaycastAll(origin,(Central(x,d,3.11f)-origin).normalized,2.4f).Where(IsHouse)
+                    .Where(h=>h.collider.name=="S68_GalleryFascia").OrderBy(h=>h.distance).FirstOrDefault();
+                if(!hit.collider||Mathf.Abs(hit.distance-2)>.045f)
+                    throw new InvalidDataException($"Остался излом фриза у Бирмы: x={x}, hit={hit.distance:F3}.");
+                foreach(var (offset,level,name) in new (float,float,string)[]{(-.22f,.42f,"S68_GalleryFloor"),(.16f,.28f,"S68_GallerySteps"),(.55f,.14f,"S68_GallerySteps"),(.95f,.045f,"S68_GalleryLanding")})
+                    if(!Physics.RaycastAll(Central(x,d+offset,1),Vector3.down,1.05f).Any(h=>IsHouse(h)&&h.collider.name==name&&Mathf.Abs(h.point.y-level)<.035f))
+                        throw new InvalidDataException($"Разрыв выпрямленной площадки/ступеней у Бирмы: x={x}, d={offset}, y={level}.");
+                if(!Physics.RaycastAll(Central(x,d-1,2.45f),Vector3.up,1).Any(h=>IsHouse(h)&&h.collider.name=="S68_GalleryCanopy"&&Mathf.Abs(h.point.y-3.10f)<.035f))
+                    throw new InvalidDataException($"Нет сплошного навеса у Бирмы: x={x}.");
+            }
+            // Four probes straddle the join with the previously delivered V13
+            // terrace; the two pieces must meet at every level, not leave a seam.
+            foreach(float x in new[]{4.8f,5.0f,5.15f,5.4f})
+                foreach(var (d,y,name) in new (float,float,string)[]{(29.12f,.42f,"S68_GalleryFloor"),(29.54f,.28f,"S68_GallerySteps"),(29.90f,.14f,"S68_GallerySteps"),(30.29f,.045f,"S68_GalleryLanding")})
+                    if(!Physics.RaycastAll(Central(x,d,1),Vector3.down,1.05f).Any(h=>IsHouse(h)&&h.collider.name==name&&Mathf.Abs(h.point.y-y)<.035f))
+                        throw new InvalidDataException($"Разрыв стыка двух торговых галерей: x={x}, d={d}.");
+            var birmaFoot=Central(5.5f,27.1f,.78f);var birmaHead=Central(5.5f,27.1f,1.87f);
+            var birmaMove=Central(30.0f,27.1f,.78f)-birmaFoot;
+            if(Physics.CapsuleCastAll(birmaFoot,birmaHead,.32f,birmaMove.normalized,birmaMove.magnitude).Any(IsHouse))
+                throw new InvalidDataException("Галерея у Бирмы перекрыта на основном проходе.");
+            foreach(float x in new[]{8f,10f,12f,14f})
+            {
+                if(!Physics.RaycastAll(Central(x,24.5f,1),Vector3.down,1).Any(h=>IsHouse(h)&&h.collider.name=="S68_GalleryFloor"&&Mathf.Abs(h.point.y-.42f)<.04f)||
+                   !Physics.RaycastAll(Central(x,24.5f,2.45f),Vector3.up,1).Any(h=>IsHouse(h)&&h.collider.name=="S68_GalleryCanopy"))
+                    throw new InvalidDataException("Утрачено перекрытие или пол под глубокой выемкой Бирмы.");
+                float wallD=Mathf.LerpUnclamped(22.13503546f,21.45080228f,(x-6.71462627f)/(15.19796536f-6.71462627f));
+                var origin=Central(x,31.0f,8f);var target=Central(x,wallD,8f);
+                var hit=Physics.RaycastAll(origin,(target-origin).normalized,31-wallD+.10f).Where(IsHouse)
+                    .Where(h=>h.collider.name=="S68_Shell").OrderBy(h=>h.distance).FirstOrDefault();
+                if(!hit.collider||Mathf.Abs(hit.distance-(31-wallD))>.035f)
+                    throw new InvalidDataException($"Утопленная жилая стена Бирмы ошибочно перемещена: x={x}.");
+            }
+            foreach(float wallX in new[]{5.3f,9.8f,14.4f,19.1f,23.7f,28.2f})
+            {
+                float t=(wallX-3.36895068f)/(30.58631026f-3.36895068f);
+                float x=Mathf.LerpUnclamped(4.79775855f,31.78637734f,t), d=Mathf.LerpUnclamped(28.72889485f,28.73006427f,t);
+                var origin=Central(x,d+1,1.8f);
+                if(!Physics.RaycastAll(origin,(Central(x,d,1.8f)-origin).normalized,1.5f).Any(h=>IsHouse(h)&&h.collider.name=="S68_GalleryColumns"&&Mathf.Abs(h.distance-.62f)<.06f))
+                    throw new InvalidDataException($"Колонна не в новой общей линии Бирмы: {x}, {d}.");
+            }
+            foreach(var (x,d) in new (float,float)[]{(1.59718228f,29.38575476f),(13.27660469f,29.38244445f),(21.29513849f,29.38543300f)})
+            {
+                var origin=Central(x,d+1,3.49f);
+                if(!Physics.RaycastAll(origin,(Central(x,d,3.49f)-origin).normalized,1.1f).Any(h=>IsHouse(h)&&h.collider.name=="S68_RetailSigns"&&Mathf.Abs(h.distance-.88f)<.05f))
+                    throw new InvalidDataException($"Вывеска оторвана от выпрямленного фриза Бирмы: {x}, {d}.");
+            }
+            Debug.Log("SHAKHTEROV_68_BIRMA_GALLERY_PASS: 12 fascia probes, four levels, seamless join to V13, six posts, three signs, original recessed shell and 24.5m corridor.");
             // Northern end: five real enclosed glass/door bays and a short capped
             // terrace. The tip must not project past the uncontinued OSM edge.
             Vector2 northA = new(-108.62335f, -5.92732f), northB = new(-91.51287f, 17.53522f);

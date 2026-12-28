@@ -704,10 +704,25 @@ def straight_gallery_point(x,offset):
     t=(x-STRAIGHT_GALLERY_X[0])/(STRAIGHT_GALLERY_X[1]-STRAIGHT_GALLERY_X[0])
     return (a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]))
 
+# Adjacent BirMa recess: keep V13's segment 17→22 bit for bit and
+# join the next straight segment at the identical original miter vertex 22.
+# Only outer arcade geometry gets stretched; the rear shops and apartments
+# retain every original residential contour vertex, window and doorway.
+BIRMA_GALLERY_EDGES=range(22,26)
+BIRMA_GALLERY_X=(RING[22][0],RING[26][0])
+BIRMA_GALLERY_POSTS=(5.3,9.8,14.4,19.1,23.7,28.2)
+def birma_gallery_point(x,offset):
+    a=offset_vertex(22,offset);b=offset_vertex(26,offset)
+    t=(x-BIRMA_GALLERY_X[0])/(BIRMA_GALLERY_X[1]-BIRMA_GALLERY_X[0])
+    return (a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]))
+
 def segment_point(edge,t,offset,reg):
     if edge in STRAIGHT_GALLERY_EDGES and offset>=3.0:
         wallx=RING[edge][0]+t*(RING[edge+1][0]-RING[edge][0])
         x,y=straight_gallery_point(wallx,offset)
+    elif edge in BIRMA_GALLERY_EDGES and offset>=3.0:
+        wallx=RING[edge][0]+t*(RING[edge+1][0]-RING[edge][0])
+        x,y=birma_gallery_point(wallx,offset)
     else:
         a=offset_vertex(edge,offset);b=offset_vertex(edge+1,offset)
         x=a[0]+t*(b[0]-a[0]);y=a[1]+t*(b[1]-a[1])
@@ -726,6 +741,21 @@ def straight_gallery_supports():
         cp(0,.14,3.89,.78,.70,.16,'StairCore')
         cp(0,0,.47,.86,.88,.10,'Plinth')
     print(f'S68_STRAIGHT_GALLERY_PASS: {len(STRAIGHT_GALLERY_POSTS)} posts, continuous frontage A={a} B={b}',flush=True)
+def birma_gallery_supports():
+    a,b=(birma_gallery_point(x,3.36) for x in BIRMA_GALLERY_X)
+    angle=math.atan2(b[1]-a[1],b[0]-a[0])
+    for x in BIRMA_GALLERY_POSTS:
+        cx,cd=birma_gallery_point(x,3.36)
+        cp=plane('GalleryColumns',cx,cd,angle)
+        cp(0,0,1.84,.70,.76,2.84,'StairCore')
+        cp(0,0,.74,.76,.80,.62,'Ivory')
+        cp(0,.14,3.89,.78,.70,.16,'StairCore')
+        cp(0,0,.47,.86,.88,.10,'Plinth')
+    # Join exactly across the previous endpoint, for every fascia/floor depth.
+    for offset in (3.71,3.75,3.98,3.99,4.0,4.02,4.08,4.34,4.60,4.73,5.08):
+        assert math.dist(straight_gallery_point(STRAIGHT_GALLERY_X[1],offset),birma_gallery_point(BIRMA_GALLERY_X[0],offset))<1e-8
+    print(f'S68_BIRMA_GALLERY_PASS: {len(BIRMA_GALLERY_POSTS)} posts, continuous frontage A={a} B={b}',flush=True)
+
 def prism(group,points,bottom,top,mat):
     pts=list(points)
     clean=[]
@@ -903,6 +933,8 @@ def sign_placement(seg):
         # Its single sign uses the full contiguous frontal span, rather than
         # being stuck to one of the former angled fragments.
         left=straight_gallery_point(a,4.021);right=straight_gallery_point(b,4.021)
+    elif edge in BIRMA_GALLERY_EDGES and BIRMA_GALLERY_X[0]<=a<b<=BIRMA_GALLERY_X[1]:
+        left=birma_gallery_point(a,4.021);right=birma_gallery_point(b,4.021)
     else:
         left=segment_point(edge,t,4.021,reg);right=segment_point(edge,u,4.021,reg)
     x,d=(left[0]+right[0])*.5,(left[1]+right[1])*.5
@@ -1295,6 +1327,9 @@ def commercial_strip():
         if spec not in preferred or door_score(seg)>door_score(preferred[spec]):preferred[spec]=seg
         if spec not in sign_preferred or sign_score(seg)>sign_score(sign_preferred[spec]):sign_preferred[spec]=seg
     validate_signs(sign_preferred)
+    for spec,seg in sign_preferred.items():
+        if spec[2] in ('АПТЕКАПЛЮС','БИРМА','ФАБРИКА ДВЕРЕЙ'):
+            print('S68_BIRMA_SIGN',spec[2],sign_placement(seg)[:4],flush=True)
     for seg in segments:
         edge,t,u,x,d,l,angle,spec=seg
         a,b,label,bg,fg,wall,style=spec
@@ -1332,7 +1367,7 @@ def commercial_strip():
         if style=='begemag':
             band(seg,'BegemagShell',.04,3.34,.42,3.10,'LightWall')
             band(seg,'BegemagShell',3.25,3.42,.42,.67,'Concrete')
-        elif edge not in STRAIGHT_GALLERY_EDGES:
+        elif edge not in STRAIGHT_GALLERY_EDGES and edge not in BIRMA_GALLERY_EDGES:
             # Roof supports are on the outside; a free continuous route runs behind them.
             count=max(1,int(l/4.45+.2)) if l>2.6 else 0
             cp=plane('GalleryColumns',x,d,angle)
@@ -1395,7 +1430,7 @@ def commercial_strip():
             elif style=='begemag' and l>4:
                 rails(rp,'RetailRailings',x,d,angle,(-min(1.65,l*.29),min(1.65,l*.29)),'Silver',wide=True)
                 access_ramp(rp,x,d,angle,l)
-    straight_gallery_supports()
+    straight_gallery_supports();birma_gallery_supports()
     north_storefront();north_residential_bay();south_end_details()
     # Painted address left of neighboring curved balcony stack, not a floating text plaque.
     nx=47.0;nd,na,_=perimeter(nx,True)
@@ -1432,6 +1467,10 @@ if 'base' in sys.argv:
 else:
     facades();courtyard_towers();entrances();rooftop();commercial_strip()
     export()
+    if 'birmagallery' in sys.argv:
+        preview('v14_birma_front.png',(15,-65,5.6),(15,-25,3.8),35,8,(1600,900))
+        preview('v14_birma_overhead.png',(15,-50,21),(15,-25,2.1),32,8,(1600,900))
+        preview('v14_birma_inside.png',(6,-27.1,2.10),(28,-27.3,1.95),19,8,(1440,810))
     if 'straightgallery' in sys.argv:
         preview('v13_gallery_front.png',(-16,-65,5.6),(-16,-25,3.8),35,8,(1600,900))
         preview('v13_gallery_overhead.png',(-16,-50,21),(-16,-25,2.1),32,8,(1600,900))

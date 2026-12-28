@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59e344ebe01a4d97b4f406589a76b25, type: 3}
+  m_Name: fe6da3ad4436513ea24c9576f1b3df82
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.StreetRevision
+  author: "Двор Шахтёров, 68"
+  created: 639340604106290000
+  changes:
+  - id: f040cbfbecc853cebb313e84bc8a7aad
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: f040cbfbecc853cebb313e84bc8a7aad
+      kind: Playground68
+      group: 
+      variant: 
+      layer: 
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 0
+      soft: 0
+      elevation: -0.083904
+      tilt: 0
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 1113.613079, y: -0.083904, z: 1970.133067}
+      yaw: -1.020871
+      scale: 1.05088038
+      locked: 0
+  models:
+  - kind: Playground68
+    title: "Детская площадка Шахтёров, 68"
+    category: "Двор"
+    tags: "Двор площадка Шахтёров 68"
+    model: {fileID: 919132149155446097, guid: a67f456f6cfc53bbaf44e58ed20eb772, type: 3}
+    texture: {fileID: 0}
