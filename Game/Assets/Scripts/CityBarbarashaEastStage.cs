@@ -162,7 +162,7 @@ namespace Panos.City
                         var glass=Resources.Load<Material>("RoadKit/Materials/Glass");
                         if(glass)renderer.sharedMaterial=glass;
                     }
-                    var block=MaterialProperties(renderer.sharedMaterial);block.SetColor("_BaseColor",color);renderer.SetPropertyBlock(block);
+                    var block=MaterialProperties(renderer.sharedMaterial);block.SetColor("_BaseColor",color);CityStageMaterialCache.Apply(root, renderer, block, palette);
                     if(p.material=="Paint"||p.material=="Yellow"||p.material=="Groove"||p.material.StartsWith("Signal"))
                         renderer.shadowCastingMode=ShadowCastingMode.Off;
                     if(collision&&p.solid)
@@ -173,16 +173,7 @@ namespace Panos.City
 #if UNITY_EDITOR
                         if(!Application.isPlaying&&p.road)
                         {
-                            var faces=new List<(int first,int end,Road road,Vector3[] corners)>(p.triangles.Length/3);
-                            for(int i=0;i<p.triangles.Length;i+=3)
-                            {
-                                var a=StageStart+rotation*p.vertices[p.triangles[i]];
-                                var b=StageStart+rotation*p.vertices[p.triangles[i+1]];
-                                var c=StageStart+rotation*p.vertices[p.triangles[i+2]];
-                                var owner=Owner((a+b+c)/3,isRoad);
-                                if(owner!=null)faces.Add((i/3,i/3+1,owner,new[]{a,b,c}));
-                            }
-                            if(faces.Count>0)roadFaces[collider]=faces;
+                            RegisterStageFaces(collider, p, StageStart, rotation, point => Owner(point, isRoad));
                         }
 #endif
                     }
@@ -196,7 +187,7 @@ namespace Panos.City
                 foreach(var collider in registered){
                     Soil.Remove(collider);
 #if UNITY_EDITOR
-                    roadFaces.Remove(collider);
+                    stageFaces.Remove(collider);
 #endif
                 }
                 if(Application.isPlaying)Destroy(root);else DestroyImmediate(root);

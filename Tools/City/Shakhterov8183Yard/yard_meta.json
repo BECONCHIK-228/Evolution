@@ -64,8 +64,8 @@
     277.8
   ],
   "area": {
-    "road": 8518.038,
-    "walk": 3098.343,
+    "road": 8521.665,
+    "walk": 3103.82,
     "pavers": 1095.623,
     "curb": 298.914,
     "dirt": 87.209,
@@ -77,7 +77,7 @@
     "kind_fence": 3823.198,
     "old_preserve": 4295.018,
     "house_mask": 33249.913,
-    "platform": 888.603,
+    "platform": 879.498,
     "front_apron": 3518.85,
     "comfort_pavers": 665.305,
     "83_tan_pavers": 227.122,
@@ -1232,5 +1232,17 @@
     ],
     "noncollidingVisualOnly": true,
     "topTrianglesChanged": 0
+  },
+  "privetRetiredStairSockets": {
+    "source": "two removed legacy stair reservations",
+    "stairCount": 2,
+    "areaSqM": 9.104298265,
+    "walkSqM": 5.476926871068389,
+    "roadSqM": 3.6273638490552185,
+    "walkTris": 499,
+    "roadTris": 336,
+    "overlapSqM": 0.0,
+    "uncoveredSqM": 0.0,
+    "nativePhotoFrame": "no changes to buildings, native road or tram geometry"
   }
 }

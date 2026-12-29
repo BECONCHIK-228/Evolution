@@ -1,0 +1,2554 @@
+{
+  "export": {
+    "Skorbyashchenskaya56": {
+      "parts": [
+        {
+          "part": "Nave",
+          "mesh": "Skorbyashchenskaya56_Nave",
+          "verts": 4988,
+          "triangles": 7872,
+          "materials": [
+            "snow",
+            "wood",
+            "groove",
+            "oak",
+            "glass",
+            "iron",
+            "ridge"
+          ]
+        },
+        {
+          "part": "Building_Collision",
+          "mesh": "Skorbyashchenskaya56_Building_Collision",
+          "verts": 40,
+          "triangles": 60,
+          "materials": [
+            "collision"
+          ]
+        },
+        {
+          "part": "Steeples",
+          "mesh": "Skorbyashchenskaya56_Steeples",
+          "verts": 5166,
+          "triangles": 9458,
+          "materials": [
+            "roof",
+            "ridge",
+            "wood",
+            "eaveBrass",
+            "gold",
+            "snow",
+            "iron",
+            "bronze"
+          ]
+        },
+        {
+          "part": "Porch",
+          "mesh": "Skorbyashchenskaya56_Porch",
+          "verts": 2656,
+          "triangles": 4394,
+          "materials": [
+            "wood",
+            "roof",
+            "gold",
+            "snow",
+            "iron",
+            "concrete",
+            "groove",
+            "bronze",
+            "rail",
+            "angelBlue"
+          ]
+        },
+        {
+          "part": "Steps_Collision",
+          "mesh": "Skorbyashchenskaya56_Steps_Collision",
+          "verts": 224,
+          "triangles": 336,
+          "materials": [
+            "collision"
+          ]
+        }
+      ],
+      "origin": [
+        850.9918212890625,
+        1523.9095764160156
+      ]
+    },
+    "ChurchShop56V": {
+      "parts": [
+        {
+          "part": "Shop",
+          "mesh": "ChurchShop56V_Shop",
+          "verts": 828,
+          "triangles": 1288,
+          "materials": [
+            "wood",
+            "Burgundy",
+            "ridge",
+            "groove",
+            "snow",
+            "glass",
+            "iron",
+            "oak"
+          ]
+        },
+        {
+          "part": "Building_Collision",
+          "mesh": "ChurchShop56V_Building_Collision",
+          "verts": 16,
+          "triangles": 24,
+          "materials": [
+            "collision"
+          ]
+        }
+      ],
+      "origin": [
+        857.0684814453125,
+        1562.7101440429688
+      ]
+    },
+    "FriendshipPark": {
+      "parts": [
+        {
+          "part": "Paths",
+          "mesh": "FriendshipPark_Paths",
+          "verts": 10334,
+          "triangles": 4004,
+          "materials": [
+            "Gravel",
+            "rubber",
+            "bench",
+            "slate",
+            "sand",
+            "pavingB",
+            "pavingA",
+            "pavingC",
+            "curb"
+          ]
+        },
+        {
+          "part": "Surface_Collision",
+          "mesh": "FriendshipPark_Surface_Collision",
+          "verts": 10167,
+          "triangles": 3389,
+          "materials": [
+            "collision"
+          ]
+        },
+        {
+          "part": "Lawn",
+          "mesh": "FriendshipPark_Lawn",
+          "verts": 2169,
+          "triangles": 723,
+          "materials": [
+            "Turf"
+          ]
+        },
+        {
+          "part": "Churchyard",
+          "mesh": "FriendshipPark_Churchyard",
+          "verts": 21606,
+          "triangles": 33168,
+          "materials": [
+            "Gravel",
+            "snow",
+            "Turf",
+            "concrete",
+            "wood",
+            "roof",
+            "groove",
+            "glass",
+            "iron",
+            "Burgundy",
+            "ridge",
+            "oak",
+            "bench",
+            "gold",
+            "clay",
+            "foliage",
+            "pink",
+            "soil",
+            "bud",
+            "red"
+          ]
+        },
+        {
+          "part": "Furniture_Collision",
+          "mesh": "FriendshipPark_Furniture_Collision",
+          "verts": 660,
+          "triangles": 914,
+          "materials": [
+            "collision"
+          ]
+        },
+        {
+          "part": "Fence",
+          "mesh": "FriendshipPark_Fence",
+          "verts": 19272,
+          "triangles": 31916,
+          "materials": [
+            "iron",
+            "gold",
+            "constructionFence",
+            "tin"
+          ]
+        },
+        {
+          "part": "Fence_Collision",
+          "mesh": "FriendshipPark_Fence_Collision",
+          "verts": 88,
+          "triangles": 132,
+          "materials": [
+            "collision"
+          ]
+        },
+        {
+          "part": "VegHi_01_01",
+          "mesh": "FriendshipPark_VegHi_01_01",
+          "verts": 51176,
+          "triangles": 36764,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegLow_01_01",
+          "mesh": "FriendshipPark_VegLow_01_01",
+          "verts": 5956,
+          "triangles": 3594,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "Trunk_Collision",
+          "mesh": "FriendshipPark_Trunk_Collision",
+          "verts": 2464,
+          "triangles": 4312,
+          "materials": [
+            "collision"
+          ]
+        },
+        {
+          "part": "VegHi_01_02",
+          "mesh": "FriendshipPark_VegHi_01_02",
+          "verts": 37472,
+          "triangles": 26360,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegLow_01_02",
+          "mesh": "FriendshipPark_VegLow_01_02",
+          "verts": 4264,
+          "triangles": 2580,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegHi_01_03",
+          "mesh": "FriendshipPark_VegHi_01_03",
+          "verts": 55182,
+          "triangles": 38500,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegLow_01_03",
+          "mesh": "FriendshipPark_VegLow_01_03",
+          "verts": 6224,
+          "triangles": 3770,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegHi_01_04",
+          "mesh": "FriendshipPark_VegHi_01_04",
+          "verts": 36446,
+          "triangles": 25320,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegLow_01_04",
+          "mesh": "FriendshipPark_VegLow_01_04",
+          "verts": 4092,
+          "triangles": 2480,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegHi_00_04",
+          "mesh": "FriendshipPark_VegHi_00_04",
+          "verts": 45498,
+          "triangles": 28812,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark",
+            "foliage",
+            "leafLight",
+            "leafDark"
+          ]
+        },
+        {
+          "part": "VegLow_00_04",
+          "mesh": "FriendshipPark_VegLow_00_04",
+          "verts": 3928,
+          "triangles": 2006,
+          "materials": [
+            "pineBark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_00_05",
+          "mesh": "FriendshipPark_VegHi_00_05",
+          "verts": 45450,
+          "triangles": 28976,
+          "materials": [
+            "bark",
+            "Branches",
+            "foliage",
+            "leafLight",
+            "leafDark"
+          ]
+        },
+        {
+          "part": "VegLow_00_05",
+          "mesh": "FriendshipPark_VegLow_00_05",
+          "verts": 3916,
+          "triangles": 1972,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_01_05",
+          "mesh": "FriendshipPark_VegHi_01_05",
+          "verts": 43530,
+          "triangles": 30176,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegLow_01_05",
+          "mesh": "FriendshipPark_VegLow_01_05",
+          "verts": 4876,
+          "triangles": 2956,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegHi_01_06",
+          "mesh": "FriendshipPark_VegHi_01_06",
+          "verts": 45582,
+          "triangles": 32256,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegLow_01_06",
+          "mesh": "FriendshipPark_VegLow_01_06",
+          "verts": 5220,
+          "triangles": 3156,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegHi_01_07",
+          "mesh": "FriendshipPark_VegHi_01_07",
+          "verts": 10626,
+          "triangles": 7284,
+          "materials": [
+            "pineBark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegLow_01_07",
+          "mesh": "FriendshipPark_VegLow_01_07",
+          "verts": 1176,
+          "triangles": 714,
+          "materials": [
+            "pineBark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_02_01",
+          "mesh": "FriendshipPark_VegHi_02_01",
+          "verts": 15194,
+          "triangles": 10752,
+          "materials": [
+            "bark",
+            "Branches",
+            "pineBark"
+          ]
+        },
+        {
+          "part": "VegLow_02_01",
+          "mesh": "FriendshipPark_VegLow_02_01",
+          "verts": 1740,
+          "triangles": 1052,
+          "materials": [
+            "bark",
+            "Branches",
+            "pineBark"
+          ]
+        },
+        {
+          "part": "VegHi_02_02",
+          "mesh": "FriendshipPark_VegHi_02_02",
+          "verts": 17710,
+          "triangles": 12140,
+          "materials": [
+            "pineBark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegLow_02_02",
+          "mesh": "FriendshipPark_VegLow_02_02",
+          "verts": 1960,
+          "triangles": 1190,
+          "materials": [
+            "pineBark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_02_03",
+          "mesh": "FriendshipPark_VegHi_02_03",
+          "verts": 26846,
+          "triangles": 19076,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegLow_02_03",
+          "mesh": "FriendshipPark_VegLow_02_03",
+          "verts": 3088,
+          "triangles": 1866,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegHi_02_04",
+          "mesh": "FriendshipPark_VegHi_02_04",
+          "verts": 31878,
+          "triangles": 21852,
+          "materials": [
+            "pineBark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegLow_02_04",
+          "mesh": "FriendshipPark_VegLow_02_04",
+          "verts": 3528,
+          "triangles": 2142,
+          "materials": [
+            "pineBark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_02_05",
+          "mesh": "FriendshipPark_VegHi_02_05",
+          "verts": 16220,
+          "triangles": 11792,
+          "materials": [
+            "bark",
+            "Branches",
+            "pineBark"
+          ]
+        },
+        {
+          "part": "VegLow_02_05",
+          "mesh": "FriendshipPark_VegLow_02_05",
+          "verts": 1912,
+          "triangles": 1152,
+          "materials": [
+            "bark",
+            "Branches",
+            "pineBark"
+          ]
+        },
+        {
+          "part": "VegHi_02_06",
+          "mesh": "FriendshipPark_VegHi_02_06",
+          "verts": 32904,
+          "triangles": 22892,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegLow_02_06",
+          "mesh": "FriendshipPark_VegLow_02_06",
+          "verts": 3700,
+          "triangles": 2242,
+          "materials": [
+            "pineBark",
+            "Branches",
+            "bark"
+          ]
+        },
+        {
+          "part": "VegHi_02_07",
+          "mesh": "FriendshipPark_VegHi_02_07",
+          "verts": 7084,
+          "triangles": 4856,
+          "materials": [
+            "pineBark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegLow_02_07",
+          "mesh": "FriendshipPark_VegLow_02_07",
+          "verts": 784,
+          "triangles": 476,
+          "materials": [
+            "pineBark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_04_06",
+          "mesh": "FriendshipPark_VegHi_04_06",
+          "verts": 2052,
+          "triangles": 2080,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegLow_04_06",
+          "mesh": "FriendshipPark_VegLow_04_06",
+          "verts": 344,
+          "triangles": 200,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_04_07",
+          "mesh": "FriendshipPark_VegHi_04_07",
+          "verts": 2052,
+          "triangles": 2080,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegLow_04_07",
+          "mesh": "FriendshipPark_VegLow_04_07",
+          "verts": 344,
+          "triangles": 200,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_05_06",
+          "mesh": "FriendshipPark_VegHi_05_06",
+          "verts": 2052,
+          "triangles": 2080,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegLow_05_06",
+          "mesh": "FriendshipPark_VegLow_05_06",
+          "verts": 344,
+          "triangles": 200,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_00_01",
+          "mesh": "FriendshipPark_VegHi_00_01",
+          "verts": 51828,
+          "triangles": 32592,
+          "materials": [
+            "bark",
+            "Branches",
+            "leafDark",
+            "leafLight",
+            "foliage"
+          ]
+        },
+        {
+          "part": "VegLow_00_01",
+          "mesh": "FriendshipPark_VegLow_00_01",
+          "verts": 4368,
+          "triangles": 2184,
+          "materials": [
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_00_02",
+          "mesh": "FriendshipPark_VegHi_00_02",
+          "verts": 44424,
+          "triangles": 27936,
+          "materials": [
+            "bark",
+            "Branches",
+            "foliage",
+            "leafDark",
+            "leafLight"
+          ]
+        },
+        {
+          "part": "VegLow_00_02",
+          "mesh": "FriendshipPark_VegLow_00_02",
+          "verts": 3744,
+          "triangles": 1872,
+          "materials": [
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_00_03",
+          "mesh": "FriendshipPark_VegHi_00_03",
+          "verts": 54296,
+          "triangles": 34144,
+          "materials": [
+            "bark",
+            "Branches",
+            "leafLight",
+            "foliage",
+            "leafDark"
+          ]
+        },
+        {
+          "part": "VegLow_00_03",
+          "mesh": "FriendshipPark_VegLow_00_03",
+          "verts": 4576,
+          "triangles": 2288,
+          "materials": [
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_00_06",
+          "mesh": "FriendshipPark_VegHi_00_06",
+          "verts": 44424,
+          "triangles": 27936,
+          "materials": [
+            "bark",
+            "Branches",
+            "leafDark",
+            "leafLight",
+            "foliage"
+          ]
+        },
+        {
+          "part": "VegLow_00_06",
+          "mesh": "FriendshipPark_VegLow_00_06",
+          "verts": 3744,
+          "triangles": 1872,
+          "materials": [
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_00_07",
+          "mesh": "FriendshipPark_VegHi_00_07",
+          "verts": 8638,
+          "triangles": 5432,
+          "materials": [
+            "bark",
+            "Branches",
+            "foliage",
+            "leafDark",
+            "leafLight"
+          ]
+        },
+        {
+          "part": "VegLow_00_07",
+          "mesh": "FriendshipPark_VegLow_00_07",
+          "verts": 728,
+          "triangles": 364,
+          "materials": [
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_03_02",
+          "mesh": "FriendshipPark_VegHi_03_02",
+          "verts": 8222,
+          "triangles": 5960,
+          "materials": [
+            "bark",
+            "Branches",
+            "foliage",
+            "leafLight",
+            "leafDark"
+          ]
+        },
+        {
+          "part": "VegLow_03_02",
+          "mesh": "FriendshipPark_VegLow_03_02",
+          "verts": 864,
+          "triangles": 460,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_05_02",
+          "mesh": "FriendshipPark_VegHi_05_02",
+          "verts": 15306,
+          "triangles": 10816,
+          "materials": [
+            "bark",
+            "Branches",
+            "pineBark",
+            "foliage",
+            "leafDark",
+            "leafLight"
+          ]
+        },
+        {
+          "part": "VegLow_05_02",
+          "mesh": "FriendshipPark_VegLow_05_02",
+          "verts": 1648,
+          "triangles": 936,
+          "materials": [
+            "bark",
+            "Branches",
+            "pineBark"
+          ]
+        },
+        {
+          "part": "VegHi_06_02",
+          "mesh": "FriendshipPark_VegHi_06_02",
+          "verts": 1026,
+          "triangles": 1040,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegLow_06_02",
+          "mesh": "FriendshipPark_VegLow_06_02",
+          "verts": 172,
+          "triangles": 100,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_06_03",
+          "mesh": "FriendshipPark_VegHi_06_03",
+          "verts": 1026,
+          "triangles": 1040,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegLow_06_03",
+          "mesh": "FriendshipPark_VegLow_06_03",
+          "verts": 172,
+          "triangles": 100,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_05_00",
+          "mesh": "FriendshipPark_VegHi_05_00",
+          "verts": 1026,
+          "triangles": 1040,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegLow_05_00",
+          "mesh": "FriendshipPark_VegLow_05_00",
+          "verts": 172,
+          "triangles": 100,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_06_00",
+          "mesh": "FriendshipPark_VegHi_06_00",
+          "verts": 3542,
+          "triangles": 2428,
+          "materials": [
+            "pineBark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegLow_06_00",
+          "mesh": "FriendshipPark_VegLow_06_00",
+          "verts": 392,
+          "triangles": 238,
+          "materials": [
+            "pineBark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_04_02",
+          "mesh": "FriendshipPark_VegHi_04_02",
+          "verts": 9872,
+          "triangles": 6208,
+          "materials": [
+            "bark",
+            "Branches",
+            "leafDark",
+            "foliage",
+            "leafLight"
+          ]
+        },
+        {
+          "part": "VegLow_04_02",
+          "mesh": "FriendshipPark_VegLow_04_02",
+          "verts": 832,
+          "triangles": 416,
+          "materials": [
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_04_03",
+          "mesh": "FriendshipPark_VegHi_04_03",
+          "verts": 1234,
+          "triangles": 776,
+          "materials": [
+            "bark",
+            "Branches",
+            "leafLight",
+            "foliage",
+            "leafDark"
+          ]
+        },
+        {
+          "part": "VegLow_04_03",
+          "mesh": "FriendshipPark_VegLow_04_03",
+          "verts": 104,
+          "triangles": 52,
+          "materials": [
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegHi_06_01",
+          "mesh": "FriendshipPark_VegHi_06_01",
+          "verts": 1026,
+          "triangles": 1040,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "VegLow_06_01",
+          "mesh": "FriendshipPark_VegLow_06_01",
+          "verts": 172,
+          "triangles": 100,
+          "materials": [
+            "bark",
+            "Branches"
+          ]
+        },
+        {
+          "part": "ParkDetails",
+          "mesh": "FriendshipPark_ParkDetails",
+          "verts": 34470,
+          "triangles": 54506,
+          "materials": [
+            "darkMetal",
+            "iron",
+            "bench",
+            "tin",
+            "paleRoof",
+            "flowerPot",
+            "foliage",
+            "pink",
+            "red",
+            "snow",
+            "yellow",
+            "cream",
+            "soil",
+            "orange",
+            "bud",
+            "oak",
+            "concrete",
+            "concretePale",
+            "Burgundy",
+            "redPlay",
+            "wood",
+            "black",
+            "roof"
+          ]
+        },
+        {
+          "part": "Memorial",
+          "mesh": "FriendshipPark_Memorial",
+          "verts": 11010,
+          "triangles": 22020,
+          "materials": [
+            "granite",
+            "plate",
+            "stone",
+            "bronzeMemorial"
+          ]
+        },
+        {
+          "part": "NewChurchSite",
+          "mesh": "FriendshipPark_NewChurchSite",
+          "verts": 4795,
+          "triangles": 6769,
+          "materials": [
+            "soil",
+            "concretePale",
+            "Brick",
+            "concrete",
+            "oak",
+            "stone"
+          ]
+        },
+        {
+          "part": "Construction_Collision",
+          "mesh": "FriendshipPark_Construction_Collision",
+          "verts": 536,
+          "triangles": 804,
+          "materials": [
+            "collision"
+          ]
+        },
+        {
+          "part": "Playground",
+          "mesh": "FriendshipPark_Playground",
+          "verts": 12350,
+          "triangles": 20388,
+          "materials": [
+            "yellowPlay",
+            "darkMetal",
+            "tin",
+            "bench",
+            "oak",
+            "redPlay",
+            "cream"
+          ]
+        }
+      ],
+      "origin": [
+        765.5341,
+        1468.4088
+      ]
+    }
+  },
+  "treePlacements": [
+    {
+      "kind": "pine",
+      "site": [
+        -24.920113091486435,
+        85.9953558946967
+      ],
+      "height": 6.057395242081796,
+      "radius": 1.6295193204567522,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.878083679690732,
+        95.79873372841116
+      ],
+      "height": 4.234218034443449,
+      "radius": 1.6306816421816601,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.293938156345206,
+        100.31123854441384
+      ],
+      "height": 4.00001051001373,
+      "radius": 1.8852248883709306,
+      "sector": "01_01"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -25.373983843671542,
+        104.87776331599873
+      ],
+      "height": 4.175542249962379,
+      "radius": 1.5076873221031595,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.683341421405178,
+        109.93070370534664
+      ],
+      "height": 4.692837102143616,
+      "radius": 1.5060111954180535,
+      "sector": "01_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.32802202902892,
+        114.28498934963191
+      ],
+      "height": 4.828424570996892,
+      "radius": 1.5277744348024846,
+      "sector": "01_02"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -25.75318908147612,
+        124.39159761211036
+      ],
+      "height": 4.282636000418613,
+      "radius": 1.338803624581066,
+      "sector": "01_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.765533940609643,
+        128.2030293814547
+      ],
+      "height": 4.170573429441056,
+      "radius": 1.607223823059933,
+      "sector": "01_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.04629991592426,
+        132.98026850453215
+      ],
+      "height": 5.085726857188609,
+      "radius": 1.6344904291192885,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.9796475658784,
+        137.15571890208628
+      ],
+      "height": 5.35505540525247,
+      "radius": 1.825289737799078,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.98168782809443,
+        142.01254648667665
+      ],
+      "height": 6.018217529419303,
+      "radius": 1.8435399264897658,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.222000747562443,
+        146.54514038667156
+      ],
+      "height": 4.796657552688587,
+      "radius": 1.850060444908539,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -24.98983037016264,
+        151.0871604491516
+      ],
+      "height": 4.851500516212849,
+      "radius": 1.9593973337356978,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.091149042291615,
+        156.12063701048916
+      ],
+      "height": 4.2364958574209854,
+      "radius": 1.7777358201782967,
+      "sector": "01_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.711816183834337,
+        164.99875383236383
+      ],
+      "height": 5.868850546655365,
+      "radius": 1.9479368273591366,
+      "sector": "01_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.432454118733215,
+        169.64414064610904
+      ],
+      "height": 4.410828195343476,
+      "radius": 1.554176148359129,
+      "sector": "01_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -26.07377127317001,
+        174.48481911341494
+      ],
+      "height": 4.273787098644503,
+      "radius": 1.5867555636974542,
+      "sector": "00_04"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -26.025474386260445,
+        179.14950287610873
+      ],
+      "height": 3.780977047735016,
+      "radius": 1.685300675956068,
+      "sector": "00_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.242965440080273,
+        184.4590410638429
+      ],
+      "height": 4.929069453598574,
+      "radius": 1.8386039310918705,
+      "sector": "01_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.130601266070368,
+        189.47716236927724
+      ],
+      "height": 5.294760311581356,
+      "radius": 1.687812484514636,
+      "sector": "01_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.78233284765994,
+        194.20727958316797
+      ],
+      "height": 5.974810122046734,
+      "radius": 1.8889151612305697,
+      "sector": "01_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -24.92746461501105,
+        204.24901345438056
+      ],
+      "height": 4.606656789630662,
+      "radius": 1.8130467390888199,
+      "sector": "01_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.4427873764379,
+        208.45581951406155
+      ],
+      "height": 5.918487256071793,
+      "radius": 1.9027085830424566,
+      "sector": "01_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -25.56120318115328,
+        213.43738759417064
+      ],
+      "height": 5.126514874205874,
+      "radius": 1.8969954703967515,
+      "sector": "01_06"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -25.97046141940538,
+        218.205289492186
+      ],
+      "height": 3.30254325486318,
+      "radius": 1.3906603527134047,
+      "sector": "01_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -18.316935190236908,
+        82.03461462652044
+      ],
+      "height": 4.930613749793908,
+      "radius": 1.732185743023419,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -18.424762473497314,
+        87.0636667749202
+      ],
+      "height": 4.060023205749761,
+      "radius": 1.7918325419172336,
+      "sector": "01_01"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -19.09389991350666,
+        92.05353825412755
+      ],
+      "height": 4.108407384964691,
+      "radius": 1.461859674377342,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -19.06091871982565,
+        96.88526490215816
+      ],
+      "height": 4.021249630423066,
+      "radius": 1.5548430485112246,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -19.35254798452781,
+        106.89647451770293
+      ],
+      "height": 5.946040643761828,
+      "radius": 1.9348163930307467,
+      "sector": "01_02"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -18.93508031320457,
+        112.180944186316
+      ],
+      "height": 3.835071338580808,
+      "radius": 1.658049033802514,
+      "sector": "01_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -19.30805610333011,
+        127.23057467950552
+      ],
+      "height": 4.521307389506142,
+      "radius": 1.612992186915827,
+      "sector": "01_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -18.949205067982163,
+        132.80414826915313
+      ],
+      "height": 4.231644712967,
+      "radius": 1.7990187849529766,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -18.72072405919641,
+        137.5055096558111
+      ],
+      "height": 5.314050105746939,
+      "radius": 1.8764917617192634,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -19.359268667363132,
+        142.8533422339371
+      ],
+      "height": 4.842197386642604,
+      "radius": 1.957392142763692,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -18.44876305904811,
+        164.29648544553464
+      ],
+      "height": 4.227484115172782,
+      "radius": 1.5867111500002398,
+      "sector": "01_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -19.05095050953191,
+        179.64277007076828
+      ],
+      "height": 5.966412376125223,
+      "radius": 1.610422669639392,
+      "sector": "01_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -18.445133995433956,
+        185.30447368669755
+      ],
+      "height": 4.8162811340714455,
+      "radius": 1.8579378566206746,
+      "sector": "01_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -19.177101987991296,
+        190.0428758508183
+      ],
+      "height": 4.74886407263014,
+      "radius": 1.5517291525534194,
+      "sector": "01_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -18.997335827526996,
+        204.95422393457548
+      ],
+      "height": 5.195388449223573,
+      "radius": 1.94147390289395,
+      "sector": "01_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -19.448817644389546,
+        210.4185549250103
+      ],
+      "height": 6.112288957587201,
+      "radius": 1.7227232547520495,
+      "sector": "01_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -18.631546336745156,
+        225.0537775471941
+      ],
+      "height": 4.74321492968332,
+      "radius": 1.828407904210981,
+      "sector": "01_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -19.00677008156231,
+        230.23378762979345
+      ],
+      "height": 5.2562073705093795,
+      "radius": 1.5666453868915304,
+      "sector": "01_07"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -12.215511634142782,
+        85.00897362414584
+      ],
+      "height": 3.8981673805219694,
+      "radius": 1.5994454818478885,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -12.391060900928048,
+        90.0219622706949
+      ],
+      "height": 4.795153638285737,
+      "radius": 1.7661619397297987,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -12.23974776664646,
+        94.81485103569639
+      ],
+      "height": 4.0012902395441,
+      "radius": 1.5065247629517498,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -12.186235865877363,
+        98.970995872151
+      ],
+      "height": 4.905880367167699,
+      "radius": 1.88211962867365,
+      "sector": "01_01"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -12.710143315599222,
+        104.10533190240513
+      ],
+      "height": 4.117099781058694,
+      "radius": 1.4299373086756593,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -12.357350855306402,
+        108.87106738024706
+      ],
+      "height": 4.8447383972183,
+      "radius": 1.737079570916232,
+      "sector": "01_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -12.202430992464048,
+        132.78070982045767
+      ],
+      "height": 4.956693370478891,
+      "radius": 1.9357005791167392,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -12.588511097643812,
+        137.4221587499316
+      ],
+      "height": 4.910264030322454,
+      "radius": 1.7348395356645203,
+      "sector": "01_03"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -11.871228054074173,
+        142.05588532207247
+      ],
+      "height": 4.36921504342436,
+      "radius": 1.6575110125384296,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -12.167076515463524,
+        146.76227947418087
+      ],
+      "height": 5.5498343233553875,
+      "radius": 1.9569452922261614,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -11.65516664802319,
+        151.48172484574766
+      ],
+      "height": 4.265375214281597,
+      "radius": 1.919877226875029,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -11.758586517939724,
+        165.39921948031576
+      ],
+      "height": 4.587387952184837,
+      "radius": 1.7033396781481203,
+      "sector": "01_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -11.716314663783823,
+        170.39936039197968
+      ],
+      "height": 6.029099144659238,
+      "radius": 1.6776543797306067,
+      "sector": "01_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -11.607942294953656,
+        175.40994110347506
+      ],
+      "height": 4.768711777853445,
+      "radius": 1.9272970747130793,
+      "sector": "01_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -12.14186959417986,
+        179.73658881116316
+      ],
+      "height": 6.107373783491145,
+      "radius": 1.8365183988992007,
+      "sector": "01_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -11.652635492411619,
+        184.3502476365829
+      ],
+      "height": 5.359142077404474,
+      "radius": 1.6970373851845244,
+      "sector": "01_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -12.214183920280783,
+        189.1960630066069
+      ],
+      "height": 4.019773720851885,
+      "radius": 1.9384508653361219,
+      "sector": "01_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -11.632671239739356,
+        203.5136255455831
+      ],
+      "height": 5.035653284741192,
+      "radius": 1.719809306221742,
+      "sector": "01_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -12.735464829638612,
+        208.34339906816737
+      ],
+      "height": 5.194320505159446,
+      "radius": 1.7336084564924656,
+      "sector": "01_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -12.227471365071075,
+        213.86037812597377
+      ],
+      "height": 4.141819855057998,
+      "radius": 1.899694969439966,
+      "sector": "01_06"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -11.844570090172304,
+        218.13471072015133
+      ],
+      "height": 3.295670276598899,
+      "radius": 1.310803478206717,
+      "sector": "01_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -12.355530979358242,
+        227.76816967118373
+      ],
+      "height": 5.271986637366916,
+      "radius": 1.512744642103182,
+      "sector": "01_07"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -6.303966715010505,
+        83.81582993853557
+      ],
+      "height": 5.595597072317097,
+      "radius": 1.868715572412919,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -6.578075743161053,
+        89.05498839926537
+      ],
+      "height": 5.5410190236427255,
+      "radius": 1.8842523511819802,
+      "sector": "01_01"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -6.881914462649364,
+        94.37066088129723
+      ],
+      "height": 4.327888488229972,
+      "radius": 1.6438718709198326,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -6.6514003688925785,
+        99.56618631419722
+      ],
+      "height": 5.535486132133417,
+      "radius": 1.7778790411643022,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -6.393030437671488,
+        104.31290069386824
+      ],
+      "height": 4.485947788324424,
+      "radius": 1.64235629347379,
+      "sector": "01_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -6.585220187817133,
+        109.14013412762374
+      ],
+      "height": 4.403103971634536,
+      "radius": 1.9361284309744602,
+      "sector": "01_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -5.786224373899927,
+        113.72179416120917
+      ],
+      "height": 5.40117338639048,
+      "radius": 1.795507796518523,
+      "sector": "01_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -6.795878053678294,
+        123.41288525051516
+      ],
+      "height": 5.9989019203963485,
+      "radius": 1.70626411116702,
+      "sector": "01_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -5.701812747143398,
+        129.06161401130916
+      ],
+      "height": 5.8972137186195495,
+      "radius": 1.8794562393448242,
+      "sector": "01_02"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -6.457119010248814,
+        133.59500257179468
+      ],
+      "height": 3.6604905567693105,
+      "radius": 1.612407711249473,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -6.604638824679037,
+        138.448320894717
+      ],
+      "height": 5.668463590741682,
+      "radius": 1.5024941751310539,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -5.73808728428574,
+        143.70309111126662
+      ],
+      "height": 4.580644430468409,
+      "radius": 1.531056583699795,
+      "sector": "01_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -6.777708043423045,
+        148.78128072966356
+      ],
+      "height": 5.9834749958473,
+      "radius": 1.6422481227031485,
+      "sector": "01_03"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -6.875075794782949,
+        154.46168593135303
+      ],
+      "height": 4.171632993585277,
+      "radius": 1.2630439823358546,
+      "sector": "01_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -5.896575217419865,
+        164.66704329888145
+      ],
+      "height": 5.59985831186515,
+      "radius": 1.8053524518812172,
+      "sector": "01_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -5.992113515134706,
+        169.85956355785228
+      ],
+      "height": 4.2417942688448615,
+      "radius": 1.7665205888919766,
+      "sector": "01_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -5.7289517226237665,
+        174.6571858110741
+      ],
+      "height": 5.6882135793385125,
+      "radius": 1.7678391054361329,
+      "sector": "01_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -6.292734108526607,
+        179.89001753037778
+      ],
+      "height": 4.765362975476854,
+      "radius": 1.61159089009132,
+      "sector": "01_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -6.088102158759307,
+        184.29945531123113
+      ],
+      "height": 5.139566393165686,
+      "radius": 1.8920237331895329,
+      "sector": "01_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -6.441880858793626,
+        189.3860292835325
+      ],
+      "height": 5.026414826947324,
+      "radius": 1.7160539729638529,
+      "sector": "01_05"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -6.602426187937643,
+        194.60350727063027
+      ],
+      "height": 3.4440888914515018,
+      "radius": 1.62368164045254,
+      "sector": "01_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -5.702816406126528,
+        204.6438049906506
+      ],
+      "height": 5.11811956104089,
+      "radius": 1.6073939244993893,
+      "sector": "01_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -6.086638212604074,
+        209.25380633633642
+      ],
+      "height": 4.3026504426225305,
+      "radius": 1.8852582209445408,
+      "sector": "01_06"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        -5.7776784688934155,
+        215.07676749747424
+      ],
+      "height": 3.3226912159398956,
+      "radius": 1.6275047416529886,
+      "sector": "01_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -5.823887445357376,
+        224.93932990924944
+      ],
+      "height": 4.247773446785671,
+      "radius": 1.5181556398884728,
+      "sector": "01_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        -6.434243774265319,
+        229.54139502498774
+      ],
+      "height": 5.297678196971055,
+      "radius": 1.840299467571707,
+      "sector": "01_07"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        5.214110419840415,
+        83.97813264712316
+      ],
+      "height": 4.244431541236658,
+      "radius": 1.4520354397193396,
+      "sector": "02_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        4.85894627179333,
+        88.42574727520928
+      ],
+      "height": 4.878825234865626,
+      "radius": 1.6328806482956184,
+      "sector": "02_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        4.776918850482357,
+        93.63897869097048
+      ],
+      "height": 4.754875779318051,
+      "radius": 1.711685447556732,
+      "sector": "02_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        4.965190239661795,
+        97.56228000763534
+      ],
+      "height": 4.467018962369672,
+      "radius": 1.9101433538457508,
+      "sector": "02_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.181813123828258,
+        103.03344603682451
+      ],
+      "height": 5.0187804504654885,
+      "radius": 1.5034095219025818,
+      "sector": "02_01"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.554242988977446,
+        107.6045109235981
+      ],
+      "height": 4.742778310702343,
+      "radius": 1.5238678835364012,
+      "sector": "02_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.584253707450275,
+        112.07317539604391
+      ],
+      "height": 5.2877056678812995,
+      "radius": 1.7418802234407065,
+      "sector": "02_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.496599408976039,
+        127.0167132893043
+      ],
+      "height": 4.374559697697986,
+      "radius": 1.5905752689022754,
+      "sector": "02_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.731027289016721,
+        132.053825510248
+      ],
+      "height": 4.067387262347817,
+      "radius": 1.7362631869227403,
+      "sector": "02_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        4.583788856139188,
+        136.82111725459126
+      ],
+      "height": 6.005492029029787,
+      "radius": 1.6392168610323887,
+      "sector": "02_03"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        4.826100131631771,
+        141.31154561149097
+      ],
+      "height": 3.6848008889587165,
+      "radius": 1.5777288843551753,
+      "sector": "02_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        4.8105840659247,
+        146.37379574222965
+      ],
+      "height": 5.3582583731664615,
+      "radius": 1.9030552466603308,
+      "sector": "02_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.320853733536593,
+        150.35926029629726
+      ],
+      "height": 4.742832432255642,
+      "radius": 1.777363326220436,
+      "sector": "02_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.630490269532766,
+        154.7878821729798
+      ],
+      "height": 5.320141501687666,
+      "radius": 1.952593305198066,
+      "sector": "02_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.085583191308241,
+        159.62144298426298
+      ],
+      "height": 5.365235638298255,
+      "radius": 1.941034392438063,
+      "sector": "02_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.628723631404267,
+        164.84530820501263
+      ],
+      "height": 5.592238297403042,
+      "radius": 1.588890643778943,
+      "sector": "02_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        4.746375913491776,
+        169.78223981507617
+      ],
+      "height": 5.840129320930769,
+      "radius": 1.7288281509335606,
+      "sector": "02_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.388664203551949,
+        174.20533250026023
+      ],
+      "height": 4.976729298124409,
+      "radius": 1.6606501320838318,
+      "sector": "02_04"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        5.067772670923828,
+        178.7025984614212
+      ],
+      "height": 4.317575273677809,
+      "radius": 1.3017088705973525,
+      "sector": "02_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.705616453174685,
+        183.477156460855
+      ],
+      "height": 4.615889459658793,
+      "radius": 1.9195944019397138,
+      "sector": "02_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.392955130191596,
+        188.3293493474838
+      ],
+      "height": 5.0630631007804165,
+      "radius": 1.813436465126789,
+      "sector": "02_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.554608653995316,
+        202.3005158748015
+      ],
+      "height": 4.131370433029743,
+      "radius": 1.6286154228331222,
+      "sector": "02_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.047336161253995,
+        206.90647248274087
+      ],
+      "height": 4.067729076271605,
+      "radius": 1.8029229894459369,
+      "sector": "02_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.5726648229802445,
+        211.75804173182996
+      ],
+      "height": 5.286884414409099,
+      "radius": 1.8303548517239796,
+      "sector": "02_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.479862910112305,
+        216.04628686589547
+      ],
+      "height": 5.19896789977126,
+      "radius": 1.854930088738999,
+      "sector": "02_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.5060954572878815,
+        225.22801289328424
+      ],
+      "height": 4.619837832580322,
+      "radius": 1.6676710811340982,
+      "sector": "02_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        5.4775770236778945,
+        230.31220533713878
+      ],
+      "height": 4.38618565370584,
+      "radius": 1.66911680228641,
+      "sector": "02_07"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        10.33636116436734,
+        122.97638661072227
+      ],
+      "height": 4.515700634820499,
+      "radius": 1.5644016746134288,
+      "sector": "02_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        9.772013844853902,
+        128.6309912659069
+      ],
+      "height": 4.93054814519798,
+      "radius": 1.5712479693983055,
+      "sector": "02_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        9.548803273942267,
+        134.11475862710185
+      ],
+      "height": 5.409462246446209,
+      "radius": 1.6026507388265467,
+      "sector": "02_03"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        9.525606836124055,
+        140.1810274396774
+      ],
+      "height": 3.6038676273589805,
+      "radius": 1.6727755158869553,
+      "sector": "02_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        10.000245254851425,
+        145.78470298305763
+      ],
+      "height": 5.394237062991848,
+      "radius": 1.6215795310055199,
+      "sector": "02_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        10.508926954545888,
+        151.3678057859241
+      ],
+      "height": 4.7256948437370365,
+      "radius": 1.691271100216511,
+      "sector": "02_03"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        9.570654400275064,
+        157.35725367092175
+      ],
+      "height": 4.955214412046449,
+      "radius": 1.8525241539953845,
+      "sector": "02_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        9.8115227758142,
+        163.11555467268724
+      ],
+      "height": 4.696747240429193,
+      "radius": 1.7876278929621516,
+      "sector": "02_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        10.129864643563772,
+        168.74292307967832
+      ],
+      "height": 5.003254914598239,
+      "radius": 1.735306996470621,
+      "sector": "02_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        10.19228047882681,
+        174.65330573457592
+      ],
+      "height": 4.545373871211716,
+      "radius": 1.9036580905505225,
+      "sector": "02_04"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        10.349707543982175,
+        180.07698727697937
+      ],
+      "height": 5.527164306588444,
+      "radius": 1.9301795210349026,
+      "sector": "02_05"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        10.666908238263364,
+        185.52327999453468
+      ],
+      "height": 3.591023369928344,
+      "radius": 1.3451449051968265,
+      "sector": "02_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        9.644765305640206,
+        191.24397967973982
+      ],
+      "height": 5.445016245735433,
+      "radius": 1.8555775949494064,
+      "sector": "02_05"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        10.351289070950934,
+        202.09700188157268
+      ],
+      "height": 5.1186523715471095,
+      "radius": 1.7416086343364563,
+      "sector": "02_06"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        10.692390030156908,
+        208.15376824275643
+      ],
+      "height": 3.901405967189531,
+      "radius": 1.4656583833788037,
+      "sector": "02_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        9.5831909905374,
+        213.387499867323
+      ],
+      "height": 5.992157901599011,
+      "radius": 1.6346065685863553,
+      "sector": "02_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        10.438135232016327,
+        218.52986967925727
+      ],
+      "height": 5.95547899178823,
+      "radius": 1.7179834929433757,
+      "sector": "02_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        10.667172473629838,
+        224.4292727549615
+      ],
+      "height": 5.776744003162103,
+      "radius": 1.761698617047353,
+      "sector": "02_06"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        10.270118208799214,
+        230.12369622405694
+      ],
+      "height": 5.2615370812854545,
+      "radius": 1.8365320111627006,
+      "sector": "02_07"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        47.74116445844004,
+        212.9238454699713
+      ],
+      "height": 4.927435964884678,
+      "radius": 1.4441012166503275,
+      "sector": "04_06"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        47.546380810157956,
+        226.73551917465173
+      ],
+      "height": 3.942377795100367,
+      "radius": 1.8812812307178317,
+      "sector": "04_07"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        68.83713877805205,
+        213.81857397703112
+      ],
+      "height": 4.085514077483701,
+      "radius": 1.6720949994673917,
+      "sector": "04_06"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        67.91017222652047,
+        227.64227769733114
+      ],
+      "height": 3.5628879438045953,
+      "radius": 1.471532359129973,
+      "sector": "04_07"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        84.57675421009769,
+        213.12934242457217
+      ],
+      "height": 4.746996178399497,
+      "radius": 1.4791431812518334,
+      "sector": "05_06"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        83.88742501567489,
+        225.32944203366407
+      ],
+      "height": 4.373045950234129,
+      "radius": 1.754627233526348,
+      "sector": "05_06"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        30.9,
+        107.8
+      ],
+      "height": 3.7,
+      "radius": 1.4,
+      "sector": "03_02"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        43.0,
+        121.4
+      ],
+      "height": 5.0,
+      "radius": 2.1,
+      "sector": "03_02"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        75.2,
+        118.4
+      ],
+      "height": 4.7,
+      "radius": 1.9,
+      "sector": "05_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        90,
+        110.8
+      ],
+      "height": 3.5,
+      "radius": 1.3,
+      "sector": "05_02"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        109.8,
+        115.5
+      ],
+      "height": 5.1,
+      "radius": 1.8,
+      "sector": "06_02"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        109.7,
+        130.3
+      ],
+      "height": 4.2,
+      "radius": 1.8,
+      "sector": "06_03"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        75.2,
+        81
+      ],
+      "height": 4.5,
+      "radius": 1.7,
+      "sector": "05_00"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        104.5,
+        78.6
+      ],
+      "height": 4.0,
+      "radius": 1.5,
+      "sector": "06_00"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        70.1,
+        108.8
+      ],
+      "height": 3.7,
+      "radius": 1.5,
+      "sector": "05_02"
+    },
+    {
+      "kind": "pine",
+      "site": [
+        90.8,
+        126.3
+      ],
+      "height": 4.9,
+      "radius": 1.8,
+      "sector": "05_02"
+    },
+    {
+      "kind": "deciduous",
+      "site": [
+        110.2,
+        90.8
+      ],
+      "height": 4.6,
+      "radius": 1.7,
+      "sector": "06_01"
+    }
+  ]
+}

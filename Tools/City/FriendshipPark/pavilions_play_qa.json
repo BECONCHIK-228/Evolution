@@ -1,0 +1,912 @@
+{
+  "schema": 1,
+  "export": "FriendshipPlayPavilionsUpgrade.fbx",
+  "meshes": [
+    {
+      "mesh": "FriendshipPlayPavilionsUpgrade_Furniture_Collision",
+      "vertices": 500,
+      "triangles": 674,
+      "degenerate": 0,
+      "bounds": [
+        [
+          -0.19001007080078125,
+          36.77500915527344
+        ],
+        [
+          190.32498168945312,
+          214.65499877929688
+        ],
+        [
+          2.6180014174315147e-05,
+          2.86002779006958
+        ]
+      ]
+    },
+    {
+      "mesh": "FriendshipPlayPavilionsUpgrade_ParkDetails",
+      "vertices": 12468,
+      "triangles": 18042,
+      "degenerate": 0,
+      "bounds": [
+        [
+          -0.5700071454048157,
+          36.77500915527344
+        ],
+        [
+          190.26498413085938,
+          214.7150115966797
+        ],
+        [
+          0.06502688676118851,
+          3.024871349334717
+        ]
+      ]
+    },
+    {
+      "mesh": "FriendshipPlayPavilionsUpgrade_Playground",
+      "vertices": 12350,
+      "triangles": 20388,
+      "degenerate": 0,
+      "bounds": [
+        [
+          19.87000274658203,
+          31.55500030517578
+        ],
+        [
+          194.76998901367188,
+          207.51931762695312
+        ],
+        [
+          0.012026186101138592,
+          3.9500279426574707
+        ]
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "name": "deck-0-0",
+      "site": [
+        24.95,
+        206.44
+      ],
+      "expected": 1.545,
+      "hit": 1.5450282096862793,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "deck-0-0.3",
+      "site": [
+        25.25,
+        206.74
+      ],
+      "expected": 1.545,
+      "hit": 1.545027732849121,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "deck-0--0.3",
+      "site": [
+        24.65,
+        206.14
+      ],
+      "expected": 1.545,
+      "hit": 1.545027732849121,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "deck-1-0",
+      "site": [
+        28.92,
+        206.55
+      ],
+      "expected": 1.545,
+      "hit": 1.545027732849121,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "deck-1-0.3",
+      "site": [
+        29.220000000000002,
+        206.85000000000002
+      ],
+      "expected": 1.545,
+      "hit": 1.545027256011963,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "deck-1--0.3",
+      "site": [
+        28.62,
+        206.25
+      ],
+      "expected": 1.545,
+      "hit": 1.545027732849121,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "deck-2-0",
+      "site": [
+        28.95,
+        199.03
+      ],
+      "expected": 1.545,
+      "hit": 1.5450267791748047,
+      "normal": 0.9999999403953552,
+      "pass": true
+    },
+    {
+      "name": "deck-2-0.3",
+      "site": [
+        29.25,
+        199.33
+      ],
+      "expected": 1.545,
+      "hit": 1.5450263023376465,
+      "normal": 0.9999999403953552,
+      "pass": true
+    },
+    {
+      "name": "deck-2--0.3",
+      "site": [
+        28.65,
+        198.73
+      ],
+      "expected": 1.545,
+      "hit": 1.5450267791748047,
+      "normal": 0.9999999403953552,
+      "pass": true
+    },
+    {
+      "name": "deck-3-0",
+      "site": [
+        24.93,
+        198.94
+      ],
+      "expected": 1.545,
+      "hit": 1.5450267791748047,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "deck-3-0.3",
+      "site": [
+        25.23,
+        199.24
+      ],
+      "expected": 1.545,
+      "hit": 1.5450267791748047,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "deck-3--0.3",
+      "site": [
+        24.63,
+        198.64
+      ],
+      "expected": 1.545,
+      "hit": 1.5450267791748047,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "bridge-0-(24.95, 206.44)",
+      "site": [
+        25.744,
+        206.462
+      ],
+      "expected": 1.548,
+      "hit": 1.5480279922485352,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "bridge-0-(28.95, 199.03)",
+      "site": [
+        28.146,
+        199.012
+      ],
+      "expected": 1.548,
+      "hit": 1.5480270385742188,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "bridge-1-(24.95, 206.44)",
+      "site": [
+        26.935000000000002,
+        206.495
+      ],
+      "expected": 1.548,
+      "hit": 1.5480270385742188,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "bridge-1-(28.95, 199.03)",
+      "site": [
+        26.939999999999998,
+        198.985
+      ],
+      "expected": 1.548,
+      "hit": 1.5480270385742188,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "bridge-2-(24.95, 206.44)",
+      "site": [
+        28.126,
+        206.52800000000002
+      ],
+      "expected": 1.548,
+      "hit": 1.5480279922485352,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "bridge-2-(28.95, 199.03)",
+      "site": [
+        25.733999999999998,
+        198.958
+      ],
+      "expected": 1.548,
+      "hit": 1.5480270385742188,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "crawl-through-0.2",
+      "site": [
+        28.926000000000002,
+        205.04600000000002
+      ],
+      "expected": 1.574,
+      "hit": 1.5740275382995605,
+      "normal": 0.9999999403953552,
+      "pass": true
+    },
+    {
+      "name": "crawl-through-0.35",
+      "site": [
+        28.930500000000002,
+        203.918
+      ],
+      "expected": 1.574,
+      "hit": 1.5740275382995605,
+      "normal": 0.9999999403953552,
+      "pass": true
+    },
+    {
+      "name": "crawl-through-0.5",
+      "site": [
+        28.935000000000002,
+        202.79000000000002
+      ],
+      "expected": 1.574,
+      "hit": 1.5740270614624023,
+      "normal": 0.9999999403953552,
+      "pass": true
+    },
+    {
+      "name": "crawl-through-0.7",
+      "site": [
+        28.941000000000003,
+        201.286
+      ],
+      "expected": 1.574,
+      "hit": 1.5740270614624023,
+      "normal": 0.9999999403953552,
+      "pass": true
+    },
+    {
+      "name": "crawl-through-0.8",
+      "site": [
+        28.944000000000003,
+        200.534
+      ],
+      "expected": 1.574,
+      "hit": 1.5740270614624023,
+      "normal": 0.9999999403953552,
+      "pass": true
+    },
+    {
+      "name": "slide0-0",
+      "site": [
+        24.057499999999997,
+        206.44
+      ],
+      "expected": 1.546,
+      "hit": 1.546027660369873,
+      "normal": 0.9999081492424011,
+      "pass": true
+    },
+    {
+      "name": "slide0-1",
+      "site": [
+        23.78,
+        206.44
+      ],
+      "expected": 1.4969999999999999,
+      "hit": 1.4970288276672363,
+      "normal": 0.9404231309890747,
+      "pass": true
+    },
+    {
+      "name": "slide0-2",
+      "site": [
+        23.47,
+        206.44
+      ],
+      "expected": 1.355,
+      "hit": 1.355029582977295,
+      "normal": 0.8843892216682434,
+      "pass": true
+    },
+    {
+      "name": "slide0-3",
+      "site": [
+        23.099999999999998,
+        206.44
+      ],
+      "expected": 1.1400000000000001,
+      "hit": 1.140031337738037,
+      "normal": 0.8454920053482056,
+      "pass": true
+    },
+    {
+      "name": "slide0-4",
+      "site": [
+        22.71,
+        206.44
+      ],
+      "expected": 0.86,
+      "hit": 0.8600287437438965,
+      "normal": 0.7808583974838257,
+      "pass": true
+    },
+    {
+      "name": "slide0-5",
+      "site": [
+        22.34,
+        206.44
+      ],
+      "expected": 0.57,
+      "hit": 0.5700273513793945,
+      "normal": 0.7943612337112427,
+      "pass": true
+    },
+    {
+      "name": "slide0-6",
+      "site": [
+        22.0,
+        206.44
+      ],
+      "expected": 0.345,
+      "hit": 0.3450284004211426,
+      "normal": 0.872941255569458,
+      "pass": true
+    },
+    {
+      "name": "slide0-7",
+      "site": [
+        21.66,
+        206.44
+      ],
+      "expected": 0.19,
+      "hit": 0.19002962112426758,
+      "normal": 0.9429938197135925,
+      "pass": true
+    },
+    {
+      "name": "slide0-8",
+      "site": [
+        21.34,
+        206.44
+      ],
+      "expected": 0.1225,
+      "hit": 0.122528076171875,
+      "normal": 0.9987522959709167,
+      "pass": true
+    },
+    {
+      "name": "slide1-0",
+      "site": [
+        24.0375,
+        198.94
+      ],
+      "expected": 1.546,
+      "hit": 1.5460267066955566,
+      "normal": 0.9999081492424011,
+      "pass": true
+    },
+    {
+      "name": "slide1-1",
+      "site": [
+        23.759999999999998,
+        198.94
+      ],
+      "expected": 1.4969999999999999,
+      "hit": 1.49702787399292,
+      "normal": 0.9404264092445374,
+      "pass": true
+    },
+    {
+      "name": "slide1-2",
+      "site": [
+        23.45,
+        198.94
+      ],
+      "expected": 1.355,
+      "hit": 1.3550286293029785,
+      "normal": 0.8843810558319092,
+      "pass": true
+    },
+    {
+      "name": "slide1-3",
+      "site": [
+        23.08,
+        198.94
+      ],
+      "expected": 1.1400000000000001,
+      "hit": 1.1400232315063477,
+      "normal": 0.845487117767334,
+      "pass": true
+    },
+    {
+      "name": "slide1-4",
+      "site": [
+        22.689999999999998,
+        198.94
+      ],
+      "expected": 0.86,
+      "hit": 0.8600254058837891,
+      "normal": 0.7808758020401001,
+      "pass": true
+    },
+    {
+      "name": "slide1-5",
+      "site": [
+        22.32,
+        198.94
+      ],
+      "expected": 0.57,
+      "hit": 0.5700297355651855,
+      "normal": 0.7943547368049622,
+      "pass": true
+    },
+    {
+      "name": "slide1-6",
+      "site": [
+        21.98,
+        198.94
+      ],
+      "expected": 0.345,
+      "hit": 0.3450279235839844,
+      "normal": 0.872941255569458,
+      "pass": true
+    },
+    {
+      "name": "slide1-7",
+      "site": [
+        21.64,
+        198.94
+      ],
+      "expected": 0.19,
+      "hit": 0.19002532958984375,
+      "normal": 0.9429915547370911,
+      "pass": true
+    },
+    {
+      "name": "slide1-8",
+      "site": [
+        21.32,
+        198.94
+      ],
+      "expected": 0.1225,
+      "hit": 0.1225271224975586,
+      "normal": 0.9987522959709167,
+      "pass": true
+    },
+    {
+      "name": "stairs0-0",
+      "site": [
+        29.793750000000003,
+        206.55
+      ],
+      "expected": 1.36125,
+      "hit": 1.3612775802612305,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs0-1",
+      "site": [
+        30.021250000000002,
+        206.55
+      ],
+      "expected": 1.1825,
+      "hit": 1.1825275421142578,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs0-2",
+      "site": [
+        30.248750000000005,
+        206.55
+      ],
+      "expected": 1.0037500000000001,
+      "hit": 1.0037775039672852,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs0-3",
+      "site": [
+        30.476250000000004,
+        206.55
+      ],
+      "expected": 0.8250000000000001,
+      "hit": 0.8250274658203125,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs0-4",
+      "site": [
+        30.703750000000003,
+        206.55
+      ],
+      "expected": 0.6462500000000001,
+      "hit": 0.6462774276733398,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs0-5",
+      "site": [
+        30.931250000000002,
+        206.55
+      ],
+      "expected": 0.4675,
+      "hit": 0.467526912689209,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs0-6",
+      "site": [
+        31.158750000000005,
+        206.55
+      ],
+      "expected": 0.28875000000000006,
+      "hit": 0.28877735137939453,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs0-7",
+      "site": [
+        31.386250000000004,
+        206.55
+      ],
+      "expected": 0.1100000000000001,
+      "hit": 0.11002731323242188,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs1-0",
+      "site": [
+        29.82375,
+        199.03
+      ],
+      "expected": 1.36125,
+      "hit": 1.361276626586914,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs1-1",
+      "site": [
+        30.05125,
+        199.03
+      ],
+      "expected": 1.1825,
+      "hit": 1.1825270652770996,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs1-2",
+      "site": [
+        30.278750000000002,
+        199.03
+      ],
+      "expected": 1.0037500000000001,
+      "hit": 1.0037765502929688,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs1-3",
+      "site": [
+        30.50625,
+        199.03
+      ],
+      "expected": 0.8250000000000001,
+      "hit": 0.8250265121459961,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs1-4",
+      "site": [
+        30.73375,
+        199.03
+      ],
+      "expected": 0.6462500000000001,
+      "hit": 0.6462764739990234,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs1-5",
+      "site": [
+        30.96125,
+        199.03
+      ],
+      "expected": 0.4675,
+      "hit": 0.4675264358520508,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs1-6",
+      "site": [
+        31.188750000000002,
+        199.03
+      ],
+      "expected": 0.28875000000000006,
+      "hit": 0.2887759208679199,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "stairs1-7",
+      "site": [
+        31.41625,
+        199.03
+      ],
+      "expected": 0.1100000000000001,
+      "hit": 0.11002635955810547,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "bench-or-bin",
+      "site": [
+        25.85,
+        190.58
+      ],
+      "expected": 0.5945,
+      "hit": 0.5945253372192383,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "bench-or-bin",
+      "site": [
+        34.76,
+        190.77
+      ],
+      "expected": 0.5945,
+      "hit": 0.5945243835449219,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "bench-or-bin",
+      "site": [
+        35.82,
+        214.4
+      ],
+      "expected": 0.5655,
+      "hit": 0.5655279159545898,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "bench-or-bin",
+      "site": [
+        34.52,
+        214.4
+      ],
+      "expected": 0.855,
+      "hit": 0.8550286293029785,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "actual closed kiosk",
+      "site": [
+        4.26,
+        195.5
+      ],
+      "expected": 2.855,
+      "hit": 2.855027675628662,
+      "normal": 1.0,
+      "pass": true
+    },
+    {
+      "name": "actual closed kiosk",
+      "site": [
+        1.56,
+        205.16
+      ],
+      "expected": 2.545,
+      "hit": 2.545029640197754,
+      "normal": 0.9999999403953552,
+      "pass": true
+    },
+    {
+      "name": "clear access",
+      "site": [
+        2.5,
+        201.15
+      ],
+      "expected": null,
+      "hit": null,
+      "normal": null,
+      "pass": true
+    },
+    {
+      "name": "clear access",
+      "site": [
+        11,
+        201
+      ],
+      "expected": null,
+      "hit": null,
+      "normal": null,
+      "pass": true
+    },
+    {
+      "name": "clear access",
+      "site": [
+        8.2,
+        199
+      ],
+      "expected": null,
+      "hit": null,
+      "normal": null,
+      "pass": true
+    },
+    {
+      "name": "clear access",
+      "site": [
+        40,
+        211
+      ],
+      "expected": null,
+      "hit": null,
+      "normal": null,
+      "pass": true
+    },
+    {
+      "name": "clear access",
+      "site": [
+        20,
+        211
+      ],
+      "expected": null,
+      "hit": null,
+      "normal": null,
+      "pass": true
+    },
+    {
+      "name": "clear access",
+      "site": [
+        15,
+        194
+      ],
+      "expected": null,
+      "hit": null,
+      "normal": null,
+      "pass": true
+    },
+    {
+      "name": "clear access",
+      "site": [
+        33,
+        211
+      ],
+      "expected": null,
+      "hit": null,
+      "normal": null,
+      "pass": true
+    },
+    {
+      "name": "clear access",
+      "site": [
+        36,
+        198
+      ],
+      "expected": null,
+      "hit": null,
+      "normal": null,
+      "pass": true
+    },
+    {
+      "name": "tube-visual-free-0",
+      "site": [
+        28.92323112487793,
+        205.74000549316406,
+        1.9900000095367432
+      ],
+      "expected": null,
+      "hit": null,
+      "normal": null,
+      "pass": true
+    },
+    {
+      "name": "tube-visual-free-1",
+      "site": [
+        29.103229522705078,
+        205.74072265625,
+        1.9900000095367432
+      ],
+      "expected": null,
+      "hit": null,
+      "normal": null,
+      "pass": true
+    },
+    {
+      "name": "tube-visual-free-2",
+      "site": [
+        28.74323272705078,
+        205.73928833007812,
+        1.9900000095367432
+      ],
+      "expected": null,
+      "hit": null,
+      "normal": null,
+      "pass": true
+    },
+    {
+      "name": "tube-visual-free-3",
+      "site": [
+        28.92323112487793,
+        205.74000549316406,
+        2.2100000381469727
+      ],
+      "expected": null,
+      "hit": null,
+      "normal": null,
+      "pass": true
+    },
+    {
+      "name": "tube-visual-free-4",
+      "site": [
+        28.92323112487793,
+        205.74000549316406,
+        1.7699999809265137
+      ],
+      "expected": null,
+      "hit": null,
+      "normal": null,
+      "pass": true
+    }
+  ],
+  "passed": 76,
+  "total": 76,
+  "notes": "FBX reimport, BVH in exact site frame, non-proxy visuals preserved. Unity runtime not available on cloud; Mac integration required."
+}

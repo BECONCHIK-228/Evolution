@@ -12,6 +12,10 @@ namespace Panos.City
         private Transform visual;
         private Transform leftLeg, rightLeg, leftArm, rightArm;
         private float stride;
+        private RaycastHit[] cameraHits = new RaycastHit[16];
+        private CityWorld physicsWorld;
+        private int physicsInterest;
+        private bool physicsWorldLooked;
 
         public void Initialize(Camera camera, float heading)
         {
@@ -83,7 +87,9 @@ namespace Panos.City
             if (body.isGrounded && vertical < 0) vertical = -2f;
             if (body.isGrounded && captured && Input.GetKeyDown(KeyCode.Space)) vertical = 5f;
             vertical += Physics.gravity.y * Time.deltaTime;
-            body.Move((direction * speed + Vector3.up * vertical) * Time.deltaTime);
+            var step = (direction * speed + Vector3.up * vertical) * Time.deltaTime;
+            if (PrepareStaticPhysics(transform.position + step)) body.Move(step);
+            else vertical = 0; // keep the actor/camera at the last ready pose
             stride += Time.deltaTime * (Input.GetKey(KeyCode.LeftShift) ? 13 : 9);
             float swing = Mathf.Sin(stride) * 28 * input.magnitude;
             leftLeg.localRotation = Quaternion.Euler(swing,0,0);
@@ -96,12 +102,11 @@ namespace Panos.City
 
         private void PlaceCamera()
         {
+            if (!PrepareStaticPhysics(transform.position)) return;
             var pivot = transform.position + Vector3.up * 1.42f;
             var rotation = Quaternion.Euler(pitch, yaw, 0);
             var back = -(rotation * Vector3.forward);
-            float distance = 4f;
-            foreach (var hit in Physics.SphereCastAll(pivot, .18f, back, distance, ~0, QueryTriggerInteraction.Ignore))
-                if (!hit.transform.IsChildOf(transform)) distance = Mathf.Min(distance, Mathf.Max(.35f, hit.distance - .12f));
+            float distance = CityCameraCollision.Distance(pivot, .18f, back, 4f, .35f, .12f, transform, ref cameraHits, rigidbodyRoot:true);
             view.transform.SetPositionAndRotation(pivot + back * distance, rotation);
         }
 
@@ -111,7 +116,26 @@ namespace Panos.City
             Cursor.lockState = capture ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !capture;
         }
-        private void OnDisable() => SetCapture(false);
+        private bool PrepareStaticPhysics(Vector3 target)
+        {
+            if (!Application.isPlaying) return true;
+            if (!physicsWorld && !physicsWorldLooked)
+            {
+                physicsWorldLooked = true;
+                physicsWorld = FindFirstObjectByType<CityWorld>();
+            }
+            if (!physicsWorld) return true; // no adaptive world in this scene
+            if (!physicsWorld.HasPhysicsInterest(physicsInterest))
+                physicsInterest = physicsWorld.RegisterPhysicsInterest(transform, 128f, 30f, 0f, true);
+            return physicsInterest != 0 && physicsWorld.PreparePhysicsInterest(physicsInterest, target, 30f);
+        }
+        private void OnEnable() { if (view) PrepareStaticPhysics(transform.position); }
+        private void OnDisable()
+        {
+            if (physicsWorld && physicsInterest != 0) physicsWorld.UnregisterPhysicsInterest(physicsInterest);
+            physicsInterest = 0;
+            SetCapture(false);
+        }
         public void CaptureMouse() => SetCapture(true);
     }
 }

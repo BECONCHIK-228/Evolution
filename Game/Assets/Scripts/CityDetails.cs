@@ -16,8 +16,10 @@ namespace Panos.City
         public static bool Lawn(string kind) => kind is "LawnBlue" or "LawnFine" or "LawnFresh";
         public static bool FieldGrass(string kind) => kind is "FieldFescue" or "FieldTimothy" or "FieldReed";
         public static bool TallPine(string kind) => kind is "PineForest" or "PineWide" or "PineOld";
-        public static bool Vegetation(string kind) => Lawn(kind) || FieldGrass(kind) || TallPine(kind) ||
-            kind is "Oak" or "Birch" or "Spruce" or "Pine" or "Grass" or "Bush" or "Linden" or "Poplar" or "Rowan" or "Willow" or "Lilac" or "Hedge" or "Meadow" or "Daisy" or "Fireweed";
+        private static bool Tree(string kind) => TallPine(kind) ||
+            kind is "Oak" or "Birch" or "Spruce" or "Pine" or "Linden" or "Poplar" or "Rowan" or "Willow";
+        public static bool Vegetation(string kind) => Lawn(kind) || FieldGrass(kind) || Tree(kind) ||
+            kind is "Grass" or "Bush" or "Lilac" or "Hedge" or "Meadow" or "Daisy" or "Fireweed";
 
         private CityOverrides overrides;
         public readonly Dictionary<Transform, string> Fixtures = new();
@@ -26,6 +28,10 @@ namespace Panos.City
         {
             if (prop.kind == "@paint" || (prop.kind?.StartsWith("image-") ?? false))
                 return AddPaint(prop);
+            if ((Lawn(prop.kind) || FieldGrass(prop.kind) || Tree(prop.kind))
+                && string.IsNullOrEmpty(prop.variant) && string.IsNullOrEmpty(prop.caption)
+                && prop.finishes is not { Length: > 0 })
+                return SpawnPlantInstance(prop);
             var root = Place(prop.kind, prop.position - transform.position, prop.yaw, prop.scale, prop.variant);
             if (!root)
                 return null;
@@ -73,15 +79,25 @@ namespace Panos.City
             return t;
         }
 
+        private MaterialPropertyBlock plantInstance;
+        private readonly Dictionary<string, GameObject> plantModels = new();
+        private readonly Dictionary<GameObject, Bounds> plantBoxes = new();
+        private HashSet<string> replacedFixtures;
+
         private Transform Place(string kind, Vector3 local, float yaw, float size = 1, string variant = null)
         {
-            var prefab = overrides ? overrides.Resolve(kind, variant) : CityRoadKit.IsProp(kind) ? Resources.Load<GameObject>(kind) : null;
+            bool plant = Vegetation(kind) && string.IsNullOrEmpty(variant);
+            GameObject prefab = null;
+            if (plant) plantModels.TryGetValue(kind, out prefab);
+            if (!prefab)
+                prefab = overrides ? overrides.Resolve(kind, variant) : CityRoadKit.IsProp(kind) ? Resources.Load<GameObject>(kind) : null;
             if (!prefab && !string.IsNullOrEmpty(variant))
                 prefab = Resources.Load<GameObject>("StreetVariants/" + variant);
             if (!prefab)
                 prefab = Resources.Load<GameObject>("Street/" + kind);
             if (!prefab)
                 return null;
+            if (plant) plantModels[kind] = prefab;
             var root = new GameObject(kind) { hideFlags = HideFlags.DontSave | HideFlags.NotEditable }.transform;
             root.SetParent(transform, false);
             root.SetLocalPositionAndRotation(local, Quaternion.Euler(0, yaw, 0));
@@ -107,29 +123,33 @@ namespace Panos.City
             if ((!Application.isPlaying || (!Lawn(kind) && !FieldGrass(kind) && kind is not ("Grass" or "Bush" or "Meadow" or "Daisy" or "Fireweed" or "Lilac"))) && !visual.GetComponentInChildren<Collider>())
             {
                 var collider = root.gameObject.AddComponent<BoxCollider>();
-                var box = new Bounds();
-                bool first = true;
-                foreach (var renderer in renderers)
+                // The box is local to the root, independent of the brush yaw and scale.
+                if (!plant || !plantBoxes.TryGetValue(prefab, out var box))
                 {
-                    var b = renderer.localBounds;
-                    var m = root.worldToLocalMatrix * renderer.localToWorldMatrix;
-                    for (int i = 0; i < 8; i++)
-                    {
-                        var v = m.MultiplyPoint3x4(b.center + Vector3.Scale(b.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1)));
-                        if (first)
-                            box = new Bounds(v, Vector3.zero);
-                        box.Encapsulate(v);
-                        first = false;
-                    }
+                    box = LocalBox(root, renderers);
+                    if (plant) plantBoxes[prefab] = box;
                 }
                 collider.center = box.center;
                 collider.size = Vector3.Max(box.size, Vector3.one * .015f);
-                if (string.IsNullOrEmpty(variant) && (TallPine(kind) || kind is "Oak" or "Birch" or "Spruce" or "Pine" or "Linden" or "Poplar" or "Rowan" or "Willow" or "Lamp"))
+                if (string.IsNullOrEmpty(variant) && (Tree(kind) || kind == "Lamp"))
                 {
                     collider.center = new Vector3(0, collider.size.y * .5f, 0);
                     float width = TallPine(kind) ? .55f : .35f;
                     collider.size = new Vector3(width, collider.size.y, width);
                 }
+            }
+            if (plant && (Lawn(kind) || FieldGrass(kind) || Tree(kind)) && SystemInfo.supportsInstancing)
+            {
+                // A renderer block opts repeated plants out of the SRP Batcher.
+                // Keep Lit inputs untouched so identical meshes can use GPU instancing.
+                if (plantInstance == null)
+                {
+                    plantInstance = new MaterialPropertyBlock();
+                    plantInstance.SetFloat("_PlantInstance", 1f);
+                }
+                foreach (var renderer in renderers)
+                    if (renderer.sharedMaterial && renderer.sharedMaterial.enableInstancing && !renderer.HasPropertyBlock())
+                        renderer.SetPropertyBlock(plantInstance);
             }
             if (Vegetation(kind))
             {
@@ -138,6 +158,27 @@ namespace Panos.City
                 lod.RecalculateBounds();
             }
             return root;
+        }
+
+        private static Bounds LocalBox(Transform root, Renderer[] renderers)
+        {
+            var box = new Bounds();
+            bool first = true;
+            var inverse = root.worldToLocalMatrix;
+            foreach (var renderer in renderers)
+            {
+                var b = renderer.localBounds;
+                var m = inverse * renderer.localToWorldMatrix;
+                for (int i = 0; i < 8; i++)
+                {
+                    var v = m.MultiplyPoint3x4(b.center + Vector3.Scale(b.extents,
+                        new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1)));
+                    if (first) box = new Bounds(v, Vector3.zero);
+                    else box.Encapsulate(v);
+                    first = false;
+                }
+            }
+            return box;
         }
 
         private MeshBuffer Detail(Color32 color)
@@ -513,7 +554,13 @@ namespace Panos.City
                 indexes.TryGetValue(kind, out int index);
                 indexes[kind] = index + 1;
                 string key = $"{Cell.x}/{Cell.y}/{road.Id}/{kind}/{index}";
-                if (overrides && overrides.props.Exists(p => p.roadSource == key))
+                if (overrides && replacedFixtures == null)
+                {
+                    replacedFixtures = new HashSet<string>();
+                    foreach (var p in overrides.props)
+                        if (!string.IsNullOrEmpty(p.roadSource)) replacedFixtures.Add(p.roadSource);
+                }
+                if (replacedFixtures != null && replacedFixtures.Contains(key))
                     return;
                 var item = Place(kind, position, angle);
                 if (item)

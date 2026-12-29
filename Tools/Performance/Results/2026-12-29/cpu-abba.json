@@ -1,0 +1,269 @@
+{
+    "unity": "6000.3.31f1",
+    "platform": "OSXEditor",
+    "cpu": "Apple M2",
+    "physicsCases": 32,
+    "hudCases": 870,
+    "gcThreadCounterVerified": false,
+    "gcMarkerVerified": true,
+    "samples": [
+        {
+            "test": "footcamera",
+            "mode": "A1",
+            "medianMicroseconds": 12.9265625,
+            "p95Microseconds": 16.2796875,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "footcamera",
+            "mode": "B1",
+            "medianMicroseconds": 11.5203125,
+            "p95Microseconds": 12.2390625,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "footcamera",
+            "mode": "B2",
+            "medianMicroseconds": 12.0234375,
+            "p95Microseconds": 12.7890625,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "footcamera",
+            "mode": "A2",
+            "medianMicroseconds": 11.990625,
+            "p95Microseconds": 14.0015625,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "propPlacement",
+            "mode": "A1",
+            "medianMicroseconds": 11.571875,
+            "p95Microseconds": 11.7109375,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "propPlacement",
+            "mode": "B1",
+            "medianMicroseconds": 7.6,
+            "p95Microseconds": 24.921875,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "propPlacement",
+            "mode": "B2",
+            "medianMicroseconds": 7.053125,
+            "p95Microseconds": 7.3484375,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "propPlacement",
+            "mode": "A2",
+            "medianMicroseconds": 10.784375,
+            "p95Microseconds": 11.2734375,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "idleHud",
+            "mode": "A1",
+            "medianMicroseconds": 1.4234375,
+            "p95Microseconds": 1.50625,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "idleHud",
+            "mode": "B1",
+            "medianMicroseconds": 0.28125,
+            "p95Microseconds": 0.3421875,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "idleHud",
+            "mode": "B2",
+            "medianMicroseconds": 0.265625,
+            "p95Microseconds": 0.3296875,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "idleHud",
+            "mode": "A2",
+            "medianMicroseconds": 1.428125,
+            "p95Microseconds": 1.6265625,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "movingHud4events",
+            "mode": "A1",
+            "medianMicroseconds": 1.9765625,
+            "p95Microseconds": 2.1390625,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "movingHud4events",
+            "mode": "B1",
+            "medianMicroseconds": 0.70625,
+            "p95Microseconds": 0.7703125,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "movingHud4events",
+            "mode": "B2",
+            "medianMicroseconds": 0.7609375,
+            "p95Microseconds": 0.796875,
+            "bytesPerCall": -1.0
+        },
+        {
+            "test": "movingHud4events",
+            "mode": "A2",
+            "medianMicroseconds": 1.9703125,
+            "p95Microseconds": 2.196875,
+            "bytesPerCall": -1.0
+        }
+    ],
+    "gcAllocEvents": [
+        {
+            "test": "known allocation",
+            "mode": "control",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 512,
+            "valid": true
+        },
+        {
+            "test": "no allocation",
+            "mode": "control",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 0,
+            "valid": true
+        },
+        {
+            "test": "footcamera",
+            "mode": "A1",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 512,
+            "valid": true
+        },
+        {
+            "test": "footcamera",
+            "mode": "B1",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 0,
+            "valid": true
+        },
+        {
+            "test": "footcamera",
+            "mode": "B2",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 0,
+            "valid": true
+        },
+        {
+            "test": "footcamera",
+            "mode": "A2",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 512,
+            "valid": true
+        },
+        {
+            "test": "propPlacement",
+            "mode": "A1",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 24576,
+            "valid": true
+        },
+        {
+            "test": "propPlacement",
+            "mode": "B1",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 12288,
+            "valid": true
+        },
+        {
+            "test": "propPlacement",
+            "mode": "B2",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 12288,
+            "valid": true
+        },
+        {
+            "test": "propPlacement",
+            "mode": "A2",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 24576,
+            "valid": true
+        },
+        {
+            "test": "idleHud",
+            "mode": "A1",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 4096,
+            "valid": true
+        },
+        {
+            "test": "idleHud",
+            "mode": "B1",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 0,
+            "valid": true
+        },
+        {
+            "test": "idleHud",
+            "mode": "B2",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 0,
+            "valid": true
+        },
+        {
+            "test": "idleHud",
+            "mode": "A2",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 4096,
+            "valid": true
+        },
+        {
+            "test": "movingHud4events",
+            "mode": "A1",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 5120,
+            "valid": true
+        },
+        {
+            "test": "movingHud4events",
+            "mode": "B1",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 1280,
+            "valid": true
+        },
+        {
+            "test": "movingHud4events",
+            "mode": "B2",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 1280,
+            "valid": true
+        },
+        {
+            "test": "movingHud4events",
+            "mode": "A2",
+            "unit": "TimeNanoseconds",
+            "calls": 512,
+            "events": 5120,
+            "valid": true
+        }
+    ]
+}

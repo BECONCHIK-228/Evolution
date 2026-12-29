@@ -1,0 +1,118 @@
+{
+  "MemoryA": {
+    "normal80": {
+      "peak": {
+        "unity_allocated": 997.38,
+        "unity_reserved": 1243.23,
+        "managed_used": 729.46,
+        "rss": 1329.91
+      },
+      "after_clear": {
+        "unity_allocated": 982.53,
+        "unity_reserved": 1243.23,
+        "managed_used": 638.07,
+        "rss": 1159.12
+      }
+    },
+    "reverse_0": {
+      "peak": {
+        "unity_allocated": 1091.98,
+        "unity_reserved": 1322.99,
+        "managed_used": 758.23,
+        "rss": 1159.88
+      },
+      "after_clear": {
+        "unity_allocated": 1077.43,
+        "unity_reserved": 1322.97,
+        "managed_used": 758.23,
+        "rss": 1114.0
+      }
+    },
+    "reverse_1": {
+      "peak": {
+        "unity_allocated": 1187.89,
+        "unity_reserved": 1434.72,
+        "managed_used": 759.46,
+        "rss": 1114.0
+      },
+      "after_clear": {
+        "unity_allocated": 1173.25,
+        "unity_reserved": 1434.7,
+        "managed_used": 759.46,
+        "rss": 1019.42
+      }
+    },
+    "reverse_2": {
+      "peak": {
+        "unity_allocated": 1281.84,
+        "unity_reserved": 1532.44,
+        "managed_used": 767.45,
+        "rss": 1019.42
+      },
+      "after_clear": {
+        "unity_allocated": 1267.2,
+        "unity_reserved": 1532.42,
+        "managed_used": 767.45,
+        "rss": 965.45
+      }
+    }
+  },
+  "MemorySafe": {
+    "normal80": {
+      "peak": {
+        "unity_allocated": 965.23,
+        "unity_reserved": 1211.24,
+        "managed_used": 694.77,
+        "rss": 1569.81
+      },
+      "after_clear": {
+        "unity_allocated": 829.29,
+        "unity_reserved": 1200.72,
+        "managed_used": 637.57,
+        "rss": 1253.38
+      }
+    },
+    "reverse_0": {
+      "peak": {
+        "unity_allocated": 938.66,
+        "unity_reserved": 1216.48,
+        "managed_used": 640.55,
+        "rss": 1254.45
+      },
+      "after_clear": {
+        "unity_allocated": 829.94,
+        "unity_reserved": 1216.46,
+        "managed_used": 640.55,
+        "rss": 1116.75
+      }
+    },
+    "reverse_1": {
+      "peak": {
+        "unity_allocated": 938.84,
+        "unity_reserved": 1216.46,
+        "managed_used": 644.24,
+        "rss": 1132.72
+      },
+      "after_clear": {
+        "unity_allocated": 831.65,
+        "unity_reserved": 1216.18,
+        "managed_used": 644.24,
+        "rss": 1132.72
+      }
+    },
+    "reverse_2": {
+      "peak": {
+        "unity_allocated": 938.64,
+        "unity_reserved": 1217.93,
+        "managed_used": 745.25,
+        "rss": 1132.72
+      },
+      "after_clear": {
+        "unity_allocated": 831.46,
+        "unity_reserved": 1217.91,
+        "managed_used": 745.25,
+        "rss": 1118.36
+      }
+    }
+  }
+}

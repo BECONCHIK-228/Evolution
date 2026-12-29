@@ -40,6 +40,8 @@ namespace Panos.City
         TramVisual rails;
         GameObject vehicle;
         TramCar car;
+        CityWorld physicsWorld;
+        int physicsInterest, pickerPhysicsInterest;
         StopCatalog catalog;
         bool picker;
         int selectedDirection;
@@ -49,7 +51,9 @@ namespace Panos.City
         bool pickerFlying,pickerWalking,pickerCursorVisible;
         CursorLockMode pickerCursor;
         float orbitYaw=-12f,orbitPitch=19f,orbitDistance=18f;
-        readonly RaycastHit[] cameraHits = new RaycastHit[24];
+        RaycastHit[] cameraHits = new RaycastHit[24];
+        readonly CityTramHudText hud = new CityTramHudText();
+        static readonly string[] DirectionNames = { "К шахте «Северная»", "К ж/д вокзалу" };
         public TramJourney Journey { get; private set; }
         public SpeedMode Mode { get; private set; }=SpeedMode.Normal80;
         public bool TestMode => Mode!=SpeedMode.Normal80;
@@ -76,6 +80,7 @@ namespace Panos.City
         {
             view = camera;
             source = network;
+            physicsWorld = GetComponent<CityWorld>();
             rails = new TramVisual(network);
             var asset=Resources.Load<TextAsset>(StopsResource);
             if(asset)
@@ -208,6 +213,8 @@ namespace Panos.City
 
         public void Leave()
         {
+            if(physicsWorld&&physicsInterest!=0)physicsWorld.UnregisterPhysicsInterest(physicsInterest);
+            physicsInterest=0;
             if(Journey==null)return;
             StopOrbit();Destroy(Journey.map);Journey=null;Destroy(vehicle);Mode=SpeedMode.Normal80;
             if(view)view.transform.SetPositionAndRotation(oldPosition,oldRotation);
@@ -223,11 +230,20 @@ namespace Panos.City
             pickerCursor=Cursor.lockState;pickerCursorVisible=Cursor.visible;
             if(pickerFlying)pickerFlight.enabled=false;
             if(pickerWalking)pickerWalker.enabled=false;
+            // Picker is an explicit stationary spectator, not an unknown
+            // detached camera that would temporarily reactivate all colliders.
+            if(physicsWorld&&view&&Application.isPlaying)
+            {
+                pickerPhysicsInterest=physicsWorld.RegisterPhysicsInterest(view.transform,128f,0f,0f,false);
+                physicsWorld.PreparePhysicsInterest(pickerPhysicsInterest,view.transform.position,0f);
+            }
             Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
         }
         void ClosePicker()
         {
             if(!picker)return;picker=false;
+            if(physicsWorld&&pickerPhysicsInterest!=0)physicsWorld.UnregisterPhysicsInterest(pickerPhysicsInterest);
+            pickerPhysicsInterest=0;
             if(pickerFlying&&pickerFlight)pickerFlight.enabled=true;
             if(pickerWalking&&pickerWalker)pickerWalker.enabled=true;
             Cursor.lockState=pickerCursor;Cursor.visible=pickerCursorVisible;
@@ -242,6 +258,7 @@ namespace Panos.City
             // Instant speed limiting when stepping down is intentional for the editor/debug vehicle.
             // Never retain 1000 km/h while the ordinary physical-driving cap is active.
             Journey.speed=Mathf.Min(Journey.speed,CurrentMaxSpeed);
+            PrepareStaticPhysics();
             Notice(Mode==SpeedMode.Normal80?"Обычный режим: до 80 км/ч":$"Тестовый режим: до {SpeedLimitKmh} км/ч");
         }
         // Test acceleration is deliberately separate from real tram physics. Uphill/downhill,
@@ -253,6 +270,11 @@ namespace Panos.City
             // route through every intermediate node, including loops, not a world-space teleport.
             // The bounded frame interval avoids a catch-up leap after an unusually long editor stall.
             float elapsed=Mathf.Min(dt,TestMode ? .5f : .2f);
+            // Every possible next spline pose is within this conservative
+            // swept XZ disk (bounded elapsed * speed + body + camera reach).
+            // Before stepping, require the ordinary ground/near collider cells.
+            if(car!=null&&!PrepareStaticPhysics(car.body.position,
+                Mathf.Max(64f,CurrentMaxSpeed*elapsed+TramJourney.Length+44f)))return;
             float maxStep=Mathf.Min(.02f,4f/CurrentMaxSpeed);
             int steps=Mathf.Max(1,Mathf.CeilToInt(elapsed/maxStep));
             float step=elapsed/steps;
@@ -269,7 +291,14 @@ namespace Panos.City
                 Journey.Advance(delta);
                 if(Mathf.Abs(Journey.LastMove-delta)>.0001f){Journey.speed=0;break;}
             }
-            car?.Pose(Journey);
+            if(car!=null)
+            {
+                // Exactly the centre used by TramCar.Pose, before camera or
+                // physics queries at the new pose, without changing Journey.
+                var next=(Journey.Behind(2.35f-.82f)+Journey.Behind(2.35f+.82f)+
+                    Journey.Behind(10.65f-.82f)+Journey.Behind(10.65f+.82f))*.25f;
+                if(PrepareStaticPhysics(next,64f))car.Pose(Journey);
+            }
         }
         public void SetCabin(bool value){cabin=value;StopOrbit();if(Journey!=null)Follow();}
         public void SetThirdPersonOrbit(float yaw,float pitch,float distance)
@@ -323,9 +352,21 @@ namespace Panos.City
             }
             ReadOrbit();StepControls(Time.deltaTime,Input.GetKey(KeyCode.W),Input.GetKey(KeyCode.S),Input.GetKey(KeyCode.Space));
         }
+        bool PrepareStaticPhysics() => car==null||PrepareStaticPhysics(car.body.position,64f);
+        bool PrepareStaticPhysics(Vector3 target,float sweptRadius)
+        {
+            // Journey remains spline-driven. The world needs the actual body
+            // (including the 44m external camera's collision reach), not a
+            // detached orbit camera or a different tram speed model.
+            if(!Application.isPlaying||car==null||Journey==null||!physicsWorld)return true;
+            if(!physicsWorld.HasPhysicsInterest(physicsInterest))
+                physicsInterest=physicsWorld.RegisterPhysicsInterest(car.body,128f,CurrentMaxSpeed,0f,true);
+            return physicsInterest!=0&&physicsWorld.PreparePhysicsInterest(physicsInterest,target,CurrentMaxSpeed,sweptRadius);
+        }
         void Follow()
         {
             if(car==null||Journey==null||!view)return;
+            if(!PrepareStaticPhysics())return;
             var body=car.body;float sign=Journey.reverse?-1:1;
             if(cabin&&sign>0)view.transform.SetPositionAndRotation(body.TransformPoint(-.43f,2.1f,5.25f),body.rotation);
             else
@@ -335,9 +376,7 @@ namespace Panos.City
                 if(forward.sqrMagnitude<.1f)forward=Vector3.forward;
                 var rotation=Quaternion.LookRotation(forward,Vector3.up)*Quaternion.Euler(orbitPitch,orbitYaw,0);
                 var back=-(rotation*Vector3.forward);float distance=orbitDistance;
-                int hits=Physics.SphereCastNonAlloc(pivot,.18f,back,cameraHits,distance,~0,QueryTriggerInteraction.Ignore);
-                for(int i=0;i<hits;i++)if(cameraHits[i].collider&&vehicle&&!cameraHits[i].collider.transform.IsChildOf(vehicle.transform))
-                    distance=Mathf.Min(distance,Mathf.Max(2.5f,cameraHits[i].distance-.22f));
+                if(vehicle)distance=CityCameraCollision.Distance(pivot,.18f,back,distance,2.5f,.22f,vehicle.transform,ref cameraHits);
                 view.transform.SetPositionAndRotation(pivot+back*distance,rotation);
             }
         }
@@ -366,7 +405,7 @@ namespace Panos.City
         {
             float w=Mathf.Min(500f,Screen.width/scale-24),h=Mathf.Clamp(Screen.height/scale-35,260f,530f);
             var panel=new Rect(12,12,w,h);GUI.Box(panel,"ВЫБОР СТАРТА ТРАМВАЯ №10");
-            int dir=GUI.Toolbar(new Rect(panel.x+10,panel.y+28,w-20,28),selectedDirection,new[]{"К шахте «Северная»","К ж/д вокзалу"});
+            int dir=GUI.Toolbar(new Rect(panel.x+10,panel.y+28,w-20,28),selectedDirection,DirectionNames);
             if(dir!=selectedDirection){selectedDirection=dir;pickerScroll=Vector2.zero;}
             if(GUI.Button(new Rect(panel.x+10,panel.y+63,w-20,30),"Начать у ближайших путей в этом направлении"))
             {var point=view.transform.position;if(BoardNearest(point,selectedDirection))return;Notice("Не найдено непрерывного пути");}
@@ -393,13 +432,10 @@ namespace Panos.City
             {
                 GUI.Box(new Rect(12,12,370,26),Time.unscaledTime<until?message:"T   •   Выбор старта / управление трамваем");return;
             }
-            int node=Journey.SwitchAhead(out float d);
-            string route=node<0?"Нет стрелки в пределах 250 м":$"Стрелка через {d:F0} м   →   путь {Journey.map.Next(node)+1}";
-            var edge=Journey.map.edges[Journey.Current];
-            GUI.Box(new Rect(14,14,520,174),"ТРАМВАЙ   /   "+(Journey.reverse?"РЕВЕРС":"ВПЕРЁД")+(TestMode?$"   •   ТЕСТ {SpeedLimitKmh}":"   •   80 КМ/Ч"));
-            GUI.Label(new Rect(28,38,494,132),$"{Journey.speed*3.6f:F1} км/ч     Рекомендация {edge.limit:F0}     Путь {Journey.Current+1}\n"+
-                (Time.unscaledTime<until?message:route)+"\nW тяга   S тормоз   Пробел экстренно   R реверс\nA / D стрелка   C камера   T выйти   F 80 / 300 / 1000\nПКМ вращение камеры   Колесо масштаб   Home сброс");
-            if(GUI.Button(new Rect(360,148,162,28),$"Режим {(int)NextSpeedMode} (F)"))CycleSpeedMode();
+            hud.Update(Journey,Mode,Time.unscaledTime<until,message);
+            GUI.Box(new Rect(14,14,520,174),hud.Title);
+            GUI.Label(new Rect(28,38,494,132),hud.Label);
+            if(GUI.Button(new Rect(360,148,162,28),hud.Button))CycleSpeedMode();
         }
         void OnDestroy(){ClosePicker();Leave();rails?.Dispose();}
     }

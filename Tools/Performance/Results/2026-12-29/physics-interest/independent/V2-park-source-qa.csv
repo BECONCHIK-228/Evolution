@@ -1,0 +1,17 @@
+trunks,exact-initial,154
+registry,park-far,30,30
+trunks,park-far-houses-off,154
+registry,two-sources,30,20
+union,two cameras independent actors,pass
+registry,remove-second,30,26
+registry,invalid-exact,30,0
+fallback,invalid source restores authored,pass
+player,trunk collision,moved=0.480,flags=5
+trunks,actual-player,154
+player,fast teleport destination before query,pass
+tramLastSubstep,1.817,actualDisplacement,8.910,speed,4.381
+tram,actual normal motion,displacement=8.910,edge=969
+trunks,actual-tram,154
+remote,outside square false no load,pass
+trunks,exact-restore,154
+registry,exact-final,30,0

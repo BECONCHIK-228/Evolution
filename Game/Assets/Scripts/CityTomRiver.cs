@@ -144,8 +144,6 @@ namespace Panos.City
             child.AddComponent<MeshFilter>().sharedMesh=mesh;
             var renderer=child.AddComponent<MeshRenderer>();
             renderer.sharedMaterials=sand?new[]{materials[0],materials[8]}:new[]{materials[0]};
-            renderer.SetPropertyBlock(MaterialProperties(materials[0]),0);
-            if(sand)renderer.SetPropertyBlock(MaterialProperties(materials[8]),1);
             if(collision)
             {
                 var collider=child.AddComponent<MeshCollider>();

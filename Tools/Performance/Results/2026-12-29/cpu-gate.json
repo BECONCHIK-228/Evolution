@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "violations": [],
+  "inventoryChanges": [],
+  "cpu": [
+    {
+      "test": "footcamera",
+      "baselineP95Us": [
+        16.2796875,
+        14.0015625
+      ],
+      "candidateP95Us": [
+        12.2390625,
+        12.7890625
+      ],
+      "noiseAdjustedCeilingUs": 18.557812500000004,
+      "pairedP95Ratio": 0.8265221878224974,
+      "gcMeasured": false,
+      "gcNote": "Mono counter failed allocation sentinel; use player ProfilerRecorder",
+      "gcEventCountMeasured": true,
+      "baselineGCAllocEventsPerCall": [
+        1.0,
+        1.0
+      ],
+      "candidateGCAllocEventsPerCall": [
+        0.0,
+        0.0
+      ],
+      "gcMarkerNote": "GC.Alloc positive and negative controls passed; events only, not bytes"
+    },
+    {
+      "test": "idleHud",
+      "baselineP95Us": [
+        1.50625,
+        1.6265625
+      ],
+      "candidateP95Us": [
+        0.3421875,
+        0.3296875
+      ],
+      "noiseAdjustedCeilingUs": 1.7468749999999997,
+      "pairedP95Ratio": 0.2144638403990025,
+      "gcMeasured": false,
+      "gcNote": "Mono counter failed allocation sentinel; use player ProfilerRecorder",
+      "gcEventCountMeasured": true,
+      "baselineGCAllocEventsPerCall": [
+        8.0,
+        8.0
+      ],
+      "candidateGCAllocEventsPerCall": [
+        0.0,
+        0.0
+      ],
+      "gcMarkerNote": "GC.Alloc positive and negative controls passed; events only, not bytes"
+    },
+    {
+      "test": "movingHud4events",
+      "baselineP95Us": [
+        2.1390625,
+        2.196875
+      ],
+      "candidateP95Us": [
+        0.7703125,
+        0.796875
+      ],
+      "noiseAdjustedCeilingUs": 2.3052734375,
+      "pairedP95Ratio": 0.3614414414414414,
+      "gcMeasured": false,
+      "gcNote": "Mono counter failed allocation sentinel; use player ProfilerRecorder",
+      "gcEventCountMeasured": true,
+      "baselineGCAllocEventsPerCall": [
+        10.0,
+        10.0
+      ],
+      "candidateGCAllocEventsPerCall": [
+        2.5,
+        2.5
+      ],
+      "gcMarkerNote": "GC.Alloc positive and negative controls passed; events only, not bytes"
+    },
+    {
+      "test": "propPlacement",
+      "baselineP95Us": [
+        11.7109375,
+        11.2734375
+      ],
+      "candidateP95Us": [
+        24.921875,
+        7.3484375
+      ],
+      "noiseAdjustedCeilingUs": 12.285546875,
+      "pairedP95Ratio": 1.4040108769544528,
+      "gcMeasured": false,
+      "gcNote": "Mono counter failed allocation sentinel; use player ProfilerRecorder",
+      "gcEventCountMeasured": true,
+      "baselineGCAllocEventsPerCall": [
+        48.0,
+        48.0
+      ],
+      "candidateGCAllocEventsPerCall": [
+        24.0,
+        24.0
+      ],
+      "gcMarkerNote": "GC.Alloc positive and negative controls passed; events only, not bytes"
+    }
+  ],
+  "note": "Not an FPS test; visual/physical regression tests and Windows player needed."
+}

@@ -1,0 +1,7 @@
+# Повторить измерение
+Работать в **отдельной полной копии проекта**, не в открытой рабочей сцене. Скопируй `*.cs` отсюда в `Game/Assets/Editor` только в копии. Используй тот же Unity, URP, экран, качество и физический компьютер; одновременно запускай только один Unity. Для сравнительных снимков EditMode используй тот же маршрут и тот же бюджет подгрузки в A и B; игровые настройки не меняй. Метод в Play всегда использует обычный игровой цикл. Сохрани до / после, поменяй порядок A/B при повторе.
+- Native Editor Play: Unity с `-batchmode -projectPath <копия>/Game -executeMethod SystemNativePlay.Run -sysOut <папка> -logFile <лог>`. **Без -quit:** тест сам покинет Unity после проезда и 521 рендера.
+- Синхронный контроль картинки: `-batchmode -quit -executeMethod SystemNativeBench.Run -sysOut <папка>` с тем же projectPath/logFile. Camera.Render и ожидание GPU дают **не** время одного обычного игрового кадра.
+- Реальная кисть: `Panos.CityEditor.CityEditorWindow.SystemBrushRun -sysOut <папка>` в batchmode с проектом и логом; исходные координаты и история не изменяются.
+- Регрессии: `SystemNativeRegression.Run` в той же копии и штатный запуск через `Tools/City/Route10/qa/run.sh`. Укажи подходящий исполняемый Unity.
+- `python3 summarize.py <папка>` выводит среднее, медиану, P95/P99/max; отсутствие достоверного GPU-time не равно нулевому времени. Эти данные из редактора не заменяют реальный Windows x64 Player.

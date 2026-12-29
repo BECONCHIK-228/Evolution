@@ -84,6 +84,26 @@ namespace Panos.CityEditor
                 index.Load(common, merged, new[] { second, decision, first });
                 if (index.Conflicts.Any() || merged.props.Single(p => p.id == "source").yaw != 17)
                     throw new InvalidDataException("Повторный конфликт после явного выбора");
+                var plants = new List<CityOverrides.Prop>
+                {
+                    new() { id = "lawn", kind = "LawnBlue", position = new Vector3(3, 0, 4), yaw = 23, scale = .98f },
+                    new() { id = "pine", kind = "PineOld", stretch = new Vector3(.7f, 1, .7f) }
+                };
+                var stroke = StreetRevision.Planting(plants);
+                scratch.Add(stroke);
+                index.Load(common, merged, new[] { stroke });
+                foreach (var item in plants)
+                    if (JsonUtility.ToJson(item) != JsonUtility.ToJson(merged.props.Single(p => p.id == item.id)))
+                        throw new InvalidDataException("Потеря параметров кисти " + item.kind);
+                merged.props.RemoveAll(p => p.id == "lawn");
+                merged.props.Single(p => p.id == "pine").yaw = 62;
+                var edit = index.Diff(merged);
+                scratch.Add(edit);
+                index.Load(common, merged, new[] { edit, stroke });
+                if (index.Conflicts.Any() || merged.props.Any(p => p.id == "lawn") ||
+                    merged.props.Single(p => p.id == "pine").yaw != 62 || stroke.FindChange("pine").value.yaw != 0)
+                    throw new InvalidDataException("История посадки, удаления и разворота дерева");
+                Debug.Log("PLANT_HISTORY_PASS");
                 var overlay = Resources.Load<Material>("StreetOverlay");
                 if (!overlay || ShaderUtil.ShaderHasError(overlay.shader))
                     throw new InvalidDataException("Декали");
@@ -364,6 +384,30 @@ namespace Panos.CityEditor
                     Require(CityChunk.Vegetation(kind) && MeasurePlant(model).radius > 0, "радиус " + kind);
                 }
             }
+            // Check the actual cloned objects as well as the source models.
+            var testChunk = world.LoadedChunk(Vector2Int.zero);
+            foreach (var brush in PlantBrushes.Where(b => b.kinds.Length > 1 &&
+                b.path.Split('/')[0] is "Сосна" or "Поле" or "Газон" or "Лиственные" or "Хвойные"))
+            foreach (var kind in brush.kinds)
+            {
+                var testPlant = new CityOverrides.Prop { id = "qa-" + kind, kind = kind, position = Point(745),
+                    yaw = 23, scale = .87f, stretch = new Vector3(.75f, 1, .75f) };
+                var root = testChunk.SpawnProp(testPlant);
+                Require(root && root.gameObject.activeInHierarchy && root.localScale == testPlant.Size &&
+                    root.GetComponent<Collider>() && root.GetComponent<LODGroup>().GetLODs()[0].renderers
+                        .All(r => r && r.transform.IsChildOf(root)), "копия растения " + kind);
+                var mesh = root.GetComponentInChildren<MeshFilter>().sharedMesh;
+                var source = world.Street.Resolve(kind).GetComponentInChildren<MeshFilter>().sharedMesh;
+                static long Indices(Mesh m) => Enumerable.Range(0, m.subMeshCount).Sum(i => (long)m.GetIndexCount(i));
+                bool blades = CityChunk.FieldGrass(kind) || CityChunk.Lawn(kind);
+                if (blades && SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
+                    Require(mesh.bounds == source.bounds && Indices(mesh) < Indices(source) &&
+                        !ShaderUtil.ShaderHasError(Resources.Load<Shader>("LawnBlade")), "геометрия травы " + kind);
+                if (!blades) Require(mesh == source, "исходная крона " + kind);
+                testChunk.Props.Remove(testPlant.id);
+                DestroyImmediate(root.gameObject);
+            }
+            Debug.Log("PLANT_INSTANCES_PASS");
             var space = new PlantSpace();
             space.Add(Point(1021), new Footprint(6), true);
             Require(!space.Add(Point(1029), new Footprint(4)) && space.Add(Point(1032), new Footprint(4)) && !space.Add(Point(1032), new Footprint(1)),
@@ -455,6 +499,19 @@ namespace Panos.CityEditor
             PaintPlants(Point(745));
             FinishProps();
             Require(edits.props.Count > 6, "кисть");
+            var samplePlant = edits.props.Last();
+            var sampleCell = world.CellAt(samplePlant.position);
+            bool VisiblePlant() => world.LoadedChunk(sampleCell).Props[samplePlant.id].gameObject.activeSelf;
+            invisible.Add(Layer(samplePlant));
+            ApplyLayers();
+            ApplyLayers();
+            Require(!VisiblePlant(), "скрытие зелени");
+            world.Rebuild(sampleCell);
+            ApplyLayers();
+            Require(!VisiblePlant(), "скрытие зелени после перестройки");
+            invisible.Clear();
+            ApplyLayers();
+            Require(VisiblePlant(), "возврат зелени");
             erasePlants = true;
             vegetationRadius = 15;
             PaintPlants(Point(745));

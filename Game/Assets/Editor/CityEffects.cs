@@ -258,7 +258,7 @@ namespace Panos.CityEditor
             GUILayout.Label("История уличных объектов", EditorStyles.boldLabel);
             foreach (var rev in Resources.LoadAll<StreetRevision>("StreetHistory").OrderByDescending(r => r.created).Take(20))
             {
-                if (GUILayout.Button($"{rev.author} · {rev.name.Substring(0, 6)} · {rev.changes.Count} правок"))
+                if (GUILayout.Button($"{rev.author} · {rev.name.Substring(0, 6)} · {rev.ChangeCount} правок"))
                     EditorGUIUtility.PingObject(rev);
             }
         }

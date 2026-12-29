@@ -46,6 +46,9 @@ namespace Panos.City
             // Rendering-only alignment of the two Raduga carriageways.
             internal Vector3 joinCenter, joinForward;
             internal float joinStation;
+            internal Vector3[] stationSource;
+            internal float[] stations;
+            internal bool orderedStations;
             public int LaneCount => Kind == 0 ? 0 : Profile?.lanes ?? (Kind == 1 ? 1 : 2);
 
             // Ordered lane centres in chunk coordinates, for drawing and future traffic.
@@ -83,11 +86,38 @@ namespace Panos.City
         // MeshCollider returns the source triangle index even after cooking.
         private readonly Dictionary<Collider, List<(int first, int end, Road road, Vector3[] corners)>> roadFaces = new();
 
+        // Only for fixed geometry. Junctions edited after assembly keep explicit faces.
+        private readonly Dictionary<Collider, (Vector3[] vertices, int[] indices, Vector3 origin,
+            Quaternion rotation, System.Func<Vector3, Road> owner)> stageFaces = new();
+
+        private void RegisterStageFaces(Collider collider, StagePart part, Vector3 origin,
+            Quaternion rotation, System.Func<Vector3, Road> owner)
+        {
+            stageFaces.Add(collider, (part.vertices, part.triangles, origin, rotation, owner));
+        }
+
         public bool TryRoadFace(RaycastHit hit, out Road road, out Vector3[] corners)
         {
             road = null;
             corners = null;
-            if (hit.triangleIndex < 0 || !roadFaces.TryGetValue(hit.collider, out var faces)) return false;
+            int triangle = hit.triangleIndex;
+            var collider = hit.collider;
+            if (triangle < 0 || !collider) return false;
+            if (quarterStageClips.TryGetValue(collider,out var clipped))
+                return clipped(triangle,out road,out corners);
+            if (stageFaces.TryGetValue(collider, out var stage))
+            {
+                if (triangle >= stage.indices.Length / 3) return false;
+                int i = triangle * 3;
+                var a = stage.origin + stage.rotation * stage.vertices[stage.indices[i]];
+                var b = stage.origin + stage.rotation * stage.vertices[stage.indices[i + 1]];
+                var c = stage.origin + stage.rotation * stage.vertices[stage.indices[i + 2]];
+                road = stage.owner((a + b + c) / 3);
+                if (road == null) return false;
+                corners = new[] { a, b, c };
+                return true;
+            }
+            if (!roadFaces.TryGetValue(collider, out var faces)) return false;
             int lo = 0, hi = faces.Count;
             while (lo < hi)
             {
@@ -189,6 +219,7 @@ namespace Panos.City
             PrepareBarbarashaEastStage(edits, materials, physics, collision);
             PrepareRadugaFrontSite(edits, materials, physics, collision);
             PrepareRadugaMallRear(edits, materials, physics, collision);
+            PrepareFriendshipPark(edits, materials, physics, collision);
             PrepareQuarter8183Stage(edits, materials, physics, collision);
             PrepareExpansionYardStage(edits, materials, physics, collision);
             var yard = YardPrefab();
@@ -281,6 +312,7 @@ namespace Panos.City
 
         private void RenderHouse(House house, CityOverrides.Building changed, MeshBuffer walls, MeshBuffer roofs)
         {
+            changed = FriendshipBuilding(house, changed);
             if (changed?.deleted == true) return;
             if (changed?.outline is { Length: > 0 } && changed.roof is { Length: > 0 })
             {
@@ -302,8 +334,16 @@ namespace Panos.City
                 var size = changed.modelScale;
                 if (size.x <= 0 || size.y <= 0) size = Vector2.one;
                 house.Model.localScale = new Vector3(mirrored ? -size.x : size.x, 1, size.y);
+                bool admitted = AdmissibleHousePrefab(house.Id, changed.model);
+                bool stageInactive = admitted && staticCollisionInterest.Enabled;
+                if(stageInactive)placement.SetActive(false);
                 var model = Instantiate(changed.model, house.Model, false);
-                var renderers = model.GetComponentsInChildren<Renderer>();
+                // Same ordered renderer set as the original query: when only
+                // the placement is inactive, ignore that staging root but not
+                // any authored inactive descendants. Bounds are valid here.
+                var renderers = stageInactive ? System.Array.FindAll(
+                    model.GetComponentsInChildren<Renderer>(true), r => ActiveWithin(r.transform, model.transform)) :
+                    model.GetComponentsInChildren<Renderer>();
                 if (renderers.Length > 0)
                 {
                     var bounds = renderers[0].bounds;
@@ -325,14 +365,12 @@ namespace Panos.City
                         }
                     }
                 }
-                foreach (var renderer in renderers)
-                {
-                    if (renderer is not MeshRenderer) continue;
-                    var slots = renderer.sharedMaterials;
-                    for (int slot = 0; slot < slots.Length; slot++)
-                        if (slots[slot] && slots[slot].HasProperty("_BaseColor"))
-                            renderer.SetPropertyBlock(MaterialProperties(slots[slot]), slot);
-                }
+                // Final scale and foundation offset are now known, including
+                // negative X scale. Disable only audited optional colliders
+                // before the model can activate; keep all renderer flags.
+                if(admitted)RegisterStaticHouseColliders(house.Id, house.Model, model.transform);
+                if(stageInactive)placement.SetActive(true);
+                // Leave unmodified slots on their shared materials for the URP SRP Batcher.
                 CityFinish.ApplyModel(house.Model, changed.finishes);
                 if (house.Id == "350955214848") CityRadugaExteriorFinish.Apply(house.Model);
                 return;
@@ -415,6 +453,7 @@ namespace Panos.City
             if (TryRenderTsimlyanskayaRoad(road, sidewalks, streets, lines)) return;
             if (TryRenderMinersSouthStageRoad(road, sidewalks, streets, lines)) return;
             if (TryRenderBarbarashaEastStageRoad(road, sidewalks, streets, lines)) return;
+            if (TryRenderFriendshipParkRoad(road, sidewalks, streets, lines)) return;
             if (TryRenderRadugaFrontSiteRoad(road, sidewalks, streets, lines)) return;
             if (TryRenderRadugaMallRearRoad(road, sidewalks, streets, lines)) return;
             if (TryRenderExpansionYardStageRoad(road, sidewalks, streets, lines)) return;
@@ -493,21 +532,47 @@ namespace Panos.City
             PhysicsMaterial physics = null, CityFinish finish = default, Color? tint = null, bool soil = false, Transform parent = null)
         {
             if (data.Vertices.Count == 0) return;
-            var mesh = new Mesh { name = label, indexFormat = data.Vertices.Count > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
-            mesh.SetVertices(data.Vertices);
-            mesh.SetTriangles(data.Triangles, 0);
-            var uv = new List<Vector2>(data.Vertices.Count);
-            for (int i = 0; i < data.Vertices.Count; i += 3)
+            // Reuse vertices on horizontal surfaces and coplanar vertical facade triangles.
+            // Their UVs and normals coincide. Keep triangle order for road picking.
+            var source = data.Vertices;
+            var vertices = new List<Vector3>(source.Count);
+            var indices = new int[source.Count];
+            var uv = new List<Vector2>(source.Count);
+            Vector3 previousNormal = default;
+            for (int i = 0; i < source.Count; i += 3)
             {
-                var normal = Vector3.Cross(data.Vertices[i + 1] - data.Vertices[i], data.Vertices[i + 2] - data.Vertices[i]);
+                var a = source[i];
+                var b = source[i + 1];
+                var c = source[i + 2];
+                var normal = Vector3.Cross(b - a, c - a);
                 bool horizontal = Mathf.Abs(normal.y) >= Mathf.Max(Mathf.Abs(normal.x), Mathf.Abs(normal.z));
+                // The two halves of a facade quad have the same unnormalised normal.
+                var face = horizontal ? new Vector3(0, Mathf.Sign(normal.y), 0) : normal;
+                bool planar = horizontal ? a.y == b.y && a.y == c.y : normal.y == 0;
+                bool share = planar && i > 0 && face.Equals(previousNormal);
                 for (int j = i; j < i + 3; j++)
                 {
-                    var p = data.Vertices[j];
+                    var p = source[j];
+                    if (share)
+                    {
+                        int k = i - 3;
+                        while (k < i && !source[k].Equals(p)) k++;
+                        if (k < i)
+                        {
+                            indices[j] = indices[k];
+                            continue;
+                        }
+                    }
+                    indices[j] = vertices.Count;
+                    vertices.Add(p);
                     uv.Add(horizontal ? new Vector2(p.x, p.z) * .2f :
                         new Vector2(Mathf.Abs(normal.z) >= Mathf.Abs(normal.x) ? p.x : p.z, p.y) * .2f);
                 }
+                previousNormal = planar ? face : default;
             }
+            var mesh = new Mesh { name = label, indexFormat = vertices.Count > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
+            mesh.SetVertices(vertices);
+            mesh.SetTriangles(indices, 0);
             mesh.SetUVs(0, uv);
             mesh.RecalculateNormals();
             ownedMeshes.Add(mesh);
@@ -517,10 +582,10 @@ namespace Panos.City
             var renderer = child.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = material;
             if (finish.Active) finish.Apply(renderer, 0, tint);
-            else
+            else if (tint.HasValue)
             {
                 var properties = MaterialProperties(material);
-                if (tint.HasValue) properties.SetColor("_BaseColor", tint.Value);
+                properties.SetColor("_BaseColor", tint.Value);
                 renderer.SetPropertyBlock(properties);
             }
             if (collision)
@@ -552,12 +617,29 @@ namespace Panos.City
             return ring;
         }
 
-        private void OnDestroy()
+        // CityWorld owns the generated chunk's lifetime. In Edit Mode
+        // DestroyImmediate does not reliably invoke this non-ExecuteAlways
+        // component's OnDestroy; a never-published build can also be inactive.
+        // Explicitly release only this chunk's generated assets, and keep the
+        // OnDestroy path as an idempotent fallback for external destruction.
+        private bool buildAssetsReleased;
+        internal void ReleaseBuildAssets()
         {
+            if(buildAssetsReleased)return;
+            buildAssetsReleased=true;
+            ReleaseStaticCollisionRegistry();
             ReleaseMinersGlass();
-            foreach (var mesh in ownedMeshes)
-                if (Application.isPlaying) Destroy(mesh);
-                else DestroyImmediate(mesh);
+            ReleaseGrassAssets();
+            foreach(var cache in GetComponentsInChildren<CityStageMaterialCache>(true))
+                if(cache)cache.Release();
+            foreach(var mesh in ownedMeshes)
+                if(mesh)
+                {
+                    if(Application.isPlaying)Destroy(mesh);
+                    else DestroyImmediate(mesh);
+                }
+            ownedMeshes.Clear();
         }
+        private void OnDestroy()=>ReleaseBuildAssets();
     }
 }

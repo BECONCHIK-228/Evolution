@@ -1,0 +1,32 @@
+using System;using System.IO;using System.Linq;using System.Diagnostics;using System.Globalization;
+using UnityEngine;using UnityEditor;using UnityEditor.SceneManagement;using UnityEngine.Rendering;using Unity.Profiling;using UnityEngine.Profiling;using Panos.City;
+using U=UnityEngine.Object;using D=UnityEngine.Debug;using SW=System.Diagnostics.Stopwatch;
+
+[InitializeOnLoad]public static class SystemNativePlay {
+ const string key="Evolution.SystemBench.Active";static int idx=-1,previous=-1,rendered;static long last;static CityWorld world;static TramDriver tram;static Camera cam;static RenderTexture rt;static StreamWriter output;static FrameTiming[] timing=new FrameTiming[1];
+ static ProfilerRecorder main,gpu,gc,draw,batches,tris;static string dst;static float routeMoved;static int lastRender;
+ static SystemNativePlay(){EditorApplication.playModeStateChanged+=(state)=>{if(SessionState.GetBool(key,false)&&state==PlayModeStateChange.EnteredPlayMode){EditorApplication.update-=Step;EditorApplication.update+=Step;}};if(SessionState.GetBool(key,false))EditorApplication.update+=Step;}
+ public static void Run(){if(!Application.isBatchMode)throw new Exception("Test clone only.");EditorSceneManager.OpenScene("Assets/Scenes/Kemerovo.unity");SessionState.SetBool(key,true);EditorApplication.update-=Step;EditorApplication.update+=Step;EditorApplication.EnterPlaymode();}
+ static long Read(ProfilerRecorder r)=>r.Valid&&r.Count>0?r.LastValue:-1;
+ static ProfilerRecorder Rec(ProfilerCategory c,string n){try{return ProfilerRecorder.StartNew(c,n,2);}catch{return new ProfilerRecorder();}}
+ static void CameraEnd(ScriptableRenderContext ctx,Camera c){if(c==cam)rendered++;}
+ static void CameraAt(Vector3 pos,Vector3 aim){cam.transform.SetPositionAndRotation(pos,Quaternion.LookRotation(aim-pos,Vector3.up));}
+ static void Start(){System.Threading.Thread.CurrentThread.CurrentCulture=CultureInfo.InvariantCulture;var a=Environment.GetCommandLineArgs();dst=a[Array.IndexOf(a,"-sysOut")+1];Directory.CreateDirectory(dst);world=U.FindFirstObjectByType<CityWorld>();cam=Camera.main;tram=U.FindFirstObjectByType<TramDriver>();
+ if(!world||!cam||!tram)return;
+ rt=new RenderTexture(1280,720,24,RenderTextureFormat.ARGB32);rt.Create();cam.targetTexture=rt;cam.aspect=16/9f;Cursor.lockState=CursorLockMode.None;var flight=cam.GetComponent<CityFlight>();if(flight)flight.enabled=true;var walker=U.FindFirstObjectByType<CityThirdPerson>();if(walker)walker.enabled=false;RenderPipelineManager.endCameraRendering+=CameraEnd;world.ShowArea(new(680,28,1380),2);
+ output=new StreamWriter(Path.Combine(dst,"play.csv"));output.WriteLine("phase,idx,wall_interval_ms,unity_unscaled_dt_ms,main_profiler_ns,gpu_profiler_ns,frameTimingCPU_ms,frameTimingGPU_ms,draw_calls,batches,drawn_triangles,gc_alloc_bytes,loaded,pending,cellx,cellz,camera_renders_prev,x,y,z,journeySpeed_mps");
+ main=Rec(ProfilerCategory.Internal,"Main Thread");gpu=Rec(ProfilerCategory.Internal,"GPU Frame Time");gc=Rec(ProfilerCategory.Memory,"GC Allocated In Frame");draw=Rec(ProfilerCategory.Render,"Draw Calls Count");batches=Rec(ProfilerCategory.Render,"Batches Count");tris=Rec(ProfilerCategory.Render,"Triangles Count");
+ File.WriteAllText(Path.Combine(dst,"play-env.txt"),$"M2 Metal native Unity Editor Play automatic Camera rendering, target=1280x720; quality={QualitySettings.names[QualitySettings.GetQualityLevel()]} vSync={QualitySettings.vSyncCount} fpsTarget={Application.targetFrameRate}, probe scope=Editor process. {SystemInfo.graphicsDeviceName}; recorder availability main={main.Valid},gpu={gpu.Valid},gc={gc.Valid},draw={draw.Valid},batch={batches.Valid},tri={tris.Valid}");idx=0;last=SW.GetTimestamp();D.Log("PLAY_SYSTEM_BENCH_STARTED");}
+ static void Step(){if(!EditorApplication.isPlaying||!SessionState.GetBool(key,false))return;try{
+ int frame=Time.frameCount;if(frame==previous||frame<6)return;previous=frame;if(idx<0){Start();return;}
+ long now=SW.GetTimestamp();double dt=(now-last)*1000.0/SW.Frequency;last=now;
+ int shown=idx-1;string phase=shown<32?"warm":shown<132?"raduga":shown<232?"park":shown<316?"stream":shown<340?"tram_board_warm":"tram_normal";
+ uint n=FrameTimingManager.GetLatestTimings(1,timing);var cell=world.CellAt(cam.transform.position);
+ output.WriteLine($"{phase},{shown},{dt:F5},{Time.unscaledDeltaTime*1000:F5},{Read(main)},{Read(gpu)},{(n==0?-1:timing[0].cpuFrameTime):F5},{(n==0?-1:timing[0].gpuFrameTime):F5},{Read(draw)},{Read(batches)},{Read(tris)},{Read(gc)},{world.LoadedCount},{(world.LoadingArea?1:0)},{cell.x},{cell.y},{rendered-lastRender},{cam.transform.position.x:F2},{cam.transform.position.y:F2},{cam.transform.position.z:F2},{(tram.Journey==null?0:tram.Journey.speed):F3}");lastRender=rendered;FrameTimingManager.CaptureFrameTimings();
+ if(idx<232){bool park=idx>=132;int fi=park?idx-132:Math.Max(0,idx-32);float v=fi*2*Mathf.PI/99;Vector3 orig=park?new Vector3(840,24,1570):new Vector3(680,28,1380);CameraAt(orig+new Vector3(Mathf.Cos(v)*14,Mathf.Sin(v)*3,Mathf.Sin(v)*22),park?new Vector3(842,5,1591):new Vector3(639,6,1416));}
+ else if(idx<316){var way=new[]{new Vector3(840,32,1570),new Vector3(1110,35,1620),new Vector3(1140,38,2150),new Vector3(2110,38,2135),new Vector3(2015,38,2130),new Vector3(2100,38,2140),new Vector3(1100,32,2025),new Vector3(835,28,1570)};int j=(idx-232)/12,k=(idx-232)%12;var p=Vector3.Lerp(way[j],way[j+1],(k+1)/12f);CameraAt(p,p+new Vector3(-7,-12,28));}
+ else if(idx==316){if(!tram.BoardNearest(new Vector3(680,0,1380),0)||tram.TestMode)throw new Exception("normal route boarding failed");tram.enabled=false;tram.SetCabin(true);D.Log("ORDINARY_ROUTE10_DRIVE_START edge="+tram.Journey.Current);}
+ else if(idx<520){tram.StepControls(.1f,true,false,false);tram.SetCabin(true);routeMoved+=Mathf.Abs(tram.Journey.LastMove);}
+ else{if(routeMoved<2||rendered<150||tram.TestMode)throw new Exception("No meaningful actual motion/render "+routeMoved+" "+rendered);output.Close();output=null;File.AppendAllText(Path.Combine(dst,"play-env.txt"),$"\nactualCameraRenderCallbacks={rendered}, routeStepSumLastMove={routeMoved:F3}, finalSpeed={tram.Journey.speed:F3}, edge={tram.Journey.Current}");SessionState.EraseBool(key);EditorApplication.update-=Step;D.Log("SYSTEM_PLAY_PASS");EditorApplication.Exit(0);return;}idx++;if(idx%50==0)output.Flush();
+ }catch(Exception e){D.LogException(e);output?.Close();SessionState.EraseBool(key);EditorApplication.update-=Step;EditorApplication.Exit(8);}}
+}

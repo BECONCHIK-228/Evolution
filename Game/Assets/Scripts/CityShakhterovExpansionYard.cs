@@ -109,16 +109,14 @@ namespace Panos.City
                     obj.AddComponent<MeshFilter>().sharedMesh=mesh;var renderer=obj.AddComponent<MeshRenderer>();var(index,color)=ExpansionYardMaterial(p.material);renderer.sharedMaterial=palette[index];
                     var block=MaterialProperties(renderer.sharedMaterial);block.SetColor("_BaseColor",color);
                     if(p.material=="Pavers"||p.material=="RetailPavers"){block.SetTexture("_BaseMap",pavers);block.SetVector("_BaseMap_ST",new Vector4(1,1,0,0));}
-                    renderer.SetPropertyBlock(block);if(p.material=="Paint")renderer.shadowCastingMode=ShadowCastingMode.Off;
+                    CityStageMaterialCache.Apply(root, renderer, block, palette);if(p.material=="Paint")renderer.shadowCastingMode=ShadowCastingMode.Off;
                     if(collision&&p.solid)
                     {
                         var c=obj.AddComponent<MeshCollider>();c.sharedMesh=mesh;c.sharedMaterial=physics[soil?0:p.material=="Trail"?1:(p.material=="Gravel"||p.material=="LotDirt")?3:2];registered.Add(c);if(soil)Soil.Add(c);
 #if UNITY_EDITOR
                         if(!Application.isPlaying&&p.road)
                         {
-                            var faces=new List<(int first,int end,Road road,Vector3[] corners)>(p.triangles.Length/3);
-                            for(int i=0;i<p.triangles.Length;i+=3){var a=StageStart+ExpansionYardRotation*p.vertices[p.triangles[i]];var b=StageStart+ExpansionYardRotation*p.vertices[p.triangles[i+1]];var k=StageStart+ExpansionYardRotation*p.vertices[p.triangles[i+2]];var owner=Owner((a+b+k)/3);if(owner!=null)faces.Add((i/3,i/3+1,owner,new[]{a,b,k}));}
-                            if(faces.Count>0)roadFaces[c]=faces;
+                            RegisterStageFaces(c, p, StageStart, ExpansionYardRotation, Owner);
                         }
 #endif
                     }
@@ -129,7 +127,7 @@ namespace Panos.City
             {
                 foreach(var c in registered){Soil.Remove(c);
 #if UNITY_EDITOR
-                    roadFaces.Remove(c);
+                    stageFaces.Remove(c);
 #endif
                 }
                 if(Application.isPlaying)Destroy(root);else DestroyImmediate(root);

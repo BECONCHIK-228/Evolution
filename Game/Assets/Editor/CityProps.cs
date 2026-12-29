@@ -118,7 +118,7 @@ namespace Panos.CityEditor
         private Layouts templates;
         private int templateIndex;
 
-        private List<Prop> SelectionProps() => world.Street.props.Where(p => selectedProps.Contains(p.id) && CanPick(p)).ToList();
+        private List<Prop> SelectionProps() => selectedProps.Count == 0 ? new List<Prop>() : world.Street.props.Where(p => selectedProps.Contains(p.id) && CanPick(p)).ToList();
 
         private string PlacedId(Transform target)
         {
@@ -415,16 +415,30 @@ namespace Panos.CityEditor
             }
         }
 
+        private List<Prop> planted;
+        private PlantSpace strokeSpace;
+        private int strokeStart;
+
         private void FinishProps()
         {
             lastPlant = null;
+            strokeSpace = null;
+            var additions = planted;
+            planted = null;
             if (propUndo < 0)
                 return;
+            layerPropCount = -1;
             Undo.CollapseUndoOperations(propUndo);
             propUndo = -1;
             if (world && !EditorApplication.isPlayingOrWillChangePlaymode)
             {
-                SaveStreet();
+                var street = world.Street;
+                if (additions != null && street.props.Count == strokeStart + additions.Count && dirtyCells.Count == 0)
+                {
+                    if (world.History != null && street != world.Edits && additions.Count > 0)
+                        PublishStreet(StreetRevision.Planting(additions));
+                }
+                else SaveStreet();
                 foreach (var tile in dirtyCells)
                     world.Rebuild(tile);
             }
@@ -474,12 +488,15 @@ namespace Panos.CityEditor
 
         private void PropHandles(List<Prop> items)
         {
-            foreach (var p in items)
-            {
-                var chunk = world.LoadedChunk(world.CellAt(p.position));
-                if (chunk && chunk.Props.TryGetValue(p.id, out var obj) && Event.current.type == EventType.Repaint)
-                    Handles.DrawOutline(obj.GetComponentsInChildren<Renderer>(), p.locked ? Color.gray : Color.yellow, 0);
-            }
+            // The outline is drawn only during Repaint. Avoid walking every selected
+            // object on Layout and mouse/input events; edit handles below remain active.
+            if (Event.current.type == EventType.Repaint)
+                foreach (var p in items)
+                {
+                    var chunk = world.LoadedChunk(world.CellAt(p.position));
+                    if (chunk && chunk.Props.TryGetValue(p.id, out var obj))
+                        Handles.DrawOutline(obj.GetComponentsInChildren<Renderer>(), p.locked ? Color.gray : Color.yellow, 0);
+                }
             if (items.Count == 0 || items.Any(p => p.locked))
                 return;
             var center = Center(items);
@@ -603,13 +620,19 @@ namespace Panos.CityEditor
         private static float LineYaw(string kind, Vector3 delta) =>
             Mathf.Atan2(-delta.z, delta.x) * Mathf.Rad2Deg + (CityRoadKit.IsProp(kind) ? 90 : 0);
 
+        private static RaycastHit[] placementHits = new RaycastHit[16];
         private static Vector3 OnSurface(Vector3 point, string kind = null)
         {
             point.y = CityChunk.GroundHeight;
-            foreach (var hit in Physics.RaycastAll(point + Vector3.up, Vector3.down, 2))
-                if ((hit.collider.name == "Поверхность" && !CityRoadKit.IsDeck(kind)) ||
-                    hit.collider.name is "Дорожное полотно" or "Тротуары и дорожки" or "Ручное покрытие" or "Бордюры")
+            var hits = CityCameraCollision.Raycast(point + Vector3.up, Vector3.down, 2, ref placementHits, out int count);
+            for (int i = 0; i < count; i++)
+            {
+                var hit = hits[i];
+                var name = hit.collider.name;
+                if ((name == "Поверхность" && !CityRoadKit.IsDeck(kind)) ||
+                    name is "Дорожное полотно" or "Тротуары и дорожки" or "Ручное покрытие" or "Бордюры")
                     point.y = Mathf.Max(point.y, hit.point.y);
+            }
             return point;
         }
 
@@ -685,6 +708,8 @@ namespace Panos.CityEditor
         }
 
         private readonly RaycastHit[] plantingHits = new RaycastHit[16];
+        private enum PlantSurface { Blocked, Ground, Grass }
+        private readonly Dictionary<Collider, PlantSurface> plantSurfaces = new();
         private bool checkingPlantColliders;
 
         // Layer visibility uses SetActive so hidden geometry cannot intercept Scene clicks.
@@ -740,6 +765,7 @@ namespace Panos.CityEditor
                 }
                 finally
                 {
+                    window.plantSurfaces.Clear();
                     window.checkingPlantColliders = false;
                     window = null;
                 }
@@ -761,10 +787,17 @@ namespace Panos.CityEditor
             for (int i = 0; i < hits; i++)
             {
                 var hit = plantingHits[i];
-                if (overlapGrass && (CityChunk.Lawn(hit.collider.name) || CityChunk.FieldGrass(hit.collider.name)))
-                    continue;
-                if (!world.IsSoil(hit.collider))
-                    return false;
+                // The same ground or road can be hit thousands of times in a single dab.
+                var collider = hit.collider;
+                if (!plantSurfaces.TryGetValue(collider, out var surface))
+                {
+                    var name = collider.name;
+                    surface = CityChunk.Lawn(name) || CityChunk.FieldGrass(name) ? PlantSurface.Grass :
+                        world.IsSoil(collider) ? PlantSurface.Ground : PlantSurface.Blocked;
+                    plantSurfaces.Add(collider, surface);
+                }
+                if (overlapGrass && surface == PlantSurface.Grass) continue;
+                if (surface != PlantSurface.Ground) return false;
                 soil = true;
                 point.y = Mathf.Max(point.y, hit.point.y);
             }
@@ -791,13 +824,24 @@ namespace Panos.CityEditor
                 using var points = new Unity.Collections.NativeArray<Vector3>(data[0].vertexCount, Unity.Collections.Allocator.Temp);
                 data[0].GetVertices(points);
                 var matrix = filter.transform.localToWorldMatrix;
+                float innerSquared = 0;
+                int scanned = 0;
                 foreach (var point in points)
                 {
                     var v = matrix.MultiplyPoint3x4(point);
-                    radiusSquared = Mathf.Max(radiusSquared, v.x*v.x + v.z*v.z);
+                    height = Mathf.Max(height, Mathf.Abs(v.y));
+                    float r2 = v.x*v.x + v.z*v.z;
+                    // Inside this circle no projection can extend the measured crown.
+                    if (r2 < innerSquared) continue;
+                    radiusSquared = Mathf.Max(radiusSquared, r2);
                     for (int i = 0; i < Directions; i++)
                         profile[i] = Mathf.Max(profile[i], v.x * PlantAxes[i].x + v.z * PlantAxes[i].y);
-                    height = Mathf.Max(height, Mathf.Abs(v.y));
+                    if ((++scanned & 127) == 0)
+                    {
+                        float inner = profile[0];
+                        for (int i = 1; i < Directions; i++) inner = Mathf.Min(inner, profile[i]);
+                        innerSquared = inner * inner * .99999f;
+                    }
                 }
             }
             return plantBounds[model] = (Mathf.Sqrt(radiusSquared), height, profile);
@@ -903,13 +947,12 @@ namespace Panos.CityEditor
             float radius = vegetationRadius;
             float step = Mathf.Sqrt(1f / (.8660254f * summerDensity));
             float row = step * .8660254f;
-            var space = new PlantSpace();
             var core = new Footprint(step * .30f);
-            foreach (var prop in world.Street.props)
+            if (strokeSpace == null)
             {
-                if (!CityChunk.Lawn(prop.kind)) continue;
-                if (Mathf.Abs(prop.position.x-center.x) <= radius+step && Mathf.Abs(prop.position.z-center.z) <= radius+step)
-                    space.Add(prop.position, core, true);
+                strokeSpace = new PlantSpace();
+                foreach (var prop in world.Street.props)
+                    if (CityChunk.Lawn(prop.kind)) strokeSpace.Add(prop.position, core, true);
             }
 
             // Stable jitter in map coordinates keeps the same positions across chunk boundaries.
@@ -922,8 +965,8 @@ namespace Panos.CityEditor
                 float dz = (((hash >> 16) & 255) / 255f - .5f) * .14f;
                 var p = new Vector3((x + (z & 1)*.5f + dx)*step, center.y, (z+dz)*row);
                 if ((p-center).sqrMagnitude > radius*radius || !world.LoadedChunk(world.CellAt(p))) continue;
-                if (!space.Add(p, core) || !TryPlant(ref p, true)) continue;
-                AddProp(new Prop
+                if (!strokeSpace.Add(p, core) || !TryPlant(ref p, true)) continue;
+                AddPlant(new Prop
                 {
                     kind = TakePlant(PickPlant(pool)), position = p, yaw = Rand() * 360, scale = .98f + Rand() * .06f
                 });
@@ -937,7 +980,6 @@ namespace Panos.CityEditor
                 FillLawn(center, pool);
                 return;
             }
-            var space = new PlantSpace();
             var dimensions = new Dictionary<(string, string), (float radius, float height, float[] profile)>();
             Footprint Shape(Prop prop)
             {
@@ -955,13 +997,11 @@ namespace Panos.CityEditor
                 return new Footprint(r + .015f, size.profile, prop.yaw, scale.x, scale.z);
             }
 
-            float reach = vegetationRadius + pool.Max(kind => Shape(new Prop { kind = kind }).radius) * 1.3f;
-            foreach (var prop in world.Street.props)
+            if (strokeSpace == null)
             {
-                if (!CityChunk.Vegetation(prop.kind)) continue;
-                var shape = Shape(prop);
-                if (Mathf.Abs(prop.position.x-center.x) <= reach+shape.radius && Mathf.Abs(prop.position.z-center.z) <= reach+shape.radius)
-                    space.Add(prop.position, shape, true);
+                strokeSpace = new PlantSpace();
+                foreach (var prop in world.Street.props)
+                    if (CityChunk.Vegetation(prop.kind)) strokeSpace.Add(prop.position, Shape(prop), true);
             }
 
             bool summer = DefaultPlantDensity(pool[0]) > 0;
@@ -1003,9 +1043,9 @@ namespace Panos.CityEditor
                     candidate.stretch = new Vector3(width, 1, width);
                 }
                 var shape = Shape(candidate);
-                if (!space.Add(p, shape)) continue;
+                if (!strokeSpace.Add(p, shape)) continue;
                 TakePlant(pick);
-                AddProp(candidate);
+                AddPlant(candidate);
                 candidate = new Prop();
                 count--;
                 anchor = p;
@@ -1013,10 +1053,22 @@ namespace Panos.CityEditor
             }
         }
 
+        private void AddPlant(Prop prop)
+        {
+            AddProp(prop);
+            planted?.Add(prop);
+        }
+
         private void PaintPlants(Vector3 point)
         {
             if (lastPlant.HasValue && Vector3.Distance(lastPlant.Value, point) < vegetationRadius * .45f)
                 return;
+            if (propUndo < 0 && !erasePlants)
+            {
+                strokeStart = world.Street.props.Count;
+                planted = new List<Prop>();
+            }
+            if (erasePlants) planted = null;
             BeginProps(erasePlants ? "Удаление зелени" : "Посадка");
             if (erasePlants)
             {

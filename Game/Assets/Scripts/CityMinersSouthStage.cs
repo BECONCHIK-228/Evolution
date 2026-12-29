@@ -118,11 +118,9 @@ namespace Panos.City
             return true;
         }
 
-        private static bool ExactMinersAsset(TextAsset asset,string hash)
+        private static bool ExactMinersAsset(TextAsset asset,string hash,ref StageDigestCacheEntry cache)
         {
-            if(!asset)return false;
-            using var sha=SHA256.Create();
-            return BitConverter.ToString(sha.ComputeHash(asset.bytes)).Replace("-","").ToLowerInvariant()==hash;
+            return asset&&ReadExactStageDigest(asset,ref cache)==hash;
         }
 
         private static Vector3 MinersReference(Vector3 local,Vector2Int cell)=>
@@ -144,9 +142,9 @@ namespace Panos.City
             // Keep previous tested payloads; a missing/edited asset cannot leave
             // only the southern tile active with a mismatched old northern end.
             if(!ExactMinersAsset(Resources.Load<TextAsset>("Kemerovo/RadugaSouthStage"),
-                "1e5f4efef1fda8d288eea4e29f1b178cee93807645624568294fb522ac9a0ad9")||
+                "1e5f4efef1fda8d288eea4e29f1b178cee93807645624568294fb522ac9a0ad9",ref radugaPredecessorDigest)||
                 !ExactMinersAsset(Resources.Load<TextAsset>("Kemerovo/TsimlyanskayaStage"),
-                "ade4cc04e654e31bc5050938138ed1d5ebe9edeb9a3be6117870580efaa9636d"))return false;
+                "ade4cc04e654e31bc5050938138ed1d5ebe9edeb9a3be6117870580efaa9636d",ref tsimlyanskayaPredecessorDigest))return false;
             // Check global overrides for both tiles before either suppresses
             // original meshes, including changes to the earlier seam. Explicit
             // road edits always win; no broad deletion or overwriting.
@@ -219,7 +217,7 @@ namespace Panos.City
             {
                 // Both files decode before either tile replaces its original
                 // road geometry. No reliance on chunk construction order.
-                var n=ReadStage(north);var s=ReadStage(south);
+                var n=ReadHeavyStage(north,ref minersNorthReadCache);var s=ReadHeavyStage(south,ref minersSouthReadCache);
                 parts=Cell==MinersNorthCell?n:s;
             }
             catch(Exception e){Debug.LogError($"Шахтёров юг: {e.Message}. Сохранена исходная карта.");return;}
@@ -274,7 +272,7 @@ namespace Panos.City
                         color.a=.42f;
                         renderer.shadowCastingMode=ShadowCastingMode.Off;
                     }
-                    var block=MaterialProperties(renderer.sharedMaterial);block.SetColor("_BaseColor",color);renderer.SetPropertyBlock(block);
+                    var block=MaterialProperties(renderer.sharedMaterial);block.SetColor("_BaseColor",color);CityStageMaterialCache.Apply(root, renderer, block, palette);
                     if(p.material=="Paint"||p.material=="Yellow"||p.material=="Groove"||p.material.StartsWith("Signal"))
                         renderer.shadowCastingMode=ShadowCastingMode.Off;
                     if(collision&&p.solid)
@@ -285,16 +283,7 @@ namespace Panos.City
 #if UNITY_EDITOR
                         if(!Application.isPlaying&&p.road)
                         {
-                            var faces=new List<(int first,int end,Road road,Vector3[] corners)>(p.triangles.Length/3);
-                            for(int i=0;i<p.triangles.Length;i+=3)
-                            {
-                                var a=rootPosition+rotation*p.vertices[p.triangles[i]];
-                                var b=rootPosition+rotation*p.vertices[p.triangles[i+1]];
-                                var c=rootPosition+rotation*p.vertices[p.triangles[i+2]];
-                                var owner=Owner((a+b+c)/3,isRoad);
-                                if(owner!=null)faces.Add((i/3,i/3+1,owner,new[]{a,b,c}));
-                            }
-                            if(faces.Count>0)roadFaces[collider]=faces;
+                            RegisterStageFaces(collider, p, rootPosition, rotation, point => Owner(point, isRoad));
                         }
 #endif
                     }
@@ -306,7 +295,7 @@ namespace Panos.City
                 foreach(var collider in registered){
                     Soil.Remove(collider);
 #if UNITY_EDITOR
-                    roadFaces.Remove(collider);
+                    stageFaces.Remove(collider);
 #endif
                 }
                 if(Application.isPlaying)Destroy(root);else DestroyImmediate(root);

@@ -99,7 +99,8 @@ namespace Panos.City
         }
         private static StagePart[] ReadStage(TextAsset asset)
         {
-            using var r=new BinaryReader(new MemoryStream(asset.bytes,false));
+            var bytes = asset.bytes;
+            using var r=new BinaryReader(new MemoryStream(bytes,false));
             if(System.Text.Encoding.ASCII.GetString(r.ReadBytes(4))!="RDS4"||r.ReadInt32()!=1)
                 throw new InvalidDataException("Неверная версия детализации Радуги.");
             int count=r.ReadInt32();if(count<=0||count>400)throw new InvalidDataException("Число деталей.");
@@ -110,19 +111,26 @@ namespace Panos.City
                     solid=r.ReadByte()!=0,road=r.ReadByte()!=0};
                 int nv=r.ReadInt32(),ni=r.ReadInt32();total+=nv;
                 if(nv<3||nv>1000000||ni<3||ni%3!=0||ni>3000000||total>2500000)throw new InvalidDataException("Размер меша.");
+                // RDS4 uses little-endian XYZ/UV records and 32-bit triangle indices.
+                int start = (int)r.BaseStream.Position;
+                int indexStart = start + nv * 20;
+                if (indexStart + ni * 4 > bytes.Length) throw new EndOfStreamException();
+                var values = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, float>(
+                    new ReadOnlySpan<byte>(bytes, start, nv * 20));
                 p.vertices=new Vector3[nv];p.uv=new Vector2[nv];p.triangles=new int[ni];
                 for(int i=0;i<nv;i++)
                 {
-                    p.vertices[i]=new Vector3(r.ReadSingle(),r.ReadSingle(),r.ReadSingle());
-                    p.uv[i]=new Vector2(r.ReadSingle(),r.ReadSingle());
-                    if(float.IsNaN(p.vertices[i].x)||float.IsNaN(p.vertices[i].y)||float.IsNaN(p.vertices[i].z)||float.IsInfinity(p.vertices[i].x)||float.IsInfinity(p.vertices[i].y)||float.IsInfinity(p.vertices[i].z))
+                    int j = i * 5;
+                    var point = new Vector3(values[j], values[j+1], values[j+2]);
+                    if (!float.IsFinite(point.x) || !float.IsFinite(point.y) || !float.IsFinite(point.z))
                         throw new InvalidDataException("Некорректная вершина.");
+                    p.vertices[i] = point;
+                    p.uv[i] = new Vector2(values[j+3], values[j+4]);
                 }
+                Buffer.BlockCopy(bytes,indexStart,p.triangles,0,ni*4);
                 for(int i=0;i<ni;i++)
-                {
-                    p.triangles[i]=r.ReadInt32();
-                    if(p.triangles[i]<0||p.triangles[i]>=nv)throw new InvalidDataException("Индекс за границей меша.");
-                }
+                    if((uint)p.triangles[i]>=(uint)nv)throw new InvalidDataException("Индекс за границей меша.");
+                r.BaseStream.Position = indexStart + ni * 4;
                 parts[g]=p;
             }
             if(r.BaseStream.Position!=r.BaseStream.Length)throw new InvalidDataException("Лишние байты в меше.");
@@ -209,7 +217,7 @@ namespace Panos.City
                         var glass=Resources.Load<Material>("RoadKit/Materials/Glass");
                         if(glass)renderer.sharedMaterial=glass;
                     }
-                    var block=MaterialProperties(renderer.sharedMaterial);block.SetColor("_BaseColor",color);renderer.SetPropertyBlock(block);
+                    var block=MaterialProperties(renderer.sharedMaterial);block.SetColor("_BaseColor",color);CityStageMaterialCache.Apply(root, renderer, block, palette);
                     if(p.material=="Paint"||p.material=="Yellow"||p.material=="Groove")
                         renderer.shadowCastingMode=ShadowCastingMode.Off;
                     if(collision&&p.solid)

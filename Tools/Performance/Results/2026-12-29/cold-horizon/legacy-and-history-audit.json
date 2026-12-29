@@ -1,0 +1,133 @@
+{
+  "recommendation": {
+    "history.patch": "ACCEPT: exact semantics and direct merge improvement, no format change",
+    "legacy-vegetation.patch": "HOLD: measured synthetic grass brush/reload improvement; no actual cold gain and small additional native heap observed"
+  },
+  "baseline": "/tmp/Evolution-ColdProps-20261229/results-A",
+  "candidate": "/tmp/Evolution-ColdProps-20261229/results-B",
+  "versions": {
+    "StreetRevision": {
+      "pre": "b3f6f0e25da97c1e57ee73a0252080779e7dd5b0837d0871117b3ba0c22f8d3b",
+      "post": "7c85e6589d815c3a4c399b858cb6175f0bcab7a2ff53b3e91e02506826006c12"
+    },
+    "CityDetails": {
+      "pre": "8220cce88e39202eb1f3ae6eee6382f685999466eee813b1e49a2a36c09ede87",
+      "post": "401130a654d8fa4f55c5c879e51b9f9596ad4ed342fb4ef0019367435f2537f3"
+    },
+    "CityLawn": {
+      "pre": "993a9e0f58f550a4956e996e091a579145eed7799c023d197727f45bd0058abd",
+      "post": "fc693667b5298b9add75c158851b8d9e6deed66c5accddcbc635f101214136e3"
+    }
+  },
+  "metrics": {
+    "before": "history,0,56.188,0,545,46927,0,3224C2F990637D7C3082152D9452B993253CB6B8A99727B6F23E72968E46493D,641245BE51B2CA147E4B7DFA80AA5BB13FCDC89F2F47C0FFE226B2D4E9A63ADB\nhistory,1,50.383,0,545,46927,0,3224C2F990637D7C3082152D9452B993253CB6B8A99727B6F23E72968E46493D,641245BE51B2CA147E4B7DFA80AA5BB13FCDC89F2F47C0FFE226B2D4E9A63ADB\nhistory,2,52.389,0,545,46927,0,3224C2F990637D7C3082152D9452B993253CB6B8A99727B6F23E72968E46493D,641245BE51B2CA147E4B7DFA80AA5BB13FCDC89F2F47C0FFE226B2D4E9A63ADB\nhistory,3,58.079,0,545,46927,0,3224C2F990637D7C3082152D9452B993253CB6B8A99727B6F23E72968E46493D,641245BE51B2CA147E4B7DFA80AA5BB13FCDC89F2F47C0FFE226B2D4E9A63ADB\nResources.LoadAll,ms,651.590,assets,45,entries,93411\nraduga,cold,ms,2076.029,allocated,0,tiles,25,props,156\nraduga-near,frameSync_ms,502.589\nraduga-reverse,frameSync_ms,4.592\npark,cold,ms,997.661,allocated,0,tiles,25,props,156\npark-near,frameSync_ms,140.015\npark-reverse,frameSync_ms,125.485\ngrass,brush,4424,121.637,3.723,0\ngrass-near,frameSync_ms,23.730\ngrass-reverse,frameSync_ms,17.900\ngrass,reload,297.169,0,4424\ngrass-reloaded,frameSync_ms,18.432\nbush,brush,1828,125.824,1.362,0\nbush-near,frameSync_ms,26.494\nbush-reverse,frameSync_ms,26.063\nbush,reload,247.539,0,1828\nbush-reloaded,frameSync_ms,20.356\n",
+    "after": "history,0,38.772,0,545,46927,0,3224C2F990637D7C3082152D9452B993253CB6B8A99727B6F23E72968E46493D,641245BE51B2CA147E4B7DFA80AA5BB13FCDC89F2F47C0FFE226B2D4E9A63ADB\nhistory,1,52.694,0,545,46927,0,3224C2F990637D7C3082152D9452B993253CB6B8A99727B6F23E72968E46493D,641245BE51B2CA147E4B7DFA80AA5BB13FCDC89F2F47C0FFE226B2D4E9A63ADB\nhistory,2,35.280,0,545,46927,0,3224C2F990637D7C3082152D9452B993253CB6B8A99727B6F23E72968E46493D,641245BE51B2CA147E4B7DFA80AA5BB13FCDC89F2F47C0FFE226B2D4E9A63ADB\nhistory,3,35.952,0,545,46927,0,3224C2F990637D7C3082152D9452B993253CB6B8A99727B6F23E72968E46493D,641245BE51B2CA147E4B7DFA80AA5BB13FCDC89F2F47C0FFE226B2D4E9A63ADB\nResources.LoadAll,ms,645.181,assets,45,entries,93411\nraduga,cold,ms,2179.847,allocated,0,tiles,25,props,156\nraduga-near,frameSync_ms,713.824\nraduga-reverse,frameSync_ms,5.443\npark,cold,ms,1109.808,allocated,0,tiles,25,props,156\npark-near,frameSync_ms,158.466\npark-reverse,frameSync_ms,144.829\ngrass,brush,4424,90.723,3.878,0\ngrass-near,frameSync_ms,26.403\ngrass-reverse,frameSync_ms,16.516\ngrass,reload,261.633,0,4424\ngrass-reloaded,frameSync_ms,18.815\nbush,brush,1828,115.846,1.384,0\nbush-near,frameSync_ms,26.215\nbush-reverse,frameSync_ms,26.031\nbush,reload,242.458,0,1828\nbush-reloaded,frameSync_ms,23.652\n"
+  },
+  "memory": {
+    "before": "history,0,542081024,549097472,7016448,491914375,491961545,545,46927\nhistoryReleased,0,548966400,491963527\nhistory,1,548966400,551133184,2166784,491963527,491964041,545,46927\nhistoryReleased,1,551006208,491963527\nhistory,2,551006208,549105664,-1900544,491963527,491964041,545,46927\nhistoryReleased,2,548978688,491964807\nhistory,3,548978688,551141376,2162688,491964807,491965321,545,46927\nhistoryReleased,3,551014400,491964807\ntemplateInitial,0,551342080,491972666\nplantsLoaded,0,1440,0,584458240,565918650\nplantsReleased,0,0,581115904,558949513\nplantsLoaded,1,1440,0,584638464,581997919\nplantsReleased,1,0,581283840,574883878\nplantsLoaded,2,1440,0,584781824,598368132\nplantsReleased,2,0,581431296,592155231\nplantsLoaded,3,1440,0,584929280,613868877\nplantsReleased,3,0,581578752,607549576\n",
+    "after": "history,0,563286016,570048512,6762496,492015258,492069612,545,46927\nhistoryReleased,0,569925632,492072471\nhistory,1,569925632,570179584,253952,492072471,492072105,545,46927\nhistoryReleased,1,570056704,492071575\nhistory,2,570056704,570060800,4096,492071575,492072105,545,46927\nhistoryReleased,2,569937920,492071575\nhistory,3,569937920,570187776,249856,492071575,492072105,545,46927\nhistoryReleased,3,570064896,492039271\ntemplateInitial,0,570433536,492047146\nplantsLoaded,0,1440,14,603922432,566100759\nplantsReleased,0,0,600735744,559404241\nplantsLoaded,1,1440,14,604176384,582448320\nplantsReleased,1,0,600891392,575583814\nplantsLoaded,2,1440,14,604327936,599069653\nplantsReleased,2,0,601038848,593123423\nplantsLoaded,3,1440,14,604475392,614819806\nplantsReleased,3,0,601186304,608776320\n",
+    "caveat": "GC.GetAllocatedBytesForCurrentThread returned zero on both Editor runs; managed full-GC samples noisy; native heap grows in baseline too. 14 templates while loaded and zero after each Clear."
+  },
+  "exact": {
+    "actual-visible-props.csv": true,
+    "bush-layout.csv": true,
+    "grass-layout.csv": true,
+    "history-edits.csv": true
+  },
+  "pixels": {
+    "bush-near.png": {
+      "maxChannelDelta": 0,
+      "changedPixels": 0,
+      "meanDelta": 0.0
+    },
+    "bush-reloaded.png": {
+      "maxChannelDelta": 0,
+      "changedPixels": 0,
+      "meanDelta": 0.0
+    },
+    "bush-reverse.png": {
+      "maxChannelDelta": 0,
+      "changedPixels": 0,
+      "meanDelta": 0.0
+    },
+    "grass-near.png": {
+      "maxChannelDelta": 1,
+      "changedPixels": 1,
+      "meanDelta": 3.616898148148148e-07
+    },
+    "grass-reloaded.png": {
+      "maxChannelDelta": 1,
+      "changedPixels": 1,
+      "meanDelta": 3.616898148148148e-07
+    },
+    "grass-reverse.png": {
+      "maxChannelDelta": 0,
+      "changedPixels": 0,
+      "meanDelta": 0.0
+    },
+    "park-near.png": {
+      "maxChannelDelta": 0,
+      "changedPixels": 0,
+      "meanDelta": 0.0
+    },
+    "park-reverse.png": {
+      "maxChannelDelta": 0,
+      "changedPixels": 0,
+      "meanDelta": 0.0
+    },
+    "raduga-near.png": {
+      "maxChannelDelta": 0,
+      "changedPixels": 0,
+      "meanDelta": 0.0
+    },
+    "raduga-reverse.png": {
+      "maxChannelDelta": 0,
+      "changedPixels": 0,
+      "meanDelta": 0.0
+    }
+  },
+  "audits": {
+    "bush-audit.csv": {
+      "shape": [
+        1828,
+        13
+      ],
+      "maxColumnDelta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0004000000000000045,
+        0.0,
+        0.00030000000000000165,
+        9.999999999998899e-05,
+        0.00010000000000021103,
+        0.0
+      ]
+    },
+    "grass-audit.csv": {
+      "shape": [
+        4424,
+        13
+      ],
+      "maxColumnDelta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00030000000000000003,
+        0.0,
+        0.00030000000000000165,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

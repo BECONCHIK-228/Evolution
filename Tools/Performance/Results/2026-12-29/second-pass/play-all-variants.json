@@ -1,0 +1,508 @@
+{
+  "play-base1": {
+    "raduga": {
+      "n": 100,
+      "mean": 4.802,
+      "p95": 8.321,
+      "p99": 21.905,
+      "max": 42.727,
+      "allocated_bytes_mean": 49711,
+      "draw_calls_mean": 1503.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "park": {
+      "n": 100,
+      "mean": 5.122,
+      "p95": 8.864,
+      "p99": 29.015,
+      "max": 32.077,
+      "allocated_bytes_mean": 64638,
+      "draw_calls_mean": 2483.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "stream": {
+      "n": 84,
+      "mean": 10.696,
+      "p95": 38.312,
+      "p99": 129.838,
+      "max": 129.838,
+      "allocated_bytes_mean": 1116552,
+      "draw_calls_mean": 3418.7,
+      "min_loaded": 22,
+      "pending": 16
+    },
+    "tram_normal": {
+      "n": 180,
+      "mean": 9.866,
+      "p95": 11.23,
+      "p99": 12.14,
+      "max": 12.162,
+      "allocated_bytes_mean": 948,
+      "draw_calls_mean": 6025.9,
+      "min_loaded": 25,
+      "pending": 0
+    }
+  },
+  "play-base2": {
+    "raduga": {
+      "n": 100,
+      "mean": 4.979,
+      "p95": 8.57,
+      "p99": 22.63,
+      "max": 44.34,
+      "allocated_bytes_mean": 49711,
+      "draw_calls_mean": 1503.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "park": {
+      "n": 100,
+      "mean": 5.11,
+      "p95": 8.782,
+      "p99": 28.371,
+      "max": 30.369,
+      "allocated_bytes_mean": 64638,
+      "draw_calls_mean": 2483.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "stream": {
+      "n": 84,
+      "mean": 9.349,
+      "p95": 28.8,
+      "p99": 85.328,
+      "max": 85.328,
+      "allocated_bytes_mean": 1116551,
+      "draw_calls_mean": 3418.7,
+      "min_loaded": 22,
+      "pending": 16
+    },
+    "tram_normal": {
+      "n": 180,
+      "mean": 9.845,
+      "p95": 11.097,
+      "p99": 11.566,
+      "max": 11.682,
+      "allocated_bytes_mean": 949,
+      "draw_calls_mean": 6025.9,
+      "min_loaded": 25,
+      "pending": 0
+    }
+  },
+  "play-core": {
+    "raduga": {
+      "n": 100,
+      "mean": 4.799,
+      "p95": 7.684,
+      "p99": 21.594,
+      "max": 43.294,
+      "allocated_bytes_mean": 49711,
+      "draw_calls_mean": 1503.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "park": {
+      "n": 100,
+      "mean": 5.092,
+      "p95": 8.739,
+      "p99": 26.808,
+      "max": 28.687,
+      "allocated_bytes_mean": 64638,
+      "draw_calls_mean": 2483.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "stream": {
+      "n": 84,
+      "mean": 10.601,
+      "p95": 38.565,
+      "p99": 133.638,
+      "max": 133.638,
+      "allocated_bytes_mean": 1116563,
+      "draw_calls_mean": 3418.7,
+      "min_loaded": 22,
+      "pending": 16
+    },
+    "tram_normal": {
+      "n": 180,
+      "mean": 9.771,
+      "p95": 11.197,
+      "p99": 11.51,
+      "max": 12.389,
+      "allocated_bytes_mean": 948,
+      "draw_calls_mean": 6025.9,
+      "min_loaded": 25,
+      "pending": 0
+    }
+  },
+  "Heavy1-play": {
+    "raduga": {
+      "n": 100,
+      "mean": 5.576,
+      "p95": 9.625,
+      "p99": 22.613,
+      "max": 50.04,
+      "allocated_bytes_mean": 49777,
+      "draw_calls_mean": 1503.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "park": {
+      "n": 100,
+      "mean": 5.082,
+      "p95": 9.255,
+      "p99": 27.603,
+      "max": 29.0,
+      "allocated_bytes_mean": 64639,
+      "draw_calls_mean": 2483.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "stream": {
+      "n": 84,
+      "mean": 9.333,
+      "p95": 29.213,
+      "p99": 77.604,
+      "max": 77.604,
+      "allocated_bytes_mean": 1116631,
+      "draw_calls_mean": 3418.7,
+      "min_loaded": 22,
+      "pending": 16
+    },
+    "tram_normal": {
+      "n": 180,
+      "mean": 9.603,
+      "p95": 10.893,
+      "p99": 11.406,
+      "max": 11.972,
+      "allocated_bytes_mean": 947,
+      "draw_calls_mean": 6025.9,
+      "min_loaded": 25,
+      "pending": 0
+    }
+  },
+  "Heavy2-play": {
+    "raduga": {
+      "n": 100,
+      "mean": 4.757,
+      "p95": 7.973,
+      "p99": 21.207,
+      "max": 45.558,
+      "allocated_bytes_mean": 49711,
+      "draw_calls_mean": 1503.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "park": {
+      "n": 100,
+      "mean": 5.029,
+      "p95": 9.087,
+      "p99": 27.529,
+      "max": 29.116,
+      "allocated_bytes_mean": 64638,
+      "draw_calls_mean": 2483.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "stream": {
+      "n": 84,
+      "mean": 9.081,
+      "p95": 28.087,
+      "p99": 76.623,
+      "max": 76.623,
+      "allocated_bytes_mean": 1116632,
+      "draw_calls_mean": 3418.7,
+      "min_loaded": 22,
+      "pending": 16
+    },
+    "tram_normal": {
+      "n": 180,
+      "mean": 9.557,
+      "p95": 11.284,
+      "p99": 11.715,
+      "max": 11.912,
+      "allocated_bytes_mean": 947,
+      "draw_calls_mean": 6025.9,
+      "min_loaded": 25,
+      "pending": 0
+    }
+  },
+  "HeavyMaterial1-play": {
+    "raduga": {
+      "n": 100,
+      "mean": 5.528,
+      "p95": 9.678,
+      "p99": 23.806,
+      "max": 46.955,
+      "allocated_bytes_mean": 49787,
+      "draw_calls_mean": 1503.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "park": {
+      "n": 100,
+      "mean": 5.006,
+      "p95": 8.69,
+      "p99": 27.007,
+      "max": 29.61,
+      "allocated_bytes_mean": 64639,
+      "draw_calls_mean": 2483.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "stream": {
+      "n": 84,
+      "mean": 9.26,
+      "p95": 28.699,
+      "p99": 79.822,
+      "max": 79.822,
+      "allocated_bytes_mean": 1116631,
+      "draw_calls_mean": 3418.7,
+      "min_loaded": 22,
+      "pending": 16
+    },
+    "tram_normal": {
+      "n": 180,
+      "mean": 9.358,
+      "p95": 10.539,
+      "p99": 10.9,
+      "max": 11.25,
+      "allocated_bytes_mean": 946,
+      "draw_calls_mean": 6025.9,
+      "min_loaded": 25,
+      "pending": 0
+    }
+  },
+  "HeavyMaterial2-play": {
+    "raduga": {
+      "n": 100,
+      "mean": 4.445,
+      "p95": 7.686,
+      "p99": 21.495,
+      "max": 45.133,
+      "allocated_bytes_mean": 49710,
+      "draw_calls_mean": 1503.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "park": {
+      "n": 100,
+      "mean": 5.021,
+      "p95": 8.89,
+      "p99": 28.211,
+      "max": 28.585,
+      "allocated_bytes_mean": 64639,
+      "draw_calls_mean": 2483.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "stream": {
+      "n": 84,
+      "mean": 9.317,
+      "p95": 29.121,
+      "p99": 80.41,
+      "max": 80.41,
+      "allocated_bytes_mean": 1116632,
+      "draw_calls_mean": 3418.7,
+      "min_loaded": 22,
+      "pending": 16
+    },
+    "tram_normal": {
+      "n": 180,
+      "mean": 9.462,
+      "p95": 10.903,
+      "p99": 11.794,
+      "max": 12.668,
+      "allocated_bytes_mean": 947,
+      "draw_calls_mean": 6025.9,
+      "min_loaded": 25,
+      "pending": 0
+    }
+  },
+  "HeavyMaterialV31-play": {
+    "raduga": {
+      "n": 100,
+      "mean": 4.48,
+      "p95": 7.403,
+      "p99": 21.401,
+      "max": 44.929,
+      "allocated_bytes_mean": 49711,
+      "draw_calls_mean": 1503.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "park": {
+      "n": 100,
+      "mean": 5.008,
+      "p95": 8.577,
+      "p99": 29.496,
+      "max": 30.24,
+      "allocated_bytes_mean": 64639,
+      "draw_calls_mean": 2483.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "stream": {
+      "n": 84,
+      "mean": 8.073,
+      "p95": 23.307,
+      "p99": 73.717,
+      "max": 73.717,
+      "allocated_bytes_mean": 690789,
+      "draw_calls_mean": 3418.7,
+      "min_loaded": 21,
+      "pending": 16
+    },
+    "tram_normal": {
+      "n": 180,
+      "mean": 9.518,
+      "p95": 10.908,
+      "p99": 11.206,
+      "max": 11.505,
+      "allocated_bytes_mean": 947,
+      "draw_calls_mean": 6025.9,
+      "min_loaded": 25,
+      "pending": 0
+    }
+  },
+  "HeavyMaterialV32-play": {
+    "raduga": {
+      "n": 100,
+      "mean": 4.774,
+      "p95": 8.091,
+      "p99": 22.109,
+      "max": 44.025,
+      "allocated_bytes_mean": 49711,
+      "draw_calls_mean": 1503.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "park": {
+      "n": 100,
+      "mean": 5.116,
+      "p95": 9.177,
+      "p99": 28.242,
+      "max": 30.973,
+      "allocated_bytes_mean": 64638,
+      "draw_calls_mean": 2483.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "stream": {
+      "n": 84,
+      "mean": 7.986,
+      "p95": 23.002,
+      "p99": 75.408,
+      "max": 75.408,
+      "allocated_bytes_mean": 690789,
+      "draw_calls_mean": 3418.7,
+      "min_loaded": 21,
+      "pending": 16
+    },
+    "tram_normal": {
+      "n": 180,
+      "mean": 9.344,
+      "p95": 10.492,
+      "p99": 10.807,
+      "max": 10.807,
+      "allocated_bytes_mean": 946,
+      "draw_calls_mean": 6025.9,
+      "min_loaded": 25,
+      "pending": 0
+    }
+  },
+  "HeavyV31-play": {
+    "raduga": {
+      "n": 100,
+      "mean": 4.902,
+      "p95": 7.881,
+      "p99": 22.489,
+      "max": 46.856,
+      "allocated_bytes_mean": 49711,
+      "draw_calls_mean": 1503.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "park": {
+      "n": 100,
+      "mean": 5.133,
+      "p95": 8.819,
+      "p99": 28.335,
+      "max": 29.97,
+      "allocated_bytes_mean": 64638,
+      "draw_calls_mean": 2483.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "stream": {
+      "n": 84,
+      "mean": 8.118,
+      "p95": 23.092,
+      "p99": 74.92,
+      "max": 74.92,
+      "allocated_bytes_mean": 690789,
+      "draw_calls_mean": 3418.7,
+      "min_loaded": 21,
+      "pending": 16
+    },
+    "tram_normal": {
+      "n": 180,
+      "mean": 9.757,
+      "p95": 11.81,
+      "p99": 13.712,
+      "max": 13.865,
+      "allocated_bytes_mean": 947,
+      "draw_calls_mean": 6025.9,
+      "min_loaded": 25,
+      "pending": 0
+    }
+  },
+  "HeavyV32-play": {
+    "raduga": {
+      "n": 100,
+      "mean": 4.632,
+      "p95": 7.29,
+      "p99": 21.389,
+      "max": 43.313,
+      "allocated_bytes_mean": 49711,
+      "draw_calls_mean": 1503.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "park": {
+      "n": 100,
+      "mean": 4.953,
+      "p95": 8.284,
+      "p99": 27.233,
+      "max": 27.886,
+      "allocated_bytes_mean": 64639,
+      "draw_calls_mean": 2483.4,
+      "min_loaded": 25,
+      "pending": 0
+    },
+    "stream": {
+      "n": 84,
+      "mean": 7.781,
+      "p95": 22.497,
+      "p99": 72.016,
+      "max": 72.016,
+      "allocated_bytes_mean": 690789,
+      "draw_calls_mean": 3418.7,
+      "min_loaded": 21,
+      "pending": 16
+    },
+    "tram_normal": {
+      "n": 180,
+      "mean": 9.445,
+      "p95": 10.702,
+      "p99": 11.296,
+      "max": 11.397,
+      "allocated_bytes_mean": 947,
+      "draw_calls_mean": 6025.9,
+      "min_loaded": 25,
+      "pending": 0
+    }
+  }
+}

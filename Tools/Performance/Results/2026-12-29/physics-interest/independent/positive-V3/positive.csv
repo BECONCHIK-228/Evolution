@@ -1,0 +1,17 @@
+stage,sources,required_min128,far_min280,enabled,disabled,loaded
+before,0,0,0,30,0,25
+A,1,17,7,23,7,25
+A+B,2,24,0,30,0,25
+A+B+C,3,30,0,30,0,25
+B+C,2,30,0,30,0,25
+B_only,1,7,12,12,18,25
+B_overlap_remains,1,7,12,12,18,25
+A+C_moved,2,28,0,30,0,25
+invalid_fail_open,0,0,0,30,0,25
+A+C_after_invalid,2,28,0,30,0,25
+all_released,0,0,0,30,0,25
+probe_191090321408,1,28,0,30,0,25
+probe_89918213120,1,23,0,30,0,25
+probe_89918229504,1,12,0,19,11,25
+probe_89918258176,1,12,0,17,13,25
+final_release,0,0,0,30,0,25

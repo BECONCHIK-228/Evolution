@@ -79,7 +79,7 @@ namespace Panos.City
             var rosePavers=Resources.Load<Texture2D>("Kemerovo/Quarter8183RosePavers");
             if(!asset||!pavers||!comfortPavers||!tanPavers||!rosePavers)return;
             StagePart[] parts;
-            try{parts=ReadStage(asset);}catch(Exception e){Debug.LogError($"Шахтёров 81–83: {e.Message}. Исходная карта сохранена.");return;}
+            try{parts=ReadHeavyStage(asset,ref quarter8183ReadCache);}catch(Exception e){Debug.LogError($"Шахтёров 81–83: {e.Message}. Исходная карта сохранена.");return;}
             var root=new GameObject(Quarter8183Root){hideFlags=HideFlags.DontSave};
             root.transform.SetParent(transform,false);root.transform.SetLocalPositionAndRotation(StageStart,Quarter8183Rotation);
             var created=new List<Mesh>();var registered=new List<Collider>();
@@ -109,16 +109,15 @@ namespace Panos.City
                     var block=MaterialProperties(renderer.sharedMaterial);block.SetColor("_BaseColor",color);
                     Texture2D tile=p.material switch {"Pavers"=>pavers,"ComfortPavers"=>comfortPavers,"TanPavers"=>tanPavers,"RosePavers"=>rosePavers,_=>null};
                     if(tile){block.SetTexture("_BaseMap",tile);block.SetVector("_BaseMap_ST",new Vector4(1,1,0,0));}
-                    renderer.SetPropertyBlock(block);if(p.material=="Paint"||p.material=="CurbJoint")renderer.shadowCastingMode=ShadowCastingMode.Off;
+                    CityStageMaterialCache.Apply(root, renderer, block, palette);if(p.material=="Paint"||p.material=="CurbJoint")renderer.shadowCastingMode=ShadowCastingMode.Off;
                     if(collision&&p.solid)
                     {
                         var c=obj.AddComponent<MeshCollider>();c.sharedMesh=mesh;c.sharedMaterial=physics[soil?0:2];registered.Add(c);if(soil)Soil.Add(c);
 #if UNITY_EDITOR
                         if(!Application.isPlaying&&p.road)
                         {
-                            var faces=new List<(int first,int end,Road road,Vector3[] corners)>(p.triangles.Length/3);bool frontage=p.name.StartsWith("west_parking_apron_reconstruction",StringComparison.Ordinal);
-                            for(int i=0;i<p.triangles.Length;i+=3){var a=StageStart+Quarter8183Rotation*p.vertices[p.triangles[i]];var b=StageStart+Quarter8183Rotation*p.vertices[p.triangles[i+1]];var k=StageStart+Quarter8183Rotation*p.vertices[p.triangles[i+2]];var owner=Owner((a+b+k)/3,frontage);if(owner!=null)faces.Add((i/3,i/3+1,owner,new[]{a,b,k}));}
-                            if(faces.Count>0)roadFaces[c]=faces;
+                            bool frontage=p.name.StartsWith("west_parking_apron_reconstruction",StringComparison.Ordinal);
+                            RegisterStageFaces(c,p,StageStart,Quarter8183Rotation,point=>Owner(point,frontage));
                         }
 #endif
                     }
@@ -129,7 +128,7 @@ namespace Panos.City
             {
                 foreach(var c in registered){Soil.Remove(c);
 #if UNITY_EDITOR
-                    roadFaces.Remove(c);
+                    roadFaces.Remove(c);stageFaces.Remove(c);
 #endif
                 }
                 if(Application.isPlaying)Destroy(root);else DestroyImmediate(root);
@@ -196,8 +195,13 @@ namespace Panos.City
                 }
                 var collider=mf.GetComponent<MeshCollider>();
 #if UNITY_EDITOR
+                // Record original triangle ordinal as clipping changes the index
+                // list. Retain the old explicit face path for non-deferred sources.
+                (Vector3[] vertices,int[] indices,Vector3 origin,Quaternion rotation,Func<Vector3,Road> owner) originalStage=default;
+                bool deferred=collider&&stageFaces.TryGetValue(collider,out originalStage);
+                var originalOrdinals=deferred?new List<int>(idx0.Length/3):null;
                 Road[] sourceOwners=null;var newFaces=new List<(int first,int end,Road road,Vector3[] corners)>();
-                if(collider&&roadFaces.TryGetValue(collider,out var oldFaces))
+                if(!deferred&&collider&&roadFaces.TryGetValue(collider,out var oldFaces))
                 {
                     sourceOwners=new Road[idx0.Length/3];
                     foreach(var f in oldFaces)for(int j=Math.Max(0,f.first);j<Math.Min(sourceOwners.Length,f.end);j++)sourceOwners[j]=f.road;
@@ -212,6 +216,7 @@ namespace Panos.City
                     if(Vector3.Cross(b.v-a.v,c.v-a.v).sqrMagnitude<1e-14f)return;
                     int start=indices.Count/3;indices.Add(Vertex(a));indices.Add(Vertex(b));indices.Add(Vertex(c));
 #if UNITY_EDITOR
+                    if(deferred)originalOrdinals.Add(oldTri);
                     if(sourceOwners!=null&&sourceOwners[oldTri]!=null)newFaces.Add((start,start+1,sourceOwners[oldTri],new[]{localToChunk.MultiplyPoint3x4(a.v),localToChunk.MultiplyPoint3x4(b.v),localToChunk.MultiplyPoint3x4(c.v)}));
 #endif
                 }
@@ -234,6 +239,32 @@ namespace Panos.City
                 if(collider){collider.sharedMesh=null;if(indices.Count>0)collider.sharedMesh=mesh;}
 #if UNITY_EDITOR
                 if(collider&&sourceOwners!=null)roadFaces[collider]=newFaces;
+                if(deferred)
+                {
+                    var src=originalStage;var remap=originalOrdinals.ToArray();
+                    var clippedVertices=positions.ToArray();var clippedIndices=indices.ToArray();
+                    stageFaces.Remove(collider);
+                    // The original implementation chose an owner by the uncut
+                    // parent triangle centroid, not the centroid of the clipping
+                    // fragments. Preserve that even when the visible corners change.
+                    bool Pick(int triangle,out Road owner,out Vector3[] corners)
+                    {
+                        owner=null;corners=null;
+                        if((uint)triangle>=(uint)remap.Length)return false;
+                        int oldIndex=remap[triangle]*3;
+                        var a=src.origin+src.rotation*src.vertices[src.indices[oldIndex]];
+                        var b=src.origin+src.rotation*src.vertices[src.indices[oldIndex+1]];
+                        var d=src.origin+src.rotation*src.vertices[src.indices[oldIndex+2]];
+                        owner=src.owner((a+b+d)/3);
+                        if(owner==null)return false;
+                        int k=triangle*3;
+                        corners=new[]{localToChunk.MultiplyPoint3x4(clippedVertices[clippedIndices[k]]),
+                            localToChunk.MultiplyPoint3x4(clippedVertices[clippedIndices[k+1]]),
+                            localToChunk.MultiplyPoint3x4(clippedVertices[clippedIndices[k+2]])};
+                        return true;
+                    }
+                    quarterStageClips.Add(collider,Pick);
+                }
 #endif
             }
         }

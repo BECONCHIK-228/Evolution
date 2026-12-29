@@ -1,0 +1,14 @@
+[
+  {
+    "anchor": "            PrepareRadugaMallRear(edits, materials, physics, collision);",
+    "insertAfter": "\n            PrepareFriendshipPark(edits, materials, physics, collision);"
+  },
+  {
+    "anchor": "            if (TryRenderRadugaFrontSiteRoad(road, sidewalks, streets, lines)) return;",
+    "insertBefore": "            if (TryRenderFriendshipParkRoad(road, sidewalks, streets, lines)) return;\n"
+  },
+  {
+    "anchor": "        private void RenderHouse(House house, CityOverrides.Building changed, MeshBuffer walls, MeshBuffer roofs)\n        {",
+    "insertAfter": "\n            changed = FriendshipBuilding(house, changed);"
+  }
+]

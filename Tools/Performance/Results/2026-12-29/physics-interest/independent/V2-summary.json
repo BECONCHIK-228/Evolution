@@ -1,0 +1,124 @@
+{
+  "probe_A": 290,
+  "probe_B": 290,
+  "exact_probes": 290,
+  "probe_mismatch": 0,
+  "missing": [],
+  "extra": [],
+  "scenarios": [
+    {
+      "stage": "park-full",
+      "loaded_A": "25",
+      "loaded_B": "25",
+      "active_A": "1697",
+      "active_B": "1697",
+      "registered_B": "30",
+      "disabled_B": "0"
+    },
+    {
+      "stage": "park-three",
+      "loaded_A": "25",
+      "loaded_B": "25",
+      "active_A": "1697",
+      "active_B": "1667",
+      "registered_B": "30",
+      "disabled_B": "30"
+    },
+    {
+      "stage": "park-two",
+      "loaded_A": "25",
+      "loaded_B": "25",
+      "active_A": "1697",
+      "active_B": "1667",
+      "registered_B": "30",
+      "disabled_B": "30"
+    },
+    {
+      "stage": "park-release",
+      "loaded_A": "25",
+      "loaded_B": "25",
+      "active_A": "1697",
+      "active_B": "1697",
+      "registered_B": "30",
+      "disabled_B": "0"
+    },
+    {
+      "stage": "bridges-full",
+      "loaded_A": "25",
+      "loaded_B": "25",
+      "active_A": "329",
+      "active_B": "329",
+      "registered_B": "0",
+      "disabled_B": "0"
+    },
+    {
+      "stage": "bridges-three",
+      "loaded_A": "25",
+      "loaded_B": "25",
+      "active_A": "329",
+      "active_B": "329",
+      "registered_B": "0",
+      "disabled_B": "0"
+    },
+    {
+      "stage": "bridge-tram-36-substeps",
+      "loaded_A": "25",
+      "loaded_B": "25",
+      "active_A": "329",
+      "active_B": "329",
+      "registered_B": "0",
+      "disabled_B": "0"
+    },
+    {
+      "stage": "bridge-remote-unready",
+      "loaded_A": "25",
+      "loaded_B": "25",
+      "active_A": "329",
+      "active_B": "329",
+      "registered_B": "0",
+      "disabled_B": "0"
+    },
+    {
+      "stage": "bridges-release",
+      "loaded_A": "25",
+      "loaded_B": "25",
+      "active_A": "329",
+      "active_B": "329",
+      "registered_B": "0",
+      "disabled_B": "0"
+    },
+    {
+      "stage": "primary-teleport",
+      "loaded_A": "25",
+      "loaded_B": "7",
+      "active_A": "443",
+      "active_B": "155",
+      "registered_B": "0",
+      "disabled_B": "0"
+    },
+    {
+      "stage": "teleport-release",
+      "loaded_A": "25",
+      "loaded_B": "7",
+      "active_A": "443",
+      "active_B": "155",
+      "registered_B": "0",
+      "disabled_B": "0"
+    },
+    {
+      "stage": "clear-empty",
+      "loaded_A": "0",
+      "loaded_B": "0",
+      "active_A": "0",
+      "active_B": "0",
+      "registered_B": "0",
+      "disabled_B": "0"
+    }
+  ],
+  "image_A": 48,
+  "image_B": 48,
+  "image_matches": 48,
+  "image_max_channel": 1,
+  "image_max_significant": 0,
+  "image_max_changed": 73
+}

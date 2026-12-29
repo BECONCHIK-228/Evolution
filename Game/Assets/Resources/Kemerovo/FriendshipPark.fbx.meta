@@ -1,0 +1,376 @@
+fileFormatVersion: 2
+guid: 2a948527997d4788991dd428d8be0e3c
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_Branches
+    second: {fileID: 2100000, guid: 1a0a853b8e2b49afb7cc4befe4bae5ec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_Brick
+    second: {fileID: 2100000, guid: 94d07d3d744e4691a8aa4edbe5be5db8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_Burgundy
+    second: {fileID: 2100000, guid: bef9c7c62058448f9ae2e5a517644ab2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_Gravel
+    second: {fileID: 2100000, guid: 62b78c3c6b1a41a788be0421a696e8ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_Turf
+    second: {fileID: 2100000, guid: 8471f909664b4ed1b5bdd3250c4e26b7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_bark
+    second: {fileID: 2100000, guid: a7dbda29207a34eb0bdc1e56f0d20111, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_bench
+    second: {fileID: 2100000, guid: 1dc7fb8e0179043008557d1ecadefb28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_black
+    second: {fileID: 2100000, guid: 54f893a160da74c5ca5a50502bf73c23, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_bronze
+    second: {fileID: 2100000, guid: 663a0ce9b29c84b0eb28a5f15de18208, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_bronzeDark
+    second: {fileID: 2100000, guid: a5414105f51c643c79f23d070943a8c4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_bronzeLight
+    second: {fileID: 2100000, guid: a859c7cf0afaa4a058bc209c1fcc0d65, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_bronzeMemorial
+    second: {fileID: 2100000, guid: 8c2b2aa8c89a643ea8ead804691ad0d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_bud
+    second: {fileID: 2100000, guid: b1251c9c991f343959b12fc611ae5fe1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_clay
+    second: {fileID: 2100000, guid: f9d782a80433742b4ada89c425e348d5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_collision
+    second: {fileID: 2100000, guid: 4f70ca580115345198f61167fb675b50, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_concrete
+    second: {fileID: 2100000, guid: 6141a5af3fcd34fd48b6d6e3efaf60ed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_concretePale
+    second: {fileID: 2100000, guid: e7c12a2a442f641a38e987a824965fcd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_constructionFence
+    second: {fileID: 2100000, guid: c14d8b252f78c4b9aa0253972e127d7a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_cream
+    second: {fileID: 2100000, guid: f1a2b7798a7f44a43818f8812b5c503e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_curb
+    second: {fileID: 2100000, guid: 22d6ada0a967e47c99be09235b7377c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_darkMetal
+    second: {fileID: 2100000, guid: 0d924eb9ce4b34ae8aa6bd293dca03d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_flowerPot
+    second: {fileID: 2100000, guid: 7eca0822792a048db94ca5a0886e9a8b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_foliage
+    second: {fileID: 2100000, guid: 94303bc206d8743de8f538d979a6ecad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_glass
+    second: {fileID: 2100000, guid: 42291a4c9518d4c21828b96957d14093, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_gold
+    second: {fileID: 2100000, guid: 3c97e12a0b82242f9949eb2115fc81db, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_granite
+    second: {fileID: 2100000, guid: 1bd8f14e1b8684c2895ba7bf954a199e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_groove
+    second: {fileID: 2100000, guid: 3b6cd1cb275ab4c76813520a2dbaeaba, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_iron
+    second: {fileID: 2100000, guid: 58f723dedb6914f2cab669a59b448f1c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_leafDark
+    second: {fileID: 2100000, guid: 5b0eedbdfe1d24887b6da552623f91b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_leafLight
+    second: {fileID: 2100000, guid: d49ad8e8f5e3640a689e1bd62b34cb20, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_oak
+    second: {fileID: 2100000, guid: ce2436397034b405a955f870e1d211c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_orange
+    second: {fileID: 2100000, guid: ae7e97fd4eb124ed1a2608ab2afc02cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_paleRoof
+    second: {fileID: 2100000, guid: 2f7b6d94905f84a5b9341a649af7db8a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_pavingA
+    second: {fileID: 2100000, guid: a44945ace7c3141a6a022699b50b1fa0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_pavingB
+    second: {fileID: 2100000, guid: 1acc0e73ffc7e41e8ad3cc1859762e0d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_pavingC
+    second: {fileID: 2100000, guid: 35f77b85995144f158bb8bd7685a37d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_pineBark
+    second: {fileID: 2100000, guid: 7acee4527255e4a0397c01b6a95fcff5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_pink
+    second: {fileID: 2100000, guid: b0616af58f66e4fc8863fb4dd3c7d19e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_plate
+    second: {fileID: 2100000, guid: 8878a93fe66aa4c0b8d810b056a2f0dc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_red
+    second: {fileID: 2100000, guid: 0d19bd0a7794c4fd3ad628981d33d102, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_redPlay
+    second: {fileID: 2100000, guid: d507343f04ff848d389c74c46c098526, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_ridge
+    second: {fileID: 2100000, guid: 0c8dad37a8dc64d639c426f80d416ecd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_roof
+    second: {fileID: 2100000, guid: 008348c49aee545d4a4cb3aac5db336b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_rubber
+    second: {fileID: 2100000, guid: e301838d92c434e4db2ecfc61c877b1f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_sand
+    second: {fileID: 2100000, guid: d1a25ca84681641559f3bae82a779d7c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_slate
+    second: {fileID: 2100000, guid: c576a9b26bbca484780ed5ca956f4d98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_snow
+    second: {fileID: 2100000, guid: 0eccaa61a83694f999dfd3371e30e8f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_soil
+    second: {fileID: 2100000, guid: cb31e87b525d14b919532759715a7bc2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_stone
+    second: {fileID: 2100000, guid: eb5fc450cd99441bebdb1e6602489b67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_tin
+    second: {fileID: 2100000, guid: 31aca02fbb2474bec80392e9ce194a28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_wood
+    second: {fileID: 2100000, guid: 17fa200bb6ece4e2fba930ab0b5541db, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_yellow
+    second: {fileID: 2100000, guid: e120cc5347b72448c99e7d8e49e062d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FP_yellowPlay
+    second: {fileID: 2100000, guid: a66e6faedddae47fd98e6459acb914d1, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

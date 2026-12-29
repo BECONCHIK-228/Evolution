@@ -1,0 +1,97 @@
+{
+  "benchmark": "Unity Editor batch camera.Render 1280x720 Metal + 1pixel AsyncGPUReadback; in-memory 55m three strokes, readback sync not player FPS",
+  "versions": {
+    "CityLawn": {
+      "pre": "34db9ec86da85ea0615201d3dba389162bc2393a760a55a3a357d60853725241",
+      "post": "993a9e0f58f550a4956e996e091a579145eed7799c023d197727f45bd0058abd"
+    },
+    "CityChunk": {
+      "pre": "7d15ae51b598b4f79edb1b14774662c96211b50f9ab56fc853d82ba672105bfd",
+      "post": "c2cc7e41a5fd802a1f3cc1e7de2b4bfe62aa6e77de6e290c1c566c8d3ef11f50"
+    }
+  },
+  "strokes": {
+    "before": "lawn 8680 238.827 6.833 ms; scratch no StreetRevision published.\nfield 1082 147.360 0.867 ms; scratch no StreetRevision published.\n",
+    "after": "lawn 8680 168.761 6.766 ms; scratch no StreetRevision published.\nfield 1082 146.985 0.835 ms; scratch no StreetRevision published.\n"
+  },
+  "lifetime": {
+    "before": "shared=False; first chunk removed=True; second remains=True; surviving triangles=4440\n",
+    "after": "shared=True; first chunk removed=True; second remains=True; surviving triangles=4440\n"
+  },
+  "regions": {
+    "lawn": {
+      "layoutExact": true,
+      "placements": 8680,
+      "beforeMesh": "LawnBlue,2893,5,4440,11100,0.055,True\nLawnFine,2893,5,4440,11100,0.055,True\nLawnFresh,2894,5,4440,11100,0.055,True\n",
+      "afterMesh": "LawnBlue,2893,3,4440,11100,0.055,True\nLawnFine,2893,3,4440,11100,0.055,True\nLawnFresh,2894,3,4440,11100,0.055,True\n",
+      "framesExact": {
+        "lawn-0.png": true,
+        "lawn-14.png": true,
+        "lawn-29.png": true
+      },
+      "samples": {
+        "pre": [
+          {
+            "repeat": 0,
+            "mean": 25.972106666666665,
+            "p95": 28.501794999999998
+          },
+          {
+            "repeat": 1,
+            "mean": 25.33536,
+            "p95": 27.46071
+          }
+        ],
+        "post": [
+          {
+            "repeat": 0,
+            "mean": 23.46854666666667,
+            "p95": 26.307704999999995
+          },
+          {
+            "repeat": 1,
+            "mean": 23.15237,
+            "p95": 24.73671
+          }
+        ]
+      }
+    },
+    "field": {
+      "layoutExact": true,
+      "placements": 1082,
+      "beforeMesh": "FieldFescue,361,5,2232,4956,0.04,True\nFieldReed,360,5,2232,4956,0.04,True\nFieldTimothy,361,5,2232,4956,0.04,True\n",
+      "afterMesh": "FieldFescue,361,3,2232,4956,0.04,True\nFieldReed,360,3,2232,4956,0.04,True\nFieldTimothy,361,3,2232,4956,0.04,True\n",
+      "framesExact": {
+        "field-0.png": true,
+        "field-14.png": true,
+        "field-29.png": true
+      },
+      "samples": {
+        "pre": [
+          {
+            "repeat": 0,
+            "mean": 9.075333333333333,
+            "p95": 11.001929999999998
+          },
+          {
+            "repeat": 1,
+            "mean": 6.826643333333333,
+            "p95": 9.771374999999999
+          }
+        ],
+        "post": [
+          {
+            "repeat": 0,
+            "mean": 5.82825,
+            "p95": 8.03272
+          },
+          {
+            "repeat": 1,
+            "mean": 6.86813,
+            "p95": 8.62924
+          }
+        ]
+      }
+    }
+  }
+}

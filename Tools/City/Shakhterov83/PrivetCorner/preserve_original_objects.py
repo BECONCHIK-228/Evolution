@@ -48,7 +48,7 @@ for name,b in batches.items():
  old=baseMeshes.get(bn)
  if old is None:continue
  if name.startswith('Privet_'):continue
- if name.startswith('north-outer-6-balconies__') or bn=='EntrySteps_Collision':
+ if name.startswith(('north-outer-6-balconies__','Avenue_Balcony_05__')) or bn=='EntrySteps_Collision':
   result=filtered_mixed(old,b,6 if bn=='EntrySteps_Collision' else 0);b.update(result);mixed.append((name,len(result['f'])))
  elif name=='RetailEmblems__signWhite':
   # The discarded old Siberian zig-zags occurred at the end of this exact batch.

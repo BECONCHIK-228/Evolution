@@ -1,0 +1,295 @@
+{
+  "scope": "Unity Editor Play, Mac M2/Metal; native steady views, actual tram and 3.6km synthetic accelerated frame-sampled TramJourney; not Windows Player or heat/fps guarantee. Current candidate V3 measured, acceptance by root/integrator.",
+  "contract": "/tmp/Evolution-PhysicsWorld-20261229/results/PHYSICS_INTEREST_CONTRACT.md",
+  "world_source_shas": {
+    "CityPhysicsWorld.cs": "6f56b59b1641bb9c181d2c878b09f148171a305721db4d1c5c68533d55e3bfb0",
+    "CityPhysicsWorld.cs.meta": "b4ad9a2cff26d88a88f2bb6915107d099e7e067f01e5eb12302c0fd65f872213",
+    "CityThirdPerson.cs": "5158de7eccfb1f3850c899846ac45bd9c1536a3ec5b971bdee7b6be279a0638c",
+    "CityWorld.cs": "e68ee7a814dd14583e9c46a02cc708393615edc7dc51ebee48daa99ffdeebf19",
+    "TramDriver.cs": "d4f9e30ee5b13a68061dc752d747a053245bcbe6797c5140d5708c308227481b"
+  },
+  "cold": {
+    "cold-play-A1": {
+      "csv": "/tmp/Evolution-PhysicsInterest-20261229/results/cold-play-A1/cold-play.csv",
+      "mean_ms": 1.5640954966070326,
+      "p95_ms": 1.7029,
+      "p99_ms": 8.3232,
+      "max_ms": 838.6748,
+      "over100ms": 3,
+      "gc_bytes_per_frame_mean": 115443.10240592227,
+      "unity_allocated_peak_mib": 1000.5138311386108,
+      "unity_reserved_peak_mib": 1243.7669143676758,
+      "rss_peak_mib": 1526.234375,
+      "missing_tile_frames": 24,
+      "near_missing_max": 0,
+      "ground_misses": 0
+    },
+    "cold-play-A2": {
+      "csv": "/tmp/Evolution-PhysicsInterest-20261229/results/cold-play-A2/cold-play.csv",
+      "mean_ms": 1.5140837754472547,
+      "p95_ms": 1.8998,
+      "p99_ms": 8.718,
+      "max_ms": 680.5045,
+      "over100ms": 3,
+      "gc_bytes_per_frame_mean": 115442.98766193708,
+      "unity_allocated_peak_mib": 999.069827079773,
+      "unity_reserved_peak_mib": 1258.6095809936523,
+      "rss_peak_mib": 1746.125,
+      "missing_tile_frames": 24,
+      "near_missing_max": 0,
+      "ground_misses": 0
+    },
+    "cold-play-A3": {
+      "csv": "/tmp/Evolution-PhysicsInterest-20261229/results/cold-play-A3/cold-play.csv",
+      "mean_ms": 1.596902467612585,
+      "p95_ms": 2.0954,
+      "p99_ms": 8.9253,
+      "max_ms": 805.8311,
+      "over100ms": 3,
+      "gc_bytes_per_frame_mean": 115443.13942011104,
+      "unity_allocated_peak_mib": 1000.3286504745483,
+      "unity_reserved_peak_mib": 1259.636375427246,
+      "rss_peak_mib": 1591.265625,
+      "missing_tile_frames": 24,
+      "near_missing_max": 0,
+      "ground_misses": 0
+    },
+    "cold-play-A4": {
+      "csv": "/tmp/Evolution-PhysicsInterest-20261229/results/cold-play-A4/cold-play.csv",
+      "mean_ms": 1.5293077112893276,
+      "p95_ms": 2.0767,
+      "p99_ms": 8.538,
+      "max_ms": 680.8712,
+      "over100ms": 3,
+      "gc_bytes_per_frame_mean": 115442.99753238741,
+      "unity_allocated_peak_mib": 999.4738492965698,
+      "unity_reserved_peak_mib": 1242.6164932250977,
+      "rss_peak_mib": 1758.65625,
+      "missing_tile_frames": 24,
+      "near_missing_max": 0,
+      "ground_misses": 0
+    },
+    "CandidateV3-cold1": {
+      "csv": "/tmp/Evolution-PhysicsInterest-20261229/results/CandidateV3-cold1/cold-play.csv",
+      "mean_ms": 1.4769806909315237,
+      "p95_ms": 2.1785,
+      "p99_ms": 8.5362,
+      "max_ms": 652.9418,
+      "over100ms": 2,
+      "gc_bytes_per_frame_mean": 115539.0333127699,
+      "unity_allocated_peak_mib": 986.8643779754639,
+      "unity_reserved_peak_mib": 1235.0798568725586,
+      "rss_peak_mib": 1329.3125,
+      "missing_tile_frames": 24,
+      "near_missing_max": 0,
+      "ground_misses": 0
+    },
+    "CandidateV3-cold2": {
+      "csv": "/tmp/Evolution-PhysicsInterest-20261229/results/CandidateV3-cold2/cold-play.csv",
+      "mean_ms": 1.4915354719309069,
+      "p95_ms": 1.9099,
+      "p99_ms": 8.6303,
+      "max_ms": 672.441,
+      "over100ms": 2,
+      "gc_bytes_per_frame_mean": 115539.02220851327,
+      "unity_allocated_peak_mib": 985.1750755310059,
+      "unity_reserved_peak_mib": 1240.852424621582,
+      "rss_peak_mib": 1570.921875,
+      "missing_tile_frames": 24,
+      "near_missing_max": 0,
+      "ground_misses": 0
+    }
+  },
+  "ordinary": {
+    "system-Aactive": {
+      "csv": "/tmp/Evolution-PhysicsInterest-20261229/results/system-Aactive/play.csv",
+      "phases": {
+        "raduga": {
+          "mean_ms": 4.719056,
+          "p95_ms": 7.5777,
+          "p99_ms": 22.0118,
+          "max_ms": 46.9585,
+          "gc_bytes_per_frame_mean": 49711.1
+        },
+        "park": {
+          "mean_ms": 5.307864,
+          "p95_ms": 9.3643,
+          "p99_ms": 28.6016,
+          "max_ms": 29.3837,
+          "gc_bytes_per_frame_mean": 64638.2
+        },
+        "stream": {
+          "mean_ms": 8.734863095238095,
+          "p95_ms": 25.1268,
+          "p99_ms": 78.3308,
+          "max_ms": 78.3308,
+          "gc_bytes_per_frame_mean": 690796.380952381
+        },
+        "tram_normal": {
+          "mean_ms": 9.846463333333332,
+          "p95_ms": 11.9143,
+          "p99_ms": 13.6343,
+          "max_ms": 14.3466,
+          "gc_bytes_per_frame_mean": 947.6333333333333
+        }
+      }
+    },
+    "system-Aactive2": {
+      "csv": "/tmp/Evolution-PhysicsInterest-20261229/results/system-Aactive2/play.csv",
+      "phases": {
+        "raduga": {
+          "mean_ms": 4.593004,
+          "p95_ms": 7.4612,
+          "p99_ms": 22.0029,
+          "max_ms": 45.1738,
+          "gc_bytes_per_frame_mean": 49710.58
+        },
+        "park": {
+          "mean_ms": 5.083755,
+          "p95_ms": 8.6974,
+          "p99_ms": 28.3196,
+          "max_ms": 30.9605,
+          "gc_bytes_per_frame_mean": 64638.76
+        },
+        "stream": {
+          "mean_ms": 8.162090476190476,
+          "p95_ms": 23.5069,
+          "p99_ms": 73.5075,
+          "max_ms": 73.5075,
+          "gc_bytes_per_frame_mean": 690795.5238095238
+        },
+        "tram_normal": {
+          "mean_ms": 9.555547777777777,
+          "p95_ms": 10.9026,
+          "p99_ms": 11.5202,
+          "max_ms": 11.5955,
+          "gc_bytes_per_frame_mean": 947.2555555555556
+        }
+      }
+    },
+    "system-Aactive3": {
+      "csv": "/tmp/Evolution-PhysicsInterest-20261229/results/system-Aactive3/play.csv",
+      "phases": {
+        "raduga": {
+          "mean_ms": 4.620928,
+          "p95_ms": 7.9607,
+          "p99_ms": 22.2053,
+          "max_ms": 45.3472,
+          "gc_bytes_per_frame_mean": 49711.1
+        },
+        "park": {
+          "mean_ms": 5.17602,
+          "p95_ms": 8.7889,
+          "p99_ms": 30.1614,
+          "max_ms": 30.6146,
+          "gc_bytes_per_frame_mean": 64638.32
+        },
+        "stream": {
+          "mean_ms": 8.497776190476191,
+          "p95_ms": 25.877,
+          "p99_ms": 76.9304,
+          "max_ms": 76.9304,
+          "gc_bytes_per_frame_mean": 690795.5238095238
+        },
+        "tram_normal": {
+          "mean_ms": 9.689394444444444,
+          "p95_ms": 10.9777,
+          "p99_ms": 11.5984,
+          "max_ms": 11.7865,
+          "gc_bytes_per_frame_mean": 947.5888888888888
+        }
+      }
+    },
+    "CandidateV3-system": {
+      "csv": "/tmp/Evolution-PhysicsInterest-20261229/results/CandidateV3-system/play.csv",
+      "phases": {
+        "raduga": {
+          "mean_ms": 4.984121,
+          "p95_ms": 7.8676,
+          "p99_ms": 23.6168,
+          "max_ms": 48.4338,
+          "gc_bytes_per_frame_mean": 49711.1
+        },
+        "park": {
+          "mean_ms": 5.488763,
+          "p95_ms": 9.5896,
+          "p99_ms": 28.3221,
+          "max_ms": 31.4396,
+          "gc_bytes_per_frame_mean": 64642.8
+        },
+        "stream": {
+          "mean_ms": 8.238325,
+          "p95_ms": 24.6447,
+          "p99_ms": 76.6135,
+          "max_ms": 76.6135,
+          "gc_bytes_per_frame_mean": 690890.0476190476
+        },
+        "tram_normal": {
+          "mean_ms": 11.044413333333333,
+          "p95_ms": 12.8671,
+          "p99_ms": 14.7082,
+          "max_ms": 15.7397,
+          "gc_bytes_per_frame_mean": 950.4555555555555
+        }
+      }
+    },
+    "CandidateV3-system2": {
+      "csv": "/tmp/Evolution-PhysicsInterest-20261229/results/CandidateV3-system2/play.csv",
+      "phases": {
+        "raduga": {
+          "mean_ms": 4.558808,
+          "p95_ms": 7.9945,
+          "p99_ms": 21.6928,
+          "max_ms": 45.1046,
+          "gc_bytes_per_frame_mean": 49710.58
+        },
+        "park": {
+          "mean_ms": 5.063698,
+          "p95_ms": 8.8241,
+          "p99_ms": 27.9427,
+          "max_ms": 29.799,
+          "gc_bytes_per_frame_mean": 64643.22
+        },
+        "stream": {
+          "mean_ms": 8.112082142857142,
+          "p95_ms": 23.0686,
+          "p99_ms": 74.5129,
+          "max_ms": 74.5129,
+          "gc_bytes_per_frame_mean": 690889.4285714285
+        },
+        "tram_normal": {
+          "mean_ms": 9.70888,
+          "p95_ms": 10.9045,
+          "p99_ms": 11.7062,
+          "max_ms": 11.9965,
+          "gc_bytes_per_frame_mean": 948.0777777777778
+        }
+      }
+    }
+  },
+  "ride": {
+    "samples": 768,
+    "ray_probes": 450,
+    "bad_count": 0,
+    "bad_examples": [],
+    "review_counts": {},
+    "images": {
+      "ride-Test1000.png": {
+        "changed": 0,
+        "over4": 0,
+        "max": 0
+      },
+      "ride-Test300.png": {
+        "changed": 0,
+        "over4": 0,
+        "max": 0
+      },
+      "ride-Normal80.png": {
+        "changed": 0,
+        "over4": 0,
+        "max": 0
+      }
+    }
+  },
+  "notes": "First V3 ordinary cab slower but reverse matched B2/A3; no stable regression shown by repeat. V3 two cold peaks below four A samples and allocated 12\u201315MiB lower; RSS unstable. Strict 4 reviewed house models, 30 colliders/513k triangles only. Actual dynamic guard and independent movement gate passed; malformed registered radius/speed/brake collider policy fail-open, readiness false contract edge not corrected in frozen source."
+}

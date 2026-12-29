@@ -1,0 +1,237 @@
+{
+  "metric": "Unity Editor process peak per phase, MiB. Measurements do not represent Windows Player RAM, system heat or power. ordered A, B3, A, B3",
+  "scenarios": {
+    "memory-A": {
+      "normal80": {
+        "peak": {
+          "unity_allocated": 996.18,
+          "unity_reserved": 1240.97,
+          "managed_used": 732.4,
+          "rss": 1743.48
+        },
+        "after_clear": {
+          "unity_allocated": 981.74,
+          "unity_reserved": 1240.97,
+          "managed_used": 616.8,
+          "rss": 1635.56
+        }
+      },
+      "reverse_0": {
+        "peak": {
+          "unity_allocated": 1112.93,
+          "unity_reserved": 1370.59,
+          "managed_used": 726.84,
+          "rss": 1636.55
+        },
+        "after_clear": {
+          "unity_allocated": 1098.43,
+          "unity_reserved": 1370.59,
+          "managed_used": 640.75,
+          "rss": 1535.55
+        }
+      },
+      "reverse_1": {
+        "peak": {
+          "unity_allocated": 1230.67,
+          "unity_reserved": 1466.21,
+          "managed_used": 745.89,
+          "rss": 1535.55
+        },
+        "after_clear": {
+          "unity_allocated": 1216.12,
+          "unity_reserved": 1466.2,
+          "managed_used": 654.91,
+          "rss": 1399.55
+        }
+      },
+      "reverse_2": {
+        "peak": {
+          "unity_allocated": 1346.55,
+          "unity_reserved": 1593.82,
+          "managed_used": 777.57,
+          "rss": 1399.55
+        },
+        "after_clear": {
+          "unity_allocated": 1332.12,
+          "unity_reserved": 1593.81,
+          "managed_used": 777.57,
+          "rss": 1343.16
+        }
+      }
+    },
+    "memory-B3": {
+      "normal80": {
+        "peak": {
+          "unity_allocated": 996.51,
+          "unity_reserved": 1240.99,
+          "managed_used": 755.0,
+          "rss": 1809.12
+        },
+        "after_clear": {
+          "unity_allocated": 981.66,
+          "unity_reserved": 1240.99,
+          "managed_used": 629.54,
+          "rss": 1787.5
+        }
+      },
+      "reverse_0": {
+        "peak": {
+          "unity_allocated": 1091.06,
+          "unity_reserved": 1320.75,
+          "managed_used": 666.98,
+          "rss": 1787.75
+        },
+        "after_clear": {
+          "unity_allocated": 1076.52,
+          "unity_reserved": 1320.73,
+          "managed_used": 666.98,
+          "rss": 1762.83
+        }
+      },
+      "reverse_1": {
+        "peak": {
+          "unity_allocated": 1186.97,
+          "unity_reserved": 1432.48,
+          "managed_used": 694.47,
+          "rss": 1762.83
+        },
+        "after_clear": {
+          "unity_allocated": 1172.33,
+          "unity_reserved": 1432.46,
+          "managed_used": 694.47,
+          "rss": 1713.02
+        }
+      },
+      "reverse_2": {
+        "peak": {
+          "unity_allocated": 1280.92,
+          "unity_reserved": 1530.2,
+          "managed_used": 733.52,
+          "rss": 1713.02
+        },
+        "after_clear": {
+          "unity_allocated": 1266.3,
+          "unity_reserved": 1530.18,
+          "managed_used": 733.52,
+          "rss": 1700.78
+        }
+      }
+    },
+    "memory-pairA": {
+      "normal80": {
+        "peak": {
+          "unity_allocated": 996.2,
+          "unity_reserved": 1240.92,
+          "managed_used": 737.11,
+          "rss": 1626.89
+        },
+        "after_clear": {
+          "unity_allocated": 981.72,
+          "unity_reserved": 1240.92,
+          "managed_used": 628.32,
+          "rss": 1626.89
+        }
+      },
+      "reverse_0": {
+        "peak": {
+          "unity_allocated": 1112.95,
+          "unity_reserved": 1370.55,
+          "managed_used": 755.1,
+          "rss": 1628.06
+        },
+        "after_clear": {
+          "unity_allocated": 1098.45,
+          "unity_reserved": 1370.55,
+          "managed_used": 755.1,
+          "rss": 1394.86
+        }
+      },
+      "reverse_1": {
+        "peak": {
+          "unity_allocated": 1230.69,
+          "unity_reserved": 1466.17,
+          "managed_used": 790.34,
+          "rss": 1394.86
+        },
+        "after_clear": {
+          "unity_allocated": 1216.21,
+          "unity_reserved": 1466.16,
+          "managed_used": 747.12,
+          "rss": 1266.75
+        }
+      },
+      "reverse_2": {
+        "peak": {
+          "unity_allocated": 1346.52,
+          "unity_reserved": 1593.78,
+          "managed_used": 819.64,
+          "rss": 1266.75
+        },
+        "after_clear": {
+          "unity_allocated": 1332.08,
+          "unity_reserved": 1593.77,
+          "managed_used": 744.67,
+          "rss": 1209.41
+        }
+      }
+    },
+    "memory-pairB": {
+      "normal80": {
+        "peak": {
+          "unity_allocated": 994.19,
+          "unity_reserved": 1239.89,
+          "managed_used": 707.9,
+          "rss": 1870.91
+        },
+        "after_clear": {
+          "unity_allocated": 979.35,
+          "unity_reserved": 1239.89,
+          "managed_used": 647.85,
+          "rss": 1832.58
+        }
+      },
+      "reverse_0": {
+        "peak": {
+          "unity_allocated": 1088.75,
+          "unity_reserved": 1319.65,
+          "managed_used": 684.68,
+          "rss": 1938.53
+        },
+        "after_clear": {
+          "unity_allocated": 1074.18,
+          "unity_reserved": 1319.63,
+          "managed_used": 684.68,
+          "rss": 1872.14
+        }
+      },
+      "reverse_1": {
+        "peak": {
+          "unity_allocated": 1184.62,
+          "unity_reserved": 1431.32,
+          "managed_used": 724.59,
+          "rss": 1872.14
+        },
+        "after_clear": {
+          "unity_allocated": 1169.98,
+          "unity_reserved": 1431.32,
+          "managed_used": 724.59,
+          "rss": 1733.44
+        }
+      },
+      "reverse_2": {
+        "peak": {
+          "unity_allocated": 1278.58,
+          "unity_reserved": 1529.07,
+          "managed_used": 763.24,
+          "rss": 1733.44
+        },
+        "after_clear": {
+          "unity_allocated": 1263.94,
+          "unity_reserved": 1529.04,
+          "managed_used": 763.24,
+          "rss": 1699.31
+        }
+      }
+    }
+  }
+}

@@ -306,25 +306,44 @@ namespace Panos.CityEditor
                 return "Тротуары";
             return name is "Вода" or "Томь · вода" ? "Вода" : null;
         }
-        private bool hadHidden;
+        private readonly HashSet<string> appliedBaseLayers = new(), appliedPropLayers = new();
+        private readonly HashSet<CityChunk> layerChunks = new();
+        private int layerPropCount = -1;
+
         private void ApplyLayers()
         {
-            if (!hadHidden && invisible.Count == 0 && baseHidden.Count == 0)
-                return;
-            foreach (var cell in world.LoadedChunks)
-                foreach (Transform child in cell.transform)
+            bool surfaces = baseHidden.Count != 0 || appliedBaseLayers.Count != 0;
+            bool objects = invisible.Count != 0 || appliedPropLayers.Count != 0;
+            if (!surfaces && !objects) return;
+
+            // Rebuilding a tile can replace it without changing LoadedCount.
+            // Flying over a stationary set of tiles should not visit every plant.
+            if ((!objects || layerPropCount == world.Street.props.Count) && appliedBaseLayers.SetEquals(baseHidden) &&
+                appliedPropLayers.SetEquals(invisible) && layerChunks.SetEquals(world.LoadedChunks)) return;
+
+            if (surfaces)
+                foreach (var cell in world.LoadedChunks)
+                    foreach (Transform child in cell.transform)
+                    {
+                        var name = SurfaceLayer(child.name);
+                        if (name != null && child.gameObject.activeSelf == baseHidden.Contains(name))
+                            child.gameObject.SetActive(!child.gameObject.activeSelf);
+                    }
+            if (objects)
+                foreach (var p in world.Street.props)
                 {
-                    var name = SurfaceLayer(child.name);
-                    if (name != null && child.gameObject.activeSelf == baseHidden.Contains(name))
-                        child.gameObject.SetActive(!child.gameObject.activeSelf);
+                    var chunk = world.LoadedChunk(world.CellAt(p.position));
+                    if (chunk && chunk.Props.TryGetValue(p.id, out var root) && root.gameObject.activeSelf == invisible.Contains(Layer(p)))
+                        root.gameObject.SetActive(!root.gameObject.activeSelf);
                 }
-            hadHidden = invisible.Count > 0 || baseHidden.Count > 0;
-            foreach (var p in world.Street.props)
-            {
-                var chunk = world.LoadedChunk(world.CellAt(p.position));
-                if (chunk && chunk.Props.TryGetValue(p.id, out var root) && root.gameObject.activeSelf == invisible.Contains(Layer(p)))
-                    root.gameObject.SetActive(!root.gameObject.activeSelf);
-            }
+
+            appliedBaseLayers.Clear();
+            appliedBaseLayers.UnionWith(baseHidden);
+            appliedPropLayers.Clear();
+            appliedPropLayers.UnionWith(invisible);
+            layerChunks.Clear();
+            if (baseHidden.Count != 0 || invisible.Count != 0) layerChunks.UnionWith(world.LoadedChunks);
+            layerPropCount = world.Street.props.Count;
         }
 
         private void PlaceBatch(List<Prop> batch)

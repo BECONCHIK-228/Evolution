@@ -96,13 +96,41 @@ namespace Panos.City
         private static Vector3 Sample(Road road, float station)
         {
             var points = road.Points;
-            for (int i = 1; i < points.Length; i++)
+            // Each cross section samples the same axis for lanes, curbs, rails and wires.
+            // Road construction replaces the points array when the alignment changes.
+            if (road.stationSource != points)
             {
-                float a = Station(points[i - 1]), b = Station(points[i]);
+                road.stations = new float[points.Length];
+                road.orderedStations = true;
+                for (int i = 0; i < points.Length; i++)
+                {
+                    road.stations[i] = Station(points[i]);
+                    if (i > 0 && road.stations[i] - road.stations[i - 1] < .00001f)
+                        road.orderedStations = false;
+                }
+                road.stationSource = points;
+            }
+            var stations = road.stations;
+            int first = 1;
+            if (road.orderedStations)
+            {
+                // Lower bound preserves the earlier segment at a shared endpoint.
+                int end = points.Length;
+                while (first < end)
+                {
+                    int mid = (first + end) / 2;
+                    if (stations[mid] < station) first = mid + 1;
+                    else end = mid;
+                }
+                if (station < stations[0]) return points[0];
+            }
+            for (int i = first; i < points.Length; i++)
+            {
+                float a = stations[i - 1], b = stations[i];
                 if (station < Mathf.Min(a, b) || station > Mathf.Max(a, b) || Mathf.Abs(b - a) < .00001f) continue;
                 return Vector3.Lerp(points[i - 1], points[i], (station - a) / (b - a));
             }
-            return Mathf.Abs(Station(points[0]) - station) < Mathf.Abs(Station(points[^1]) - station) ? points[0] : points[^1];
+            return Mathf.Abs(stations[0] - station) < Mathf.Abs(stations[^1] - station) ? points[0] : points[^1];
         }
 
         private static Vector3 Across(Road road, float station)

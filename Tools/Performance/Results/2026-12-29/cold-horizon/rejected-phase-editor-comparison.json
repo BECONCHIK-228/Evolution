@@ -1,0 +1,150 @@
+{
+  "A1": {
+    "cold": {
+      "ticks": 4,
+      "max_ms": 793.4229,
+      "p95_ms": 793.4229,
+      "mean_ms": 238.672275,
+      "median_ms": 80.0043,
+      "sum_stream_ms": 954.6891,
+      "max_near_missing": 0,
+      "missing_frames": 3,
+      "missing_tileframes": 6,
+      "heavy_ready_tick": 1,
+      "allocated_peak_mib": 816.256519317627,
+      "largest_steps": [
+        [
+          "",
+          793.4229
+        ],
+        [
+          "",
+          149.0259
+        ],
+        [
+          "",
+          10.9827
+        ],
+        [
+          "",
+          1.2576
+        ]
+      ]
+    },
+    "warm": {
+      "ticks": 3,
+      "max_ms": 338.642,
+      "p95_ms": 338.642,
+      "mean_ms": 118.13903333333333,
+      "median_ms": 9.1466,
+      "sum_stream_ms": 354.4171,
+      "max_near_missing": 0,
+      "missing_frames": 2,
+      "missing_tileframes": 5,
+      "heavy_ready_tick": 1,
+      "allocated_peak_mib": 1050.6602716445923,
+      "largest_steps": [
+        [
+          "",
+          338.642
+        ],
+        [
+          "",
+          9.1466
+        ],
+        [
+          "",
+          6.6285
+        ]
+      ]
+    },
+    "geometry_hashes": [
+      "CC42BA7AE5F7F951CF0F060BC35D5141E3478933CE36513A56A11DB62D887295",
+      "CC42BA7AE5F7F951CF0F060BC35D5141E3478933CE36513A56A11DB62D887295"
+    ]
+  },
+  "B2": {
+    "cold": {
+      "ticks": 77,
+      "max_ms": 106.584,
+      "p95_ms": 48.2821,
+      "mean_ms": 15.218903896103896,
+      "median_ms": 8.2587,
+      "sum_stream_ms": 1171.8556,
+      "max_near_missing": 0,
+      "missing_frames": 76,
+      "missing_tileframes": 222,
+      "heavy_ready_tick": 69,
+      "allocated_peak_mib": 818.2975082397461,
+      "largest_steps": [
+        [
+          "park-load-model",
+          106.584
+        ],
+        [
+          "house/350955214848",
+          74.3025
+        ],
+        [
+          "house/191090321408",
+          66.2799
+        ],
+        [
+          "PrepareMinersSouthStage:decode",
+          48.2821
+        ],
+        [
+          "raduga-extension",
+          45.2641
+        ],
+        [
+          "house/89918258176",
+          40.8489
+        ]
+      ]
+    },
+    "warm": {
+      "ticks": 45,
+      "max_ms": 47.7677,
+      "p95_ms": 30.5485,
+      "mean_ms": 10.501497777777777,
+      "median_ms": 7.4471,
+      "sum_stream_ms": 472.5674000000001,
+      "max_near_missing": 0,
+      "missing_frames": 44,
+      "missing_tileframes": 132,
+      "heavy_ready_tick": 43,
+      "allocated_peak_mib": 1055.2347116470337,
+      "largest_steps": [
+        [
+          "PrepareMinersSouthStage:decode",
+          47.7677
+        ],
+        [
+          "raduga-extension",
+          35.0212
+        ],
+        [
+          "PrepareTsimlyanskayaStage:part/walkway_Walk",
+          30.5485
+        ],
+        [
+          "PrepareTsimlyanskayaStage:part/corner_curb_CurbRose",
+          23.2357
+        ],
+        [
+          "long-shakhterov",
+          19.701
+        ],
+        [
+          "PrepareTsimlyanskayaStage:part/road_surface_Road",
+          16.4289
+        ]
+      ]
+    },
+    "geometry_hashes": [
+      "CC42BA7AE5F7F951CF0F060BC35D5141E3478933CE36513A56A11DB62D887295",
+      "CC42BA7AE5F7F951CF0F060BC35D5141E3478933CE36513A56A11DB62D887295"
+    ]
+  }
+}

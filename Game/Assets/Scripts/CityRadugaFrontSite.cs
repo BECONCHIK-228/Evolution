@@ -105,7 +105,7 @@ namespace Panos.City
                     if(p.material=="Glass")renderer.sharedMaterial=MinersTransparentGlass(palette[index]);
                     var block=MaterialProperties(renderer.sharedMaterial);if(p.material!="LegacyWalk")block.SetColor("_BaseColor",color);
                     if(p.material=="Pavers") {block.SetTexture("_BaseMap",pavers);block.SetVector("_BaseMap_ST",new Vector4(1,1,0,0));}
-                    renderer.SetPropertyBlock(block);
+                    CityStageMaterialCache.Apply(root, renderer, block, palette);
                     if(p.material=="Paint"||p.material=="PaintFaded"||p.material=="Yellow"||p.name.Contains("stormwater")||p.material=="Glass")renderer.shadowCastingMode=ShadowCastingMode.Off;
                     if(collision&&p.solid)
                     {
@@ -113,13 +113,7 @@ namespace Panos.City
 #if UNITY_EDITOR
                         if(!Application.isPlaying&&p.road)
                         {
-                            var faces=new List<(int first,int end,Road road,Vector3[] corners)>(p.triangles.Length/3);
-                            for(int i=0;i<p.triangles.Length;i+=3)
-                            {
-                                var a=FrontOrigin+FrontRotation*p.vertices[p.triangles[i]];var b=FrontOrigin+FrontRotation*p.vertices[p.triangles[i+1]];var c=FrontOrigin+FrontRotation*p.vertices[p.triangles[i+2]];
-                                var owner=Owner((a+b+c)/3);if(owner!=null)faces.Add((i/3,i/3+1,owner,new[]{a,b,c}));
-                            }
-                            if(faces.Count>0)roadFaces[collider]=faces;
+                            RegisterStageFaces(collider, p, FrontOrigin, FrontRotation, Owner);
                         }
 #endif
                     }
@@ -130,7 +124,7 @@ namespace Panos.City
             {
                 foreach(var c in registered){Soil.Remove(c);
 #if UNITY_EDITOR
-                    roadFaces.Remove(c);
+                    stageFaces.Remove(c);
 #endif
                 }
                 if(Application.isPlaying)Destroy(root);else DestroyImmediate(root);

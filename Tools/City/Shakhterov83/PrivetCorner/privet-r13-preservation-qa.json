@@ -1,0 +1,216 @@
+{
+  "status": "PASS",
+  "base": "R1.2",
+  "allUpperAndNeighborSourceDataExact": true,
+  "exactSourceGroups": 736,
+  "changed": [
+    "EntrySteps_Collision",
+    "PrivetShopWall_Collision",
+    "Privet_Corner_BaseVents__aluminum",
+    "Privet_Corner_BaseVents__black",
+    "Privet_Corner_Capitals__shopWhite",
+    "Privet_Corner_Columns__aluminum",
+    "Privet_Corner_Columns__shopWhite",
+    "Privet_Corner_ContinuousFrieze__shopTurquoise",
+    "Privet_Corner_EndClosure__shopSlate",
+    "Privet_Corner_Entrance-Frost__signWhite",
+    "Privet_Corner_EntranceTransom__aluminum",
+    "Privet_Corner_EntranceTransom__black",
+    "Privet_Corner_EntranceTransom__glass2",
+    "Privet_Corner_Entrance__aluminum",
+    "Privet_Corner_Entrance__black",
+    "Privet_Corner_Entrance__glass1",
+    "Privet_Corner_Entrance__pipe",
+    "Privet_Corner_Logo__shopTurquoise",
+    "Privet_Corner_Logo__signWhite",
+    "Privet_Corner_MasonryBacking__shopSlate",
+    "Privet_Corner_ParapetCap__aluminum",
+    "Privet_Corner_Plinth__shopWhite",
+    "Privet_Corner_SealedDeck__roof",
+    "Privet_Corner_Sill__aluminum",
+    "Privet_Corner_SingleSign__signWhite",
+    "Privet_Corner_Soffit__black",
+    "Privet_Corner_Threshold__plinthDark",
+    "Privet_Corner_TransomTrim__black",
+    "Privet_Corner_Transoms__aluminum",
+    "Privet_Corner_Transoms__black",
+    "Privet_Corner_Transoms__glass2",
+    "Privet_Corner_Vitrines-Frost__signWhite",
+    "Privet_Corner_Vitrines__aluminum",
+    "Privet_Corner_Vitrines__black",
+    "Privet_Corner_Vitrines__glass1",
+    "Privet_Corner_Vitrines__glass2",
+    "Privet_Corner_Vitrines__glass4"
+  ],
+  "added": [],
+  "removed": [],
+  "exactFBXGeometry": [
+    "EntryRamp_Collision",
+    "HouseRoof_Collision",
+    "HouseWall_Collision",
+    "RoofStepWall_Collision",
+    "Visual_address",
+    "Visual_balcony",
+    "Visual_balconyDark",
+    "Visual_base",
+    "Visual_curtain",
+    "Visual_curtainGrey",
+    "Visual_darkWood",
+    "Visual_glass3",
+    "Visual_glassTan",
+    "Visual_granite",
+    "Visual_light",
+    "Visual_metalBrown",
+    "Visual_metalGreen",
+    "Visual_metalIvory",
+    "Visual_pvc",
+    "Visual_pvcOld",
+    "Visual_redbrick",
+    "Visual_reveal",
+    "Visual_seam",
+    "Visual_shopBlue",
+    "Visual_shopGreen",
+    "Visual_shopOrange",
+    "Visual_shopRed",
+    "Visual_shopWine",
+    "Visual_signRed",
+    "Visual_signYellow",
+    "Visual_steelBlue",
+    "Visual_steelBrown",
+    "Visual_wall",
+    "Visual_wallSide",
+    "Visual_wood",
+    "Visual_yellowGold"
+  ],
+  "all20OtherLabelsExact": true,
+  "all22OtherEntrancesExact": true,
+  "maxDoorPolygonDeltaM": 7.57308849225489,
+  "wallGlazingPlaneM": 0.18,
+  "note": "entry on avenue t=77.88; both facade planes followed, thin sign and trim. Only turquoise material colour and paint coating changed.",
+  "expectedEntryRelocated": true,
+  "materialChangedOnly": "S83_shopTurquoise",
+  "referenceScreenMedians2025": [
+    [
+      2,
+      187,
+      209
+    ],
+    [
+      1,
+      183,
+      206
+    ],
+    [
+      1,
+      184,
+      204
+    ]
+  ],
+  "r12RenderMedians": [
+    [
+      23,
+      81,
+      100
+    ],
+    [
+      36,
+      104,
+      125
+    ],
+    [
+      22,
+      75,
+      94
+    ]
+  ],
+  "earlyR13SunMedian": [
+    35,
+    220,
+    246
+  ],
+  "r13ExactProjectionM": {
+    "Privet_Corner_BaseVents": 0.45997223161895473,
+    "Privet_Corner_Capitals": 0.4999691312917098,
+    "Privet_Corner_Columns": 0.42697033075284185,
+    "Privet_Corner_ContinuousFrieze": 0.4086087723280781,
+    "Privet_Corner_EndClosure": 0.3550512565963914,
+    "Privet_Corner_Entrance": 0.2793457882072054,
+    "Privet_Corner_Entrance-Frost": 0.21197123349635907,
+    "Privet_Corner_EntranceTransom": 0.20996798570025155,
+    "Privet_Corner_Logo": 0.4339722922674949,
+    "Privet_Corner_MasonryBacking": 0.10003262128392053,
+    "Privet_Corner_ParapetCap": 0.41960790229592904,
+    "Privet_Corner_Plinth": 0.27760909460001737,
+    "Privet_Corner_SealedDeck": 0.2500295472565667,
+    "Privet_Corner_Sill": 0.2996073455443401,
+    "Privet_Corner_SingleSign": 0.4009707226074801,
+    "Privet_Corner_Soffit": 0.44460669013140924,
+    "Privet_Corner_Threshold": 0.31496641665961744,
+    "Privet_Corner_TransomTrim": 0.3466085777424015,
+    "Privet_Corner_Transoms": 0.2935194537819517,
+    "Privet_Corner_Vitrines": 0.2935194537819517,
+    "Privet_Corner_Vitrines-Frost": 0.23595130450556426
+  },
+  "r12ExactProjectionM": {
+    "Privet_Corner_BaseVents": 1.7685974554054584,
+    "Privet_Corner_Capitals": 1.9906707225441203,
+    "Privet_Corner_Columns": 1.7997245915639966,
+    "Privet_Corner_ContinuousFrieze": 2.794946357198635,
+    "Privet_Corner_EndClosure": 0.42573751434945073,
+    "Privet_Corner_Entrance": 0.9840995766568152,
+    "Privet_Corner_Entrance-Frost": 0.9134445465395542,
+    "Privet_Corner_EntranceTransom": 0.9840995766568152,
+    "Privet_Corner_Logo": 2.662023687068126,
+    "Privet_Corner_MasonryBacking": 2.457947310080834,
+    "Privet_Corner_ParapetCap": 2.798949063996409,
+    "Privet_Corner_Plinth": 2.6409478074896056,
+    "Privet_Corner_SealedDeck": 2.457947310080834,
+    "Privet_Corner_Sill": 2.6629480620707984,
+    "Privet_Corner_SingleSign": 2.585564024540284,
+    "Privet_Corner_Soffit": 2.8079478405838407,
+    "Privet_Corner_Threshold": 1.0760044306873013,
+    "Privet_Corner_TransomTrim": 2.7099477186825687,
+    "Privet_Corner_Transoms": 2.6534184117271375,
+    "Privet_Corner_Vitrines": 2.6534184117271375,
+    "Privet_Corner_Vitrines-Frost": 2.629258969636862
+  },
+  "groundPavingPreserved": true,
+  "actualPublicApproachHeightSamplesM": {
+    "plus0.10": [
+      0.17106,
+      0.15582,
+      0.15581
+    ],
+    "plus0.32": [
+      0.15483,
+      0.13355,
+      0.13355
+    ],
+    "plus0.70": [
+      0.12512,
+      0.0965,
+      0.09652
+    ],
+    "plus1.20": [
+      0.10308,
+      0.075,
+      0.075
+    ]
+  },
+  "sampleLateralOffsetsM": [
+    -0.8,
+    0,
+    0.8
+  ],
+  "thresholdUndersideM": 0.14,
+  "thresholdTopM": 0.225,
+  "approachAtLipM": [
+    0.17782,
+    0.165,
+    0.16502
+  ],
+  "signWidthM": 3.65,
+  "signHeightM": 0.32,
+  "columnCentersM": 3.56,
+  "entranceStationM": 76.55
+}

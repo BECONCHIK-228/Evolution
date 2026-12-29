@@ -154,7 +154,7 @@ namespace Panos.CityEditor
             using var disabled = new EditorGUI.DisabledScope(current.locked);
             foreach (var revision in Resources.LoadAll<StreetRevision>("StreetHistory").OrderByDescending(x => x.created))
             {
-                var old = revision.changes.Find(c => c.id == current.id);
+                var old = revision.FindChange(current.id);
                 if (old == null || old.deleted)
                     continue;
                 if (!GUILayout.Button($"Вернуть · {revision.author} · {new DateTime(revision.created, DateTimeKind.Utc).ToLocalTime():dd.MM HH:mm:ss} · {revision.name.Substring(0, 6)}"))
@@ -180,7 +180,7 @@ namespace Panos.CityEditor
                 EditorGUILayout.HelpBox("Одновременные правки " + id + ". Выбери версию для карты. История сохранится.", MessageType.Warning);
                 foreach (var revision in world.History.heads[id].ToArray())
                 {
-                    var c = revision.changes.Single(x => x.id == id);
+                    var c = revision.FindChange(id);
                     var desc = c.deleted ? "удалить" : c.value.kind + " " + c.value.position.ToString("F1");
                     if (!GUILayout.Button(revision.author + " · " + desc + " · " + revision.name.Substring(0, 6)))
                         continue;

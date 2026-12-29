@@ -122,6 +122,7 @@ namespace Panos.CityEditor
             FinishProps();
             EditorApplication.delayCall -= FlushHouseRebuilds;
             pendingHouseRebuilds.Clear();
+            layerChunks.Clear();
             if (world && !EditorApplication.isPlayingOrWillChangePlaymode) world.Clear();
         }
 
@@ -716,7 +717,7 @@ namespace Panos.CityEditor
                 trackPreview?.Draw(view.camera);
                 int previous = world.LoadedCount;
                 world.ShowArea(view.camera.transform.position, 2, 3);
-                if (world.LoadedCount != previous) view.Repaint();
+                if (world.LoadingArea || world.LoadedCount != previous) view.Repaint();
             }
             if (input.rawType == EventType.MouseUp && propUndo >= 0) FinishProps();
             if (input.type==EventType.Repaint)ApplyLayers();
