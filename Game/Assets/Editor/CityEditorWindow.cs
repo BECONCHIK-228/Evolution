@@ -286,7 +286,10 @@ namespace Panos.CityEditor
                 case Mode.PaintArt: DrawArt(); break;
                 case Mode.EnvironmentView: DrawAtmosphere(); break;
                 case Mode.Inspect: DrawInspection(); break;
-                case Mode.Tram: TrackPanel(); break;
+                case Mode.Tram:
+                    try { TrackPanel(); }
+                    finally { EndRailGesture(this, Event.current); }
+                    break;
                 case Mode.Objects:
                     DrawProps();
                     break;
@@ -723,10 +726,15 @@ namespace Panos.CityEditor
             if(mode==Mode.EnvironmentView){AtmosphereScene(view);return;}
             if(mode==Mode.Inspect){InspectionScene();return;}
             if (mode == Mode.Navigate) { NavigateSelection(input); return; }
-            if (input.alt && mode!=Mode.Objects && roadDrag == null && sketchControl == 0) return;
+            if (input.alt && mode!=Mode.Objects && roadDrag == null && sketchControl == 0 && !railDragOwner) return;
 
             var ray = HandleUtility.GUIPointToWorldRay(input.mousePosition);
-            if (mode == Mode.Tram) { TracksScene(view, ray); return; }
+            if (mode == Mode.Tram)
+            {
+                try { TracksScene(view, ray); }
+                finally { EndRailGesture(view, input); }
+                return;
+            }
             if(mode==Mode.PaintArt){ArtScene(view,ray);return;}
             if (mode is Mode.Objects or Mode.Plants) { PropsScene(view, ray); return; }
             if (mode == Mode.NewHouse) { HouseSketch(view, ray); return; }

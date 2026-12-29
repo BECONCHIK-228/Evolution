@@ -7,9 +7,9 @@ namespace Panos.City
     public sealed class TramDriver : MonoBehaviour
     {
         public const string PlayKey = "Panos.City.TramTest";
-        public const float NormalMaxSpeed = 22.22f;
-        public const float Test300MaxSpeed = 300f / 3.6f;
-        public const float Test1000MaxSpeed = 1000f / 3.6f;
+        public const float NormalMaxSpeed = (int)SpeedMode.Normal80 / 3.6f;
+        public const float Test300MaxSpeed = (int)SpeedMode.Test300 / 3.6f;
+        public const float Test1000MaxSpeed = (int)SpeedMode.Test1000 / 3.6f;
         // Compatibility: the former boolean entry point selects the first debug speed.
         public const float TestMaxSpeed = Test300MaxSpeed;
         public enum SpeedMode { Normal80=80, Test300=300, Test1000=1000 }
@@ -42,7 +42,10 @@ namespace Panos.City
         TramCar car;
         StopCatalog catalog;
         bool picker;
-        int selectedDirection;
+        int selectedDirection,counterStart=-1;
+        public const int SouthernLoopDirection=2;
+        static readonly string[] MainDirections={"К шахте «Северная»","К ж/д вокзалу"};
+        static readonly string[] AllDirections={"К шахте «Северная»","К ж/д вокзалу","Южное кольцо"};
         Vector2 pickerScroll;
         CityFlight pickerFlight;
         CityThirdPerson pickerWalker;
@@ -54,12 +57,8 @@ namespace Panos.City
         public SpeedMode Mode { get; private set; }=SpeedMode.Normal80;
         public bool TestMode => Mode!=SpeedMode.Normal80;
         public int SpeedLimitKmh => (int)Mode;
-        public float CurrentMaxSpeed => Mode switch
-        {
-            SpeedMode.Test300=>Test300MaxSpeed,
-            SpeedMode.Test1000=>Test1000MaxSpeed,
-            _=>NormalMaxSpeed
-        };
+        public float CurrentMaxSpeed => SpeedLimitKmh / 3.6f;
+        public string SpeedModeLabel => $"{(TestMode ? "Тест" : "Обычный")} · до {SpeedLimitKmh} км/ч";
         public SpeedMode NextSpeedMode => Mode switch
         {
             SpeedMode.Normal80=>SpeedMode.Test300,
@@ -76,6 +75,7 @@ namespace Panos.City
         {
             view = camera;
             source = network;
+            counterStart=source.edges.FindIndex(e=>e.route==TramNetwork.SouthernCounterLoop);
             rails = new TramVisual(network);
             var asset=Resources.Load<TextAsset>(StopsResource);
             if(asset)
@@ -93,6 +93,8 @@ namespace Panos.City
         }
         bool DirectionMatches(int edge,int direction)
         {
+            if(source.edges[edge].route==TramNetwork.SouthernCounterLoop)return direction<0||direction==SouthernLoopDirection;
+            if(direction==SouthernLoopDirection)return false;
             if(direction<0||catalog==null)return true;
             if(edge<catalog.outboundStart||edge>=catalog.endExclusive)return false;
             return direction==0 ? edge<catalog.returnStart : edge>=catalog.returnStart;
@@ -102,10 +104,10 @@ namespace Panos.City
         {
             index=-1;parameter=0;if(!source)return false;
             float best=float.PositiveInfinity;
-            bool route=source.HasRoute(TramNetwork.KemerovoRoute);
+            bool route=counterStart>=0||source.HasRoute(TramNetwork.KemerovoRoute);
             for(int i=0;i<source.edges.Count;i++)
             {
-                var e=source.edges[i];if(route&&(e.route!=TramNetwork.KemerovoRoute||!DirectionMatches(i,direction)))continue;
+                var e=source.edges[i];if(route&&(e.route!=TramNetwork.KemerovoRoute&&e.route!=TramNetwork.SouthernCounterLoop||!DirectionMatches(i,direction)))continue;
                 var a=source.nodes[e.a].point;var b=source.nodes[e.b].point;
                 int n=Mathf.Clamp(Mathf.CeilToInt((e.from.magnitude+e.to.magnitude+Vector3.Distance(a+e.from,b+e.to))/2),8,160);
                 Vector3 p=a;
@@ -139,7 +141,7 @@ namespace Panos.City
             }
             return best;
         }
-        static void SelectNativeRoute(TramNetwork map)
+        static void SelectNativeRoute(TramNetwork map,int route)
         {
             // Changes affect only the temporary driving clone. A native route edge
             // is preferred at a shared switch; editor/network asset is untouched.
@@ -147,8 +149,8 @@ namespace Panos.City
             for(int i=0;i<map.edges.Count;i++)
             {
                 var e=map.edges[i];
-                if(!first.TryGetValue(e.a,out int f)){first[e.a]=i;if(e.route==10)map.nodes[e.a].second=false;}
-                else if(e.route==10&&map.edges[f].route!=10)map.nodes[e.a].second=true;
+                if(!first.TryGetValue(e.a,out int f)){first[e.a]=i;if(e.route==route)map.nodes[e.a].second=false;}
+                else if(e.route==route&&map.edges[f].route!=route)map.nodes[e.a].second=true;
             }
         }
         public bool BoardStop(int index)
@@ -178,7 +180,8 @@ namespace Panos.City
             var map=Instantiate(source);
             try
             {
-                if(target>=0&&source.edges[target].route==TramNetwork.KemerovoRoute)SelectNativeRoute(map);
+                int route=source.edges[target>=0?target:index].route;
+                if((target>=0&&route==TramNetwork.KemerovoRoute)||route==TramNetwork.SouthernCounterLoop)SelectNativeRoute(map,route);
                 var journey=new TramJourney(map,index);
                 if(target>=0)
                 {
@@ -242,7 +245,6 @@ namespace Panos.City
             // Instant speed limiting when stepping down is intentional for the editor/debug vehicle.
             // Never retain 1000 km/h while the ordinary physical-driving cap is active.
             Journey.speed=Mathf.Min(Journey.speed,CurrentMaxSpeed);
-            Notice(Mode==SpeedMode.Normal80?"Обычный режим: до 80 км/ч":$"Тестовый режим: до {SpeedLimitKmh} км/ч");
         }
         // Test acceleration is deliberately separate from real tram physics. Uphill/downhill,
         // throttle, reverse and braking for the ordinary 80 km/h mode still use Journey.Tick.
@@ -366,11 +368,11 @@ namespace Panos.City
         {
             float w=Mathf.Min(500f,Screen.width/scale-24),h=Mathf.Clamp(Screen.height/scale-35,260f,530f);
             var panel=new Rect(12,12,w,h);GUI.Box(panel,"ВЫБОР СТАРТА ТРАМВАЯ №10");
-            int dir=GUI.Toolbar(new Rect(panel.x+10,panel.y+28,w-20,28),selectedDirection,new[]{"К шахте «Северная»","К ж/д вокзалу"});
+            int dir=GUI.Toolbar(new Rect(panel.x+10,panel.y+28,w-20,28),selectedDirection,counterStart>=0?AllDirections:MainDirections);
             if(dir!=selectedDirection){selectedDirection=dir;pickerScroll=Vector2.zero;}
             if(GUI.Button(new Rect(panel.x+10,panel.y+63,w-20,30),"Начать у ближайших путей в этом направлении"))
             {var point=view.transform.position;if(BoardNearest(point,selectedDirection))return;Notice("Не найдено непрерывного пути");}
-            if(GUI.Button(new Rect(panel.x+10,panel.y+99,(w-26)*.5f,28),"Начало маршрута")) {if(Enter(source.start))return;}
+            if(GUI.Button(new Rect(panel.x+10,panel.y+99,(w-26)*.5f,28),selectedDirection==SouthernLoopDirection?"Начало кольца":"Начало маршрута")) {if(Enter(selectedDirection==SouthernLoopDirection?counterStart:source.start))return;}
             if(GUI.Button(new Rect(panel.x+16+(w-26)*.5f,panel.y+99,(w-26)*.5f,28),"Отмена (T / Esc)")){ClosePicker();return;}
             int count=0;for(int i=0;i<StopCount;i++)if(StopAt(i).direction==selectedDirection)count++;
             var bounds=new Rect(panel.x+10,panel.y+134,w-20,h-170);var content=new Rect(0,0,bounds.width-18,Mathf.Max(bounds.height,count*30+4));
@@ -381,7 +383,7 @@ namespace Panos.City
                 var stop=StopAt(i);if(stop.direction!=selectedDirection)continue;
                 if(GUI.Button(new Rect(0,k++*30,content.width,27),stop.name))chosen=i;
             }
-            if(count==0)GUI.Label(new Rect(0,0,content.width,28),"Остановки недоступны; выбери ближайшие пути.");
+            if(count==0)GUI.Label(new Rect(0,0,content.width,28),selectedDirection==SouthernLoopDirection?"Встречное кольцо: стартуй с начала или с ближайшей точки.":"Остановки недоступны; выбери ближайшие пути.");
             GUI.EndScrollView();
             if(chosen>=0&&BoardStop(chosen))return;
             GUI.Label(new Rect(panel.x+12,panel.y+h-29,w-24,24),Time.unscaledTime<until?message:"Выберите остановку или положение на карте.");
@@ -396,10 +398,10 @@ namespace Panos.City
             int node=Journey.SwitchAhead(out float d);
             string route=node<0?"Нет стрелки в пределах 250 м":$"Стрелка через {d:F0} м   →   путь {Journey.map.Next(node)+1}";
             var edge=Journey.map.edges[Journey.Current];
-            GUI.Box(new Rect(14,14,520,174),"ТРАМВАЙ   /   "+(Journey.reverse?"РЕВЕРС":"ВПЕРЁД")+(TestMode?$"   •   ТЕСТ {SpeedLimitKmh}":"   •   80 КМ/Ч"));
-            GUI.Label(new Rect(28,38,494,132),$"{Journey.speed*3.6f:F1} км/ч     Рекомендация {edge.limit:F0}     Путь {Journey.Current+1}\n"+
-                (Time.unscaledTime<until?message:route)+"\nW тяга   S тормоз   Пробел экстренно   R реверс\nA / D стрелка   C камера   T выйти   F 80 / 300 / 1000\nПКМ вращение камеры   Колесо масштаб   Home сброс");
-            if(GUI.Button(new Rect(360,148,162,28),$"Режим {(int)NextSpeedMode} (F)"))CycleSpeedMode();
+            GUI.Box(new Rect(14,14,520,174),"ТРАМВАЙ   /   "+(Journey.reverse?"РЕВЕРС":"ВПЕРЁД")+"   •   "+SpeedModeLabel);
+            GUI.Label(new Rect(28,38,494,132),$"Скорость {Journey.speed*3.6f:F1} км/ч     Рекомендация {edge.limit:F0} км/ч     Путь {Journey.Current+1}\n"+
+                (Time.unscaledTime<until?message:route)+"\nW тяга   S тормоз   Пробел экстренно   R реверс\nA / D стрелка   C камера   T выйти\nПКМ вращение камеры   Колесо масштаб   Home сброс");
+            if(GUI.Button(new Rect(360,148,162,28),"Сменить режим (F)"))CycleSpeedMode();
         }
         void OnDestroy(){ClosePicker();Leave();rails?.Dispose();}
     }

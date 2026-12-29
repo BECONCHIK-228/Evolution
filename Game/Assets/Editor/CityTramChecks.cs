@@ -58,6 +58,28 @@ namespace Panos.CityEditor
                     Check(Vector3.Distance(end, start) < .0001f, "стык " + bed);
                     using var preview = new TramVisual(map);
                 }
+                // Exercise both edit gestures with the same shared array as Scene view.
+                foreach (int node in new[] { -1, join })
+                {
+                    var curves = map.Bake();
+                    var untouched = curves[other];
+                    using var preview = new TramVisual(map, curves);
+                    preview.BeginDrag(0, node);
+                    for (int step = 0; step < 12; step++)
+                    {
+                        if (node < 0) map.edges[0].to += Vector3.forward * .1f;
+                        else map.nodes[node].point += Vector3.right * .1f;
+                        preview.UpdateDrag();
+                    }
+                    Check(curves[other] == untouched, "неизменённый соседний путь");
+                    var rebuilt = map.Bake();
+                    for (int i = 0; i < curves.Length; i++)
+                    {
+                        Check(curves[i].points.Length == rebuilt[i].points.Length, "дискретизация изгиба");
+                        for (int j = 0; j < curves[i].points.Length; j++)
+                            Check(curves[i].points[j] == rebuilt[i].points[j], "форма после перетаскивания");
+                    }
+                }
                 Debug.Log("TRAM_PASS: пути, смещение, 6 покрытий, стрелка, тележки, блокировка, реверс, тупик и тормоз.");
             }
             finally { DestroyImmediate(map); }
