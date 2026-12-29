@@ -34,10 +34,10 @@ namespace Panos.City
             next = nextEdge; mode = m; reverse = r; showNotice = newShowNotice; notice = activeNotice;
             string route = node < 0 ? "Нет стрелки в пределах 250 м" : $"Стрелка через {distance:F0} м   →   путь {next+1}";
             Title = "ТРАМВАЙ   /   " + (reverse ? "РЕВЕРС" : "ВПЕРЁД") +
-                (m != 80 ? $"   •   ТЕСТ {m}" : "   •   80 КМ/Ч");
-            Label = $"{speed:F1} км/ч     Рекомендация {limit:F0}     Путь {current+1}\n" +
-                (showNotice ? notice : route) + "\nW тяга   S тормоз   Пробел экстренно   R реверс\nA / D стрелка   C камера   T выйти   F 80 / 300 / 1000\nПКМ вращение камеры   Колесо масштаб   Home сброс";
-            Button = $"Режим {(m == 80 ? 300 : m == 300 ? 1000 : 80)} (F)";
+                (m != 80 ? $"   •   Тест · до {m} км/ч" : "   •   Обычный · до 80 км/ч");
+            Label = $"Скорость {speed:F1} км/ч     Рекомендация {limit:F0} км/ч     Путь {current+1}\n" +
+                (showNotice ? notice : route) + "\nW тяга   S тормоз   Пробел экстренно   R реверс\nA / D стрелка   C камера   T выйти\nПКМ вращение камеры   Колесо масштаб   Home сброс";
+            Button = "Сменить режим (F)";
         }
     }
 }

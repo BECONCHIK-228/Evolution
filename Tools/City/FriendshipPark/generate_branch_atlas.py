@@ -160,4 +160,3 @@ def save():
         report['tiles'].append({'name':name,'alphaCoverage':hi,'bbox':ext})
     (out/'atlas-report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report))
 if __name__=='__main__':save()
-

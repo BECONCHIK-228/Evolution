@@ -127,10 +127,10 @@ namespace Panos.CityEditor
             int node=journey.SwitchAhead(out float d);
             string route=node<0?"Нет стрелки в пределах 250 м":$"Стрелка через {d:F0} м   →   путь {journey.map.Next(node)+1}";
             var edge=journey.map.edges[journey.Current];
-            var title="ТРАМВАЙ   /   "+(journey.reverse?"РЕВЕРС":"ВПЕРЁД")+(mode!=TramDriver.SpeedMode.Normal80?$"   •   ТЕСТ {(int)mode}":"   •   80 КМ/Ч");
-            var label=$"{journey.speed*3.6f:F1} км/ч     Рекомендация {edge.limit:F0}     Путь {journey.Current+1}\n"+
-                (notice?message:route)+"\nW тяга   S тормоз   Пробел экстренно   R реверс\nA / D стрелка   C камера   T выйти   F 80 / 300 / 1000\nПКМ вращение камеры   Колесо масштаб   Home сброс";
-            var button=$"Режим {((int)mode==80?300:(int)mode==300?1000:80)} (F)";
+            var title="ТРАМВАЙ   /   "+(journey.reverse?"РЕВЕРС":"ВПЕРЁД")+"   •   "+(mode==TramDriver.SpeedMode.Normal80?"Обычный":"Тест")+$" · до {(int)mode} км/ч";
+            var label=$"Скорость {journey.speed*3.6f:F1} км/ч     Рекомендация {edge.limit:F0} км/ч     Путь {journey.Current+1}\n"+
+                (notice?message:route)+"\nW тяга   S тормоз   Пробел экстренно   R реверс\nA / D стрелка   C камера   T выйти\nПКМ вращение камеры   Колесо масштаб   Home сброс";
+            var button="Сменить режим (F)";
             return (title,label,button);
         }
         public static void Run()

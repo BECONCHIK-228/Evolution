@@ -1,5 +1,7 @@
 # Decorative southern counter-loop contact infrastructure
 
+> Historical initial decorative-wire stage. The later native counter-loop conversion fills the previously unsupported KEMZ gap: 228.245 m, 122 conductor segments, 7 new supports; all 7,053 survey points have contact coverage. Existing 15,412 segment and 377 support records retained. See DECORATIVE_README.md for current native graph and controls.
+
 Source centerlines are actual OpenStreetMap ways from the original project GeoPackage; © OpenStreetMap contributors, ODbL 1.0. No second route-driving graph. A visual conductor approximates the ordinary paired tram overhead arrangement. Existing active №10 conductors and graph unchanged.
 
 - The real opposite southern counter-loop is 4,194.673m, nine OSM ways; no mapped building intersection under 1.5m sampled centreline clearance.

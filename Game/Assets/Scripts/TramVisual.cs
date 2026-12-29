@@ -19,54 +19,9 @@ namespace Panos.City
         }
         readonly Dictionary<Vector3Int, Tile> tiles = new();
         readonly List<Mesh> crossingInfills=new();
-        [System.Serializable] sealed class DecorativePoint
-        {
-            public Vector3 p;
-            public float top,blend,open,width,tieWidth,s;
-            public int bed,mask;
-        }
-        [System.Serializable] sealed class DecorativeCrossing
-        {
-            public Vector2 point,normal;
-            public float halfWidth,sine,top;
-            public int[] segments;
-            public TramNetwork.RoadCrossing Spec()=>new TramNetwork.RoadCrossing{point=point,normal=normal,halfWidth=halfWidth,sine=sine,top=top};
-        }
-        [System.Serializable] sealed class DecorativeSection
-        {
-            public string name;public bool closed;
-            public float lengthM;
-            public DecorativePoint[] points;
-            public DecorativeCrossing[] crossings;
-            [System.NonSerialized] public TramNetwork.RoadCrossing[] surfaceCrossings;
-            [System.NonSerialized] public Color[] surfaceColors;
-            [System.NonSerialized] public float[] surfaceOpen;
-        }
-        [System.Serializable] sealed class DecorativePlan { public int version;public DecorativeSection[] sections; }
-        sealed class DecorativeTile
-        {
-            public Bounds bounds;
-            public readonly List<(DecorativeSection section,int index)> spans=new();
-            public List<(Mesh mesh,Material material)> coarse,fine;
-        }
-        readonly Dictionary<Vector2Int,DecorativeTile> decorativeTiles=new();
-        DecorativeSection[] decorative;
-        // Diagnostic only. Decoration is not a TramNetwork and never adds nodes, switches,
-        // driving paths or colliders. Both editor and Play consume the same surveyed mesh.
-        public Vector3[][] DecorativeCenterlines
-        {
-            get {
-                if(decorative==null)return System.Array.Empty<Vector3[]>();
-                var result=new Vector3[decorative.Length][];
-                for(int i=0;i<decorative.Length;i++){
-                    var points=decorative[i].points;
-                    result[i]=new Vector3[points.Length];
-                    for(int j=0;j<points.Length;j++)result[i][j]=new Vector3(points[j].p.x,points[j].top,points[j].p.z);
-                }
-                return result;
-            }
-        }
-        public int DecorativeTileCount=>decorativeTiles.Count;
+        // Kept for older editor diagnostics. All imported rails now belong to native tiles.
+        public Vector3[][] DecorativeCenterlines=>System.Array.Empty<Vector3[]>();
+        public int DecorativeTileCount=>0;
         CityWorld world;
         readonly TramNetwork source;
         readonly TramNetwork.Curve[] curves;
@@ -109,14 +64,15 @@ namespace Panos.City
                 if(colors==null)colors=new List<Color>();
                 Quad(a,b,c,d);colors.Add(ca);colors.Add(cb);colors.Add(cc);colors.Add(cd);
             }
-            public Mesh Build()
+            public Mesh Build(Mesh reuse = null)
             {
-                var m = new Mesh { name = "Трамвайный путь",
-                    indexFormat = vertices.Count<=65535?IndexFormat.UInt16:IndexFormat.UInt32,
-                    hideFlags = HideFlags.HideAndDontSave };
+                var m = reuse ? reuse : new Mesh { name = "Трамвайный путь", hideFlags = HideFlags.HideAndDontSave };
+                if (reuse) m.Clear();
+                var format = vertices.Count <= 65535 ? IndexFormat.UInt16 : IndexFormat.UInt32;
+                if (m.indexFormat != format) m.indexFormat = format;
                 m.SetVertices(vertices); m.SetTriangles(indices, 0); if(colors!=null&&colors.Count==vertices.Count)m.SetColors(colors); m.RecalculateNormals();
                 // Tiles are static until they are discarded; keep only the GPU copy.
-                m.UploadMeshData(true);
+                if (!reuse) m.UploadMeshData(true);
                 return m;
             }
         }
@@ -220,8 +176,7 @@ namespace Panos.City
                     foreach(var link in plan.pairs)if(link.a!=link.b&&valid.Contains(link.a)&&valid.Contains(link.b)){Add(link.a,link.b);Add(link.b,link.a);}
                 }
             }
-            // The decorative opposing loop is not a native graph edge; index only flat surveyed tracks
-            // to read the same physical station and material transition as its real active mate.
+            // The southern ring samples the adjacent main-line surface, never its own or an elevated rail.
             for(int i=0;i<curves.Length;i++)
             {
                 if(!IsFlatNative(i))continue;var pts=curves[i].points;
@@ -252,16 +207,41 @@ namespace Panos.City
         SurfaceLook Look(int index,float metres)
         {
             var own=OwnLook(index,metres);
+            var c=curves[index];var q=c.CounterAt(metres);
+            if(q.weight>0)
+            {
+                bool paired=TryMainLineLook(c.At(metres),c.Direction(metres),out var mate);
+                return SurfaceLook.Lerp(own,new SurfaceLook(paired?mate.color:own.color,q.width>=1.68f?q.width:0,paired?mate.open:q.open),q.weight);
+            }
             // Both tracks read one same transverse station. Averaging the two already-eased
             // material anchors eliminates staggered white/ballast seams without moving railheads.
             return TryPairedSurface(index,metres,out int i,out float s)?SurfaceLook.Lerp(own,OwnLook(i,s),.5f):own;
         }
-        bool TryDecorativeMate(Vector3 point,Vector3 heading,out SurfaceLook look)
+        bool TryMainLineLook(Vector3 point,Vector3 heading,out SurfaceLook look)
         {
             look=default;if(!visualRailIndex.TryGetValue(PairCell(PairFlat(point)),out var bins))return false;
             int i=-1;float s=0,best=6.8f*6.8f;
             foreach(var r in bins)ProjectOpposite(point,heading,r.edge,r.segment,ref best,ref i,ref s);
             if(i<0)return false;look=Look(i,s);return true;
+        }
+        bool SharesMainHead(Vector3 head,Vector3 heading)
+        {
+            // A short, surveyed gauntlet has one physical common rail. If the main line is
+            // moved away, its absence here restores our full independently usable gauge.
+            if(!visualRailIndex.TryGetValue(PairCell(PairFlat(head)),out var bins))return false;
+            var p=PairFlat(head);var dir=PairFlat(heading).normalized;
+            foreach(var r in bins)
+            {
+                var curve=curves[r.edge];var a=PairFlat(curve.points[r.segment-1]);var b=PairFlat(curve.points[r.segment]);
+                var v=b-a;float l=v.magnitude;if(l<.001f||Vector2.Dot(dir,v/l)>-.8f)continue;
+                var side=new Vector2(v.y,-v.x)*((TramNetwork.Gauge+source.edges[r.edge].width)*.5f/l);
+                foreach(int sign in RailSides)
+                {
+                    var q=p-a-side*sign;float f=Mathf.Clamp01(Vector2.Dot(q,v)/(l*l));
+                    if((q-v*f).sqrMagnitude<.045f*.045f)return true;
+                }
+            }
+            return false;
         }
         // Physical crossing interpolation may extend six metres beyond the road, but it does not
         // license asphalt to extend beyond the actual road normal or onto a neighbouring track.
@@ -389,135 +369,13 @@ namespace Panos.City
                 tile.bounds.Expand(new Vector3(4.0f,.65f,4.0f));
                 tile.coarse = Build(tile, false);
             }
-            BuildDecorative();
             BuildCrossingInfills();
-        }
-
-        void BuildDecorative()
-        {
-            if(!source.HasRoute(TramNetwork.KemerovoRoute))return;
-            var input=Resources.Load<TextAsset>("Kemerovo/Route10DecorativeRails");
-            if(!input)return;
-            var plan=JsonUtility.FromJson<DecorativePlan>(input.text);
-            if(plan==null||plan.version!=1||plan.sections==null)return;
-            decorative=plan.sections;
-            foreach(var section in decorative)
-            {
-                if(section.points==null||section.points.Length<2)continue;
-                PrepareDecorativeSurface(section);
-                for(int i=0;i<section.points.Length-1;i++)
-                {
-                    var a=section.points[i];var b=section.points[i+1];var middle=(a.p+b.p)*.5f;
-                    if(!float.IsFinite(middle.sqrMagnitude)||Vector3.Distance(a.p,b.p)>5)continue;
-                    var key=new Vector2Int(Mathf.FloorToInt(middle.x/TileSize),Mathf.FloorToInt(middle.z/TileSize));
-                    if(!decorativeTiles.TryGetValue(key,out var tile))
-                        decorativeTiles.Add(key,tile=new DecorativeTile{bounds=new Bounds(middle,Vector3.one)});
-                    tile.spans.Add((section,i));tile.bounds.Encapsulate(a.p);tile.bounds.Encapsulate(b.p);
-                }
-            }
-            foreach(var tile in decorativeTiles.Values){
-                tile.bounds.Expand(new Vector3(4,.8f,4));tile.coarse=BuildDecorativeTile(tile,false);
-            }
-        }
-
-        static Vector3 DecorativeSide(DecorativeSection section,int i)
-        {
-            var p=section.points;
-            int last=p.Length-1;
-            int prev=i==0&&section.closed?last-1:Mathf.Max(0,i-1);
-            int next=i==last&&section.closed?1:Mathf.Min(last,i+1);
-            return Vector3.Cross(Vector3.up,p[next].p-p[prev].p).normalized;
-        }
-        static Vector3 DecorativeTop(DecorativePoint p)=>new Vector3(p.p.x,p.top,p.p.z);
-        void PrepareDecorativeSurface(DecorativeSection section)
-        {
-            var pts=section.points;section.surfaceCrossings=section.crossings==null?null:System.Array.ConvertAll(section.crossings,c=>c.Spec());
-            section.surfaceColors=new Color[pts.Length];section.surfaceOpen=new float[pts.Length];
-            // Decorative tracks have no editor edges. Blend their mapped material changes over
-            // the same default three metres, including across a closed loop seam.
-            int last=pts.Length-1;
-            for(int i=0;i<pts.Length;i++)
-            {
-                Color sum=BedTint((TramNetwork.Bed)pts[i].bed);float weights=1;
-                for(int sign=-1;sign<=1;sign+=2)
-                    for(int step=1;step<40;step++)
-                    {
-                        int j=i+sign*step;
-                        if(section.closed){while(j<0)j+=last;while(j>last)j-=last;}
-                        if(j<0||j>last)break;
-                        float d=Mathf.Abs(pts[j].s-pts[i].s);if(section.closed)d=Mathf.Min(d,section.lengthM-d);
-                        if(d>=3)break;float w=1-Mathf.SmoothStep(0,1,d/3);sum+=BedTint((TramNetwork.Bed)pts[j].bed)*w;weights+=w;
-                    }
-                var c=sum/weights;c.a=1;section.surfaceColors[i]=c;section.surfaceOpen[i]=Mathf.Clamp01(pts[i].open);
-                int prev=i==0&&section.closed?last-1:Mathf.Max(0,i-1),next=i==last&&section.closed?1:Mathf.Min(last,i+1);
-                if(TryDecorativeMate(pts[i].p,pts[next].p-pts[prev].p,out var mate))
-                {section.surfaceColors[i]=mate.color;section.surfaceOpen[i]=mate.open;}
-            }
-            if(section.closed){section.surfaceColors[last]=section.surfaceColors[0];section.surfaceOpen[last]=section.surfaceOpen[0];}
-        }
-        SurfaceLook DecorativeLook(DecorativeSection s,int i)
-        {
-            var p=s.points[i];return new(s.surfaceColors[i],p.width>=1.68f?p.width:0,s.surfaceOpen[i]);
-        }
-        List<(Mesh mesh,Material material)> BuildDecorativeTile(DecorativeTile tile,bool fine)
-        {
-            const float width=.07f;const int rust=0x6E402D;var surface=new Buffer();int si=0;
-            while(si<tile.spans.Count)
-            {
-                var (section,i)=tile.spans[si++];int j=i+1;var a=section.points[i];var b=section.points[j];
-                var la=DecorativeLook(section,i);var lb=DecorativeLook(section,j);
-                // Keep all curved and material-transition samples in both LODs, including tile seams.
-                while(!fine&&j-i<3&&si<tile.spans.Count&&tile.spans[si].section==section&&tile.spans[si].index==j&&
-                    a.blend<.001f&&b.blend<.001f&&section.points[j+1].blend<.001f&&section.points[j+1].bed==a.bed&&
-                    Mathf.Abs(a.width-section.points[j+1].width)<.06f&&Mathf.Abs(a.open-section.points[j+1].open)<.02f&&section.points[j+1].mask==a.mask)
-                {j++;b=section.points[j];lb=DecorativeLook(section,j);si++;}
-                var x=DecorativeSide(section,i);var y=DecorativeSide(section,j);var p=a.p;var q=b.p;var pa=DecorativeTop(a);var pb=DecorativeTop(b);
-                SurfaceStrip(surface,pa,pb,x,y,la,lb,a.blend,b.blend,section.surfaceCrossings,.5f,fine?.025f:0);
-                float openA=la.open*(1-a.blend),openB=lb.open*(1-b.blend),op=(openA+openB)*.5f;
-                var sa=pa;var sb=pb;sa.y=SurfacePoint(pa,x,0,la,a.blend,section.surfaceCrossings,.5f).height;sb.y=SurfacePoint(pb,y,0,lb,b.blend,section.surfaceCrossings,.5f).height;
-                for(int sign=-1;sign<=1;sign+=2)
-                {
-                    if((a.mask&b.mask&(sign<0?1:2))==0)continue;
-                    float centre=sign*(TramNetwork.Gauge+width)*.5f;
-                    if(fine)
-                    {
-                        if(op>.08f)
-                        {
-                            Strip(pa,pb,x,y,centre,Mathf.Lerp(.035f,.14f,op),-.112f*op-.02f*(1-op),.018f*op,rust,Iron);
-                            Strip(pa,pb,x,y,centre,.026f,-.024f,.06f*op,rust,rust);
-                        }
-                        if(op<.92f)
-                        {
-                            float groove=.035f*(1-op);Strip(sa,sb,x,y,centre-sign*.0525f,groove,.004f,0,Black,Black);
-                            Strip(sa,sb,x,y,centre-sign*.0645f,.024f*(1-op),.014f,.014f*(1-op),Iron,rust);
-                        }
-                    }
-                    Strip(pa,pb,x,y,centre,width,0,fine?.028f:0,Steel,rust);
-                }
-                if(!fine||a.mask!=3||b.mask!=3||Mathf.Max(openA,openB)<.15f)continue;
-                float length=b.s-a.s;if(length<=.0001f)continue;
-                for(float t=Mathf.Ceil((a.s-.325f)/.65f)*.65f+.325f;t<b.s-.00001f;t+=.65f)
-                {
-                    if(t<a.s)continue;float f=Mathf.Clamp01((t-a.s)/length);float open=Mathf.Lerp(openA,openB,f);if(open<.15f)continue;
-                    var centre=Vector3.Lerp(pa,pb,f);var forward=(q-p).normalized;var side=Vector3.Cross(Vector3.up,forward).normalized;
-                    float ties=Mathf.Min(Mathf.Lerp(1.65f,2.52f,open),Mathf.Lerp(a.tieWidth,b.tieWidth,f));
-                    if(ties<1.6f||!TieClear(centre,forward,side,ties,section.surfaceCrossings))continue;
-                    Strip(centre-forward*.12f,centre+forward*.12f,side,side,0,ties,-Mathf.Lerp(.026f,.132f,open),.075f*open,0x685346,Iron);
-                }
-            }
-            var batches=new List<(Mesh,Material)>(buffers.Count+1);FinishSurface(surface,batches);
-            foreach(var pair in buffers)
-            {
-                if(pair.Value.Count==0)continue;var mesh=pair.Value.Build();mesh.name="Встречное трамвайное кольцо · декоративное";batches.Add((mesh,Paint(pair.Key)));
-            }
-            buffers.Clear();return batches;
         }
 
         sealed class CrossingPath
         {
             public TramNetwork.RoadCrossing spec;
             public readonly List<int> edges=new();
-            public readonly List<(Vector2 a,Vector2 b)> extra=new();
             public Vector2 heading;
         }
         static Vector2 Flat(Vector3 p)=>new Vector2(p.x,p.z);
@@ -532,26 +390,13 @@ namespace Panos.City
             for(int i=0;i<source.edges.Count;i++)
             {
                 var e=source.edges[i];
-                if(e.route!=TramNetwork.KemerovoRoute||e.crossings==null)continue;
+                if((e.route!=TramNetwork.KemerovoRoute&&e.route!=TramNetwork.SouthernCounterLoop)||e.crossings==null)continue;
                 foreach(var c in e.crossings)
                 {
                     var key=(c.point,c.normal,c.halfWidth);
                     if(!unique.TryGetValue(key,out var path))
                         unique.Add(key,path=new CrossingPath{spec=c});
                     path.edges.Add(i);
-                }
-            }
-            if(decorative!=null)foreach(var section in decorative)
-            {
-                if(section.crossings==null)continue;
-                foreach(var c in section.crossings)
-                {
-                    var key=(c.point,c.normal,c.halfWidth);
-                    if(!unique.TryGetValue(key,out var path))unique.Add(key,path=new CrossingPath{spec=c.Spec()});
-                    if(c.segments==null)continue;
-                    foreach(int i in c.segments)
-                        if(i>=0&&i<section.points.Length-1)
-                            path.extra.Add((Flat(section.points[i].p),Flat(section.points[i+1].p)));
                 }
             }
             IEnumerable<(Vector2 a,Vector2 b)> Segments(CrossingPath path)
@@ -561,7 +406,6 @@ namespace Panos.City
                     var pts=curves[i].points;
                     for(int j=1;j<pts.Length;j++)yield return (Flat(pts[j-1]),Flat(pts[j]));
                 }
-                foreach(var span in path.extra)yield return span;
             }
             var paths=new List<CrossingPath>(unique.Values);
             foreach(var path in paths)
@@ -649,7 +493,7 @@ namespace Panos.City
             }
         }
 
-        List<(Mesh mesh, Material material)> Build(Tile tile, bool fine)
+        List<(Mesh mesh, Material material)> Build(Tile tile, bool fine, bool moving = false)
         {
             var surface=new Buffer();
             foreach (int index in tile.indices)
@@ -660,6 +504,7 @@ namespace Panos.City
                 Vector3 Side(int i)=>Vector3.Cross(Vector3.up,c.points[Mathf.Min(c.points.Length-1,i+1)]-c.points[Mathf.Max(0,i-1)]).normalized;
                 bool NearTransition(int i)
                 {
+                    if(edge.HasCounterProfile)return true;
                     if(c.CrossingAtPoint(i)>.0001f||c.distances[i]<edge.SurfaceTransition||c.Length-c.distances[i]<edge.SurfaceTransition)return true;
                     if(TryPairedSurface(index,c.distances[i],out int other,out float s))
                         return s<source.edges[other].SurfaceTransition||curves[other].Length-s<source.edges[other].SurfaceTransition;
@@ -680,6 +525,8 @@ namespace Panos.City
                     foreach(int sign in RailSides)
                     {
                         float center=sign*(TramNetwork.Gauge+edge.width)*.5f;
+                        var ma=c.CounterAtPoint(previous);var mb=c.CounterAtPoint(i);
+                        if(ma.weight>.99f&&mb.weight>.99f&&(ma.mask&mb.mask&(sign<0?1:2))==0&&SharesMainHead((pa+pb+(x+y)*center)*.5f,b-a))continue;
                         if(fine)
                         {
                             if(op>.08f)
@@ -704,7 +551,10 @@ namespace Panos.City
                 {
                     float w=c.CrossingAt(s);var look=Look(index,s);float open=look.open*(1-w);if(open<.15f)continue;
                     var p=c.At(s)+Vector3.up*rail;var forward=c.Direction(s);var side=Vector3.Cross(Vector3.up,forward).normalized;
-                    float tieWidth=Mathf.Lerp(1.65f,2.52f,open);if(!TieClear(p,forward,side,tieWidth,edge.crossings))continue;
+                    var q=c.CounterAt(s);
+                    float tieWidth=Mathf.Lerp(1.65f,2.52f,open);
+                    tieWidth=Mathf.Lerp(tieWidth,Mathf.Min(tieWidth,q.ties),q.weight);
+                    if(tieWidth<1.6f||q.weight>.99f&&q.mask!=3||!TieClear(p,forward,side,tieWidth,edge.crossings))continue;
                     Strip(p-forward*.12f,p+forward*.12f,side,side,0,tieWidth,-Mathf.Lerp(.026f,.132f,open),.086f*open,0x685346,Iron);
                     if(open>.45f)foreach(float dx in Fasteners)
                         Strip(p-forward*.055f,p+forward*.055f,side,side,dx,.075f*open,-Mathf.Lerp(.026f,.098f,open),.035f*open,Iron,rust);
@@ -717,10 +567,88 @@ namespace Panos.City
                         Strip(p-f*.012f,p+f*.012f,side,side,0,v.width,0,0,Iron,Iron);
                     }
             }
-            var batches=new List<(Mesh,Material)>(buffers.Count+1);FinishSurface(surface,batches);
-            foreach(var pair in buffers)batches.Add((pair.Value.Build(),Paint(pair.Key)));
-            buffers.Clear();return batches;
+            var batches = moving && tile.coarse != null ? tile.coarse : new List<(Mesh mesh, Material material)>(buffers.Count + 1);
+            int used = 0;
+            void Append(Buffer data, Material material, string name)
+            {
+                Mesh reuse = null;
+                if (moving)
+                {
+                    if (used < batches.Count) reuse = batches[used].mesh;
+                    else
+                    {
+                        reuse = new Mesh { hideFlags = HideFlags.HideAndDontSave };
+                        reuse.MarkDynamic();
+                    }
+                }
+                var mesh = data.Build(reuse);
+                mesh.name = name;
+                if (used < batches.Count) batches[used] = (mesh, material);
+                else batches.Add((mesh, material));
+                used++;
+            }
+            if (surface.Count > 0) Append(surface, SurfaceMaterial(), "Трамвайный путь · плавное основание");
+            foreach (var pair in buffers) Append(pair.Value, Paint(pair.Key), "Трамвайный путь");
+            buffers.Clear();
+            while (batches.Count > used)
+            {
+                Release(batches[^1].mesh);
+                batches.RemoveAt(batches.Count - 1);
+            }
+            return batches;
         }
+
+#if UNITY_EDITOR
+        // Split moving edges out of their static batches once per gesture. The editor
+        // replaces this preview after commit to refresh surveyed pairs and crossings.
+        readonly List<Tile> movingTiles = new();
+        readonly List<int> movingEdges = new();
+        TramNetwork.RailIndex dragIndex;
+
+        public void BeginDrag(int index, int sharedNode)
+        {
+            dragIndex = new TramNetwork.RailIndex(source);
+            for (int i = 0; i < curves.Length; i++)
+            {
+                var edge = source.edges[i];
+                if (i == index || edge.a == sharedNode || edge.b == sharedNode)
+                    movingEdges.Add(i);
+            }
+            foreach (var tile in tiles.Values)
+            {
+                if (tile.indices.RemoveAll(movingEdges.Contains) == 0) continue;
+                var rest = Build(tile, false);
+                var detail = tile.fine == null ? null : Build(tile, true);
+                ClearTile(tile.coarse);
+                ClearTile(tile.fine);
+                tile.coarse = rest;
+                tile.fine = detail;
+            }
+            // Include standalone edges previously hidden under a surveyed line.
+            foreach (int i in movingEdges)
+            {
+                var tile = new Tile { stage = source.edges[i].authoredStage };
+                tile.indices.Add(i);
+                movingTiles.Add(tile);
+            }
+        }
+
+        public void UpdateDrag()
+        {
+            foreach (int i in movingEdges)
+                curves[i] = new TramNetwork.Curve(source, source.edges[i], dragIndex);
+            foreach (var tile in movingTiles)
+            {
+                var curve = curves[tile.indices[0]];
+                tile.cell = CityData.CellAt(curve.At(curve.Length * .5f));
+                tile.bounds = new Bounds(curve.points[0], Vector3.one);
+                foreach (var p in curve.points) tile.bounds.Encapsulate(p);
+                tile.bounds.Expand(new Vector3(4, .65f, 4));
+                // Keep full resolution on the curve even when the camera is far away.
+                tile.coarse = Build(tile, true, moving: true);
+            }
+        }
+#endif
 
         public void Draw(Camera camera)
         {
@@ -729,20 +657,25 @@ namespace Panos.City
             var at = camera.transform.position;
             int builds = 0;
             GeometryUtility.CalculateFrustumPlanes(camera,frustum);
-            foreach (var tile in tiles.Values)
+            foreach (var tile in tiles.Values) DrawTrack(tile, false);
+#if UNITY_EDITOR
+            foreach (var tile in movingTiles) DrawTrack(tile, true);
+#endif
+            void DrawTrack(Tile tile, bool moving)
             {
+                if (tile.indices.Count == 0) return;
                 // Keep the hand-built switch throats, their railheads and grooves unmodified.
                 // Fallback to the driveable native track when the detail layer is turned off.
                 if(tile.stage!=0 && world && world.LoadedChunk(tile.cell) is CityChunk c &&
                     (tile.stage==1 && c.RadugaSouthStageActive || tile.stage==2 && c.TsimlyanskayaStageActive ||
-                     tile.stage==3 && c.MinersSouthStageActive)) continue;
+                     tile.stage==3 && c.MinersSouthStageActive)) return;
                 float distance = tile.bounds.SqrDistance(at);
                 if (distance > 600 * 600 && tile.fine != null)
                 {
                     ClearTile(tile.fine); tile.fine = null;
                 }
-                if (!GeometryUtility.TestPlanesAABB(frustum,tile.bounds)) continue;
-                if (distance < 320 * 320 && tile.fine == null && builds < 2)
+                if (!GeometryUtility.TestPlanesAABB(frustum,tile.bounds)) return;
+                if (!moving && distance < 320 * 320 && tile.fine == null && builds < 2)
                 {
                     tile.fine = Build(tile, true); builds++;
                 }
@@ -750,16 +683,6 @@ namespace Panos.City
                     Graphics.RenderMesh(new RenderParams(batch.material) { camera = camera,
                         worldBounds=batch.mesh.bounds, receiveShadows = true, shadowCastingMode=ShadowCastingMode.Off },
                         batch.mesh, 0, Matrix4x4.identity);
-            }
-            foreach(var tile in decorativeTiles.Values)
-            {
-                float distance=tile.bounds.SqrDistance(at);
-                if(distance>600*600&&tile.fine!=null){ClearTile(tile.fine);tile.fine=null;}
-                if(!GeometryUtility.TestPlanesAABB(frustum,tile.bounds))continue;
-                if(distance<320*320&&tile.fine==null&&builds<2){tile.fine=BuildDecorativeTile(tile,true);builds++;}
-                foreach(var batch in (distance<420*420?tile.fine:null)??tile.coarse)
-                    Graphics.RenderMesh(new RenderParams(batch.material){camera=camera,worldBounds=batch.mesh.bounds,
-                    receiveShadows=true,shadowCastingMode=ShadowCastingMode.Off},batch.mesh,0,Matrix4x4.identity);
             }
             foreach(var mesh in crossingInfills)
                 if(GeometryUtility.TestPlanesAABB(frustum,mesh.bounds))
@@ -783,10 +706,14 @@ namespace Panos.City
 
         public void Dispose()
         {
+#if UNITY_EDITOR
+            foreach (var tile in movingTiles) ClearTile(tile.coarse);
+            movingTiles.Clear();
+            movingEdges.Clear();
+            dragIndex = null;
+#endif
             foreach (var tile in tiles.Values) { ClearTile(tile.fine); ClearTile(tile.coarse); }
             foreach(var mesh in crossingInfills)Release(mesh);crossingInfills.Clear();
-            foreach(var tile in decorativeTiles.Values){ClearTile(tile.fine);ClearTile(tile.coarse);}
-            decorativeTiles.Clear();decorative=null;
             foreach (var material in materials.Values) Release(material);
             Release(surfaceMaterial);surfaceMaterial=null;nodeSurfaces.Clear();surfacePairs.Clear();visualRailIndex.Clear();
             tiles.Clear(); materials.Clear();

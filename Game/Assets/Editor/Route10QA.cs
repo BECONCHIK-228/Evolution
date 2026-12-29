@@ -53,7 +53,7 @@ namespace Panos.CityEditor
             var s=Spec();var net=Network();Assert(net&&net.edges.Count>s.oldEdges&&net.nodes.Count>s.oldNodes,"Missing installed route");
             Assert(net.start>=s.oldEdges&&net.start<net.edges.Count,"T key is not set to Route 10");
             var curves=net.Bake();var order=Chain(net,net.start);
-            Assert(order.Count==net.edges.Count-s.oldEdges,"Disconnected, skipped or duplicate directed edge");
+            Assert(order.Count==net.edges.Count(e=>e.route==TramNetwork.KemerovoRoute)&&order.All(i=>net.edges[i].route==TramNetwork.KemerovoRoute),"Disconnected, skipped or duplicate directed edge");
             var edgeIds=new HashSet<(int,int)>();int seams=0;float maxJump=0,maxTurn=0;
             for(int i=0;i<order.Count;i++)
             {
@@ -195,7 +195,7 @@ namespace Panos.CityEditor
                    for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){if(!cells.TryGetValue(k+new Vector2Int(i,j),out var ls))continue;
                      foreach(var line in ls){var d=line.b-line.a;var t=Mathf.Clamp01(((p.x-line.a.x)*d.x+(p.z-line.a.z)*d.z)/Mathf.Max(.000001f,d.x*d.x+d.z*d.z));var v=line.a+t*d;var h=(v.x-p.x)*(v.x-p.x)+(v.z-p.z)*(v.z-p.z);
                        if(h<best){best=h;y=v.y-p.y;}}}
-                   maxPlan=Mathf.Max(maxPlan,Mathf.Sqrt(best));minH=Mathf.Min(y,minH);maxH=Mathf.Max(y,maxH);checks++;
+                   if(best>.45f*.45f)Debug.Log($"ROUTE10_CONTACT_OUTLIER edge={ei} pos={p:F2} offset={Mathf.Sqrt(best):F3}");maxPlan=Mathf.Max(maxPlan,Mathf.Sqrt(best));minH=Mathf.Min(y,minH);maxH=Mathf.Max(y,maxH);checks++;
                 }
             }
             Debug.Log($"ROUTE10_CONTACT wireSegments={lines} sourceCells={spec.tiles.Length} displayedMeshTiles={wireTiles} nativeSupportStations={poles} vertices={meshVerts} samples={checks} maxHorizontalDeviation={maxPlan:F3}m wireAboveRailBase={minH:F3}..{maxH:F3}m");
@@ -528,7 +528,8 @@ namespace Panos.CityEditor
         public static void CheckExtras(){BatchOnly();BridgePaths();Wire();Physical(true);}
         public static void CheckActualGeometry(){BatchOnly();Physical();}
         [Serializable] public class DecorPoint {public Vector3 p;public float top,blend,width,open,s;public int bed;}
-        [Serializable] public class DecorSection { public DecorPoint[] points; }
+        [Serializable] public class DecorSection { public DecorPoint[] points;public CounterCrossing[] crossings; }
+        [Serializable] public class CounterCrossing { public Vector2 point;public float top; }
         [Serializable] public class DecorativeSurvey {public int version;public DecorSection[] sections;}
         readonly struct Segment2{
             public readonly Vector3 a,b;
@@ -537,11 +538,64 @@ namespace Panos.CityEditor
             public float Length=>Vector3.Distance(a,b);
         }
         static List<Segment2> Segments(IEnumerable<Vector3[]> ways){var ls=new List<Segment2>();foreach(var way in ways)for(int i=1;i<way.Length;i++)if(Vector3.Distance(way[i],way[i-1])>.005f)ls.Add(new Segment2(way[i-1],way[i]));return ls;}
-        static DecorativeSurvey DecorAsset(){var a=Resources.Load<TextAsset>("Kemerovo/Route10DecorativeRails");Assert(a,"decorative resource missing");return JsonUtility.FromJson<DecorativeSurvey>(a.text);}
+        // References come from the historical survey, but every measured path below comes
+        // from the editable network that is actually baked for the train and the renderer.
+        static List<int> CounterChain(TramNetwork n){
+            int first=n.edges.FindIndex(e=>e.route==TramNetwork.SouthernCounterLoop);
+            Assert(first>=0,"Native southern counter-loop missing");
+            var list=Chain(n,first);
+            Assert(list.Count==n.edges.Count(e=>e.route==TramNetwork.SouthernCounterLoop)&&list.All(i=>n.edges[i].route==TramNetwork.SouthernCounterLoop),"Detached or misrouted counter-loop edge");
+            return list;
+        }
+        static DecorativeSurvey DecorAsset(){
+            var n=Network();var cs=n.Bake();var list=CounterChain(n);var pts=new List<DecorPoint>();float dist=0;
+            using var vis=new TramVisual(n,cs);
+            foreach(var i in list){var c=cs[i];int count=Mathf.Max(1,Mathf.CeilToInt(c.Length/.60f));
+                for(int j=0;j<count;j++){
+                    float at=c.Length*j/count;var p=c.At(at);float top=p.y+n.edges[i].RailHeight;
+                    pts.Add(new DecorPoint{p=p,top=top,s=dist+at,width=vis.PreviewSurface(i,at).width,bed=(int)n.edges[i].bed});
+                }
+                dist+=c.Length;
+            }
+            var p0=pts[0];pts.Add(new DecorPoint{p=p0.p,top=p0.top,s=dist,width=p0.width,bed=p0.bed});
+            return new DecorativeSurvey{version=1,sections=new[]{new DecorSection{points=pts.ToArray()}}};
+        }
+        static Vector3[][] CounterHeads(DecorativeSurvey d)=>d.sections.Select(s=>s.points.Select(p=>new Vector3(p.p.x,p.top,p.p.z)).ToArray()).ToArray();
+        static void NativeCounterDrive(TramDriver tram){
+            var n=Network();var c=n.Bake();var chain=CounterChain(n);var start=chain[chain.Count/3];var target=n.Point(n.edges[start],.53f);
+            Assert(tram.FindNearestRoute(target,2,out int chosen,out float t)&&chosen==start&&Mathf.Abs(t-.53f)<.03f,"Picker selected the incorrect counter track");
+            Assert(tram.BoardNearest(target,2)&&tram.Journey!=null,"Cannot board counter-loop using driving picker");
+            try{
+                var j=tram.Journey;double length=chain.Sum(i=>(double)j.curves[i].Length);var begin=j.Behind(0);
+                Assert(new Vector2(target.x-j.Behind(TramJourney.Length*.5f).x,target.z-j.Behind(TramJourney.Length*.5f).z).magnitude<.18f,"Frame did not spawn centered on the selected native curve");
+                if(Environment.GetEnvironmentVariable("ROUTE10_NATIVE_PHOTOS")=="1"){
+                    var car=GetCar(tram);car.Pose(j);var at=car.body.position+Vector3.up*1.7f;var f=car.body.forward;
+                    CaptureSet(U.FindFirstObjectByType<CityWorld>(),new[]{
+                        new CameraShot{name="native_counter_tram",x=at.x,y=at.y,z=at.z,dx=f.x,dz=f.z,back=-14,side=-12,up=5},
+                        new CameraShot{name="native_counter_context",x=at.x,y=at.y,z=at.z,dx=f.x,dz=f.z,back=20,side=15,up=17}});
+                }
+                var visited=new HashSet<int>();double tr=0;float maxJump=0;
+                float stepMax=Mathf.Min(.5f,chain.Min(i=>j.curves[i].Length)*.45f);while(tr<length-.001){
+                    float advance=(float)Math.Min(stepMax,length-tr);int prev=j.Current;var a=j.Behind(0);j.Advance(advance);
+                    Assert(Math.Abs(j.LastMove-advance)<.002f,"Native train stalled before the ring closed");
+                    Assert(n.edges[j.Current].route==TramNetwork.SouthernCounterLoop,"Train went onto unrelated route");
+                    if(prev!=j.Current)Assert(n.edges[prev].b==n.edges[j.Current].a,"Train crossed non-connected curve");
+                    maxJump=Mathf.Max(maxJump,Vector3.Distance(a,j.Behind(0)));visited.Add(j.Current);tr+=advance;
+                }
+                Assert(visited.Count==chain.Count&&Vector3.Distance(begin,j.Behind(0))<.07f&&maxJump<.53f,"Incomplete or discontinuous native train circuit");
+                tram.SetSpeedMode(TramDriver.SpeedMode.Test1000);
+                for(int tick=0;tick<36;tick++)tram.StepControls(.5f,true,false,false);
+                Assert(j.speed>277.6f&&n.edges[j.Current].route==TramNetwork.SouthernCounterLoop,"Counter-loop test gear or branch lost");
+                for(int tick=0;tick<8;tick++)tram.StepControls(.5f,false,false,true);
+                j.reverse=true;tram.StepControls(.5f,true,false,false);Assert(j.LastMove<0,"Native reverse did not work on counter-loop");
+                Debug.Log($"ROUTE10_NATIVE_COUNTER_DRIVE pickerDirection=2 nativeEdgesVisited={visited.Count} length={length:F3} maxHalfMetreStep={maxJump:F4} highSpeedAndReverse=True");
+            }finally{tram.Leave();}
+            Assert(tram.Journey==null,"Could not leave counter-loop");
+        }
         static void DecorativeVisualLine(){
             var w=Load();var n=Network();var cs=n.Bake();using var v=new TramVisual(n,cs);
-            var ds=DecorAsset();var actual=typeof(TramVisual).GetProperty("DecorativeCenterlines")?.GetValue(v) as Vector3[][];
-            Assert(ds?.version==1&&ds.sections!=null&&actual!=null&&actual.Length>0,"visual renderer did not load decorative paths");
+            var ds=DecorAsset();var actual=CounterHeads(ds);
+            Assert(ds?.version==1&&ds.sections!=null&&actual!=null&&actual.Length>0,"native ring did not bake");
             var lines=Segments(actual);float decorativeLength=lines.Sum(s=>s.Length);Assert(decorativeLength>3750&&decorativeLength<4400,"unexpected decorative loop length "+decorativeLength);
             var refProbe=Spec().decorativeReferences??Array.Empty<Probe>();float maxRef=0,minDistance=999;int missing=0;var bad=new List<string>();
             foreach(var p in refProbe){var target=new Vector3(p.x,0,p.z);float d=lines.Min(s=>s.Dist(target));maxRef=Mathf.Max(maxRef,d);if(d>p.radius){missing++;if(bad.Count<14)bad.Add("missing mapped counter-track "+p.id+" "+target);}}
@@ -558,7 +612,7 @@ namespace Panos.CityEditor
             }
             foreach(var pair in cells){
                 var ch=Cell(w,new Vector3((pair.Key.x+.5f)*1024,0,(pair.Key.y+.5f)*1024));
-                // No physical collider is added for the decorative rail itself. Check actual native road-side colliders too.
+                // The normal native rail renderer has no colliders. Check the real road/fixture envelope independently.
                 var localProps=w.LoadedChunks.SelectMany(c=>c.Props.Values.Where(obj=>obj)).ToHashSet();
                 foreach(var p in pair.Value){
                     float md=ActiveDistance(p);minDistance=Mathf.Min(minDistance,md);tests++;
@@ -578,7 +632,7 @@ namespace Panos.CityEditor
                 }
             }
             int renderedAreas=actual.Length;
-            Debug.Log($"ROUTE10_DECORATIVE_TRACE separateDecorativeGraph=1 decorativeSections={renderedAreas} metres={decorativeLength:F2} referencePoints={refProbe.Length} missingRef={missing} maxSourceDeviation={maxRef:F3}m minActiveAxisDistance={minDistance:F3}m actualBodyProbes={tests} bodyObstructions={bodyObstruction} thinCrosswalkOverlays={flushPaint} maxPaintRise={maxPaintRise:F3} solidDecorationColliders={collisionCount} groundProbes={ground}");
+            Debug.Log($"ROUTE10_DECORATIVE_TRACE nativeCounterLoop=1 decorativeSections={renderedAreas} metres={decorativeLength:F2} referencePoints={refProbe.Length} missingRef={missing} maxSourceDeviation={maxRef:F3}m minActiveAxisDistance={minDistance:F3}m actualBodyProbes={tests} bodyObstructions={bodyObstruction} thinCrosswalkOverlays={flushPaint} maxPaintRise={maxPaintRise:F3} solidDecorationColliders={collisionCount} groundProbes={ground}");
             Assert(refProbe.Length>=500&&missing==0&&minDistance>1.53f&&bodyObstruction==0&&collisionCount==0&&ground==tests,string.Join("; ",bad));
         }
         static void DecorativeContact(){
@@ -596,8 +650,8 @@ namespace Panos.CityEditor
             Vector2Int Key(Vector3 p)=>new(Mathf.FloorToInt(p.x/32),Mathf.FloorToInt(p.z/32));
             var index=new Dictionary<Vector2Int,List<WireLine>>();
             foreach(var tile in survey.tiles)foreach(var row in tile.lines){var k=Key((row.a+row.b)*.5f);if(!index.TryGetValue(k,out var ls))index[k]=ls=new();ls.Add(row);}
-            var term=Spec().decorativeWireTerminals;Assert(term!=null&&term.Length==2,"decorative wire terminals missing");
-            foreach(var s in d.sections){for(int i=0;i<s.points.Length;i+=13){var pp=s.points[i];if(pp.s<term[0]+3||pp.s>term[1]-3)continue;var target=pp.p;var k=Key(target);float best=9999,y=0;
+            // Converted native route must be wired on the full ring, including its closing connector.
+            foreach(var s in d.sections){for(int i=0;i<s.points.Length;i+=3){var pp=s.points[i];var target=pp.p;var k=Key(target);float best=9999,y=0;
                 for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++){
                     if(!index.TryGetValue(k+new Vector2Int(x,z),out var ls))continue;
                     foreach(var line in ls){var v=line.b-line.a;var t=Mathf.Clamp01(((target.x-line.a.x)*v.x+(target.z-line.a.z)*v.z)/Mathf.Max(.000001f,v.x*v.x+v.z*v.z));var q=line.a+t*v;float d2=(q.x-target.x)*(q.x-target.x)+(q.z-target.z)*(q.z-target.z);
@@ -607,7 +661,7 @@ namespace Panos.CityEditor
                 if(dd>.55f||y<5.2f||y>6.2f)wireMissing++;else wireFound++;
             }}
             Debug.Log($"ROUTE10_DECORATIVE_WIRE activePoleSamples={poles} minPoleToDecorativeAxis={minPole:F3}m unsafePoles={unsafePoles} wireChecks={wireFound+wireMissing} missing={wireMissing} maxHorizontalDeviation={maxHoriz:F3}m heightAboveHead={minVertical:F3}..{maxVertical:F3}m");
-            Assert(poles>500&&unsafePoles==0&&wireFound>500&&wireMissing==0,"decorative wire overlaps existing fixture or decorative conductor has a gap");
+            Assert(poles>500&&unsafePoles==0&&wireFound>2000&&wireMissing==0,"decorative wire overlaps existing fixture or decorative conductor has a gap");
         }
         static void DecorMovedFixtures(){
             var w=Load();var d=DecorAsset();var ss=Segments(d.sections.Select(s=>s.points.Select(p=>p.p).ToArray()));var bad=new List<string>();
@@ -624,10 +678,47 @@ namespace Panos.CityEditor
             Assert(lamps==8&&signals==8&&bad.Count==0,string.Join("; ",bad.Take(15)));
         }
         static void NativeDecorativeIntegrity(){
-            var s=Spec();Assert(!string.IsNullOrEmpty(s.expectedActiveGraphSHA)&&Hash("Assets/Resources/Kemerovo/TramNetwork.asset")==s.expectedActiveGraphSHA,"Decorative rails changed the original navigable tram graph");
-            Assert(Hash("Assets/Resources/Kemerovo/City.bytes")==s.citySha&&Hash(CityProject.ScenePath)==s.sceneSha,"Decorative rails changed source city data/scene");
+            var s=Spec();Assert(Hash("Assets/Resources/Kemerovo/City.bytes")==s.citySha&&Hash(CityProject.ScenePath)==s.sceneSha,"Tram work changed source city data/scene");
             Graph();
-            Debug.Log("ROUTE10_DECORATIVE_GRAPH unmodified original binary native network, no new traversable edges");
+            var n=Network();var c=n.Bake();var list=CounterChain(n);
+            Assert(list.Count>1&&list.All(i=>Fin(c[i].Length)&&c[i].Length>.1f),"Degenerate native counter-loop");
+            var raw=Resources.Load<TextAsset>("Kemerovo/Route10DecorativeRails");
+            Assert(raw,"Historical independent survey missing");
+            var survey=JsonUtility.FromJson<DecorativeSurvey>(raw.text);
+            var crossings=survey.sections.Single().crossings;int flush=0;float crossingXZ=0,crossingY=0;
+            Assert(crossings is {Length:>0},"Reference crossing placements missing");
+            using(var vis=new TramVisual(n,c)){Assert(vis.DecorativeTileCount==0,"Counter tracks are rendered twice as both native and decorative layers");}
+            foreach(var x in crossings){
+                float best=float.MaxValue,y=0,blend=0;
+                foreach(var i in list){var e=n.edges[i];if(e.crossings==null||!e.crossings.Any(rc=>Vector2.Distance(rc.point,x.point)<.04f))continue;
+                    var cv=c[i];for(int j=1;j<cv.points.Length;j++){var a=cv.points[j-1];var v=cv.points[j]-a;var q=x.point-new Vector2(a.x,a.z);var v2=new Vector2(v.x,v.z);float f=Mathf.Clamp01(Vector2.Dot(v2,q)/Mathf.Max(.000001f,v2.sqrMagnitude));float dd=(q-f*v2).magnitude;
+                        if(dd<best){best=dd;y=a.y+f*v.y+e.RailHeight;blend=cv.CrossingAt(Mathf.Lerp(cv.distances[j-1],cv.distances[j],f));}}
+                }
+                Assert(best<1f&&Mathf.Abs(y-x.top)<.045f&&blend>.93f,$"Crossing lost or misaligned at {x.point}: deviation={best:F3} railhead={y:F3} required={x.top:F3} blend={blend:F3}");
+                crossingXZ=Mathf.Max(crossingXZ,best);crossingY=Mathf.Max(crossingY,Mathf.Abs(y-x.top));flush++;
+            }
+            Debug.Log($"ROUTE10_NATIVE_COUNTER_CROSSINGS count={flush} maxPlan={crossingXZ:F3} maxFlushHeightError={crossingY:F3}");
+            var expected=survey.sections.Single().points;var actual=CounterHeads(DecorAsset()).Single();
+            Assert(expected.Length>5000&&actual.Length>5000,"Insufficient native/source coverage");
+            var cells=new Dictionary<Vector2Int,List<Segment2>>();
+            Vector2Int Key(Vector3 p)=>new(Mathf.FloorToInt(p.x/10),Mathf.FloorToInt(p.z/10));
+            foreach(var seg in Segments(new[]{actual})){var a=Key(seg.a);var b=Key(seg.b);for(int x=Math.Min(a.x,b.x)-1;x<=Math.Max(a.x,b.x)+1;x++)for(int z=Math.Min(a.y,b.y)-1;z<=Math.Max(a.y,b.y)+1;z++){var k=new Vector2Int(x,z);if(!cells.TryGetValue(k,out var l))cells[k]=l=new();l.Add(seg);}}
+            float mx=0,dy=0;
+            foreach(var p in expected){
+                Assert(cells.TryGetValue(Key(p.p),out var local),"Native line missed part of the survey");
+                float min=999,y=0;
+                foreach(var seg in local){var a=new Vector2(seg.a.x,seg.a.z);var v=new Vector2(seg.b.x,seg.b.z)-a;var q=new Vector2(p.p.x,p.p.z)-a;float f=Mathf.Clamp01(Vector2.Dot(q,v)/Mathf.Max(.000001f,v.sqrMagnitude));var dist=(q-v*f).sqrMagnitude;if(dist<min){min=dist;y=Mathf.Lerp(seg.a.y,seg.b.y,f);}}
+                mx=Mathf.Max(mx,Mathf.Sqrt(min));dy=Mathf.Max(dy,Mathf.Abs(y-p.top));
+            }
+            float seam=0;
+            foreach(var i in list){var k=n.Next(n.edges[i].b);Assert(k>=0&&n.edges[k].a==n.edges[i].b,"Native ring not joined");
+                seam=Mathf.Max(seam,Vector3.Distance(c[i].At(c[i].Length)+Vector3.up*n.edges[i].RailHeight,c[k].At(0)+Vector3.up*n.edges[k].RailHeight));}
+            var clone=U.Instantiate(n);
+            try{var i=list[list.Count/2];var p=clone.Point(clone.edges[i],.5f);int added=clone.Split(i,.5f);Assert(added>=0&&clone.edges.Count==n.edges.Count+1&&clone.edges.Count(e=>e.route==TramNetwork.SouthernCounterLoop)==list.Count+1,"Cannot split the new rails with the editable graph API");
+                Assert(Vector3.Distance(clone.nodes[clone.edges[i].b].point,p)<.01f,"Edited ring segment changed shape while splitting");
+            }finally{U.DestroyImmediate(clone);}
+            Assert(mx<.35f&&dy<.20f&&seam<.02f,$"New native geometry deviates from reference: XZ={mx:F3}, head Y={dy:F3}, seam={seam:F3}");
+            Debug.Log($"ROUTE10_NATIVE_COUNTER_RING editable=1 closed=1 edges={list.Count} sourceSamples={expected.Length} maxPlan={mx:F3} maxHeadY={dy:F3} maxSeam={seam:F3}");
         }
         static void DecorativeJunction(){
             var w=Load();var src=Spec().decorativeJunctionProbes??Array.Empty<Probe>();int positive=0,negative=0;var bad=new List<string>();
@@ -641,10 +732,17 @@ namespace Panos.CityEditor
             Assert(positive>0&&negative>0&&bad.Count==0,string.Join("; ",bad.Take(12)));
         }
         public static void CheckDecorativeJunction(){BatchOnly();NativeDecorativeIntegrity();DecorativeJunction();}
+        public static void RunNativeCounter(){
+            BatchOnly();SessionState.SetInt(Active+".fails",0);
+            Test("native counter geometry, origins, editability and crossings",NativeDecorativeIntegrity);
+            Test("native counter physical clearance",DecorativeVisualLine);
+            Test("native counter contact and mast continuity",DecorativeContact);
+            Load();SessionState.SetBool(Active+".counterOnly",true);SessionState.SetBool(Active,true);Listen();EditorApplication.isPlaying=true;
+        }
         public static void RunDecorative(){
             BatchOnly();SessionState.SetInt(Active+".fails",0);
-            Test("active graph and city unchanged",NativeDecorativeIntegrity);
-            Test("mapped visual-only rails and actual physical clearance",DecorativeVisualLine);
+            Test("native counter-loop geometry, editability and retained service",NativeDecorativeIntegrity);
+            Test("native counter-track physical clearance",DecorativeVisualLine);
             Test("native redesigned road junction",DecorativeJunction);Test("decorative contact line and safe refitted poles",DecorativeContact);Test("relocated street fixtures physically grounded",DecorMovedFixtures);Test("active overhead continuity preserved",Wire);
             Load();SessionState.SetBool(Active,true);Listen();EditorApplication.isPlaying=true;
         }
@@ -663,14 +761,21 @@ namespace Panos.CityEditor
             if(EditorApplication.timeSinceStartup-started>150){Debug.LogError("ROUTE10_PLAY_TIMEOUT");EditorApplication.Exit(1);return;}
             if(!EditorApplication.isPlaying||++frames<3)return;var tram=U.FindFirstObjectByType<TramDriver>();if(!tram)return;
             EditorApplication.update-=Step;SessionState.SetBool(Active,false);
+            if(SessionState.GetBool(Active+".counterOnly",false)){
+                SessionState.SetBool(Active+".counterOnly",false);
+                Test("native southern counter-loop play controls",()=>NativeCounterDrive(tram));
+                var st=SessionState.GetInt(Active+".fails",0);Debug.Log("ROUTE10_NATIVE_COUNTER_FINAL "+(st==0?"PASS":"FAIL")+" failures="+st);EditorApplication.Exit(st==0?0:1);return;
+            }
             if(SessionState.GetBool(Active+".photo",false)){SessionState.SetBool(Active+".photo",false);
                 Test("actual vehicle and new overhead visuals",()=>ShootVehicle(tram));var st=SessionState.GetInt(Active+".fails",0);EditorApplication.Exit(st==0?0:1);return;}
             if(SessionState.GetBool(Active+".gameplayOnly",false)){
                 SessionState.SetBool(Active+".gameplayOnly",false);
                 Test("native tram stop selection, speed and camera",()=>NativeGameplay(tram));
+                Test("native counter-loop: board, full lap, test speed, reverse and leave",()=>NativeCounterDrive(tram));
                 var st=SessionState.GetInt(Active+".fails",0);Debug.Log("ROUTE10_GAMEPLAY_FINAL "+(st==0?"PASS":"FAIL")+" failures="+st);EditorApplication.Exit(st==0?0:1);return;
             }
             if(SessionState.GetBool(Active+".pairFinish",false)){SessionState.SetBool(Active+".pairFinish",false);Test("native tram stop selection, speed and camera",()=>NativeGameplay(tram));}
+            Test("native counter-loop: board, full lap, test speed, reverse and leave",()=>NativeCounterDrive(tram));
             Test("real tram full circuit and leave controls",()=>{
                 var n=Network();Assert(tram.Enter(n.start)&&tram.Journey!=null,"Cannot enter");
                 var run=tram.Journey;var order=Chain(run.map,n.start);double len=order.Sum(i=>(double)run.curves[i].Length);
@@ -726,11 +831,16 @@ namespace Panos.CityEditor
                 tram.SetCabin(false);Assert(!tram.IsCabin&&Vector3.Distance(pos,view.transform.position)>2f,"Cannot return to third-person");
                 Debug.Log($"ROUTE10_GAMEPLAY_CAMERA thirdPersonMovement={orbitDelta:F3}m orbitAngle={orbitAngle:F3}° cabinUnchanged=True");
                 // Actual runtime control path used by W/S/Space, not a manually set speed.
-                tram.SetTestMode(false);float normal=0;
+                void CheckSpeedDisplay(int kmh)
+                {
+                    Assert(tram.SpeedModeLabel.EndsWith($"до {kmh} км/ч") &&
+                        Mathf.Abs(tram.CurrentMaxSpeed * 3.6f - kmh) < .001f, "Wrong active mode on HUD");
+                }
+                tram.SetTestMode(false);CheckSpeedDisplay(80);float normal=0;
                 for(int j=0;j<350;j++){tram.StepControls(.2f,true,false,false);normal=Mathf.Max(normal,tram.Journey.speed);}
                 Assert(normal>21.5f&&normal<=TramDriver.NormalMaxSpeed+.001f&&Mathf.Abs(tram.Journey.speed-TramDriver.NormalMaxSpeed)<.035f,"Normal 80km/h cap regressed");
 
-                tram.CycleSpeedMode();Assert(tram.Mode==TramDriver.SpeedMode.Test300&&Mathf.Abs(tram.SpeedLimitKmh-300)<.01f,"F-cycle first test gear is not 300");
+                tram.CycleSpeedMode();CheckSpeedDisplay(300);Assert(tram.Mode==TramDriver.SpeedMode.Test300&&Mathf.Abs(tram.SpeedLimitKmh-300)<.01f,"F-cycle first test gear is not 300");
                 float fast300=0;int at300=0;
                 for(int j=0;j<52;j++){tram.StepControls(.5f,true,false,false);fast300=Mathf.Max(fast300,tram.Journey.speed);if(tram.Journey.speed>83.2f)at300++;}
                 Assert(fast300>83.25f&&fast300<=TramDriver.Test300MaxSpeed+.001f&&at300>=20,"300 km/h mode did not sustain speed");
@@ -738,7 +848,7 @@ namespace Panos.CityEditor
                 for(int j=0;j<12;j++)tram.StepControls(.5f,true,false,false);
                 for(int j=0;j<6;j++)tram.StepControls(.5f,false,false,true);
                 Assert(tram.Journey.speed<.03f,"300 km/h emergency brake not working");
-                tram.CycleSpeedMode();Assert(tram.Mode==TramDriver.SpeedMode.Test1000&&Mathf.Abs(tram.SpeedLimitKmh-1000)<.01f,"F-cycle second test gear is not 1000");
+                tram.CycleSpeedMode();CheckSpeedDisplay(1000);Assert(tram.Mode==TramDriver.SpeedMode.Test1000&&Mathf.Abs(tram.SpeedLimitKmh-1000)<.01f,"F-cycle second test gear is not 1000");
                 float fast1000=0;int at1000=0,wraps=0;double actualTravel=0;
                 var journey=tram.Journey;
                 double Movement(int edge,float oldNose){
@@ -754,14 +864,14 @@ namespace Panos.CityEditor
                 }
                 Assert(fast1000>277.70f&&fast1000<=TramDriver.Test1000MaxSpeed+.002f&&at1000>=180&&actualTravel>24000&&wraps>=1,"1000 km/h mode failed full directed route wrap");
                 int prevEdge=journey.Current;float prevNose=journey.nose;tram.CycleSpeedMode();
-                Assert(tram.Mode==TramDriver.SpeedMode.Normal80&&!tram.TestMode&&journey.speed<=TramDriver.NormalMaxSpeed+.001f&&journey.Current==prevEdge&&Mathf.Abs(journey.nose-prevNose)<.0001f,"Downshift failed normal cap or moved train");
+                CheckSpeedDisplay(80);Assert(tram.Mode==TramDriver.SpeedMode.Normal80&&!tram.TestMode&&journey.speed<=TramDriver.NormalMaxSpeed+.001f&&journey.Current==prevEdge&&Mathf.Abs(journey.nose-prevNose)<.0001f,"Downshift failed normal cap or moved train");
                 tram.SetSpeedMode(TramDriver.SpeedMode.Test1000);for(int j=0;j<28;j++)tram.StepControls(.5f,true,false,false);
                 for(int j=0;j<6;j++)tram.StepControls(.5f,false,false,true);
                 Assert(tram.Journey.speed<.03f,"1000 km/h emergency brake not working");
                 tram.Journey.reverse=true;tram.StepControls(.5f,true,false,false);Assert(tram.Journey.LastMove<0,"Test mode cannot reverse via native route");
                 for(int j=0;j<6;j++)tram.StepControls(.5f,false,false,true);
                 Debug.Log($"ROUTE10_GAMEPLAY_SPEED normalKmh={normal*3.6f:F3} test300Kmh={fast300*3.6f:F3} test1000Kmh={fast1000*3.6f:F3} sustained300Steps={at300} sustained1000Steps={at1000} exactNativeProgressAt1000={actualTravel:F1}m wraps={wraps} downshiftNoTeleport=True brakeBoth=True reverse=True");
-                tram.Leave();tram.CycleSpeedMode();Assert(tram.Mode==TramDriver.SpeedMode.Normal80&&tram.Journey==null,"Speed mode affects walking/flying outside tram");
+                tram.Leave();tram.CycleSpeedMode();CheckSpeedDisplay(80);Assert(tram.Mode==TramDriver.SpeedMode.Normal80&&tram.Journey==null,"Speed mode affects walking/flying outside tram");
             }
             Debug.Log($"ROUTE10_GAMEPLAY_BOARD catalogue={tram.StopCount} outbound={outStops} return={returnStops} realStopBoardings={realBoards} nearestDirections=2 maxCenterError={maxCenterError:F3} maxSourceStopProjection={maxProjectedStopOffset:F3}");
             Assert(maxCenterError<.16f&&maxProjectedStopOffset<20f,"Excessive start position error");
@@ -893,7 +1003,7 @@ namespace Panos.CityEditor
         }
         public static void SnapshotGeometry(){
             BatchOnly();var n=Network();var c=n.Bake();using var vis=new TramVisual(n,c);
-            var ds=(Vector3[][])typeof(TramVisual).GetProperty("DecorativeCenterlines").GetValue(vis);
+            var ds=CounterHeads(DecorAsset());
             var snap=new GeometrySnapshot{activeHash=Hash("Assets/Resources/Kemerovo/TramNetwork.asset"),visualAssetHash=Hash("Assets/Resources/Kemerovo/Route10DecorativeRails.json"),
                 edges=Enumerable.Range(0,n.edges.Count).Select(i=>{
                     var e=n.edges[i];return new GeometryEdgeSnapshot{index=i,a=e.a,b=e.b,from=e.from,to=e.to,route=e.route,authoredStage=e.authoredStage,bed=(int)e.bed,railHeight=e.RailHeight,
@@ -985,10 +1095,10 @@ namespace Panos.CityEditor
         static void RunSmoothCore(bool straight,bool pairFinish){
             BatchOnly();SessionState.SetInt(Active+".fails",0);
             Test("base-map and tram tools",Basic);Test("stage south miners",CityMinersSouthStageEditor.Verify);Test("stage Tsimlyanskaya",CityTsimlyanskayaStageEditor.Verify);Test("stage Barbarasha",CityBarbarashaEastStageEditor.Verify);Test("stage Raduga",CityRadugaSouthStageEditor.Verify);
-            Test("actual graph / rail joints",Graph);Test("paired mixed surface transition",VerifySurfaceTransitions);Test("native explicit joint smoothing controls",NativeSmoothJoint);Test("actual placement editor input",SnapshotSketchEntry);
+            Test("actual graph / rail joints",Graph);Test("native counter-loop reference and editability",NativeDecorativeIntegrity);Test("paired mixed surface transition",VerifySurfaceTransitions);Test("native explicit joint smoothing controls",NativeSmoothJoint);Test("actual placement editor input",SnapshotSketchEntry);
             Test("road below tram / Kuznetskiy bridge",Bridges);Test("native road decks, gallery and steps",BridgePaths);Test("right and left road below Naberezhnaya gallery",CorrectFlyover);Test("Tom riverbed and actual bank profile",TomBanks);Test("unchanged car roads on other river bridges",OtherTomBridges);
             Test("refined native roads and asphalt continuity",RoadRefinement);Test("short verified pedestrian access and revision heads",WalkAccess);Test("actual at-grade rail crossings",AsphaltCrossings);Test("relocated signals and widened zebra footprint",RevisedRoadFixtures);Test("actual aligned platform geometry and stop revisions",NativePlatforms);Test("matching concrete beds on paired tracks",NativeBeds);Test("gallery guardrails and clear walkway",WalkGuards);
-            Test("contact wires on actual network",Wire);Test("sampled physical and references",Physical);Test("mapped visual-only rails and actual physical clearance",DecorativeVisualLine);Test("native redesigned road junction",DecorativeJunction);Test("decorative contact line and safe refitted poles",DecorativeContact);Test("relocated street fixtures physically grounded",DecorMovedFixtures);
+            Test("contact wires on actual network",Wire);Test("sampled physical and references",Physical);Test("native counter-track physical clearance",DecorativeVisualLine);Test("native redesigned road junction",DecorativeJunction);Test("decorative contact line and safe refitted poles",DecorativeContact);Test("relocated street fixtures physically grounded",DecorMovedFixtures);
             Test("rounded native junctions and pedestrian connections",()=>AuditCornerMeshes(true));Test("original 222 mapped junction nodes",VerifyRoadNodesStillPresent);Test("rounded corner signals",RoundedSignals);
             if(straight){Test("centred separated tracks against actual road colliders",()=>MeasureMedian(true));Test("rounded frontage pedestrian entry with preserved road",()=>MeasureFootCorner(true));Test("exact moved overhead supports rendered on safe surface",NativeMovedPoles);}
             if(pairFinish){

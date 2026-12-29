@@ -22,8 +22,45 @@ namespace Panos.CityEditor
         int pairedRail=-1;float pairDistance=3.4f;
         static readonly string[] Beds = { "Асфальт", "Бетонные плиты", "Щебень", "Трава", "Депо", "Обособленный" };
 
+        [System.NonSerialized] EditorWindow railDragOwner;
+
+        void BeginRailDrag(EditorWindow owner, string title, int sharedNode = -1)
+        {
+            if (railDragOwner) return;
+            Undo.RegisterCompleteObjectUndo(tracks, title);
+            trackPreview.BeginDrag(rail, sharedNode);
+            railDragOwner = owner;
+        }
+
+        void PreviewRailDrag()
+        {
+            trackPreview.UpdateDrag();
+            Repaint();
+            SceneView.RepaintAll();
+        }
+
+        void EndRailGesture(EditorWindow owner, Event input)
+        {
+            if (railDragOwner != owner) return;
+            if (input.rawType == EventType.MouseUp || (input.rawType == EventType.Ignore && GUIUtility.hotControl == 0) ||
+                (input.rawType == EventType.KeyDown && input.keyCode == KeyCode.Escape))
+                FinishRailDrag();
+        }
+
+        void FinishRailDrag()
+        {
+            if (!railDragOwner) return;
+            railDragOwner = null;
+            ChangedRails();
+        }
+
         void DropRailPreview()
         {
+            if (railDragOwner)
+            {
+                railDragOwner = null;
+                if (tracks) AssetDatabase.SaveAssetIfDirty(tracks);
+            }
             if(tracks) tracks.InvalidateCaches();
             trackPreview?.Dispose();
             trackPreview = null;
@@ -49,13 +86,14 @@ namespace Panos.CityEditor
                 tracks = CreateInstance<TramNetwork>();
                 AssetDatabase.CreateAsset(tracks, TrackAsset);
             }
+            FinishRailDrag();
             Undo.RecordObject(tracks, title);
         }
 
-        void ChangedRails(bool save = true)
+        void ChangedRails()
         {
             EditorUtility.SetDirty(tracks);
-            if (save) AssetDatabase.SaveAssetIfDirty(tracks);
+            AssetDatabase.SaveAssetIfDirty(tracks);
             DropRailPreview();
             Repaint();
             SceneView.RepaintAll();
@@ -71,7 +109,7 @@ namespace Panos.CityEditor
         {
             edge.bed = (TramNetwork.Bed)EditorGUILayout.Popup("Основание", (int)edge.bed, Beds);
             edge.surfaceTransition=EditorGUILayout.Slider("Переход основания, м",edge.SurfaceTransition,.5f,8f);
-            edge.limit = EditorGUILayout.Slider("Скорость, км/ч", edge.limit, 5, 80);
+            edge.limit = EditorGUILayout.Slider("Рекомендация, км/ч", edge.limit, 5, 80);
             edge.width = EditorGUILayout.Slider("Головка, мм", edge.width * 1000, 45, 95) / 1000;
             edge.rust = EditorGUILayout.Slider("Ржавчина", edge.rust, 0, 1);
             if (edge.bed is TramNetwork.Bed.Ballast or TramNetwork.Bed.Separate)
@@ -147,12 +185,26 @@ namespace Panos.CityEditor
                 EditorGUILayout.HelpBox("Выбери «По точкам» или «По дороге». Для пробной поездки нужен путь от 13 м.", MessageType.Info);
                 return;
             }
+            if(GUILayout.Button("Выбрать южное трамвайное кольцо"))
+            {
+                int first=tracks.edges.FindIndex(e=>e.route==TramNetwork.SouthernCounterLoop);
+                if(first>=0)
+                {
+                    rail=first;pairedRail=-1;var c=paths[first];
+                    var view=SceneView.lastActiveSceneView;
+                    if(view)view.LookAt(c.At(c.Length*.5f),Quaternion.Euler(65,0,0),45);
+                    SceneView.RepaintAll();
+                }
+                else ShowNotification(new GUIContent("В этой сети нет южного кольца"));
+            }
             int pick = EditorGUILayout.IntSlider("Участок", rail + 1, 1, paths.Length) - 1;
             if (pick != rail) { rail = pick; pairedRail=-1; SceneView.RepaintAll(); }
             var edge = tracks.edges[rail];
             var curve = paths[rail];
             if(edge.route==TramNetwork.KemerovoRoute)
                 GUILayout.Label("Маршрут №10 · редактируемый путь",EditorStyles.boldLabel);
+            else if(edge.route==TramNetwork.SouthernCounterLoop)
+                GUILayout.Label("Южное встречное кольцо · редактируемый путь",EditorStyles.boldLabel);
             if(edge.crossings is {Length:>0})
                 EditorGUILayout.HelpBox("Здесь встроенный переезд: головка рельса плавно опускается до полотна дороги, балласт и шпалы утоплены под ним.",MessageType.Info);
             if(edge.authoredStage!=0)
@@ -186,13 +238,25 @@ namespace Panos.CityEditor
                     EditorApplication.EnterPlaymode(); return;
                 }
             }
-            GUILayout.Label("В Play клавиша T запускает вагон со старта. W / S — тяга и тормоз, A / D — стрелка.", EditorStyles.wordWrappedMiniLabel);
+            GUILayout.Label("В Play клавиша T открывает выбор маршрута и старта. W / S — тяга и тормоз, A / D — стрелка.", EditorStyles.wordWrappedMiniLabel);
             var settings = edge.Copy();
             EditorGUI.BeginChangeCheck();
             RailProfile(settings);
             if (EditorGUI.EndChangeCheck())
             {
-                BeginTrackEdit("Профиль пути"); tracks.edges[rail] = settings; ChangedRails(); return;
+                if (GUIUtility.hotControl != 0 && settings.bed == edge.bed)
+                {
+                    BeginRailDrag(this, "Профиль пути");
+                    tracks.edges[rail] = settings;
+                    PreviewRailDrag();
+                }
+                else
+                {
+                    BeginTrackEdit("Профиль пути");
+                    tracks.edges[rail] = settings;
+                    ChangedRails();
+                }
+                return;
             }
             GUILayout.Label("Согласование двух путей",EditorStyles.boldLabel);
             using(new EditorGUILayout.HorizontalScope())
@@ -238,7 +302,19 @@ namespace Panos.CityEditor
             var pos = EditorGUILayout.Vector3Field("Координаты узла, м", point);
             if (pos != point && CanMoveNode(id, pos))
             {
-                BeginTrackEdit("Координаты пути"); tracks.nodes[id].point = pos; ChangedRails(); return;
+                if (GUIUtility.hotControl != 0 && Event.current.rawType == EventType.MouseDrag)
+                {
+                    BeginRailDrag(this, "Координаты пути", id);
+                    tracks.nodes[id].point = pos;
+                    PreviewRailDrag();
+                }
+                else
+                {
+                    BeginTrackEdit("Координаты пути");
+                    tracks.nodes[id].point = pos;
+                    ChangedRails();
+                }
+                return;
             }
             handlesCurve = EditorGUILayout.ToggleLeft("Редактировать изгиб за оранжевые точки", handlesCurve);
             GUILayout.Label("Плавный стык",EditorStyles.boldLabel);
@@ -351,7 +427,7 @@ namespace Panos.CityEditor
             {
                 DropTracks(); ev.Use(); Repaint(); return;
             }
-            if (ev.type == EventType.MouseMove) view.Repaint();
+            if (ev.type == EventType.MouseMove && railTool != 0) view.Repaint();
             if (railTool == 0 && paths is { Length: > 0 })
             {
                 var e = tracks.edges[rail];
@@ -367,13 +443,12 @@ namespace Panos.CityEditor
                 var moved = Handles.PositionHandle(handle, Quaternion.identity);
                 if (EditorGUI.EndChangeCheck() && (handlesCurve ? (moved - origin).magnitude > .1f : CanMoveNode(id, moved)))
                 {
-                    BeginTrackEdit("Изгиб пути");
+                    BeginRailDrag(view, "Изгиб пути", handlesCurve ? -1 : id);
                     if (!handlesCurve) tracks.nodes[id].point = moved;
                     else if (editEnd) e.to = moved - origin;
                     else e.from = moved - origin;
-                    ChangedRails(false); return;
+                    PreviewRailDrag(); return;
                 }
-                if (ev.rawType == EventType.MouseUp) AssetDatabase.SaveAssetIfDirty(tracks);
                 if (ev.type == EventType.Repaint)
                 {
                     Handles.color = Color.cyan;

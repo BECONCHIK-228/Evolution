@@ -43,6 +43,11 @@ namespace Panos.City
             public Vector3 from, to; // control vectors relative to the endpoints
             public Bed bed;
             public float limit = 40, width = .07f, groove = .035f, spacing = .65f, rust = .55f;
+            // Original chainage retains surveyed crossing/clearance details on the adopted ring.
+            // These are not positioning handles: the native nodes and Beziers own the track.
+            public float counterStart,counterEnd;
+            public int counterBed;
+            internal bool HasCounterProfile=>route==SouthernCounterLoop&&counterEnd>counterStart;
             public float surfaceTransition=3f;
             public float SurfaceTransition=>float.IsFinite(surfaceTransition)&&surfaceTransition>0?Mathf.Clamp(surfaceTransition,.5f,8f):3f;
             public bool Raised => bed is Bed.Ballast or Bed.Separate;
@@ -56,6 +61,7 @@ namespace Panos.City
         // Belongs to the native editable network, not an overlay. Original edges keep their IDs.
         // Generated route edges carry an explicit tag; ordinary tracks and later user work stay independent.
         public const int KemerovoRoute = 10;
+        public const int SouthernCounterLoop = 1010;
         public bool HasRoute(int route) => edges.Exists(e => e.route == route);
         // Chunk-detail layers can be toggled by the author. Limit masking to the actual new route,
         // never the parallel road, junction branches or unrelated rail lines.
@@ -82,7 +88,7 @@ namespace Panos.City
                     var e=net.edges[i];
                     if(first[e.a]<0)first[e.a]=i;else if(second[e.a]<0)second[e.a]=i;
                     if(e.Raised){raised[e.a]=true;raised[e.b]=true;}
-                    if(e.route==KemerovoRoute){if(before10[e.b]<0)before10[e.b]=i;if(after10[e.a]<0)after10[e.a]=i;}
+                    if(e.route==KemerovoRoute||e.route==SouthernCounterLoop){if(before10[e.b]<0)before10[e.b]=i;if(after10[e.a]<0)after10[e.a]=i;}
                 }
             }
         }
@@ -350,6 +356,7 @@ namespace Panos.City
                 throw new ArgumentException("Слишком близко к концу участка.");
             var middle = Vector3.Lerp(a + e.from, b + e.to, t);
             var tail = e.Copy();
+            if(e.HasCounterProfile){float middleS=Mathf.Lerp(e.counterStart,e.counterEnd,t);tail.counterStart=middleS;e.counterEnd=middleS;}
             tail.a = e.b = AddPoint(p);
             tail.from = Vector3.Lerp(middle, b + e.to * (1 - t), t) - p;
             tail.to *= 1 - t;
@@ -413,6 +420,15 @@ namespace Panos.City
             public readonly Vector3[] points;
             public readonly float[] distances;
             readonly float[] crossing;
+            readonly TramCounterProfile.Sample[] counter;
+            internal TramCounterProfile.Sample CounterAtPoint(int i)=>counter==null?default:counter[i];
+            internal TramCounterProfile.Sample CounterAt(float metres)
+            {
+                if(counter==null)return default;
+                int i=Array.BinarySearch(distances,metres);if(i>=0)return counter[i];
+                i=Mathf.Clamp(~i,1,points.Length-1);
+                return TramCounterProfile.Sample.Between(counter[i-1],counter[i],Mathf.InverseLerp(distances[i-1],distances[i],metres));
+            }
             public float CrossingAtPoint(int i)=>crossing==null?0:crossing[i];
             public float CrossingAt(float metres)
             {
@@ -430,8 +446,9 @@ namespace Panos.City
                 float span = e.from.magnitude + e.to.magnitude +
                     Vector3.Distance(map.nodes[e.a].point + e.from, map.nodes[e.b].point + e.to);
                 bool cross=e.crossings is {Length:>0};
-                int n = Mathf.Clamp(Mathf.CeilToInt(span / (cross ? .30f : .8f)), 8, 8192);
-                if(cross)crossing=new float[n+1];
+                int n = Mathf.Clamp(Mathf.CeilToInt(span / (cross||e.HasCounterProfile ? .30f : .8f)), 8, 8192);
+                if(e.HasCounterProfile)counter=new TramCounterProfile.Sample[n+1];
+                if(cross||counter!=null)crossing=new float[n+1];
                 points = new Vector3[n + 1];
                 distances = new float[n + 1];
                 // Both the mesh and the bogies use the same six-metre transition.
@@ -440,7 +457,7 @@ namespace Panos.City
                 {
                     if(e.Raised) return 6f;
                     if(RaisedAt(node)) return 0f;
-                    if(e.route != KemerovoRoute) return 6f;
+                    if(e.route!=KemerovoRoute&&e.route!=SouthernCounterLoop) return 6f;
                     float dist=0;
                     for(int j=0;j<20 && dist<6;j++)
                     {
@@ -463,6 +480,7 @@ namespace Panos.City
                 for (int i = 0; i <= n; i++)
                 {
                     float approach = Mathf.Min(6f,Mathf.Min(startGap + distances[i], endGap + linearLength - distances[i]));
+                    float nativeBase=points[i].y;
                     points[i].y += Mathf.SmoothStep(.23f - e.RailHeight, 0, approach / 6f);
                     if(cross)
                     {
@@ -477,6 +495,12 @@ namespace Panos.City
                         // vehicle and mesh share this continuous railhead elevation.
                         // Interpolate over 6 m OUTSIDE the paved road envelope.
                         if(weight>0)points[i].y=Mathf.Lerp(points[i].y,top-e.RailHeight,weight);
+                    }
+                    if(counter!=null)
+                    {
+                        var section=TramCounterProfile.Read(e,(float)i/n,points[i]);counter[i]=section;
+                        crossing[i]=Mathf.Lerp(crossing[i],section.crossing,section.weight);
+                        points[i].y=Mathf.Lerp(points[i].y,nativeBase+(section.top-.1f)-e.RailHeight,section.weight);
                     }
                     if (i == 0) continue;
                     var segment = points[i] - points[i - 1];
@@ -645,7 +669,7 @@ namespace Panos.City
             float slope = (Behind(0).y - Behind(Length).y) / Length;
             float sign = reverse ? -1 : 1;
             float accel = emergency ? -3.2f : brake ? -1.5f : (throttle ? 1.12f : -.07f) - speed * .008f - 9.81f * slope * sign;
-            speed = Mathf.Clamp(speed + accel * dt, 0, 22.22f);
+            speed = Mathf.Clamp(speed + accel * dt, 0, TramDriver.NormalMaxSpeed);
             float delta = sign * speed * dt;
             Advance(delta);
             if (Mathf.Abs(LastMove - delta) > .0001f) speed = 0;
