@@ -126,6 +126,162 @@ namespace Panos.City
             if(length>at+.01f)yield return (at,length);
         }
 
+        // Fit only the protected divided carriageways south of Raduga. Source roads
+        // and native rail control points are untouched; editing a road still wins.
+        // Parameterize the pavement, both painted edges, lanes, and the outer curb
+        // with the same offsets so their collision and visual geometry stay together.
+        private sealed partial class TramMedianSection
+        {
+            readonly float[] stations;
+            readonly Vector3[] axis, normal;
+            readonly float[] inner, outer;
+            readonly float half;
+            TramMedianSection(float[] stations,Vector3[] axis,Vector3[] normal,float[] inner,float half)
+            {
+                this.stations=stations;this.axis=axis;this.normal=normal;this.inner=inner;this.half=half;
+                outer=new float[inner.Length];
+                for(int i=0;i<inner.Length;i++)outer[i]=Mathf.Max(0,inner[i]-(half*2-7f));
+            }
+
+            public static TramMedianSection Create(Road road,Vector2Int cell,Vector3[] path,float[] pathDistances)
+            {
+                if(road.Width<8.95f||road.Width>9.05f||road.Profile!=null||path.Length<2)return null;
+                // Two paired, at-grade traffic corridors, including both sides of their tile seams.
+                // Exclude the joined highway, outer branches, bridges, and the authored stage meshes.
+                if(road.Id!="77365354496"&&road.Id!="222115134464"&&road.Id!="939583247360"&&
+                   road.Id!="222115135488"&&road.Id!="258312744960")return null;
+                var net=Resources.Load<TramNetwork>(TramNetwork.Resource);
+                if(!net||net.edges==null||net.nodes==null)return null;
+                var origin=CityData.Origin(cell);
+                var indices=new List<float>{0};
+                for(int i=1;i<path.Length;i++)
+                {
+                    float d=pathDistances[i]-pathDistances[i-1];if(d<.001f)continue;
+                    int n=Mathf.Max(1,Mathf.CeilToInt(d/2f));
+                    for(int j=1;j<=n;j++)indices.Add(Mathf.Lerp(pathDistances[i-1],pathDistances[i],(float)j/n));
+                }
+                if(indices.Count<2)return null;
+                var stations=indices.ToArray();int count=stations.Length;float half=road.Width*.5f;
+                var points=new Vector3[count];var rights=new Vector3[count];var need=new float[count];
+                var bins=new Dictionary<Vector2Int,List<int>>();
+                Vector2Int Key(Vector3 v)=>new(Mathf.FloorToInt(v.x/12f),Mathf.FloorToInt(v.z/12f));
+                var bounds=new Bounds(path[0]+origin,Vector3.zero);
+                for(int i=0;i<count;i++)
+                {
+                    points[i]=LogovoeAt(path,pathDistances,stations[i]);var p=points[i]+origin;
+                    bounds.Encapsulate(p);var k=Key(p);
+                    if(!bins.TryGetValue(k,out var list))bins.Add(k,list=new List<int>());list.Add(i);
+                }
+                bounds.Expand(new Vector3(30,4,30));
+                for(int i=0;i<count;i++)
+                {
+                    Vector3 HereSide(Vector3 v)=>new(-v.z,0,v.x);
+                    var a=HereSide(points[i]-points[Mathf.Max(0,i-1)]).normalized;
+                    var b=HereSide(points[Mathf.Min(count-1,i+1)]-points[i]).normalized;
+                    var v=(a+b).normalized;
+                    rights[i]=v/Mathf.Max(.45f,Mathf.Max(Vector3.Dot(v,a),Vector3.Dot(v,b)));
+                }
+                foreach(var e in net.edges)
+                {
+                    if((e.route!=TramNetwork.KemerovoRoute&&e.route!=TramNetwork.SouthernCounterLoop)||e.authoredStage!=0)continue;
+                    if ((uint)e.a >= (uint)net.nodes.Count || (uint)e.b >= (uint)net.nodes.Count)continue;
+                    var a=net.nodes[e.a].point;var b=net.nodes[e.b].point;var c=a+e.from;var d=b+e.to;
+                    var bb=new Bounds(a,Vector3.zero);bb.Encapsulate(b);bb.Encapsulate(c);bb.Encapsulate(d);
+                    if(!bounds.Intersects(bb))continue;
+                    int steps=Mathf.Clamp(Mathf.CeilToInt((e.from.magnitude+(d-c).magnitude+e.to.magnitude)/1.25f),3,512);
+                    var prev=a;
+                    for(int j=1;j<=steps;j++)
+                    {
+                        var next=net.Point(e,(float)j/steps);
+                        var mid=(prev+next)*.5f;var chord=next-prev;
+                        if(bounds.Contains(mid)&&chord.sqrMagnitude>.000001f)
+                        {
+                            var k=Key(mid);
+                            for(int x=k.x-1;x<=k.x+1;x++)
+                            for(int y=k.y-1;y<=k.y+1;y++)
+                            {
+                                if(!bins.TryGetValue(new Vector2Int(x,y),out var candidates))continue;
+                                foreach(int i in candidates)
+                                {
+                                    var n=rights[i].normalized;
+                                    var f=new Vector3(n.z,0,-n.x);
+                                    float along=Vector3.Dot(chord,f);
+                                    if(Mathf.Abs(along)<.90f*chord.magnitude)continue;
+                                    var q=points[i]+origin;float t=Vector3.Dot(q-prev,f)/along;
+                                    if(t<-.01f||t>1.01f)continue;
+                                    var hit=prev+t*chord;
+                                    if(Mathf.Abs(hit.y-q.y)>.65f)continue;
+                                    float signed=Vector3.Dot(hit-q,n);
+                                    // No transverse crossings, offset-route junctions or outer-side tracks.
+                                    if(signed<.9f||signed>half+1.80f)continue;
+                                    need[i]=Mathf.Max(need[i],Mathf.Clamp(half+1.80f-signed,0,4.40f));
+                                }
+                            }
+                        }
+                        prev=next;
+                    }
+                }
+                bool any=false;for(int i=0;i<count;i++)if(need[i]>.014f){any=true;break;}
+                if(!any)return null;
+                // Upper (never undershooting) envelope with long tangent tapers. Tiny
+                // wiggles in a hand-edited rail must not produce wiggles in a road.
+                var smooth=new float[count];
+                for(int i=0;i<count;i++)
+                {
+                    float total=0,max=0;
+                    for(int j=i;j>=0&&stations[i]-stations[j]<48f;j--)
+                        max=Mathf.Max(max,need[j]-.084f*(stations[i]-stations[j]));
+                    for(int j=i+1;j<count&&stations[j]-stations[i]<48f;j++)
+                        max=Mathf.Max(max,need[j]-.084f*(stations[j]-stations[i]));
+                    // Reserve the fixed socket of the authored 675 m stage;
+                    // both cut source ways and raw editor views meet it without a step.
+                    float st=StageT(points[i]+origin-CityData.Origin(MinersNorthCell));
+                    float socket=Mathf.SmoothStep(0f,1f,Mathf.Clamp01((st-MinersEnd)/18f));
+                    total=max*socket;smooth[i]=total;
+                }
+                // The verified merge onto this divided roadway is itself an embedded
+                // tram crossing (native edges 663–666), not a parallel rail overlap.
+                // Preserve both the original junction socket and the first 12 m of
+                // its full-width asphalt; ease into the median only after the rails
+                // have left the asphalt. Guard the exact unchanged source endpoint.
+                var startWorld=points[0]+origin;
+                bool mergeCrossing=road.Id=="77365354496"&&cell==new Vector2Int(-1,-1)&&
+                    new Vector2(startWorld.x+1008.91f,startWorld.z+143.814f).sqrMagnitude<.015f;
+                // Mild positive smoothing cannot reduce a required clearance. Skip extrema
+                // if the raw envelope already satisfies more than its neighbourhood.
+                for(int i=0;i<count;i++)
+                {
+                    float sum=0,w=0;
+                    for(int j=Mathf.Max(0,i-6);j<=Mathf.Min(count-1,i+6);j++)
+                    {float v=Mathf.Max(0,1-Mathf.Abs(stations[j]-stations[i])/9f);sum+=v*smooth[j];w+=v;}
+                    need[i]=Mathf.Max(smooth[i],sum/Mathf.Max(w,.001f));
+                    // Apply this socket mask AFTER smoothing so the envelope cannot
+                    // bleed back into the real crossing or shift the joining road.
+                    if(mergeCrossing)need[i]*=Mathf.SmoothStep(0f,1f,Mathf.Clamp01((stations[i]-12f)/20f));
+                }
+                return new TramMedianSection(stations,points,rights,need,half);
+            }
+
+            Vector3 Vertex(int i,float x,float y)
+            {
+                float offset=Mathf.Lerp(outer[i],inner[i],Mathf.InverseLerp(-half,half,x));
+                return axis[i]+normal[i]*(x-offset)+Vector3.up*y;
+            }
+            Vector3 At(int segment,float s,float x,float y)=>Vector3.Lerp(Vertex(segment,x,y),Vertex(segment+1,x,y),
+                Mathf.InverseLerp(stations[segment],stations[segment+1],s));
+            public void Ribbon(MeshBuffer mesh,float lo,float hi,float x0,float x1,float y0,float y1,bool up=true)
+            {
+                lo=Mathf.Max(0,lo);hi=Mathf.Min(stations[^1],hi);if(hi-lo<.001f)return;
+                int index=Array.BinarySearch(stations,lo);
+                int i=Mathf.Clamp(index>=0?index:~index-1,0,stations.Length-2);
+                for(;i+1<stations.Length&&stations[i]<hi;i++)
+                {
+                    float a=Mathf.Max(lo,stations[i]),b=Mathf.Min(hi,stations[i+1]);
+                    if(b-a>.0001f)mesh.Quad(At(i,a,x0,y0),At(i,a,x1,y1),At(i,b,x1,y1),At(i,b,x0,y0),up);
+                }
+            }
+        }
+
         private bool TryRenderLogovoeRoad(Road road,MeshBuffer sidewalks,MeshBuffer streets,MeshBuffer lines)
         {
             if(!LogovoeSelected(road))return false;
@@ -136,8 +292,14 @@ namespace Panos.City
             var distances=LogovoeDistances(path);
             float length=distances[^1];
             if(length<.01f)return false;
-            // Keep the entire original carriageway and its collision height.
-            Strip(streets,path,half,.075f);
+            var fitted=ShakhterovSouth(way)?TramMedianSection.Create(road,Cell,path,distances):
+                TramMedianSection.CreateBor(road,Cell,path,distances,sidewalks,curbs);
+            void BandAt(MeshBuffer mesh,Vector3[] piece,float lo,float hi,float width,float height,float offset=0)
+            {
+                if(fitted==null) Strip(mesh,piece,width,height,offset);
+                else fitted.Ribbon(mesh,lo,hi,offset-width,offset+width,height,height);
+            }
+            BandAt(streets,path,0,length,half,.075f);
             var original=Roads.Find(r=>r.Id==road.Id)??road;
             var gaps=Junctions(original,path);
             Route10LegacyGaugeGap(road,path,gaps);
@@ -156,8 +318,14 @@ namespace Panos.City
                 if(piece.Length<2)continue;
                 if(outerWalk)
                 {
-                    Strip(sidewalks,piece,.85f,.14f,-half-.85f);
-                    Strip(curbs,piece,.085f,.18f,-half-.08f);
+                    BandAt(sidewalks,piece,span.start,span.end,.85f,.14f,-half-.85f);
+                    BandAt(curbs,piece,span.start,span.end,.085f,.18f,-half-.08f);
+                    if(fitted!=null)
+                    {
+                        fitted.Ribbon(curbs,span.start,span.end,-half,-half,.075f,.18f,false);
+                        fitted.Ribbon(curbs,span.start,span.end,-half,-half,.18f,.075f,false);
+                        continue;
+                    }
                     for(int j=1;j<piece.Length;j++)
                     {
                         var right=Vector3.Cross(Vector3.up,piece[j]-piece[j-1]).normalized;
@@ -174,13 +342,13 @@ namespace Panos.City
                 if(piece.Length<2)continue;
                 // Visible edge paint; on the joined highway the inner edges are
                 // represented by the single double centre line below instead.
-                Strip(lines,piece,.055f,.092f,-half+.22f);
-                if(!shared)Strip(lines,piece,.055f,.092f,half-.22f);
+                BandAt(lines,piece,span.start,span.end,.055f,.092f,-half+.22f);
+                if(!shared)BandAt(lines,piece,span.start,span.end,.055f,.092f,half-.22f);
                 for(float s=Mathf.Floor(span.start/LogovoePeriod)*LogovoePeriod;s<span.end;s+=LogovoePeriod)
                 {
                     var dash=LogovoeSlice(path,distances,Mathf.Max(span.start,s),Mathf.Min(span.end,s+LogovoeDash));
                     if(dash.Length<2)continue;
-                    for(int i=1;i<count;i++)Strip(lines,dash,.065f,.096f,road.Width*i/count-half);
+                    for(int i=1;i<count;i++)BandAt(lines,dash,Mathf.Max(span.start,s),Mathf.Min(span.end,s+LogovoeDash),.065f,.096f,road.Width*i/count-half);
                 }
             }
             return true;

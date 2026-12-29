@@ -780,6 +780,7 @@ namespace Panos.CityEditor
                 Test("actual vehicle and new overhead visuals",()=>ShootVehicle(tram));var st=SessionState.GetInt(Active+".fails",0);EditorApplication.Exit(st==0?0:1);return;}
             if(SessionState.GetBool(Active+".gameplayOnly",false)){
                 SessionState.SetBool(Active+".gameplayOnly",false);
+                Test("both T start handlers and all edge IDs",()=>ManualPickerStarts(tram));
                 Test("native tram stop selection, speed and camera",()=>NativeGameplay(tram));
                 Test("native counter-loop: board, full lap, test speed, reverse and leave",()=>NativeCounterDrive(tram));
                 var st=SessionState.GetInt(Active+".fails",0);Debug.Log("ROUTE10_GAMEPLAY_FINAL "+(st==0?"PASS":"FAIL")+" failures="+st);EditorApplication.Exit(st==0?0:1);return;
@@ -891,6 +892,54 @@ namespace Panos.CityEditor
             Debug.Log($"ROUTE10_GAMEPLAY_BOARD catalogue={tram.StopCount} outbound={outStops} return={returnStops} realStopBoardings={realBoards} nearestDirections=2 maxCenterError={maxCenterError:F3} maxSourceStopProjection={maxProjectedStopOffset:F3}");
             Assert(maxCenterError<.16f&&maxProjectedStopOffset<20f,"Excessive start position error");
         }
+        // Test the same two public Enter targets as the T-picker's start buttons.
+        // Checking every edge (not just return position) catches a shortcut at shared junctions.
+        static void ManualPickerStarts(TramDriver tram){
+            var n=Network();
+            foreach(int route in new[]{TramNetwork.KemerovoRoute,TramNetwork.SouthernCounterLoop}){
+                int entry=route==TramNetwork.KemerovoRoute?n.start:n.edges.FindIndex(e=>e.route==route);
+                Assert(entry>=0&&n.edges[entry].route==route&&tram.Enter(entry),"T start handler failed "+route);
+                try{
+                    var j=tram.Journey;Assert(j!=null,"Missing journey after T start");
+                    var expected=Enumerable.Range(0,n.edges.Count).Where(i=>n.edges[i].route==route).ToHashSet();
+                    double length=expected.Sum(i=>(double)j.curves[i].Length);float smallest=expected.Min(i=>j.curves[i].Length);
+                    Assert(smallest>.1f&&expected.Count>100,"Degenerate T start circuit");
+                    var seen=new HashSet<int>{j.Current};var begin=j.Behind(0);int first=j.Current,steps=0;double done=0;float worstSeam=0;
+                    while(done<length-.00001){
+                        Assert(++steps<=expected.Count+4,"Extra edges while driving one planned circuit");
+                        int prev=j.Current;float d=(float)Math.Min(length-done,Math.Max(.007f,j.Remaining+.007f));
+                        j.Advance(d);Assert(Mathf.Abs(j.LastMove-d)<.003f&&expected.Contains(j.Current),"Wrong track or stalled at edge "+prev);
+                        if(prev!=j.Current){
+                            Assert(n.edges[prev].b==n.edges[j.Current].a,"Disconnected junction "+prev+" -> "+j.Current);
+                            var a=j.curves[prev].At(j.curves[prev].Length)+Vector3.up*n.edges[prev].RailHeight;
+                            var b=j.curves[j.Current].At(0)+Vector3.up*n.edges[j.Current].RailHeight;
+                            worstSeam=Mathf.Max(worstSeam,Vector3.Distance(a,b));
+                        }
+                        done+=d;seen.Add(j.Current);
+                    }
+                    var residual=Vector3.Distance(begin,j.Behind(0));
+                    Assert(seen.SetEquals(expected)&&first==j.Current&&residual<.08f&&worstSeam<.02f,"T start changed circuit or failed closure: route="+route+" seen="+seen.Count+" expected="+expected.Count+" residual="+residual+" seam="+worstSeam);
+                    Debug.Log($"ROUTE10_MANUAL_T_START route={route} start={entry} visitedAll={seen.Count} metres={length:F3} maxSeam={worstSeam:F4} closure={residual:F4}");
+                }finally{tram.Leave();}
+                Assert(tram.Journey==null,"Could not leave T start journey");
+            }
+        }
+        // Focused grouped Edit + Play gate. Current route is the owner's manual map, not an
+        // earlier generator output. Fixed southern survey and physical clearances remain independent.
+        public static void RunManualPolish(){
+            BatchOnly();SessionState.SetInt(Active+".fails",0);
+            Test("base-map and native tram tools",Basic);Test("full route graph and joints",Graph);
+            Test("counter route topology, 7053 frozen owner observations and native crossings",NativeDecorativeIntegrity);
+            Test("actual southern clearance",DecorativeVisualLine);Test("active overhead on the driven route",Wire);
+            Test("continuous southern overhead and actual separation",DecorativeContact);
+            Test("all generated plus authored boarding sites clear of tracks",NativeAllStopClearance);
+            Test("physical boarding ramps including both ends at Kemdor",WalkAccess);
+            Test("road lanes at paired loading islands",NativeStopTopSurfaces);Test("separated roads at Rakit",NativeRakitRoadWidth);
+            Test("bridge grade independent of flat automobile deck",NativeFlatBridgeAndClimb);
+            Test("all rendered contact bases on safe ground, off traffic and track",CheckManualFixtures);
+            Load();SessionState.SetBool(Active+".gameplayOnly",true);SessionState.SetBool(Active,true);Listen();EditorApplication.isPlaying=true;
+        }
+        public static void CheckManualFixtures(){ManualFixtureScan(true);}
         public static void CheckGameplayOnly(){
             BatchOnly();Load();SessionState.SetInt(Active+".fails",0);SessionState.SetBool(Active+".gameplayOnly",true);SessionState.SetBool(Active,true);Listen();EditorApplication.isPlaying=true;
         }
@@ -1599,6 +1648,73 @@ namespace Panos.CityEditor
         public static void CapturePairOther(){BatchOnly();CaptureSet(Load(),Spec().shots.Where(v=>v.name.StartsWith("pair_ref1_")||v.name.StartsWith("pair_ref5_")).ToArray());}
         public static void CapturePairRemaining(){BatchOnly();CaptureSet(Load(),Spec().shots.Where(v=>v.name.StartsWith("pair_ref6")||v.name.StartsWith("pair_ref7")||v.name.StartsWith("pair_ref10")||v.name.StartsWith("pair_ref2alt")).ToArray());}
         public static void ExportAndCaptureRemaining(){BatchOnly();ExportRoadMeshRegions();CapturePairRemaining();}
+
+        [Serializable] public sealed class ManualPoleProbe {
+            public int tileX,tileZ,row,side,legacy; public Vector3 p;
+            public bool bridge,nativeMeshBase,grounded,road;
+            public float nearestAxisM;
+            public string[] nearbySurfaces;
+        }
+        [Serializable] public sealed class ManualFixtureSurvey {public string networkSHA; public ManualPoleProbe[] poles;}
+        // Standalone physical evidence for pole fixes. A fallback row is not a displayed
+        // pole merely because it exists in the JSON: also report the rendered base.
+        // Survey the irregular frontage by the railway terminus from the physically rendered map.
+        // The small lateral service road is absent from the source road-width approximation.
+        [Serializable] public sealed class PoleSiteMap {public Vector3[] safe,road;}
+        public static void SnapshotPolePlacementSites(){
+            BatchOnly();var w=Load();var o=new Vector3(-2380.58f,0,-4753.30f);
+            Cell(w,o);var safe=new List<Vector3>();var road=new List<Vector3>();
+            for(int x=-28;x<=28;x++)for(int z=-32;z<=32;z++){
+                var p=o+new Vector3(x*.75f,0,z*.75f);
+                var hits=Physics.RaycastAll(p+Vector3.up*1.1f,Vector3.down,4f).Where(h=>Mathf.Abs(h.point.y-p.y)<.25f).ToArray();
+                if(hits.Length==0)continue;
+                if(hits.Any(h=>Hroad(w,h)&&Mathf.Abs(h.point.y-p.y)<.20f)){road.Add(p);continue;}
+                if(hits.All(h=>h.collider.name=="Рельеф"))safe.Add(p);
+            }
+            File.WriteAllText(Path.Combine(Home,"pole-placement-candidates.json"),JsonUtility.ToJson(new PoleSiteMap{safe=safe.ToArray(),road=road.ToArray()}));
+            Debug.Log($"ROUTE10_POLE_SITE_SURVEY groundOnly={safe.Count} road={road.Count}");
+        }
+        public static void SnapshotManualFixtures(){ManualFixtureScan(false);}
+        static void ManualFixtureScan(bool enforce){
+            BatchOnly();var w=Load();var n=Network();var cs=n.Bake();var lines=Segments(Chain(n,n.start).Concat(CounterChain(n)).Select(i=>cs[i].points));
+            Vector2Int Key(Vector3 p)=>new(Mathf.FloorToInt(p.x/24),Mathf.FloorToInt(p.z/24));
+            var index=new Dictionary<Vector2Int,List<Segment2>>();
+            foreach(var s in lines){
+                var lo=Key(Vector3.Min(s.a,s.b)-new Vector3(30,0,30));var hi=Key(Vector3.Max(s.a,s.b)+new Vector3(30,0,30));
+                for(int x=lo.x;x<=hi.x;x++)for(int z=lo.y;z<=hi.y;z++){var k=new Vector2Int(x,z);if(!index.TryGetValue(k,out var v))index[k]=v=new();v.Add(s);}
+            }
+            var json=Resources.Load<TextAsset>("Kemerovo/Route10ContactWires");var wires=JsonUtility.FromJson<WireLayout>(json.text);var result=new List<ManualPoleProbe>();
+            foreach(var tile in wires.tiles){
+                if(tile.supports==null||tile.supports.Length==0)continue;
+                var ch=Cell(w,new Vector3((tile.x+.5f)*1024,0,(tile.z+.5f)*1024));
+                var mesh=ch.GetComponentsInChildren<MeshFilter>(true).FirstOrDefault(f=>f.name=="Трамвай №10 · опоры контактной сети");
+                var bins=new Dictionary<Vector2Int,List<Vector3>>();
+                if(mesh&&mesh.sharedMesh&&mesh.sharedMesh.isReadable)foreach(var v in mesh.sharedMesh.vertices){
+                    var vv=mesh.transform.TransformPoint(v);var key=Key(vv);if(!bins.TryGetValue(key,out var l))bins[key]=l=new();l.Add(vv);}
+                for(int ri=0;ri<tile.supports.Length;ri++){
+                    var row=tile.supports[ri];for(int side=0;side<(row.pair?2:1);side++){
+                        var p=side==0?row.left:row.right;var k=Key(p);
+                        bool rendered=false;
+                        for(int i=-1;i<=1&&!rendered;i++)for(int j=-1;j<=1&&!rendered;j++)
+                            if(bins.TryGetValue(k+new Vector2Int(i,j),out var local))rendered=local.Any(v=>Mathf.Abs(v.y-p.y)<.31f&&(new Vector2(v.x-p.x,v.z-p.z)).sqrMagnitude<.25f*.25f);
+                        var hits=Physics.RaycastAll(p+Vector3.up*1.1f,Vector3.down,24f).Where(h=>Mathf.Abs(h.point.y-p.y)<.25f).ToArray();
+                        float rail=index.TryGetValue(k,out var segments)?segments.Where(s=>Mathf.Min(s.a.y,s.b.y)<p.y+3f&&Mathf.Max(s.a.y,s.b.y)>p.y-3f).Select(s=>s.Dist(p)).DefaultIfEmpty(999f).Min():999f;
+                        result.Add(new ManualPoleProbe{tileX=tile.x,tileZ=tile.z,row=ri,side=side,legacy=row.legacy,bridge=row.bridge,p=p,nativeMeshBase=rendered,grounded=hits.Length>0,road=hits.Any(h=>Hroad(w,h)&&Mathf.Abs(p.y-h.point.y)<.20f),nearestAxisM=rail,nearbySurfaces=hits.Select(h=>h.collider.name).Distinct().OrderBy(v=>v,StringComparer.Ordinal).ToArray()});
+                    }
+                }
+            }
+            var report=new ManualFixtureSurvey{networkSHA=Hash("Assets/Resources/Kemerovo/TramNetwork.asset"),poles=result.ToArray()};
+            var path=Path.Combine(Home,"manual-pole-survey.json");File.WriteAllText(path,JsonUtility.ToJson(report));
+            Debug.Log($"ROUTE10_MANUAL_POLE_SNAPSHOT poles={result.Count} shown={result.Count(p=>p.nativeMeshBase)} nonBridgeNativeOnRoad={result.Count(p=>p.nativeMeshBase&&!p.bridge&&p.road)} nonBridgeNativeNearRails={result.Count(p=>p.nativeMeshBase&&!p.bridge&&p.nearestAxisM<1.53f)} path={path}");
+            Assert(result.Count>500,"Missing support coverage");w.Clear();
+            if(enforce){
+                // The historic bridge legitimately places posts 1.50m along the outside edge of its own deck.
+                // Count all bridge posts, but accept 1.40m there instead of the at-grade 1.53m requirement.
+                var shown=result.Where(p=>p.nativeMeshBase).ToList();var bad=shown.Where(p=>!p.grounded||(!p.bridge&&p.road)||p.nearestAxisM<(p.bridge?1.40f:1.53f)).ToList();
+                Debug.Log($"ROUTE10_MANUAL_POLE_GATE actualBases={shown.Count} visibleOnBridges={shown.Count(v=>v.bridge)} errors={bad.Count}");
+                Assert(shown.Count>=595&&bad.Count==0,string.Join("; ",bad.Take(20).Select(v=>$"tile({v.tileX},{v.tileZ}) support[{v.row}] side{v.side} {v.p:F2} axis={v.nearestAxisM:F2} road={v.road} grounded={v.grounded}")));
+            }
+        }
         public static void CapturePairFinish(){BatchOnly();CaptureSet(Load(),Spec().shots.Where(v=>v.name.StartsWith("pair_")||v.name.StartsWith("bridge_flat_")).ToArray());}
         public static void ExportAndCapturePairBefore(){BatchOnly();ExportRoadMeshRegions();CapturePairFinish();}
         public static void CaptureMedian(){BatchOnly();CaptureSet(Load(),Spec().shots.Where(v=>v.name.StartsWith("25_")||v.name.StartsWith("26_")||v.name.StartsWith("27_")||v.name.StartsWith("28_")).ToArray());}

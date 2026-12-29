@@ -532,6 +532,7 @@ namespace Panos.City
             PhysicsMaterial physics = null, CityFinish finish = default, Color? tint = null, bool soil = false, Transform parent = null)
         {
             if (data.Vertices.Count == 0) return;
+            FitRoute10RailShoulder(label, data);
             // Reuse vertices on horizontal surfaces and coplanar vertical facade triangles.
             // Their UVs and normals coincide. Keep triangle order for road picking.
             var source = data.Vertices;
