@@ -38,6 +38,7 @@ namespace Panos.CityEditor
                 window.CheckWireCatalog();
                 window.CheckHiddenRoadPlanting();
                 window.CheckStreamedRectangle();
+                window.CheckFloorStamps();
             }
             finally
             {
@@ -46,6 +47,27 @@ namespace Panos.CityEditor
                 Undo.ClearUndo(scratch);
                 DestroyImmediate(scratch);
             }
+        }
+
+        private void CheckFloorStamps()
+        {
+            var normal = new Vector3(.1f, 1, .2f).normalized;
+            var center = new Vector3(600, .1f, 850);
+            floorAngle = 37;
+            floorWidth = 2;
+            floorLength = 3;
+            floorKind = "image-test";
+            for (int shape = 0; shape < 3; shape++)
+            {
+                floorShape = shape;
+                var stamp = FloorStamp(center, normal);
+                if (stamp.paintStyle != 6 + shape || stamp.kind != floorKind ||
+                    stamp.Size != new Vector3(2, shape == 0 ? 2 : 3, 1) ||
+                    Vector3.Dot(stamp.Rotation * Vector3.back, normal) < .9999f ||
+                    Vector3.Distance(stamp.position, center + normal * .008f) > .0001f)
+                    throw new InvalidOperationException("Неверная форма или ориентация отпечатка пола");
+            }
+            Debug.Log("FLOOR_STAMPS_PASS");
         }
 
         private void CheckStreet()

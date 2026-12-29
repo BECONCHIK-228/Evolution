@@ -33,7 +33,13 @@ Shader "Panos/StreetPaint" {
     float r=length(p);
     float mask=1-smoothstep(1-max(_Soft,.001),1,r);
     float4 c=_Tint;
-    if(_Style<.5)c*=SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,i.uv);
+    if(_Style>=5.5) {
+     // Floor samples share one texture across the whole stroke.
+     float d=_Style<6.5 ? r : (_Style<7.5 ? max(abs(p.x),abs(p.y)) : abs(p.x)+abs(p.y));
+     c*=SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,i.uv);
+     c.a*=1-smoothstep(1-max(_Soft,.001),1,d);
+    }
+    else if(_Style<.5)c*=SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,i.uv);
     else if(_Style<1.5)c.a*=mask*(.55+.45*n);
     else if(_Style<2.5)c.a*=mask*(1-smoothstep(.02,.05,abs(p.x-.18*sin(9*p.y)-.06*sin(28*p.y)-.02*sin(81*p.y))));
     else if(_Style<3.5)c.a*=(1-smoothstep(.08,.1,abs(abs(p.x)-.55)))*step(.26,frac(p.y*18+abs(p.x)*4))*(.5+.5*n);
