@@ -5,6 +5,10 @@ from mathutils import Vector
 import bmesh
 from math import sin,cos,pi,sqrt,ceil
 HERE=Path(__file__).resolve().parent
+# The pre-existing Blender blockout is the measured baseline. Apply our precise
+# reservation fit to its original vertex groups after developing its UVs.
+import runpy
+reservation=runpy.run_path(str(HERE/'raduga_reservation.py'))
 D=json.loads((HERE/'raduga_stage_source.json').read_text())
 L=D['length'];L1=D['length1'];H=D['manual_roads'][0]['width']/2;MED=5.2348056/2
 random.seed(428)
@@ -460,6 +464,10 @@ for k,(verts,faces,sm) in B.items():
    wx=D['origin'][0]+D['right'][0]*x+D['forward'][0]*y
    wz=D['origin'][1]+D['right'][1]*x+D['forward'][1]*y
    uv.data[loop].uv=(wx*.2,wz*.2)if abs(poly.normal.z)>.6 else ((wx if abs(poly.normal.y)>.6 else wz)*.2,z*.2)
+ if obj.name in reservation['TARGET']:
+  for v in mesh.vertices:
+   v.co.x=reservation['refit_x'](obj.name,v.co.x,-v.co.y)
+  mesh.update()
  obj['stage_material']=m;obj['collider']=solid;obj['road_binding']=road;obj['house_id']=house
  obj['preview_only']=name.startswith('PREVIEW')
  objs.append(obj)

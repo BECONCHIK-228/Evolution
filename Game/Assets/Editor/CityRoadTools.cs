@@ -39,7 +39,7 @@ namespace Panos.CityEditor
             if (GUI.changed) SceneView.RepaintAll();
         }
 
-        private static Profile RoadSettings(Profile profile, ref bool extras, bool editing)
+        private static Profile RoadSettings(Profile profile, ref bool extras, bool editing, float curbLength=0, float curbFrom=.25f, float curbTo=.50f)
         {
             var next = new Profile
             {
@@ -53,6 +53,8 @@ namespace Panos.CityEditor
                 markings = EditorGUILayout.Toggle("Разметка", profile.markings),
                 dashed = profile.dashed,
                 curbs = profile.curbs, lamps = profile.lamps, fences = profile.fences,
+                leftCurb=profile.leftCurb,rightCurb=profile.rightCurb,
+                curbRanges=profile.curbRanges==null?null:(CityOverrides.CurbRange[])profile.curbRanges.Clone(),
                 crossing = profile.crossing, signal = profile.signal, sign = profile.sign,
                 parking = profile.parking, stop = profile.stop, crossingAt = profile.crossingAt
             };
@@ -67,7 +69,8 @@ namespace Panos.CityEditor
             GUI.changed = changed;
             if (!extras) return next;
             if (editing) ModelOptions();
-            next.curbs = EditorGUILayout.Toggle("Бордюры", profile.curbs);
+            next.curbs = EditorGUILayout.Toggle("Обычные бордюры", profile.curbs);
+            CurbSettings(next,editing,curbLength,curbFrom,curbTo);
             next.lamps = EditorGUILayout.Toggle("Фонари", profile.lamps);
             next.fences = EditorGUILayout.Toggle("Ограждения", profile.fences);
             next.crossing = EditorGUILayout.Toggle("Зебра", profile.crossing);
@@ -530,6 +533,9 @@ namespace Panos.CityEditor
                 : JsonUtility.FromJson<Profile>(JsonUtility.ToJson(road.Profile));
             reverseSketch = start;
             newProfile.crossing = newProfile.signal = newProfile.sign = newProfile.stop = newProfile.parking = false;
+            // Local overrides belong to the selected old road only; the two base
+            // curb styles, like its sidewalks, continue into the new road.
+            newProfile.curbRanges=null;
         }
 
         private readonly List<(CityChunk chunk, CityChunk.Road road, bool start)> joinChoices = new();

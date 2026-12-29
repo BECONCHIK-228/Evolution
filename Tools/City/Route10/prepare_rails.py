@@ -3,7 +3,7 @@
 Invocation: python3 prepare_rails.py route.json road_manifest.json project_root destination.json.
 The surveyed route and source roads are in the same local X/Z metres as the game.
 """
-import bisect, json, math, sys
+import bisect, json, math, runpy, sys
 from pathlib import Path
 route_file, roads_file, root, destination = map(Path,sys.argv[1:])
 read=lambda p: json.loads(p.read_text())
@@ -12,6 +12,8 @@ stage=root/'Tools/City'
 s2=read(stage/'TsimlyanskayaStage/junction_meta.json')
 s3=read(stage/'MinersSouthStage/miners_meta.json')
 s1=read(stage/'RadugaSouthStage/raduga_stage_source.json')
+# Same physical paired axes as the stage1 steel, including both sockets.
+raduga_axis=runpy.run_path(str(stage/'RadugaSouthStage/raduga_reservation.py'))['rail_x']
 orig=s1['origin'];F=s1['forward'];R=s1['right'];L=s1['length']; gains=[R,F]
 def tod(p):
  d=[p[0]-orig[0],p[1]-orig[1]];return sum(a*b for a,b in zip(d,R)),-sum(a*b for a,b in zip(d,F))
@@ -29,7 +31,7 @@ def authored(p,di):
  if not (-18<t<705 and abs(x)<15):return p,0,.1
  k=1-di
  if 0<=t<L:
-  x=(-1.24,1.24)[k]+(.1991112,.5355898)[k]*ss((t-L+13)/13)
+  x=raduga_axis((-1,1)[k],t)
   return world(x,t),1,.104-.034
  if L<=t<400:
   return world(interpolate(s2['rail_routes'][k],t),t),2,.102-.034
@@ -41,7 +43,7 @@ def authored(p,di):
   return world(x+h,t),0,.1
  # C1 blend into measured authored station 0 as same downstream OSM line.
  amt=ss((t+18)/18)
- return world(x+(((-1.24,1.24)[k])-x)*amt,t),0,.1
+ return world(x+(raduga_axis((-1,1)[k],0)-x)*amt,t),0,.1
 spatial={}
 for j in roads:
  k=math.floor(j['x']/30),math.floor(j['z']/30)

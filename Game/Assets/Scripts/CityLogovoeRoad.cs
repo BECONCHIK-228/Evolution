@@ -126,6 +126,22 @@ namespace Panos.City
             if(length>at+.01f)yield return (at,length);
         }
 
+        // Fit a measured inner asphalt edge to the centreline of an unchanged,
+        // precisely paired tram alignment. The offset is measured in the existing
+        // road normal (so no discontinuity in the road/paint/curb renderer).
+        private static float CenteredMedianDelta(Vector3 edge,Vector3 outward,Vector2 origin,Vector2 forward,
+            float lo,float hi,float fade,float half,float taper=0f)
+        {
+            var rel=new Vector2(edge.x,edge.z)-origin;
+            var normal=new Vector2(forward.y,-forward.x);
+            float s=Vector2.Dot(rel,forward),x=Vector2.Dot(rel,normal);
+            if(s<lo-fade||s>hi+fade||Mathf.Abs(x)<2.6f||Mathf.Abs(x)>8f)return 0;
+            float outDot=Mathf.Sign(x)*Vector2.Dot(new Vector2(outward.x,outward.z),normal);
+            if(outDot<.90f)return 0;
+            float w=Mathf.SmoothStep(0,1,(s-lo+fade)/fade)*Mathf.SmoothStep(0,1,(hi+fade-s)/fade);
+            return w*(half+taper*Mathf.Clamp(s,lo,hi)-Mathf.Abs(x))/outDot;
+        }
+
         // Fit only the protected divided carriageways south of Raduga. Source roads
         // and native rail control points are untouched; editing a road still wins.
         // Parameterize the pavement, both painted edges, lanes, and the outer curb
@@ -163,6 +179,7 @@ namespace Panos.City
                 if(indices.Count<2)return null;
                 var stations=indices.ToArray();int count=stations.Length;float half=road.Width*.5f;
                 var points=new Vector3[count];var rights=new Vector3[count];var need=new float[count];
+                var nearest=new float[count];for(int i=0;i<count;i++)nearest[i]=float.PositiveInfinity;
                 var bins=new Dictionary<Vector2Int,List<int>>();
                 Vector2Int Key(Vector3 v)=>new(Mathf.FloorToInt(v.x/12f),Mathf.FloorToInt(v.z/12f));
                 var bounds=new Bounds(path[0]+origin,Vector3.zero);
@@ -213,7 +230,9 @@ namespace Panos.City
                                     if(Mathf.Abs(hit.y-q.y)>.65f)continue;
                                     float signed=Vector3.Dot(hit-q,n);
                                     // No transverse crossings, offset-route junctions or outer-side tracks.
-                                    if(signed<.9f||signed>half+1.80f)continue;
+                                    if(signed<.9f||signed>half+4.4f)continue;
+                                    nearest[i]=Mathf.Min(nearest[i],signed);
+                                    if(signed>half+1.80f)continue;
                                     need[i]=Mathf.Max(need[i],Mathf.Clamp(half+1.80f-signed,0,4.40f));
                                 }
                             }
@@ -222,7 +241,11 @@ namespace Panos.City
                     }
                 }
                 bool any=false;for(int i=0;i<count;i++)if(need[i]>.014f){any=true;break;}
-                if(!any)return null;
+                // Both sides of the measured straight lead participate, even where
+                // the old road edge did not need a clearance-only recess.
+                bool gon=cell.y==0&&(cell.x==-1||cell.x==0)&&(road.Id=="77365354496"||road.Id=="222115134464");
+                bool turr=cell==Vector2Int.zero&&(road.Id=="222115135488"||road.Id=="258312744960");
+                if(!any&&!gon&&!turr)return null;
                 // Upper (never undershooting) envelope with long tangent tapers. Tiny
                 // wiggles in a hand-edited rail must not produce wiggles in a road.
                 var smooth=new float[count];
@@ -258,6 +281,29 @@ namespace Panos.City
                     // Apply this socket mask AFTER smoothing so the envelope cannot
                     // bleed back into the real crossing or shift the joining road.
                     if(mergeCrossing)need[i]*=Mathf.SmoothStep(0f,1f,Mathf.Clamp01((stations[i]-12f)/20f));
+                }
+                for(int i=0;i<count;i++)
+                {
+                    var world=points[i]+origin;
+                    if(gon)
+                    {
+                        // Same centre and tangent as both native rails, over the complete
+                        // 110 m straight school lead. Only the inner asphalt edge moves.
+                        var edge=world+rights[i]*(half-need[i]);
+                        float inset=CenteredMedianDelta(edge,-rights[i],new Vector2(17.1960803f,198.2870435f),
+                            new Vector2(.476531571f,.879157359f),-47f,55f,20f,3.80f);
+                        need[i]+=Mathf.Clamp(inset,-1.65f,.85f);
+                    }
+                    else if(turr&&!float.IsPositiveInfinity(nearest[i]))
+                    {
+                        // Opposing boarding sites are not symmetric; protect their
+                        // signs/pavement/outer curbs. Between them both rail shoulders
+                        // receive the same clearance without another artificial S-bend.
+                        float w=Mathf.SmoothStep(0,1,(world.z-545f)/22f)*Mathf.SmoothStep(0,1,(642f-world.z)/22f);
+                        float desired=half-(nearest[i]-2.30f)/Mathf.Max(.9f,rights[i].magnitude);
+                        float change=Mathf.Clamp(desired-need[i],-2.0f,.65f)*w;
+                        need[i]+=change;
+                    }
                 }
                 return new TramMedianSection(stations,points,rights,need,half);
             }

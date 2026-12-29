@@ -87,8 +87,23 @@ namespace Panos.City
                 return (r==north ? .35f : 1f)*Mathf.SmoothStep(0,1,Mathf.InverseLerp(lo-16,lo,s))*
                     Mathf.SmoothStep(1,0,Mathf.InverseLerp(hi,hi+16,s));
             }
-            float Inset(Road r,float s)=>(widen?1.5f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(1570,1600,s))*
-                Mathf.SmoothStep(1,0,Mathf.InverseLerp(2068,2088,s)):0)+BoardingInset(r,s);
+            float Inset(Road r,float s)
+            {
+                float inset=(widen?1.5f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(1570,1600,s))*
+                    Mathf.SmoothStep(1,0,Mathf.InverseLerp(2068,2088,s)):0)+BoardingInset(r,s);
+                // At the two staggered Lineynaya platforms only the opposite side can
+                // give back its extra median shoulder. The boarding lip and zebra 1761
+                // stay exactly fixed. Physical survey found >1.2m rail-bed clearance
+                // throughout each peak zone, so a modest 0.65m reduction is safe.
+                if(widen&&p.stopDetails)
+                {
+                    float lo=r==north?1768f:1703f,up=r==north?1780f:1727f;
+                    float down=r==north?1797f:1738f,hi=r==north?1820f:1750f;
+                    inset-=.65f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(lo,up,s))*
+                        Mathf.SmoothStep(1,0,Mathf.InverseLerp(down,hi,s));
+                }
+                return inset;
+            }
             float Width(Road r, float s) => Mathf.Lerp(Mathf.Max(r.Width,3*p.threeLaneWidth),r.Width,Mix(s))-Inset(r,s);
             // Bus bays are only built at measured stop approaches; the paired tram platforms
             // at Lineynaya are in the median, not fictitious curbside bus pockets.
@@ -124,7 +139,7 @@ namespace Panos.City
                     }
                 }
             }
-            const float BoardingRoadLip=.08f,BoardingRailClearance=1.56f;
+            const float BoardingRoadLip=.08f,BoardingRailClearance=1.62f;
             float BoardingDepth(Road r,float s)
             {
                 // The rail distance minus clearance is a conservative lower bound at every
@@ -287,13 +302,13 @@ namespace Panos.City
                     }
                 if(p.roadsideFences)
                 {
-                    // Independent reusable guardrail modules, with actual posts, on both approaches.
+                    // Boarding guardrails belong only to the actual diagonal pair of platforms.
                     for(float s=1670;s<1807;s+=2)
                     {
                         if(!Own(s)||LineCross(s)||LineCross(s+2)||s+2>b)continue;
-                        bool boarding=OnBoarding(r,s)&&OnBoarding(r,s+2);
-                        float offset=boarding?-BoardingRoadLip-.03f:-.2f;
-                        var guard=Item(furniture,CityRoadKit.Kind.Guardrail,"Барьер у остановки",P(r,s,offset,boarding?BoardingHeight(r,s):.02f),Heading(r,s));
+                        if(!OnBoarding(r,s)||!OnBoarding(r,s+2))continue;
+                        float offset=-BoardingRoadLip-.03f;
+                        var guard=Item(furniture,CityRoadKit.Kind.Guardrail,"Барьер у остановки",P(r,s,offset,BoardingHeight(r,s)),Heading(r,s));
                         guard.localScale=new Vector3(1,1,Vector3.Distance(P(r,s,offset,0),P(r,s+2,offset,0))/2);
                     }
                 }
@@ -309,7 +324,16 @@ namespace Panos.City
             for(float s=a;s<b;s+=1.2f)
             {
                 float t=Mathf.Min(b,s+1.2f),mid=(s+t)*.5f;
-                if(Paved(mid))junction.Quad(T(s,0,.076f),T(s,1,.076f),T(t,1,.076f),T(t,0,.076f),true);
+                if(Junction(mid)||s>2078)
+                    junction.Quad(T(s,0,.076f),T(s,1,.076f),T(t,1,.076f),T(t,0,.076f),true);
+                // Lineynaya is a real pedestrian connection. Its oblique reservation
+                // formerly painted a whole 1.2m interval whenever the midpoint hit
+                // the crossing, leaving asphalt spilling sideways into the approach.
+                // Clip to the actual ends; the 9.1m passage and the northern lip remain.
+                float lineLo=Mathf.Max(s,Lineynaya-4.1f),lineHi=Mathf.Min(t,Lineynaya+5f);
+                if(lineHi-lineLo>.001f)
+                    junction.Quad(T(lineLo,0,.076f),T(lineLo,1,.076f),
+                        T(lineHi,1,.076f),T(lineHi,0,.076f),true);
                 float sw=Vector3.Distance(T(s,0,0),T(s,1,0)),tw=Vector3.Distance(T(t,0,0),T(t,1,0));
                 if(Mathf.Min(sw,tw)<4.2f)continue;
                 if(s<1498 || Paved(mid))

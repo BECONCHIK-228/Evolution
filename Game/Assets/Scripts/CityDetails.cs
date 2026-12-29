@@ -71,6 +71,8 @@ namespace Panos.City
             block.SetColor("_Tint", prop.tint);
             block.SetFloat("_Style", prop.paintStyle);
             block.SetFloat("_Soft", prop.soft);
+            block.SetFloat("_FloorTileMetres", prop.floorTileMetres);
+            block.SetVector("_FloorOrigin", prop.floorOrigin);
             var entry = overrides.library.Find(x => x.kind == prop.kind);
             if (entry?.texture)
                 block.SetTexture("_MainTex", entry.texture);
@@ -406,6 +408,7 @@ namespace Panos.City
             AddMesh("Канавки рельсов", avenueGrooves, palette[3], false, null, new Color(.22f,.22f,.21f), transform);
             AddMesh("Рельсы", avenueSteel, palette[4], false, null, new Color(.55f,.57f,.59f), transform);
             AddMesh("Контактная сеть", avenueWires, palette[3], false, null, new Color(.17f,.18f,.18f), transform);
+            FinishCustomCurbs(palette,collision,asphalt);
         }
 
 #if UNITY_EDITOR
@@ -484,7 +487,7 @@ namespace Panos.City
             }
         }
 
-        private void RoadEdges(Road road, Vector3[] path, MeshBuffer walks, MeshBuffer lines, bool geometry=true, bool paint=true, int geometrySide=0)
+        private void RoadEdges(Road road, Vector3[] path, MeshBuffer walks, MeshBuffer lines, bool geometry=true, bool paint=true, int geometrySide=0, float spanStart=0, float totalLength=0)
         {
             var style = road.Profile;
             float half = road.Width * .5f;
@@ -498,18 +501,18 @@ namespace Panos.City
             if (verge > 0)
                 foreach (int sign in new[] { -1, 1 })
                 {
-                    if (!Allowed(sign) || (style.carriageway && sign > 0)) continue;
+                    if (!Allowed(sign) || style.CustomCurbs(sign) || (style.carriageway && sign > 0)) continue;
                     Strip(avenueGrass, path, verge / 2, .19f, sign * (half + lip + verge / 2));
                     Strip(avenueGutter, path, .14f, .081f, sign * (half - .14f));
                 }
-            if (left > 0 && Allowed(1))
+            if (left > 0 && Allowed(1) && !style.CustomCurbs(1))
                 Strip(walks, path, left / 2, style.Boulevard ? .2f : .055f, half + (style.carriageway ? 0 : lip + verge) + left / 2);
-            if (right > 0 && Allowed(-1))
+            if (right > 0 && Allowed(-1) && !style.CustomCurbs(-1))
                 Strip(walks, path, right / 2, style.Boulevard ? .2f : .055f, -half - lip - verge - right / 2);
             if (style.curbs)
                 foreach (int side in new[] { -1, 1 })
                 {
-                    if (!Allowed(side) || (style.carriageway && side > 0)) continue;
+                    if (!Allowed(side) || style.CustomCurbs(side) || (style.carriageway && side > 0)) continue;
                     float edge = side * (half + lip * .5f);
                     Strip(curbs, path, .09f, curbHeight, edge);
                     for (int i = 1; i < path.Length; i++)
@@ -521,6 +524,8 @@ namespace Panos.City
                         curbs.Quad(b, a, a + Vector3.up * curbHeight, b + Vector3.up * curbHeight);
                     }
                 }
+            foreach(int side in new[]{-1,1})if(Allowed(side)&&style.CustomCurbs(side))
+                CustomCurbEdge(road,path,walks,side,spanStart,totalLength);
             if (style.guardrail && style.Boulevard)
             {
                 if (style.carriageway) { if(Allowed(1))AvenueGuard(path, half + .2f); }
@@ -594,7 +599,24 @@ namespace Panos.City
             Route10CrossingGaps(road,path,gaps);
             var paintGaps=Route10WithApproach(Route10PaintGaps(road,path,gaps),Route10PairApproach(road,path,0));
             var sidePlus=Route10PairApproach(road,path,1);var sideMinus=Route10PairApproach(road,path,-1);
-            if(sidePlus.Count==0&&sideMinus.Count==0)
+            if(style.HasCustomCurbs)
+            {
+                // Preserve both original junction/stop gaps and absolute arc-length
+                // stationing when applying a local curb interval (even on a curved road).
+                var stations=LogovoeDistances(path);float total=stations[^1];
+                void Edges(List<(float start,float end)> open,int side)
+                {
+                    foreach(var span in LogovoeOpen(total,open))
+                    {
+                        var piece=LogovoeSlice(path,stations,span.start,span.end);
+                        if(piece.Length>=2)RoadEdges(road,piece,walks,lines,true,false,side,span.start,total);
+                    }
+                }
+                Edges(Route10WithApproach(gaps,sidePlus),1);
+                Edges(Route10WithApproach(gaps,sideMinus),-1);
+                foreach(var span in OpenSpans(path,paintGaps))RoadEdges(road,span,walks,lines,false,true);
+            }
+            else if(sidePlus.Count==0&&sideMinus.Count==0)
             {
                 foreach(var span in OpenSpans(path,gaps))RoadEdges(road,span,walks,lines,true,paintGaps==gaps);
                 if(paintGaps!=gaps)foreach(var span in OpenSpans(path,paintGaps))RoadEdges(road,span,walks,lines,false,true);

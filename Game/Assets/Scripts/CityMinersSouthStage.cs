@@ -142,9 +142,9 @@ namespace Panos.City
             // Keep previous tested payloads; a missing/edited asset cannot leave
             // only the southern tile active with a mismatched old northern end.
             if(!ExactMinersAsset(Resources.Load<TextAsset>("Kemerovo/RadugaSouthStage"),
-                "1e5f4efef1fda8d288eea4e29f1b178cee93807645624568294fb522ac9a0ad9",ref radugaPredecessorDigest)||
+                "5d7413466014d1eefee814e1b360d1d944cf9cc8a0e4d62f935a8c1ad5e27e2e",ref radugaPredecessorDigest)||
                 !ExactMinersAsset(Resources.Load<TextAsset>("Kemerovo/TsimlyanskayaStage"),
-                "ade4cc04e654e31bc5050938138ed1d5ebe9edeb9a3be6117870580efaa9636d",ref tsimlyanskayaPredecessorDigest))return false;
+                "79823a1aaba507f5e7d20eedf39ca10902851f9fa11007b61166a3b5189b34b5",ref tsimlyanskayaPredecessorDigest))return false;
             // Check global overrides for both tiles before either suppresses
             // original meshes, including changes to the earlier seam. Explicit
             // road edits always win; no broad deletion or overwriting.

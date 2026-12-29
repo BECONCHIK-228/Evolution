@@ -150,6 +150,7 @@ namespace Panos.CityEditor
         {
             if (next != mode)
             {
+                CityGroundClearWindow.DisableCapture();
                 if (mode == Mode.FloorClone) EndFloorStroke();
                 CancelRoadDrag();
                 FinishHouseMove();
@@ -258,6 +259,7 @@ namespace Panos.CityEditor
 
             if (mode is Mode.Road or Mode.AddRoad) DrawRoadNavigation();
             else DrawCityNavigation();
+            if(GUILayout.Button("Сброс поверхности · кисть")){SwitchCityMode(Mode.Navigate);CityGroundClearWindow.Open();}
             if (mode == Mode.Objects) DrawTransformToolbar();
             if (mode == Mode.Road) RoadToolbar();
             scroll = EditorGUILayout.BeginScrollView(scroll);
@@ -605,7 +607,9 @@ namespace Panos.CityEditor
                 {
                     var defaults = new CityOverrides.RoadProfile();
                     if (road.Kind == 1) { defaults.left = defaults.right = 0; defaults.lanes = 1; }
-                    profile = RoadSettings(profile ?? defaults, ref roadExtras, editing: true);
+                    var curbSelection=CurbSelection(road,node);
+                    profile = RoadSettings(profile ?? defaults, ref roadExtras, editing: true,
+                        curbLength:curbSelection.length,curbFrom:curbSelection.from,curbTo:curbSelection.to);
                 }
                 if (EditorGUI.EndChangeCheck()) ChangeRoad(road, width, road.Points, profile);
                 if (road.Kind != 0)
@@ -728,6 +732,7 @@ namespace Panos.CityEditor
             if (mode == Mode.FloorClone && input.rawType == EventType.MouseUp) EndFloorStroke();
             if (input.rawType == EventType.MouseUp && propUndo >= 0) FinishProps();
             if (input.type==EventType.Repaint)ApplyLayers();
+            if(CityGroundClearWindow.CapturesScene)return;
             if(mode==Mode.EnvironmentView){AtmosphereScene(view);return;}
             if(mode==Mode.Inspect){InspectionScene();return;}
             if (mode == Mode.Navigate) { NavigateSelection(input); return; }

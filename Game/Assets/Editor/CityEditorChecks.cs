@@ -57,6 +57,9 @@ namespace Panos.CityEditor
             floorWidth = 2;
             floorLength = 3;
             floorKind = "image-test";
+            sampleDiameter = .8f;
+            floorOrigin = center;
+            repeatFloor = true;
             for (int shape = 0; shape < 3; shape++)
             {
                 floorShape = shape;
@@ -64,9 +67,13 @@ namespace Panos.CityEditor
                 if (stamp.paintStyle != 6 + shape || stamp.kind != floorKind ||
                     stamp.Size != new Vector3(2, shape == 0 ? 2 : 3, 1) ||
                     Vector3.Dot(stamp.Rotation * Vector3.back, normal) < .9999f ||
-                    Vector3.Distance(stamp.position, center + normal * .008f) > .0001f)
+                    Vector3.Distance(stamp.position, center + normal * .008f) > .0001f ||
+                    stamp.floorTileMetres != .8f || stamp.floorOrigin != center ||
+                    stamp.Clone().floorTileMetres != stamp.floorTileMetres)
                     throw new InvalidOperationException("Неверная форма или ориентация отпечатка пола");
             }
+            repeatFloor = false;
+            if (FloorStamp(center, normal).floorTileMetres != 0) throw new InvalidOperationException("Режим растягивания изменён");
             Debug.Log("FLOOR_STAMPS_PASS");
         }
 

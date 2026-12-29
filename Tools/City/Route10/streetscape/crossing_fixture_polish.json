@@ -1,0 +1,162 @@
+{
+  "revision": "d3cd3ae1e9ee55b5995e110da91d5556",
+  "trackSHA256": "485e98f2241cff56cd319667ba4f02eb666d7cda7d32468ce0b9b745760d65ad",
+  "scope": "Railway Station platform and linked access, sign, curbs fitted to frozen track. Original IDs and native parents.",
+  "railBoardingFaceMinMaxM": [
+    2.001,
+    2.087
+  ],
+  "rampLengthM": 2.1,
+  "rampGrade": 0.0664,
+  "walkAccess": {
+    "id": "4217c248ad1153f3ad03b4fafe543ecd",
+    "start": [
+      -2808.388486289865,
+      0.1824,
+      -4682.516024983941
+    ],
+    "end": [
+      -2810.469507018574,
+      0.043,
+      -4682.234328823719
+    ],
+    "connectingFootwayOSM": 982448133
+  },
+  "changes": {
+    "5a37da8809a45d739dae1b23873ab4f6": {
+      "fixture": "TramPlatform",
+      "nativeParent": "0c4be872ac2b5534b4092151ba4f8763",
+      "pose": {
+        "position": [
+          -2806.7131,
+          0.012,
+          -4677.4449
+        ],
+        "yaw": 187.709,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "stretch": [
+          2.30589,
+          0.71,
+          2.8
+        ]
+      },
+      "minRailEnvelopeM": 2.001,
+      "baselineRailEnvelopeM": 1.652,
+      "minVehicleEdgeM": 11.443,
+      "before": [
+        -2806.415,
+        0.012,
+        -4677.507
+      ]
+    },
+    "4217c248ad1153f3ad03b4fafe543ecd": {
+      "fixture": "AccessWalk",
+      "nativeParent": "cea56b8ea259524a9f65ef9c5c6e88fb",
+      "pose": {
+        "position": [
+          -2808.3885,
+          0.1024,
+          -4682.516
+        ],
+        "yaw": 277.709,
+        "tilt": 3.797777,
+        "roll": 0.0,
+        "stretch": [
+          0.390625,
+          1,
+          0.420924
+        ]
+      },
+      "minRailEnvelopeM": 4.041,
+      "baselineRailEnvelopeM": 3.538,
+      "minVehicleEdgeM": 14.021,
+      "before": [
+        -2808.519,
+        0.182,
+        -4689.357
+      ]
+    },
+    "354be1ec9db35a3eb91a6b6d23b0e3bb": {
+      "fixture": "Curb",
+      "nativeParent": "0c4be872ac2b5534b4092151ba4f8763",
+      "pose": {
+        "position": [
+          -2807.7649,
+          0.012,
+          -4677.3429
+        ],
+        "yaw": 187.709,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "stretch": [
+          1.0,
+          1.0,
+          2.2375
+        ]
+      },
+      "minRailEnvelopeM": 3.947,
+      "baselineRailEnvelopeM": 3.665,
+      "minVehicleEdgeM": 13.376,
+      "before": [
+        -2807.47,
+        0.012,
+        -4677.403
+      ]
+    },
+    "5a6b35af74f15c68926df0acaff077c1": {
+      "fixture": "Curb",
+      "nativeParent": "0c4be872ac2b5534b4092151ba4f8763",
+      "pose": {
+        "position": [
+          -2808.5624,
+          0.012,
+          -4683.2342
+        ],
+        "yaw": 187.709,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "stretch": [
+          1.0,
+          1.0,
+          3.9875
+        ]
+      },
+      "minRailEnvelopeM": 3.947,
+      "baselineRailEnvelopeM": 3.602,
+      "minVehicleEdgeM": 14.194,
+      "before": [
+        -2808.734,
+        0.012,
+        -4690.098
+      ]
+    },
+    "4790107ddb555b1fa52de6cb47c7b0eb": {
+      "fixture": "TramSign",
+      "nativeParent": "0c4be872ac2b5534b4092151ba4f8763",
+      "pose": {
+        "position": [
+          -2809.266,
+          0.183,
+          -4690.117
+        ],
+        "yaw": 7.709,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "stretch": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "minRailEnvelopeM": 3.479,
+      "baselineRailEnvelopeM": 2.898,
+      "minVehicleEdgeM": 14.657,
+      "before": [
+        -2808.28,
+        0.183,
+        -4690.286
+      ]
+    }
+  }
+}

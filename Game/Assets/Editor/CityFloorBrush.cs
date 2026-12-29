@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
+using System.Linq;
 using Panos.City;
 using UnityEditor;
 using UnityEngine;
@@ -13,7 +15,12 @@ namespace Panos.CityEditor
     {
         static readonly string[] FloorShapes = { "Круг", "Прямоугольник", "Ромб" };
         static readonly string[] FloorActions = { "Пипетка", "Кисть" };
+        static readonly string[] FloorDensity = { "Масштаб образца", "Растянуть" };
         [NonSerialized] Texture2D floorSample;
+        [SerializeField] Texture2D savedFloorSample;
+        [SerializeField] bool repeatFloor = true;
+        [SerializeField] Vector3 floorOrigin;
+        [SerializeField] float legacyFloorDiameter = 1;
         [NonSerialized] string floorKind;
         [NonSerialized] int floorControl;
         Vector3? lastFloorPoint;
@@ -36,6 +43,7 @@ namespace Panos.CityEditor
 
         void DrawFloorBrush()
         {
+            RestoreFloorSample();
             EditorGUI.BeginChangeCheck();
             floorShape = GUILayout.Toolbar(floorShape, FloorShapes);
             pickingFloor = GUILayout.Toolbar(pickingFloor || !floorSample ? 0 : 1, FloorActions) == 0 || !floorSample;
@@ -49,12 +57,15 @@ namespace Panos.CityEditor
                     GUI.DrawTexture(r, floorSample, ScaleMode.ScaleToFit);
                     using (new EditorGUILayout.VerticalScope())
                     {
-                        GUILayout.Label("Образец пола", EditorStyles.boldLabel);
+                        GUILayout.Label($"Образец пола · {sampleDiameter:0.##} м", EditorStyles.boldLabel);
                         if (GUILayout.Button("Размер образца")) floorWidth = floorLength = sampleDiameter;
                         if (GUILayout.Button("Взять новый")) pickingFloor = true;
                     }
                 }
             }
+            repeatFloor = GUILayout.Toolbar(repeatFloor ? 0 : 1, FloorDensity) == 0;
+            GUILayout.Label(repeatFloor ? "Текстура повторяется зеркально в исходном размере; кисть меняет только площадь." :
+                "Один образец на весь отпечаток — для уникальных знаков и рисунков.", EditorStyles.wordWrappedMiniLabel);
             floorWidth = EditorGUILayout.Slider(floorShape == 0 ? "Диаметр, м" : "Ширина, м", floorWidth, .1f, 12);
             if (floorShape != 0) floorLength = EditorGUILayout.Slider("Длина, м", floorLength, .1f, 12);
             floorAngle = EditorGUILayout.Slider("Поворот, °", floorAngle, -180, 180);
@@ -64,14 +75,51 @@ namespace Panos.CityEditor
             if (EditorGUI.EndChangeCheck()) SceneView.RepaintAll();
         }
 
-        float sampleDiameter;
+        [SerializeField] float sampleDiameter = 1;
+
+        void RestoreFloorSample()
+        {
+            if (!floorSample && savedFloorSample) { floorSample = savedFloorSample; pickingFloor = false; }
+        }
+
+        static bool IsFloorClone(Prop p) => p.paintStyle is >= 6 and <= 8 && (p.kind?.StartsWith("image-") ?? false);
+
+        void DrawFloorScaleSelection(List<Prop> selection)
+        {
+            if (!selection.All(IsFloorClone)) return;
+            bool allRepeat = selection.All(p => p.floorTileMetres > 0);
+            if (allRepeat)
+            {
+                float m = selection[0].floorTileMetres;
+                EditorGUI.showMixedValue = selection.Any(p => !Mathf.Approximately(p.floorTileMetres, m));
+                EditorGUI.BeginChangeCheck();
+                float next = EditorGUILayout.DelayedFloatField("Размер образца, м", m);
+                EditorGUI.showMixedValue = false;
+                if (EditorGUI.EndChangeCheck() && float.IsFinite(next))
+                    EditProps("Масштаб текстуры пола", selection, p => { p.floorTileMetres = Mathf.Clamp(next, .1f, 8); dirtyCells.Add(world.CellAt(p.position)); });
+                if (GUILayout.Button("Растянуть на весь отпечаток"))
+                    EditProps("Растянуть образец пола", selection, p => { p.floorTileMetres = 0; dirtyCells.Add(world.CellAt(p.position)); });
+            }
+            else
+            {
+                GUILayout.Label("У старых отпечатков размер образца не сохранён. Укажи его для чёткого повторения.", EditorStyles.wordWrappedMiniLabel);
+                float next = EditorGUILayout.DelayedFloatField("Диаметр образца, м", legacyFloorDiameter);
+                if (float.IsFinite(next)) legacyFloorDiameter = Mathf.Clamp(next, .1f, 8);
+                if (GUILayout.Button("Сохранить масштаб образца"))
+                {
+                    Vector3 origin = selection[0].position;
+                    EditProps("Повторять образец пола", selection, p => { p.floorTileMetres = legacyFloorDiameter; p.floorOrigin = origin; dirtyCells.Add(world.CellAt(p.position)); });
+                }
+            }
+        }
         static Quaternion FloorFrame(Vector3 normal) =>
             Quaternion.LookRotation(-normal, Vector3.ProjectOnPlane(Vector3.forward, normal));
 
         // A shallow orthographic slice also captures procedural materials and mesh seams.
         static Texture2D CaptureFloor(Vector3 point, Vector3 normal, float radius)
         {
-            int side = Mathf.Clamp(Mathf.NextPowerOfTwo(Mathf.CeilToInt(radius * 256)), 128, 512);
+            // 256+ texels/metre for ordinary samples, same 512px memory cap.
+            int side = Mathf.Clamp(Mathf.NextPowerOfTwo(Mathf.CeilToInt(radius * 2 * 256)), 128, 512);
             var cameraObject = new GameObject("Пипетка пола") { hideFlags = HideFlags.HideAndDontSave };
             var previous = RenderTexture.active;
             var target = RenderTexture.GetTemporary(side, side, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
@@ -92,8 +140,8 @@ namespace Panos.CityEditor
                 var request = new UniversalRenderPipeline.SingleCameraRequest { destination = target };
                 RenderPipeline.SubmitRenderRequest(cam, request);
                 RenderTexture.active = target;
-                result = new Texture2D(side, side, TextureFormat.RGBA32, false)
-                    { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp };
+                result = new Texture2D(side, side, TextureFormat.RGBA32, true)
+                    { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear, anisoLevel = 4 };
                 result.ReadPixels(new Rect(0, 0, side, side), 0, 0);
                 result.Apply();
                 return result;
@@ -118,7 +166,9 @@ namespace Panos.CityEditor
                 floorWidth = floorLength = sampleRadius * 2;
             if (floorSample && !EditorUtility.IsPersistent(floorSample)) DestroyImmediate(floorSample);
             floorSample = sample;
+            savedFloorSample = null;
             sampleDiameter = sampleRadius * 2;
+            floorOrigin = point;
             floorKind = null;
             pickingFloor = false;
             Repaint();
@@ -130,6 +180,7 @@ namespace Panos.CityEditor
             if (EditorUtility.IsPersistent(floorSample))
             {
                 floorKind = RegisterFloorTexture(floorSample);
+                savedFloorSample = floorSample;
                 return;
             }
             const string folder = "Assets/City/FloorSamples";
@@ -144,13 +195,16 @@ namespace Panos.CityEditor
                 importer.wrapMode = TextureWrapMode.Clamp;
                 importer.mipmapEnabled = true;
                 importer.alphaIsTransparency = true;
+                importer.filterMode = FilterMode.Trilinear;
+                importer.anisoLevel = 4;
+                importer.textureCompression = TextureImporterCompression.CompressedHQ;
                 importer.SaveAndReimport();
             }
             var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
             if (!texture) throw new IOException("Не удалось сохранить образец пола.");
             floorKind = RegisterFloorTexture(texture);
             DestroyImmediate(floorSample);
-            floorSample = texture;
+            floorSample = savedFloorSample = texture;
         }
 
         string RegisterFloorTexture(Texture2D texture)
@@ -199,7 +253,8 @@ namespace Panos.CityEditor
             {
                 kind = floorKind, position = p, elevation = p.y, yaw = r.y, tilt = r.x, roll = r.z,
                 stretch = new Vector3(floorWidth, FloorLength, 1),
-                tint = new Color(1, 1, 1, floorOpacity), paintStyle = 6 + floorShape, soft = floorSoft, layer = "Декали"
+                tint = new Color(1, 1, 1, floorOpacity), paintStyle = 6 + floorShape, soft = floorSoft, layer = "Декали",
+                floorTileMetres = repeatFloor ? Mathf.Clamp(sampleDiameter, .1f, 8) : 0, floorOrigin = floorOrigin
             };
         }
 
@@ -222,6 +277,8 @@ namespace Panos.CityEditor
             floorBlock.SetColor("_Tint", stamp.tint);
             floorBlock.SetFloat("_Style", stamp.paintStyle);
             floorBlock.SetFloat("_Soft", stamp.soft);
+            floorBlock.SetFloat("_FloorTileMetres", stamp.floorTileMetres);
+            floorBlock.SetVector("_FloorOrigin", stamp.floorOrigin);
             Graphics.RenderMesh(new RenderParams(floorOverlay) { camera = view.camera, matProps = floorBlock,
                 shadowCastingMode = ShadowCastingMode.Off }, floorQuad, 0, matrix);
             using var outline = new Handles.DrawingScope(matrix);
@@ -274,6 +331,7 @@ namespace Panos.CityEditor
 
         void FloorScene(SceneView view, Ray ray)
         {
+            RestoreFloorSample();
             var ev = Event.current;
             int id = GUIUtility.GetControlID(FocusType.Passive);
             if (ev.type == EventType.Layout) { HandleUtility.AddDefaultControl(id); return; }

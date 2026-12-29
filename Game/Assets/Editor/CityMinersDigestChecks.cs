@@ -32,10 +32,10 @@ namespace Panos.CityEditor
             var a=Resources.Load<TextAsset>("Kemerovo/RadugaSouthStage");
             var b=Resources.Load<TextAsset>("Kemerovo/TsimlyanskayaStage");
             Need(a&&b,"Missing predecessor assets");
-            var p=cached?new object[]{a,"1e5f4efef1fda8d288eea4e29f1b178cee93807645624568294fb522ac9a0ad9",null}:
-                new object[]{a,"1e5f4efef1fda8d288eea4e29f1b178cee93807645624568294fb522ac9a0ad9"};
-            var q=cached?new object[]{b,"ade4cc04e654e31bc5050938138ed1d5ebe9edeb9a3be6117870580efaa9636d",null}:
-                new object[]{b,"ade4cc04e654e31bc5050938138ed1d5ebe9edeb9a3be6117870580efaa9636d"};
+            var p=cached?new object[]{a,"5d7413466014d1eefee814e1b360d1d944cf9cc8a0e4d62f935a8c1ad5e27e2e",null}:
+                new object[]{a,"5d7413466014d1eefee814e1b360d1d944cf9cc8a0e4d62f935a8c1ad5e27e2e"};
+            var q=cached?new object[]{b,"79823a1aaba507f5e7d20eedf39ca10902851f9fa11007b61166a3b5189b34b5",null}:
+                new object[]{b,"79823a1aaba507f5e7d20eedf39ca10902851f9fa11007b61166a3b5189b34b5"};
             var r=new Report{cached=cached,repeatMs=new double[15]};
             double Pair()
             {

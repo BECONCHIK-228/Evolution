@@ -1,0 +1,121 @@
+{
+  "sourceFiles": {
+    "Game/Assets/Resources/Kemerovo/TsimlyanskayaStage.bytes": "ade4cc04e654e31bc5050938138ed1d5ebe9edeb9a3be6117870580efaa9636d",
+    "Tools/City/TsimlyanskayaStage/prepare_junction_geometry.py": "e9077a0900e5373abc1e320e5a9e26bc5903c21ec59b75ac3f23452e9486354b",
+    "Game/Assets/Resources/Kemerovo/TramNetwork.asset": "769f78a1071258c7838c5508e6f92daffab253b47930b851b19450620563eb28"
+  },
+  "packedSHA256": "79823a1aaba507f5e7d20eedf39ca10902851f9fa11007b61166a3b5189b34b5",
+  "groups": 66,
+  "changedGroups": [
+    "tram_platform_barrier_White",
+    "tram_platform_barrier_Dark",
+    "tram_platform_barrier_Steel",
+    "boarding_edge_CurbRose"
+  ],
+  "matchedUnchangedGroups": 62,
+  "oldT": {
+    "tram_platform_barrier_White": {
+      "west": [
+        305.8,
+        347.861
+      ],
+      "east": [
+        305.8,
+        360.5
+      ]
+    },
+    "tram_platform_barrier_Dark": {
+      "west": [
+        305.8,
+        350.0
+      ],
+      "east": [
+        305.8,
+        360.5
+      ]
+    },
+    "tram_platform_barrier_Steel": {
+      "west": [
+        305.755,
+        350.045
+      ],
+      "east": [
+        305.755,
+        360.545
+      ]
+    },
+    "boarding_edge_CurbRose": {
+      "west": [
+        305.799,
+        350.001
+      ],
+      "east": [
+        305.787,
+        360.501
+      ]
+    }
+  },
+  "newT": {
+    "tram_platform_barrier_White": {
+      "west": [
+        305.8,
+        331.0
+      ],
+      "east": [
+        334.0,
+        360.5
+      ]
+    },
+    "tram_platform_barrier_Dark": {
+      "west": [
+        305.8,
+        331.0
+      ],
+      "east": [
+        334.0,
+        360.5
+      ]
+    },
+    "tram_platform_barrier_Steel": {
+      "west": [
+        305.755,
+        331.045
+      ],
+      "east": [
+        333.955,
+        360.545
+      ]
+    },
+    "boarding_edge_CurbRose": {
+      "west": [
+        305.799,
+        331.001
+      ],
+      "east": [
+        334.0,
+        360.501
+      ]
+    }
+  },
+  "baselineRailClearance": {
+    "tram_platform_barrier_White:west": 2.08244,
+    "tram_platform_barrier_White:east": 0.70429,
+    "tram_platform_barrier_Dark:west": 2.02155,
+    "tram_platform_barrier_Dark:east": 0.67931,
+    "tram_platform_barrier_Steel:west": 1.99392,
+    "tram_platform_barrier_Steel:east": 0.64976,
+    "boarding_edge_CurbRose:west": 2.05656,
+    "boarding_edge_CurbRose:east": 0.7148
+  },
+  "resultRailClearance": {
+    "tram_platform_barrier_White:west": 2.3551,
+    "tram_platform_barrier_White:east": 1.64879,
+    "tram_platform_barrier_Dark:west": 2.3301,
+    "tram_platform_barrier_Dark:east": 1.62379,
+    "tram_platform_barrier_Steel:west": 2.30246,
+    "tram_platform_barrier_Steel:east": 1.59608,
+    "boarding_edge_CurbRose:west": 2.36511,
+    "boarding_edge_CurbRose:east": 1.6588
+  },
+  "unaffectedTramSignBusPavilionAndPedestrianCrossing": true
+}

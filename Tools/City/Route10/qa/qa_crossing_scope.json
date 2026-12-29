@@ -1,0 +1,1429 @@
+{
+  "base": "124d19e88ed0e31bbd2f262e31965f70fe41d0310ffe1825ac26ed0b7e2cb2cb",
+  "purpose": "Named baseline areas authorized for smoothing of both rails at straight crossings and local false bends; bounds apply only to these edge IDs. All roadway and stop reference constraints stay unchanged.",
+  "southernMaxPlanShiftM": 0.25,
+  "crossingEdgeMaxPlanShiftM": 0.67,
+  "sites": [
+    {
+      "id": "crossing-fit-0987-1479",
+      "baselineCenterXZ": [
+        843.911,
+        1726.233
+      ],
+      "edges": [
+        980,
+        981,
+        982,
+        983,
+        984,
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        993,
+        1473,
+        1474,
+        1475,
+        1476,
+        1477,
+        1478,
+        1479,
+        1480,
+        1481,
+        1482,
+        1483,
+        1484,
+        1485
+      ],
+      "maxPlanShiftM": 0.67,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0775-1690",
+      "baselineCenterXZ": [
+        192.214,
+        512.785
+      ],
+      "edges": [
+        770,
+        771,
+        772,
+        773,
+        774,
+        775,
+        776,
+        777,
+        778,
+        779,
+        780,
+        781,
+        1684,
+        1685,
+        1686,
+        1687,
+        1688,
+        1689,
+        1690,
+        1691,
+        1692,
+        1693,
+        1694,
+        1695
+      ],
+      "maxPlanShiftM": 0.85,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0748-1717",
+      "baselineCenterXZ": [
+        13.556,
+        189.352
+      ],
+      "edges": [
+        746,
+        747,
+        748,
+        749,
+        750,
+        1716,
+        1717,
+        1718,
+        1719
+      ],
+      "maxPlanShiftM": 0.85,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0753-1712",
+      "baselineCenterXZ": [
+        43.628,
+        244.698
+      ],
+      "edges": [
+        751,
+        752,
+        753,
+        754,
+        755,
+        1710,
+        1711,
+        1712,
+        1713,
+        1714,
+        1715
+      ],
+      "maxPlanShiftM": 0.67,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1422-1045",
+      "baselineCenterXZ": [
+        1219.094,
+        2420.823
+      ],
+      "edges": [
+        1041,
+        1042,
+        1043,
+        1044,
+        1045,
+        1046,
+        1047,
+        1048,
+        1049,
+        1418,
+        1419,
+        1420,
+        1421,
+        1422,
+        1423,
+        1424,
+        1425,
+        1426
+      ],
+      "maxPlanShiftM": 0.67,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1128-1340",
+      "baselineCenterXZ": [
+        1161.22,
+        3488.733
+      ],
+      "edges": [
+        1127,
+        1128,
+        1129,
+        1130,
+        1131,
+        1338,
+        1339,
+        1340,
+        1341
+      ],
+      "maxPlanShiftM": 0.67,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2674-2335",
+      "baselineCenterXZ": [
+        -2767.018,
+        -4089.56
+      ],
+      "edges": [
+        2331,
+        2332,
+        2333,
+        2334,
+        2335,
+        2336,
+        2337,
+        2338,
+        2339,
+        2340,
+        2670,
+        2671,
+        2672,
+        2673,
+        2674,
+        2675,
+        2676,
+        2677,
+        2678
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2711-2297",
+      "baselineCenterXZ": [
+        -2567.58,
+        -3598.2
+      ],
+      "edges": [
+        2292,
+        2293,
+        2294,
+        2295,
+        2296,
+        2297,
+        2298,
+        2299,
+        2300,
+        2301,
+        2706,
+        2707,
+        2708,
+        2709,
+        2710,
+        2711,
+        2712,
+        2713,
+        2714,
+        2715,
+        2716
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2311-2696",
+      "baselineCenterXZ": [
+        -2636.001,
+        -3758.279
+      ],
+      "edges": [
+        2306,
+        2307,
+        2308,
+        2309,
+        2310,
+        2311,
+        2312,
+        2313,
+        2314,
+        2315,
+        2693,
+        2694,
+        2695,
+        2696,
+        2697,
+        2698,
+        2699,
+        2700,
+        2701
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0232-2236",
+      "baselineCenterXZ": [
+        -2357.178,
+        -3087.256
+      ],
+      "edges": [
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        2231,
+        2232,
+        2233,
+        2234,
+        2235,
+        2236,
+        2237,
+        2238,
+        2239,
+        2240,
+        2241,
+        2242,
+        2243
+      ],
+      "maxPlanShiftM": 0.85,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0575-1892",
+      "baselineCenterXZ": [
+        -1406.653,
+        -1167.056
+      ],
+      "edges": [
+        572,
+        573,
+        574,
+        575,
+        576,
+        577,
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895
+      ],
+      "maxPlanShiftM": 0.85,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2227-0242",
+      "baselineCenterXZ": [
+        -2305.981,
+        -2989.122
+      ],
+      "edges": [
+        240,
+        241,
+        242,
+        243,
+        244,
+        2225,
+        2226,
+        2227,
+        2228,
+        2229
+      ],
+      "maxPlanShiftM": 0.85,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2633-2382",
+      "baselineCenterXZ": [
+        -2799.288,
+        -4661.812
+      ],
+      "edges": [
+        3,
+        4,
+        5,
+        6,
+        2378,
+        2379,
+        2380,
+        2381,
+        2382,
+        2383,
+        2623,
+        2624,
+        2625,
+        2626,
+        2627,
+        2628,
+        2629,
+        2630,
+        2631,
+        2632,
+        2633,
+        2634,
+        2635,
+        2636
+      ],
+      "maxPlanShiftM": 0.67,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1882-0585",
+      "baselineCenterXZ": [
+        -1318.848,
+        -1080.725
+      ],
+      "edges": [
+        581,
+        582,
+        583,
+        584,
+        585,
+        586,
+        587,
+        588,
+        589,
+        590,
+        1877,
+        1878,
+        1879,
+        1880,
+        1881,
+        1882,
+        1883,
+        1884,
+        1885,
+        1886
+      ],
+      "maxPlanShiftM": 0.67,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1869-0598",
+      "baselineCenterXZ": [
+        -1218.279,
+        -944.191
+      ],
+      "edges": [
+        594,
+        595,
+        596,
+        597,
+        598,
+        599,
+        600,
+        601,
+        602,
+        1865,
+        1866,
+        1867,
+        1868,
+        1869,
+        1870,
+        1871,
+        1872,
+        1873
+      ],
+      "maxPlanShiftM": 0.67,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1764-0702",
+      "baselineCenterXZ": [
+        -520.61,
+        -45.563
+      ],
+      "edges": [
+        696,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        1757,
+        1758,
+        1759,
+        1760,
+        1761,
+        1762,
+        1763,
+        1764,
+        1765,
+        1766,
+        1767,
+        1768,
+        1769,
+        1770
+      ],
+      "maxPlanShiftM": 0.85,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0559-1908",
+      "baselineCenterXZ": [
+        -1518.908,
+        -1309.793
+      ],
+      "edges": [
+        554,
+        555,
+        556,
+        557,
+        558,
+        559,
+        560,
+        561,
+        562,
+        563,
+        564,
+        565,
+        1902,
+        1903,
+        1904,
+        1905,
+        1906,
+        1907,
+        1908,
+        1909,
+        1910,
+        1911,
+        1912,
+        1913
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2373-2641",
+      "baselineCenterXZ": [
+        -2802.893,
+        -4541.939
+      ],
+      "edges": [
+        2369,
+        2370,
+        2371,
+        2372,
+        2373,
+        2374,
+        2375,
+        2376,
+        2377,
+        2638,
+        2639,
+        2640,
+        2641,
+        2642,
+        2643,
+        2644,
+        2645
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1400-1067",
+      "baselineCenterXZ": [
+        1363.648,
+        2689.785
+      ],
+      "edges": [
+        1064,
+        1065,
+        1066,
+        1067,
+        1068,
+        1069,
+        1398,
+        1399,
+        1400,
+        1401,
+        1402
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0125-2483",
+      "baselineCenterXZ": [
+        -1975.428,
+        -4056.543
+      ],
+      "edges": [
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        2472,
+        2473,
+        2474,
+        2475,
+        2476,
+        2477,
+        2478,
+        2479,
+        2480,
+        2481,
+        2482,
+        2483,
+        2484,
+        2485,
+        2486,
+        2487,
+        2488,
+        2489,
+        2490,
+        2491
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0656-1812",
+      "baselineCenterXZ": [
+        -1051.805,
+        -213.031
+      ],
+      "edges": [
+        652,
+        653,
+        654,
+        655,
+        656,
+        657,
+        658,
+        659,
+        660,
+        1808,
+        1809,
+        1810,
+        1811,
+        1812,
+        1813,
+        1814,
+        1815
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0610-1857",
+      "baselineCenterXZ": [
+        -1156.812,
+        -815.465
+      ],
+      "edges": [
+        608,
+        609,
+        610,
+        611,
+        612,
+        1855,
+        1856,
+        1857,
+        1858,
+        1859
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2366-2647",
+      "baselineCenterXZ": [
+        -2802.805,
+        -4444.007
+      ],
+      "edges": [
+        2365,
+        2366,
+        2367,
+        2368,
+        2646,
+        2647,
+        2648,
+        2649
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0629-1838",
+      "baselineCenterXZ": [
+        -1150.841,
+        -552.557
+      ],
+      "edges": [
+        626,
+        627,
+        628,
+        629,
+        630,
+        631,
+        632,
+        633,
+        634,
+        1834,
+        1835,
+        1836,
+        1837,
+        1838,
+        1839,
+        1840,
+        1841,
+        1842
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0276-2195",
+      "baselineCenterXZ": [
+        -2151.233,
+        -2605.519
+      ],
+      "edges": [
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        2189,
+        2190,
+        2191,
+        2192,
+        2193,
+        2194,
+        2195,
+        2196,
+        2197,
+        2198,
+        2199,
+        2200,
+        2201
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2495-0116",
+      "baselineCenterXZ": [
+        -1976.798,
+        -4188.651
+      ],
+      "edges": [
+        114,
+        115,
+        116,
+        117,
+        2493,
+        2494,
+        2495,
+        2496,
+        2497
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2724-2285",
+      "baselineCenterXZ": [
+        -2508.989,
+        -3455.01
+      ],
+      "edges": [
+        2283,
+        2284,
+        2285,
+        2286,
+        2287,
+        2288,
+        2721,
+        2722,
+        2723,
+        2724,
+        2725,
+        2726,
+        2727
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1428-1039",
+      "baselineCenterXZ": [
+        1186.412,
+        2360.031
+      ],
+      "edges": [
+        1037,
+        1038,
+        1039,
+        1040,
+        1427,
+        1428,
+        1429,
+        1430
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2661-2350",
+      "baselineCenterXZ": [
+        -2802.246,
+        -4244.459
+      ],
+      "edges": [
+        2345,
+        2346,
+        2347,
+        2348,
+        2349,
+        2350,
+        2351,
+        2352,
+        2353,
+        2354,
+        2355,
+        2656,
+        2657,
+        2658,
+        2659,
+        2660,
+        2661,
+        2662,
+        2663,
+        2664,
+        2665,
+        2666
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1214-1256",
+      "baselineCenterXZ": [
+        53.896,
+        3866.236
+      ],
+      "edges": [
+        1210,
+        1211,
+        1212,
+        1213,
+        1214,
+        1215,
+        1216,
+        1217,
+        1218,
+        1252,
+        1253,
+        1254,
+        1255,
+        1256,
+        1257,
+        1258,
+        1259,
+        1260
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1450-1016",
+      "baselineCenterXZ": [
+        1044.079,
+        2098.582
+      ],
+      "edges": [
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1446,
+        1447,
+        1448,
+        1449,
+        1450,
+        1451,
+        1452,
+        1453
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0636-1832",
+      "baselineCenterXZ": [
+        -1136.257,
+        -468.348
+      ],
+      "edges": [
+        635,
+        636,
+        637,
+        638,
+        1830,
+        1831,
+        1832,
+        1833
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1365-1103",
+      "baselineCenterXZ": [
+        1267.243,
+        3138.815
+      ],
+      "edges": [
+        1101,
+        1102,
+        1103,
+        1104,
+        1105,
+        1363,
+        1364,
+        1365,
+        1366,
+        1367
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1138-1331",
+      "baselineCenterXZ": [
+        1099.756,
+        3542.591
+      ],
+      "edges": [
+        1136,
+        1137,
+        1138,
+        1139,
+        1140,
+        1141,
+        1329,
+        1330,
+        1331,
+        1332,
+        1333
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1079-1389",
+      "baselineCenterXZ": [
+        1372.787,
+        2809.672
+      ],
+      "edges": [
+        1075,
+        1076,
+        1077,
+        1078,
+        1079,
+        1080,
+        1081,
+        1082,
+        1083,
+        1385,
+        1386,
+        1387,
+        1388,
+        1389,
+        1390,
+        1391,
+        1392
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2619-0011",
+      "baselineCenterXZ": [
+        -2754.404,
+        -4760.929
+      ],
+      "edges": [
+        10,
+        11,
+        12,
+        13,
+        2616,
+        2617,
+        2618,
+        2619,
+        2620
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1728-0737",
+      "baselineCenterXZ": [
+        -81.997,
+        113.866
+      ],
+      "edges": [
+        733,
+        734,
+        735,
+        736,
+        737,
+        738,
+        739,
+        740,
+        741,
+        1724,
+        1725,
+        1726,
+        1727,
+        1728,
+        1729,
+        1730,
+        1731,
+        1732
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0758-1707",
+      "baselineCenterXZ": [
+        74.426,
+        301.703
+      ],
+      "edges": [
+        756,
+        757,
+        758,
+        759,
+        760,
+        1705,
+        1706,
+        1707,
+        1708,
+        1709
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0726-1739",
+      "baselineCenterXZ": [
+        -204.124,
+        65.552
+      ],
+      "edges": [
+        724,
+        725,
+        726,
+        727,
+        728,
+        729,
+        730,
+        1735,
+        1736,
+        1737,
+        1738,
+        1739,
+        1740,
+        1741
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2401-0181",
+      "baselineCenterXZ": [
+        -2031.274,
+        -3398.376
+      ],
+      "edges": [
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        2396,
+        2397,
+        2398,
+        2399,
+        2400,
+        2401,
+        2402,
+        2403,
+        2404,
+        2405
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2204-0267",
+      "baselineCenterXZ": [
+        -2191.739,
+        -2710.131
+      ],
+      "edges": [
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        2202,
+        2203,
+        2204,
+        2205,
+        2206,
+        2207
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0673-1793",
+      "baselineCenterXZ": [
+        -926.773,
+        -120.373
+      ],
+      "edges": [
+        671,
+        672,
+        673,
+        674,
+        675,
+        1791,
+        1792,
+        1793,
+        1794,
+        1795
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2613-0016",
+      "baselineCenterXZ": [
+        -2693.76,
+        -4760.184
+      ],
+      "edges": [
+        14,
+        15,
+        16,
+        17,
+        2612,
+        2613,
+        2614,
+        2615
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1415-1051",
+      "baselineCenterXZ": [
+        1259.3,
+        2496.052
+      ],
+      "edges": [
+        1050,
+        1051,
+        1052,
+        1053,
+        1414,
+        1415,
+        1416,
+        1417
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-1821-0647",
+      "baselineCenterXZ": [
+        -1093.142,
+        -320.059
+      ],
+      "edges": [
+        643,
+        644,
+        645,
+        646,
+        647,
+        648,
+        649,
+        650,
+        651,
+        1817,
+        1818,
+        1819,
+        1820,
+        1821,
+        1822,
+        1823,
+        1824,
+        1825
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-2248-0220",
+      "baselineCenterXZ": [
+        -2412.203,
+        -3207.531
+      ],
+      "edges": [
+        219,
+        220,
+        221,
+        222,
+        2246,
+        2247,
+        2248,
+        2249
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0140-2461",
+      "baselineCenterXZ": [
+        -1977.844,
+        -3863.181
+      ],
+      "edges": [
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        2452,
+        2453,
+        2454,
+        2455,
+        2456,
+        2457,
+        2458,
+        2459,
+        2460,
+        2461,
+        2462,
+        2463,
+        2464,
+        2465,
+        2466,
+        2467,
+        2468,
+        2469,
+        2470
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0082-2539",
+      "baselineCenterXZ": [
+        -1965.608,
+        -4662.927
+      ],
+      "edges": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        2534,
+        2535,
+        2536,
+        2537,
+        2538,
+        2539,
+        2540,
+        2541,
+        2542,
+        2543,
+        2544
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0103-2511",
+      "baselineCenterXZ": [
+        -1970.48,
+        -4364.593
+      ],
+      "edges": [
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        2505,
+        2506,
+        2507,
+        2508,
+        2509,
+        2510,
+        2511,
+        2512,
+        2513,
+        2514,
+        2515,
+        2516,
+        2517,
+        2518
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0975-1491",
+      "baselineCenterXZ": [
+        771.486,
+        1589.653
+      ],
+      "edges": [
+        970,
+        971,
+        972,
+        973,
+        974,
+        975,
+        976,
+        977,
+        978,
+        979,
+        1486,
+        1487,
+        1488,
+        1489,
+        1490,
+        1491,
+        1492,
+        1493,
+        1494,
+        1495
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0163-2427",
+      "baselineCenterXZ": [
+        -1982.512,
+        -3540.886
+      ],
+      "edges": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        2419,
+        2420,
+        2421,
+        2422,
+        2423,
+        2424,
+        2425,
+        2426,
+        2427,
+        2428,
+        2429,
+        2430
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    },
+    {
+      "id": "crossing-fit-0721-1743",
+      "baselineCenterXZ": [
+        -265.811,
+        42.285
+      ],
+      "edges": [
+        719,
+        720,
+        721,
+        722,
+        723,
+        1742,
+        1743,
+        1744,
+        1745
+      ],
+      "maxPlanShiftM": 0.46,
+      "notes": "Local identified corridor / paired smooth transitions"
+    }
+  ]
+}

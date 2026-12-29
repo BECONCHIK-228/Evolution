@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59e344ebe01a4d97b4f406589a76b25, type: 3}
+  m_Name: 4af933949007468fb3d39b1d2e6f9ae2
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.StreetRevision
+  author: "\u0410\u0432\u0442\u043E\u0440 1501a6"
+  created: 639341532196241610
+  changes:
+  - id: 218ebc849c2349c89d5b74ba2427144c
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 218ebc849c2349c89d5b74ba2427144c
+      kind: image-7a99b9339ca245df8d8a6e327236a72d
+      group: 
+      variant: 
+      layer: "\u0414\u0435\u043A\u0430\u043B\u0438"
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 6
+      soft: 0.18
+      elevation: 0.11997987
+      tilt: 89.98022
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 916.85876, y: 0.11997987, z: 1687.5227}
+      yaw: 0
+      scale: 1
+      locked: 0
+  - id: df03d53506cb477fbe424a20d133458e
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: df03d53506cb477fbe424a20d133458e
+      kind: image-7a99b9339ca245df8d8a6e327236a72d
+      group: 
+      variant: 
+      layer: "\u0414\u0435\u043A\u0430\u043B\u0438"
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 6
+      soft: 0.18
+      elevation: 0.11997995
+      tilt: 89.98022
+      roll: 0
+      stretch: {x: 1, y: 1, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 916.76526, y: 0.11997995, z: 1687.9414}
+      yaw: 0
+      scale: 1
+      locked: 0
+  models: []
+  plants: []

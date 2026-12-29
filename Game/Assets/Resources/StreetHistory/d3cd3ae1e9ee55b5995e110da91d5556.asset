@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59e344ebe01a4d97b4f406589a76b25, type: 3}
+  m_Name: d3cd3ae1e9ee55b5995e110da91d5556
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.StreetRevision
+  author: "\u041c\u0430\u0440\u0448\u0440\u0443\u0442 \u211610 \u00b7 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430 \u0438 \u0437\u043d\u0430\u043a \u0443 \u0432\u044b\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u043d\u043e\u0439 \u0442\u0440\u0430\u0441\u0441\u044b"
+  created: 639341010000000040
+  changes:
+  - id: 5a37da8809a45d739dae1b23873ab4f6
+    parents:
+    - 0c4be872ac2b5534b4092151ba4f8763
+    deleted: 0
+    value:
+      id: 5a37da8809a45d739dae1b23873ab4f6
+      finishes: []
+      kind: R10_TramPlatform
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u0416\u0435\u043b\u0435\u0437\u043d\u043e\u0434\u043e\u0440\u043e\u0436\u043d\u044b\u0439 \u0432\u043e\u043a\u0437\u0430\u043b"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2806.7131, y: 0.012, z: -4677.4449}
+      stretch: {x: 2.30589, y: 0.71, z: 2.8}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 187.709
+      scale: 1
+      locked: 0
+  - id: 4217c248ad1153f3ad03b4fafe543ecd
+    parents:
+    - cea56b8ea259524a9f65ef9c5c6e88fb
+    deleted: 0
+    value:
+      id: 4217c248ad1153f3ad03b4fafe543ecd
+      finishes: []
+      kind: R10_AccessWalk
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u0416\u0435\u043b\u0435\u0437\u043d\u043e\u0434\u043e\u0440\u043e\u0436\u043d\u044b\u0439 \u0432\u043e\u043a\u0437\u0430\u043b"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2808.3885, y: 0.1024, z: -4682.516}
+      stretch: {x: 0.390625, y: 1, z: 0.420924}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 3.797777
+      roll: 0
+      yaw: 277.709
+      scale: 1
+      locked: 0
+  - id: 354be1ec9db35a3eb91a6b6d23b0e3bb
+    parents:
+    - 0c4be872ac2b5534b4092151ba4f8763
+    deleted: 0
+    value:
+      id: 354be1ec9db35a3eb91a6b6d23b0e3bb
+      finishes: []
+      kind: R10_Curb
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u0416\u0435\u043b\u0435\u0437\u043d\u043e\u0434\u043e\u0440\u043e\u0436\u043d\u044b\u0439 \u0432\u043e\u043a\u0437\u0430\u043b"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2807.7649, y: 0.012, z: -4677.3429}
+      stretch: {x: 1, y: 1, z: 2.2375}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 187.709
+      scale: 1
+      locked: 0
+  - id: 5a6b35af74f15c68926df0acaff077c1
+    parents:
+    - 0c4be872ac2b5534b4092151ba4f8763
+    deleted: 0
+    value:
+      id: 5a6b35af74f15c68926df0acaff077c1
+      finishes: []
+      kind: R10_Curb
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u0416\u0435\u043b\u0435\u0437\u043d\u043e\u0434\u043e\u0440\u043e\u0436\u043d\u044b\u0439 \u0432\u043e\u043a\u0437\u0430\u043b"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2808.5624, y: 0.012, z: -4683.2342}
+      stretch: {x: 1, y: 1, z: 3.9875}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 187.709
+      scale: 1
+      locked: 0
+  - id: 4790107ddb555b1fa52de6cb47c7b0eb
+    parents:
+    - 0c4be872ac2b5534b4092151ba4f8763
+    deleted: 0
+    value:
+      id: 4790107ddb555b1fa52de6cb47c7b0eb
+      finishes: []
+      kind: R10_TramSign
+      group: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u0416\u0435\u043b\u0435\u0437\u043d\u043e\u0434\u043e\u0440\u043e\u0436\u043d\u044b\u0439 \u0432\u043e\u043a\u0437\u0430\u043b"
+      layer: "\u0422\u0440\u0430\u043c\u0432\u0430\u0439 \u211610 \u00b7 \u043e\u043a\u0440\u0443\u0436\u0435\u043d\u0438\u0435"
+      position: {x: -2809.266, y: 0.183, z: -4690.117}
+      stretch: {x: 1, y: 1, z: 1}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      tilt: 0
+      roll: 0
+      yaw: 7.709
+      scale: 1
+      locked: 0
+  models: []

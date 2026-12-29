@@ -47,6 +47,7 @@ namespace Panos.City
             internal Vector3 joinCenter, joinForward;
             internal float joinStation;
             internal Vector3[] stationSource;
+            internal Vector3[] alignedRoute;
             internal float[] stations;
             internal bool orderedStations;
             public int LaneCount => Kind == 0 ? 0 : Profile?.lanes ?? (Kind == 1 ? 1 : 2);
@@ -69,7 +70,7 @@ namespace Panos.City
                 return result;
             }
 
-            public Vector3[] Route => Profile?.smooth == true ? SmoothPath(Points) : Points;
+            public Vector3[] Route => alignedRoute ?? (Profile?.smooth == true ? SmoothPath(Points) : Points);
         }
 
         public Vector2Int Cell { get; private set; }
@@ -181,6 +182,8 @@ namespace Panos.City
             logovoeSourceEdits = edits;
             // Keep the original elevations in the file; the editable city uses a common ground plane.
             reader.BaseStream.Position += (CityData.TerrainSteps + 1) * (CityData.TerrainSteps + 1) * sizeof(float);
+            BeginGroundClearance();
+            MarkGroundClearProtectedFromHere();
             BuildTerrainAndWater(reader, materials, physics, collision);
 
             var streets = new MeshBuffer();
@@ -222,6 +225,7 @@ namespace Panos.City
             PrepareFriendshipPark(edits, materials, physics, collision);
             PrepareQuarter8183Stage(edits, materials, physics, collision);
             PrepareExpansionYardStage(edits, materials, physics, collision);
+            SealGroundClearProtected();
             var yard = YardPrefab();
             // Intersections need the complete list, including roads drawn after this one.
             foreach (var road in Roads)
@@ -250,8 +254,10 @@ namespace Panos.City
             BuildLongShakhterov(data, edits, materials, physics, collision);
             BuildRakitRoad(data, edits, materials, physics, collision);
             BuildLogovoeDetails(edits, materials, physics, collision);
+            MarkGroundClearProtectedFromHere();
             BuildRoute10Bridges(materials, physics, collision);
             BuildRoute10ContactWires(edits, materials);
+            SealGroundClearProtected();
 
             var walls = new MeshBuffer();
             var roofs = new MeshBuffer();
@@ -269,6 +275,15 @@ namespace Panos.City
                 int rings = reader.ReadUInt16();
                 for (int r = 0; r < rings; r++) house.Rings.Add(ReadRing(reader, reader.ReadUInt16()));
                 house.Roof = ReadRing(reader, reader.ReadUInt16() * 3);
+                if (FifthSites.TryGetValue(house.Id, out var district) && changed?.deleted != true &&
+                    changed?.model == null && changed?.outline is not { Length: > 0 } && changed?.copy == null)
+                {
+                    if (!(changed?.height > 0)) house.Height = district.Height;
+                    if (Mathf.Abs(house.Height - district.Height) < .01f && changed?.windows != true &&
+                        changed?.wallColors is not { Length: > 0 } && changed?.facade is null or 0 && changed?.wallFinish.Active != true && changed?.pitched != true)
+                        FifthFacade(house, district, house.Pivot + (changed?.offset ?? Vector3.zero),
+                            Quaternion.Euler(0, changed?.rotationY ?? 0, 0), collision);
+                }
                 RenderHouse(house, changed, walls, roofs);
             }
             foreach (var changed in changedHouses.Values)
@@ -285,11 +300,14 @@ namespace Panos.City
                 foreach (var ring in copy.rings) house.Rings.Add(ring.vertices);
                 RenderHouse(house, changed, walls, roofs);
             }
+            MarkGroundClearProtectedFromHere();
+            BuildFifthCourts(materials, collision);
             BuildShakhterovYard(yard, collision, physics[2], materials);
             BuildMallSite(collision, physics[2], materials);
             FinishRadugaMallRear(materials, physics, collision);
             FinishQuarter8183Stage(edits);
             BuildRadugaKiosks(edits, physics[2], collision);
+            SealGroundClearProtected();
             AddMesh("Фасады", walls, materials[5], collision);
             AddMesh("Крыши", roofs, materials[6], collision);
             foreach (var (key, buffer) in styled)
@@ -306,6 +324,7 @@ namespace Panos.City
                     if (CityData.CellAt(prop.position) == cell) SpawnProp(prop);
             }
             FinishDetails(materials);
+            ApplyGroundClearance();
             if (reader.BaseStream.Position != reader.BaseStream.Length)
                 throw new InvalidDataException($"Неверная длина участка {cell}.");
         }
@@ -449,6 +468,7 @@ namespace Panos.City
                 SurfaceEnds.Add((road, false));
             }
 #endif
+            Route10CrossingEndRepairs(road, streets);
             if (TryRenderRadugaSouthStageRoad(road, sidewalks, streets, lines)) return;
             if (TryRenderTsimlyanskayaRoad(road, sidewalks, streets, lines)) return;
             if (TryRenderMinersSouthStageRoad(road, sidewalks, streets, lines)) return;

@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a59e344ebe01a4d97b4f406589a76b25, type: 3}
+  m_Name: d2d701e20f0d452096f31352af655080
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.StreetRevision
+  author: "\u0410\u0432\u0442\u043E\u0440 1501a6"
+  created: 639341553887693160
+  changes:
+  - id: 4f5637af593642ed96f6c755254f2018
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: 4f5637af593642ed96f6c755254f2018
+      kind: image-a9690009bf3c4908b44f0ed86570cbaf
+      group: 
+      variant: 
+      layer: "\u0414\u0435\u043A\u0430\u043B\u0438"
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 7
+      soft: 0.18
+      floorTileMetres: 1
+      floorOrigin: {x: 901.1244, y: 0, z: 1664.6044}
+      elevation: 0.008
+      tilt: 90
+      roll: 0
+      stretch: {x: 12, y: 12, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 902.2235, y: 0.008, z: 1661.8121}
+      yaw: 323
+      scale: 1
+      locked: 0
+  - id: d15928bd20794d1faf0d977413b5cb92
+    parents: []
+    deleted: 0
+    value:
+      finishes: []
+      id: d15928bd20794d1faf0d977413b5cb92
+      kind: image-a9690009bf3c4908b44f0ed86570cbaf
+      group: 
+      variant: 
+      layer: "\u0414\u0435\u043A\u0430\u043B\u0438"
+      roadSource: 
+      caption: 
+      path: []
+      lineTool: 0
+      lineIndex: 0
+      lineId: 
+      interval: 0
+      sag: 0
+      poleHeight: 0
+      paintStyle: 7
+      soft: 0.18
+      floorTileMetres: 1
+      floorOrigin: {x: 901.1244, y: 0, z: 1664.6044}
+      elevation: 0.008
+      tilt: 90
+      roll: 0
+      stretch: {x: 12, y: 12, z: 1}
+      mirror: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      position: {x: 906.9919, y: 0.008, z: 1659.6119}
+      yaw: 323
+      scale: 1
+      locked: 0
+  models: []
+  plants: []

@@ -314,17 +314,105 @@ namespace Panos.City
             // the inner shoulder on the two wide carriageways; taper to the original
             // fixed sockets, preserve the outer gutter, sidewalks and street furniture.
             float fenceEnd = Mathf.Min(end, p.guardrailEnd);
-            float shoulder = p.tramTracks && p.guardrails && fenceEnd > start + 16f
+            float shoulder = p.tramTracks && (p.guardrails || stageActive) && fenceEnd > start + 16f
                 ? Mathf.Clamp(Mathf.Min(north.Width, south.Width) - 7.8f, 0, 1.2f) : 0;
+            // The authored 6.70 m Raduga median meets both of these source roads.
+            // Keep the outside curbs and the four traffic lanes at the same socket.
+            const float wideMedianHalf = 3.35f;
+            float socketInset = stageActive && Mathf.Abs(start) < .05f
+                ? wideMedianHalf - StageBed * .5f : 0f;
+            // The median at MZhK serves two staggered boarding locations, not four.
+            // Measure the actual native rail pair so a later spline correction cannot leave
+            // widened lanes over sleepers. Keep the 6.70m author-built southern socket,
+            // external road edges, and the existing lane count completely unchanged.
+            Vector2 stopOrigin=new(667.3954f,1398.01343f),stopForward=new(.479626466f,.877472765f);
+            Vector2 stopNormal=new(stopForward.y,-stopForward.x);
+            var stopRailSections=new List<(Vector2 a,Vector2 b)>();
+            if(stageActive && p.tramTracks && p.stopDetails && p.guardrails && Mathf.Abs(start)<.05f)
+            {
+                var network=Resources.Load<TramNetwork>(TramNetwork.Resource);
+                Vector2 StopCoords(Vector3 q)
+                {
+                    var d=new Vector2(q.x,q.z)-stopOrigin;
+                    return new Vector2(Vector2.Dot(d,stopForward),Vector2.Dot(d,stopNormal));
+                }
+                if(network&&network.HasRoute(TramNetwork.KemerovoRoute))foreach(var e in network.edges)
+                {
+                    if(e.authoredStage!=0||(e.route!=TramNetwork.KemerovoRoute&&e.route!=TramNetwork.SouthernCounterLoop)||
+                        (uint)e.a>=(uint)network.nodes.Count||(uint)e.b>=(uint)network.nodes.Count)continue;
+                    var a=network.nodes[e.a].point;var d=network.nodes[e.b].point;var b=a+e.from;var c=d+e.to;
+                    var v0=StopCoords(a);var v1=StopCoords(b);var v2=StopCoords(c);var v3=StopCoords(d);
+                    if(Mathf.Min(Mathf.Min(v0.x,v1.x),Mathf.Min(v2.x,v3.x))>111f||
+                       Mathf.Max(Mathf.Max(v0.x,v1.x),Mathf.Max(v2.x,v3.x))<-.2f)continue;
+                    int n=Mathf.Clamp(Mathf.CeilToInt((e.from.magnitude+(c-b).magnitude+e.to.magnitude)/.45f),3,768);
+                    var prev=a;var from=v0;
+                    for(int i=1;i<=n;i++)
+                    {
+                        var next=network.Point(e,(float)i/n);var to=StopCoords(next);var dv=to-from;
+                        if(Mathf.Min(from.x,to.x)<=111f&&Mathf.Max(from.x,to.x)>=-.2f&&
+                           Mathf.Max(Mathf.Abs(from.y),Mathf.Abs(to.y))<4f&&Mathf.Abs(dv.x)>.92f*dv.magnitude&&
+                           Mathf.Abs(prev.y-.1f)<.5f&&Mathf.Abs(next.y-.1f)<.5f)
+                            stopRailSections.Add((from,to));
+                        from=to;prev=next;
+                    }
+                }
+            }
+            float TightenStopMedian(Road r,float s,float side,float half,float inset)
+            {
+                if(stopRailSections.Count==0||s<start||s>fenceEnd+19f||Mathf.Abs(r.Width-9f)>.05f)return inset;
+                var world=At(r,s,side*(inset-half),0)+CityData.Origin(ReferenceCell);
+                var rel=new Vector2(world.x,world.z)-stopOrigin;
+                float along=Vector2.Dot(rel,stopForward),lateral=side*Vector2.Dot(rel,stopNormal);
+                float axis=float.NegativeInfinity;
+                foreach(var seg in stopRailSections)
+                {
+                    if(along<Mathf.Min(seg.a.x,seg.b.x)-.001f||along>Mathf.Max(seg.a.x,seg.b.x)+.001f)continue;
+                    float x=side*Mathf.Lerp(seg.a.y,seg.b.y,Mathf.InverseLerp(seg.a.x,seg.b.x,along));
+                    if(x>.6f&&x<3.6f&&x<lateral+.4f)axis=Mathf.Max(axis,x);
+                }
+                if(float.IsNegativeInfinity(axis))return inset;
+                // The two actual protected platforms remain on opposite sides of the zebra.
+                float crossing=Mathf.Clamp(p.crossing,start+5,end-5);
+                float first=shoulder>0?start+14f:start;
+                float lo=side>0?first:crossing+4f,hi=side>0?Mathf.Min(fenceEnd,crossing-4f):fenceEnd;
+                float boarding=hi-lo>=4f?Mathf.SmoothStep(0,1,(s-lo+6f)/6f)*Mathf.SmoothStep(0,1,(hi+6f-s)/6f):0;
+                // 1.65m leaves a 22.5cm shoulder next to a 2.85m concrete rail bed.
+                // 1.98m leaves a usable buffer behind the retained platform guardrail.
+                float target=axis+Mathf.Lerp(1.65f,1.98f,boarding);
+                var across=Across(r,s);
+                float d=Vector2.Dot(new Vector2(across.x,across.z),stopNormal);
+                if(d<.9f)return inset;
+                float fade=Mathf.SmoothStep(0,1,(s-start)/8f)*Mathf.SmoothStep(0,1,(fenceEnd+19f-s)/19f);
+                // A narrowing must never expand the existing shoulder or move the outer curb.
+                // Keep the carriageway within 0.75m of the ordinary 9m source width.
+                return inset+Mathf.Max(Mathf.Min(0,(target-lateral)/d)*fade,-.75f-inset);
+            }
             float Offset(Road r, float s, float x)
             {
                 float school = r == south ? SchoolWestShoulder(p,s,r.Width) : 0;
-                if (shoulder <= 0 && school <= 0) return x;
+                if (shoulder <= 0 && school <= 0 && socketInset <= 0) return x;
                 float side = r == north ? 1f : -1f, half = r.Width * .5f;
                 float weight = Mathf.Clamp01((half - .30f - side * x) / (r.Width - .30f));
                 float amount = Mathf.SmoothStep(0, 1, (s-start)/14f)
                     * Mathf.SmoothStep(0, 1, Mathf.Min(end-s, fenceEnd+24f-s)/24f);
-                return x + side * (shoulder * amount + school) * weight;
+                // On the east the road converges on a genuinely straight track.
+                // Widen only the inner shoulder, beyond the southern socket fade.
+                float kiosk = 0;
+                if (shoulder > 0 && r == north && Mathf.Abs(start) < .05f && Mathf.Abs(r.Width - 9f) < .05f)
+                    kiosk = .75f * Mathf.SmoothStep(0, 1, (s-12f)/42f) * Mathf.SmoothStep(0, 1, (145f-s)/23f);
+                float portal = socketInset * Mathf.SmoothStep(1, 0, (s-start)/14f);
+                float baseInset=portal + shoulder * amount + school + kiosk;
+                if(stageActive && p.tramTracks && Mathf.Abs(start)<.05f && Mathf.Abs(r.Width-9f)<.05f)
+                {
+                    // Preserve the exactly matched 6.70m authored socket. Both inner
+                    // road edges follow the same measured widening immediately north.
+                    var q=At(r,s,side*(baseInset-half),0)+CityData.Origin(ReferenceCell);
+                    float fit=CenteredMedianDelta(q,side*Across(r,s),new Vector2(667.3954f,1398.01343f),
+                        new Vector2(.479626466f,.877472765f),16f,69f,16f,3.60f,.006f);
+                    baseInset+=Mathf.Clamp(fit,-1.30f,r.Width-6.95f-baseInset);
+                }
+                baseInset=TightenStopMedian(r,s,side,half,baseInset);
+                return x + side * baseInset * weight;
             }
             var root = RadugaGroup(transform, $"Шахтёров · Радуга — {end - start:0} м · детальный участок");
             Color asphalt = CityRoadKit.Tint(CityRoadKit.Style.Asphalt), concrete = new(.55f, .53f, .48f);
@@ -338,7 +426,7 @@ namespace Panos.City
                 float half = road.Width * .5f;
                 var group = RadugaGroup(root, outbound ? "01 · В сторону школы" : "02 · В сторону центра");
 #if UNITY_EDITOR
-                AvenueEnd(road, start, road.Width, outbound, true, 2, p);
+                AvenueEnd(road, start, road.Width, outbound, true, 2, p, socketInset);
                 AvenueEnd(road, end, road.Width, outbound, false, 2, p, outbound ? 0 : SchoolWestShoulder(p,end,road.Width));
 #endif
                 float StationOffset(float s, float x) => Offset(road,s,x);
@@ -484,7 +572,7 @@ namespace Panos.City
             Vector3 Inner(Road r, float s) => At(r, s, Offset(r,s,(r == north ? -1 : 1) * r.Width * .5f), .074f);
             Vector3 Tram(float s, float u, float lift) => Vector3.Lerp(Inner(south, s), Inner(north, s), u) + Vector3.up * lift;
 #if UNITY_EDITOR
-            TramEnd(Tram(start, 0, -.074f), Tram(start, 1, -.074f), true, north.Width, 4, p);
+            TramEnd(Tram(start, 0, -.074f), Tram(start, 1, -.074f), true, north.Width - socketInset, 4, p);
             TramEnd(Tram(end, 0, -.074f), Tram(end, 1, -.074f), false, north.Width, 4, p);
 #endif
             for (float s = start; s < end; s += 2)
@@ -512,7 +600,7 @@ namespace Panos.City
                 float crossing = Mathf.Clamp(p.crossing, start + 5, end - 5);
                 // Do not run fencing through the socket's tight swept envelope or
                 // the pedestrian crossing. Lower both tips of each continuous run.
-                void Fence(float lo, float hi)
+                void Fence(float lo, float hi, float u)
                 {
                     if (hi-lo < 4f) return;
                     int count = Mathf.CeilToInt((hi-lo)/2f);
@@ -521,17 +609,17 @@ namespace Panos.City
                     {
                         float s = Mathf.Lerp(lo,hi,(float)i/count);
                         float t = Mathf.Lerp(lo,hi,(float)(i+1)/count);
-                        foreach (float u in new[] { .04f, .96f })
-                        {
-                            if (i < count) Box(beams, Tram(s,u,Height(s)), Tram(t,u,Height(t)), .12f, .22f);
-                            Box(posts, Tram(s,u,.02f) - RadugaForward*.055f,
-                                Tram(s,u,.02f) + RadugaForward*.055f, .10f, Height(s)+.03f);
-                        }
+                        if (i < count) Box(beams, Tram(s,u,Height(s)), Tram(t,u,Height(t)), .12f, .22f);
+                        Box(posts, Tram(s,u,.02f) - RadugaForward*.055f,
+                            Tram(s,u,.02f) + RadugaForward*.055f, .10f, Height(s)+.03f);
                     }
                 }
                 float first = shoulder > 0 ? start+14f : start;
-                Fence(first,Mathf.Min(fenceEnd,crossing-4f));
-                Fence(Mathf.Max(first,crossing+4f),fenceEnd);
+                // Two opposite-direction boarding sites at MZhK, not four islands.
+                // Mall side before the zebra (north); kiosk side after it (south).
+                // This is the requested left-top/right-bottom pair when seen from the kiosks.
+                Fence(first,Mathf.Min(fenceEnd,crossing-4f),.96f);
+                Fence(Mathf.Max(first,crossing+4f),fenceEnd,.04f);
             }
             AddMesh("Секции металлического ограждения", beams, m[4], collision, physics[2], steel, median);
             AddMesh("Стойки ограждения", posts, m[4], collision, physics[2], rail, median);

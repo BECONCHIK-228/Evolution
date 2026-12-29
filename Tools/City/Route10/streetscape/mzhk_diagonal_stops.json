@@ -1,0 +1,66 @@
+{
+  "revision": "87662227e59855f09020bed0afa305d8",
+  "base": "b69dfca4646b559cb2fd0af5bfafbb77",
+  "railSHA256": "769f78a1071258c7838c5508e6f92daffab253b47930b851b19450620563eb28",
+  "source": "Owner-provided Unity view of MZhK and confirmed same-camera MZhK_reverse: mall/left=E; kiosks/right=W; screen top=smaller station. Two guardrail runs in CityRaduga and actual native track projections; existing source OSM identities preserved.",
+  "keptRuns": {
+    "east": [
+      14,
+      52
+    ],
+    "west": [
+      60,
+      85
+    ]
+  },
+  "signs": [
+    {
+      "id": "1df5c853889451a585cf7a9c70b2f2fc",
+      "direction": 0,
+      "signStation": 23,
+      "oldPosition": [
+        701.194,
+        0.055,
+        1434.919
+      ],
+      "position": [
+        681.65856,
+        0.068,
+        1416.66452
+      ],
+      "oldAnchor": [
+        691.695,
+        1440.058
+      ],
+      "anchor": [
+        684.77823,
+        1426.21867
+      ],
+      "nearestEdge": 959
+    },
+    {
+      "id": "e32a8798177d56eab4bf22a7c91a26d7",
+      "direction": 1,
+      "signStation": 78,
+      "oldPosition": [
+        682.844,
+        0.055,
+        1453.947
+      ],
+      "position": [
+        701.56024,
+        0.068,
+        1468.05531
+      ],
+      "oldAnchor": [
+        691.847,
+        1449.153
+      ],
+      "anchor": [
+        700.652,
+        1462.45844
+      ],
+      "nearestEdge": 1500
+    }
+  ]
+}

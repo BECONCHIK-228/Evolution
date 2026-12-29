@@ -476,6 +476,7 @@ namespace Panos.City
         }
         void ApplyRoute10ApproachElevation(Road road){
             if (Cell.x < -3 || Cell.x > -2 || Cell.y < -3 || Cell.y > -2) return;
+            GradeBankPassage(road);
             if(!long.TryParse(road.Id,out long id))return;
             long way=id/1024; if (!R10Elevated.ContainsKey(way))return;
             if(!R10Active())return;

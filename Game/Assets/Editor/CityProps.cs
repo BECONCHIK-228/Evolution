@@ -199,6 +199,7 @@ namespace Panos.CityEditor
                 }
                 using (new EditorGUI.DisabledScope(locked))
                 {
+                    DrawFloorScaleSelection(selection);
                     if (selection.All(p => !p.kind.StartsWith("@") && !p.kind.StartsWith("image-")))
                     {
                         var first = selection[0];
@@ -630,7 +631,8 @@ namespace Panos.CityEditor
                 var hit = hits[i];
                 var name = hit.collider.name;
                 if ((name == "Поверхность" && !CityRoadKit.IsDeck(kind)) ||
-                    name is "Дорожное полотно" or "Тротуары и дорожки" or "Ручное покрытие" or "Бордюры")
+                    (name is "Дорожное полотно" or "Тротуары и дорожки" or "Ручное покрытие" or "Бордюры") ||
+                    name.StartsWith("Бордюры · ",System.StringComparison.Ordinal))
                     point.y = Mathf.Max(point.y, hit.point.y);
             }
             return point;
