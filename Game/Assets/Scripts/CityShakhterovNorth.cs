@@ -45,9 +45,9 @@ namespace Panos.City
             var route10=Resources.Load<TramNetwork>(TramNetwork.Resource);
             bool route10BoardingBay=route10&&route10.HasRoute(10)&&p.stopDetails;
             const float boardingInset=.90f;
-            float Inner(Road r,float s)=>r==joined&&route10BoardingBay
+            float Inner(Road r,float s)=>r!=joined?0:Mathf.Max(SchoolWestShoulder(p,s,r.Width),route10BoardingBay
                 ? boardingInset*Mathf.SmoothStep(0,1,Mathf.Clamp01((s-386f)/12f))
-                    *Mathf.SmoothStep(0,1,Mathf.Clamp01((444f-s)/16f)) : 0f;
+                    *Mathf.SmoothStep(0,1,Mathf.Clamp01((444f-s)/16f)) : 0f);
             Vector3 P(Road r, float s, float d, float h) =>
                 At(r,s,Sign(r)*(d-r.Width*.5f),h);
             // d is metres outwards from the inner road edge. Vary width and retain continuous UVs.
@@ -78,13 +78,17 @@ namespace Panos.City
                 var group = RadugaGroup(root,outbound ? "01 · К школе · 2 → 3 полосы" : "02 · К центру · 3 → 2 полосы");
                 var surface = new MeshBuffer();
 #if UNITY_EDITOR
-                AvenueEnd(road, start, Width(road,start), outbound, true, 2, p);
+                AvenueEnd(road, start, Width(road,start), outbound, true, 2, p, Inner(road,start));
                 AvenueEnd(road, end, Width(road,end), outbound, false, 3, p);
 #endif
                 Ribbon(surface,road,start,end,s=>Inner(road,s),s=>Outer(road,s),Flat,Flat);
                 AddMesh("Асфальт · расширение до трёх полос",surface,m[3],collision,physics[2],asphalt,group);
 
-                float FirstDivider(float s) => Mathf.Lerp(road.Width*.5f,Width(road,s)/3,Mathf.SmoothStep(0,1,Mathf.Clamp01((s-start)/WidenLength)))+Inner(road,s)*2/3;
+                float FirstDivider(float s)
+                {
+                    float blend=Mathf.SmoothStep(0,1,Mathf.Clamp01((s-start)/WidenLength));
+                    return Mathf.Lerp((road.Width+Inner(road,s))*.5f,Width(road,s)/3 + Inner(road,s)*2/3,blend);
+                }
                 float SecondDivider(float s) => Width(road,s)*2/3+Inner(road,s)/3;
                 var first = new MeshBuffer(); var second = new MeshBuffer(); var edge = new MeshBuffer();
                 var zebra = new MeshBuffer(); var stop = new MeshBuffer(); var arrows = new MeshBuffer();

@@ -211,7 +211,7 @@ namespace Panos.City
         // The detailed avenues widen outwards from a fixed inner edge. Derive
         // the centre and tangent from the same cross-section as the ribbon.
         private void AvenueEnd(Road source, float station, float width, bool outbound, bool low,
-            int lanes, CityOverrides.RadugaProfile style)
+            int lanes, CityOverrides.RadugaProfile style, float medianInset = 0)
         {
             var profile = new CityOverrides.RoadProfile
             {
@@ -220,8 +220,8 @@ namespace Panos.City
                 markings = style.markings, dashed = true, guardrail = style.guardrails,
                 lamps = style.streetLights, curbs = style.sidewalks
             };
-            DetailEnd(source, station, width, low, low == outbound,
-                (width-source.Width) * (outbound ? .5f : -.5f), 0, profile);
+            DetailEnd(source, station, width-medianInset, low, low == outbound,
+                (width-source.Width+medianInset) * (outbound ? .5f : -.5f), 0, profile);
         }
 
         private void DetailEnd(Road source, float station, float width, bool low, bool start,
@@ -243,15 +243,16 @@ namespace Panos.City
         }
 #endif
 
-        private static void Band(MeshBuffer mesh, Road road, float start, float end, float a, float b, float ya, float yb, float fadeStart = float.NaN, float fadeEnd = float.NaN)
+        private static void Band(MeshBuffer mesh, Road road, float start, float end, float a, float b, float ya, float yb, float fadeStart = float.NaN, float fadeEnd = float.NaN, System.Func<float,float,float> offset = null)
         {
             if (end <= start) return;
+            float X(float s, float x) => offset == null ? x : offset(s, x);
             float H(float s, float y) => float.IsNaN(fadeStart) ? y : .075f + (y - .075f) * Mathf.Clamp01(Mathf.Min(s - fadeStart, fadeEnd - s) / 8);
             int sections = Mathf.Max(1, Mathf.CeilToInt((end - start) / 2));
             for (int i = 0; i < sections; i++)
             {
                 float s = Mathf.Lerp(start, end, (float)i / sections), t = Mathf.Lerp(start, end, (float)(i + 1) / sections);
-                mesh.Quad(At(road, s, a, H(s, ya)), At(road, s, b, H(s, yb)), At(road, t, b, H(t, yb)), At(road, t, a, H(t, ya)), true);
+                mesh.Quad(At(road, s, X(s, a), H(s, ya)), At(road, s, X(s, b), H(s, yb)), At(road, t, X(t, b), H(t, yb)), At(road, t, X(t, a), H(t, ya)), true);
             }
         }
 
@@ -291,6 +292,16 @@ namespace Panos.City
             return group.transform;
         }
 
+        // A broad hand-laid tangent runs close to the west edge as the avenue
+        // changes from two lanes to three. Use one continuous inset on both sides
+        // of the rendering seam at station 230; the outer curb remains fixed.
+        static float SchoolWestShoulder(CityOverrides.RadugaProfile p,float station,float width)
+        {
+            if (!p.tramTracks || !p.extensionEnabled || Mathf.Abs(width-9f)>.05f) return 0;
+            return 1f*Mathf.SmoothStep(0,1,(station-145f)/47f)
+                *Mathf.SmoothStep(0,1,(393f-station)/28f);
+        }
+
         private void BuildRadugaDetails(CityOverrides edits, Material[] m, PhysicsMaterial[] physics, bool collision)
         {
             if (!RadugaEnabled(edits)) return;
@@ -299,6 +310,22 @@ namespace Panos.City
             var p = edits.raduga;
             float start = p.start, end = p.extensionEnabled ? Mathf.Min(p.end, p.wideningStart) : p.end;
             if (end <= start) return;
+            // The authored station tracks pass close to the old 5 m median. Borrow only
+            // the inner shoulder on the two wide carriageways; taper to the original
+            // fixed sockets, preserve the outer gutter, sidewalks and street furniture.
+            float fenceEnd = Mathf.Min(end, p.guardrailEnd);
+            float shoulder = p.tramTracks && p.guardrails && fenceEnd > start + 16f
+                ? Mathf.Clamp(Mathf.Min(north.Width, south.Width) - 7.8f, 0, 1.2f) : 0;
+            float Offset(Road r, float s, float x)
+            {
+                float school = r == south ? SchoolWestShoulder(p,s,r.Width) : 0;
+                if (shoulder <= 0 && school <= 0) return x;
+                float side = r == north ? 1f : -1f, half = r.Width * .5f;
+                float weight = Mathf.Clamp01((half - .30f - side * x) / (r.Width - .30f));
+                float amount = Mathf.SmoothStep(0, 1, (s-start)/14f)
+                    * Mathf.SmoothStep(0, 1, Mathf.Min(end-s, fenceEnd+24f-s)/24f);
+                return x + side * (shoulder * amount + school) * weight;
+            }
             var root = RadugaGroup(transform, $"Шахтёров · Радуга — {end - start:0} м · детальный участок");
             Color asphalt = CityRoadKit.Tint(CityRoadKit.Style.Asphalt), concrete = new(.55f, .53f, .48f);
             Color steel = new(.52f, .55f, .56f), rail = new(.29f, .29f, .28f);
@@ -312,11 +339,15 @@ namespace Panos.City
                 var group = RadugaGroup(root, outbound ? "01 · В сторону школы" : "02 · В сторону центра");
 #if UNITY_EDITOR
                 AvenueEnd(road, start, road.Width, outbound, true, 2, p);
-                AvenueEnd(road, end, road.Width, outbound, false, 2, p);
+                AvenueEnd(road, end, road.Width, outbound, false, 2, p, outbound ? 0 : SchoolWestShoulder(p,end,road.Width));
 #endif
+                float StationOffset(float s, float x) => Offset(road,s,x);
+                void RoadBand(MeshBuffer mesh, float lo, float hi, float a, float b, float ya, float yb,
+                    float fadeStart = float.NaN, float fadeEnd = float.NaN)
+                    => Band(mesh, road, lo, hi, a, b, ya, yb, fadeStart, fadeEnd, StationOffset);
                 var asphaltMesh = new MeshBuffer();
-                Band(asphaltMesh, road, start, end, -half, 0, .075f, .12f, start, end);
-                Band(asphaltMesh, road, start, end, 0, half, .12f, .075f, start, end);
+                RoadBand(asphaltMesh, start, end, -half, 0, .075f, .12f, start, end);
+                RoadBand(asphaltMesh, start, end, 0, half, .12f, .075f, start, end);
                 AddMesh("Асфальт · две полосы", asphaltMesh, m[3], collision, physics[2], asphalt, group);
 
                 var gutter = new MeshBuffer();
@@ -343,22 +374,22 @@ namespace Panos.City
                     for (float s = start + 2; s < end - 2; s += 9)
                     {
                         if (s + 3 > crossing - 5 && s < crossing + 5) continue;
-                        Band(dash, road, s, Mathf.Min(s + 3, end - 1), -.07f, .07f, .128f, .128f, start, end);
+                        RoadBand(dash, s, Mathf.Min(s + 3, end - 1), -.07f, .07f, .128f, .128f, start, end);
                     }
-                    Band(edge, road, start, crossing - 2, -side * (half - .15f), -side * (half - .29f), .091f, .091f);
-                    Band(edge, road, crossing + 2, end, -side * (half - .15f), -side * (half - .29f), .091f, .091f);
+                    RoadBand(edge, start, crossing - 2, -side * (half - .15f), -side * (half - .29f), .091f, .091f);
+                    RoadBand(edge, crossing + 2, end, -side * (half - .15f), -side * (half - .29f), .091f, .091f);
                     // Approximate signalized crossing from the 2018 panorama; stripes follow both carriageways.
                     for (float x = -half + .32f; x < half - .3f; x += .8f)
                     {
                         float x2 = Mathf.Min(x + .4f, half - .2f);
                         float Height(float v) => .132f - Mathf.Abs(v) / half * .045f;
-                        Band(cross, road, crossing - 2, crossing + 2, x, x2, Height(x), Height(x2));
+                        RoadBand(cross, crossing - 2, crossing + 2, x, x2, Height(x), Height(x2));
                     }
                     float stop = crossing + (outbound ? -4 : 4);
                     for (float x = -half; x < half; x += .5f)
                     {
                         float x2 = Mathf.Min(x + .5f, half);
-                        Band(cross, road, stop - .20f, stop + .20f, x, x2, .134f - Mathf.Abs(x) / half * .045f, .134f - Mathf.Abs(x2) / half * .045f);
+                        RoadBand(cross, stop - .20f, stop + .20f, x, x2, .134f - Mathf.Abs(x) / half * .045f, .134f - Mathf.Abs(x2) / half * .045f);
                     }
                 }
                 AddMesh("Прерывистая разметка полос", dash, m[4], false, null, white, group);
@@ -439,7 +470,8 @@ namespace Panos.City
                         for (int j = 0; j <= steps; j++)
                         {
                             float t = (float)j / steps;
-                            points[j] = At(road, Mathf.Lerp(start, end, outbound ? t : 1 - t), offset, .14f);
+                            float station = Mathf.Lerp(start, end, outbound ? t : 1 - t);
+                            points[j] = At(road, station, Offset(road, station, offset), .14f);
                         }
                         obj.gameObject.AddComponent<CityLanePath>().SetPoints(points);
                     }
@@ -449,7 +481,7 @@ namespace Panos.City
             var median = RadugaGroup(root, "03 · Трамвайная зона");
             var bed = new MeshBuffer(); var rails = new MeshBuffer(); var grooves = new MeshBuffer();
             var beams = new MeshBuffer(); var posts = new MeshBuffer();
-            Vector3 Inner(Road r, float s) => At(r, s, (r == north ? -1 : 1) * r.Width * .5f, .074f);
+            Vector3 Inner(Road r, float s) => At(r, s, Offset(r,s,(r == north ? -1 : 1) * r.Width * .5f), .074f);
             Vector3 Tram(float s, float u, float lift) => Vector3.Lerp(Inner(south, s), Inner(north, s), u) + Vector3.up * lift;
 #if UNITY_EDITOR
             TramEnd(Tram(start, 0, -.074f), Tram(start, 1, -.074f), true, north.Width, 4, p);
@@ -478,17 +510,28 @@ namespace Panos.City
             if (p.guardrails)
             {
                 float crossing = Mathf.Clamp(p.crossing, start + 5, end - 5);
-                for (float s = start; s < Mathf.Min(end, p.guardrailEnd); s += 2)
+                // Do not run fencing through the socket's tight swept envelope or
+                // the pedestrian crossing. Lower both tips of each continuous run.
+                void Fence(float lo, float hi)
                 {
-                    float t = Mathf.Min(Mathf.Min(end, p.guardrailEnd), s + 2);
-                    if (s < crossing + 4 && t > crossing - 4) continue;
-                    foreach (float u in new[] { .04f, .96f })
+                    if (hi-lo < 4f) return;
+                    int count = Mathf.CeilToInt((hi-lo)/2f);
+                    float Height(float s) => Mathf.Lerp(.25f,.62f,Mathf.SmoothStep(0,1,Mathf.Min(s-lo,hi-s)/3.2f));
+                    for (int i = 0; i <= count; i++)
                     {
-                        Box(beams, Tram(s, u, .62f), Tram(t, u, .62f), .12f, .22f);
-                        Box(posts, Tram(s, u, .02f) - RadugaForward * .055f,
-                            Tram(s, u, .02f) + RadugaForward * .055f, .10f, .65f);
+                        float s = Mathf.Lerp(lo,hi,(float)i/count);
+                        float t = Mathf.Lerp(lo,hi,(float)(i+1)/count);
+                        foreach (float u in new[] { .04f, .96f })
+                        {
+                            if (i < count) Box(beams, Tram(s,u,Height(s)), Tram(t,u,Height(t)), .12f, .22f);
+                            Box(posts, Tram(s,u,.02f) - RadugaForward*.055f,
+                                Tram(s,u,.02f) + RadugaForward*.055f, .10f, Height(s)+.03f);
+                        }
                     }
                 }
+                float first = shoulder > 0 ? start+14f : start;
+                Fence(first,Mathf.Min(fenceEnd,crossing-4f));
+                Fence(Mathf.Max(first,crossing+4f),fenceEnd);
             }
             AddMesh("Секции металлического ограждения", beams, m[4], collision, physics[2], steel, median);
             AddMesh("Стойки ограждения", posts, m[4], collision, physics[2], rail, median);

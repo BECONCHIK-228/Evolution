@@ -65,6 +65,8 @@ namespace Panos.CityEditor
             trackPreview?.Dispose();
             trackPreview = null;
             paths = null;
+            freeBoundsSource = freeBoundsStamp = null;
+            freeBounds = null;
         }
 
         void ReadRails()
@@ -197,6 +199,7 @@ namespace Panos.CityEditor
                 }
                 else ShowNotification(new GUIContent("В этой сети нет южного кольца"));
             }
+            if (FreePointPanel()) return;
             int pick = EditorGUILayout.IntSlider("Участок", rail + 1, 1, paths.Length) - 1;
             if (pick != rail) { rail = pick; pairedRail=-1; SceneView.RepaintAll(); }
             var edge = tracks.edges[rail];
@@ -426,6 +429,10 @@ namespace Panos.CityEditor
             if (ev.type == EventType.KeyDown && ev.keyCode == KeyCode.Return && railTool == 1)
             {
                 DropTracks(); ev.Use(); Repaint(); return;
+            }
+            if (railTool==0 && freeRailMode && paths is { Length: >0 })
+            {
+                FreePointScene(view,ray);return;
             }
             if (ev.type == EventType.MouseMove && railTool != 0) view.Repaint();
             if (railTool == 0 && paths is { Length: > 0 })
