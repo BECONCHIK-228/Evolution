@@ -74,36 +74,32 @@ namespace Panos.CityEditor
         static TramBatches AuditTram(TramVisual visual,CityWorld city,Vector3 at)
         {
             var result=new TramBatches();var materials=new HashSet<Material>();
-            foreach(string field in new[]{"tiles","decorativeTiles"})
+            // The southern loop is part of the native tiles. Audit stationary geometry.
+            foreach(DictionaryEntry row in Get<IDictionary>(visual,"tiles"))
             {
-                bool decorative=field=="decorativeTiles";
-                foreach(DictionaryEntry row in Get<IDictionary>(visual,field))
+                var tile=row.Value;var bounds=Get<Bounds>(tile,"bounds");
+                var coarse=Get<List<(Mesh mesh,Material material)>>(tile,"coarse");
+                foreach(var b in coarse)
+                {result.allCoarseTriangles+=Triangles(b.mesh);result.allCoarseMeshes++;materials.Add(b.material);
+                 result.materialSlots++;if(b.material.enableInstancing)result.instancedSlots++;}
+                if(bounds.SqrDistance(at)>320f*320f)continue;
                 {
-                    var tile=row.Value;var bounds=Get<Bounds>(tile,"bounds");
-                    var coarse=Get<List<(Mesh mesh,Material material)>>(tile,"coarse");
-                    foreach(var b in coarse)
-                    {result.allCoarseTriangles+=Triangles(b.mesh);result.allCoarseMeshes++;materials.Add(b.material);
-                     result.materialSlots++;if(b.material.enableInstancing)result.instancedSlots++;}
-                    if(bounds.SqrDistance(at)>320f*320f)continue;
-                    if(!decorative)
-                    {
-                        int stage=Get<int>(tile,"stage");var c=city.LoadedChunk(Get<Vector2Int>(tile,"cell"));
-                        if(stage!=0&&c&&(stage==1&&c.RadugaSouthStageActive||stage==2&&c.TsimlyanskayaStageActive||
-                            stage==3&&c.MinersSouthStageActive)){result.skippedStageTiles++;continue;}
-                    }
-                    var fine=Get<List<(Mesh mesh,Material material)>>(tile,"fine");
-                    if(fine==null)
-                    {
-                        var method=visual.GetType().GetMethod(decorative?"BuildDecorativeTile":"Build",Members,null,
-                            new[]{tile.GetType(),typeof(bool)},null);
-                        if(method==null)throw new InvalidOperationException("Tram fine-batch audit method changed.");
-                        fine=(List<(Mesh mesh,Material material)>)method.Invoke(visual,new[]{tile,(object)true});
-                        Set(tile,"fine",fine); // disposed together with the local audit-only TramVisual
-                    }
-                    result.nearWindowTiles++;
-                    foreach(var b in coarse){result.nearWindowCoarseTriangles+=Triangles(b.mesh);result.nearWindowCoarseMeshes++;}
-                    foreach(var b in fine){result.nearWindowFineTriangles+=Triangles(b.mesh);result.nearWindowFineMeshes++;}
+                    int stage=Get<int>(tile,"stage");var c=city.LoadedChunk(Get<Vector2Int>(tile,"cell"));
+                    if(stage!=0&&c&&(stage==1&&c.RadugaSouthStageActive||stage==2&&c.TsimlyanskayaStageActive||
+                        stage==3&&c.MinersSouthStageActive)){result.skippedStageTiles++;continue;}
                 }
+                var fine=Get<List<(Mesh mesh,Material material)>>(tile,"fine");
+                if(fine==null)
+                {
+                    var method=visual.GetType().GetMethod("Build",Members,null,
+                        new[]{tile.GetType(),typeof(bool),typeof(bool)},null);
+                    if(method==null)throw new InvalidOperationException("Tram fine-batch audit method changed.");
+                    fine=(List<(Mesh mesh,Material material)>)method.Invoke(visual,new object[]{tile,true,false});
+                    Set(tile,"fine",fine); // disposed together with the local audit-only TramVisual
+                }
+                result.nearWindowTiles++;
+                foreach(var b in coarse){result.nearWindowCoarseTriangles+=Triangles(b.mesh);result.nearWindowCoarseMeshes++;}
+                foreach(var b in fine){result.nearWindowFineTriangles+=Triangles(b.mesh);result.nearWindowFineMeshes++;}
             }
             foreach(var m in Get<List<Mesh>>(visual,"crossingInfills"))
             {

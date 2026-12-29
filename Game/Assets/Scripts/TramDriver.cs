@@ -43,6 +43,7 @@ namespace Panos.City
         CityWorld physicsWorld;
         int physicsInterest, pickerPhysicsInterest;
         StopCatalog catalog;
+        int[] routeDirections;
         bool picker;
         int selectedDirection,counterStart=-1;
         public const int SouthernLoopDirection=2;
@@ -87,6 +88,24 @@ namespace Panos.City
                 try { var c=JsonUtility.FromJson<StopCatalog>(asset.text); if(c?.version==1&&c.stops!=null)catalog=c; }
                 catch(ArgumentException error) { Debug.LogWarning("Остановки трамвая: "+error.Message); }
             }
+            // Manually inserted curves are appended to the asset. Follow the
+            // directed service through them instead of relying on array order.
+            if(catalog!=null && network.HasRoute(TramNetwork.KemerovoRoute))
+            {
+                routeDirections=new int[network.edges.Count];
+                Array.Fill(routeDirections,-1);
+                var exits=new Dictionary<int,int>();
+                for(int i=0;i<network.edges.Count;i++)
+                    if(network.edges[i].route==TramNetwork.KemerovoRoute)
+                        exits.TryAdd(network.edges[i].a,i);
+                int edge=catalog.outboundStart, direction=0;
+                while((uint)edge<(uint)routeDirections.Length && routeDirections[edge]<0)
+                {
+                    if(edge==catalog.returnStart)direction=1;
+                    routeDirections[edge]=direction;
+                    if(!exits.TryGetValue(network.edges[edge].b,out edge))break;
+                }
+            }
         }
 
         static float DistanceAtParameter(TramNetwork.Curve curve,float t)
@@ -100,6 +119,7 @@ namespace Panos.City
             if(source.edges[edge].route==TramNetwork.SouthernCounterLoop)return direction<0||direction==SouthernLoopDirection;
             if(direction==SouthernLoopDirection)return false;
             if(direction<0||catalog==null)return true;
+            if(routeDirections!=null)return routeDirections[edge]==direction;
             if(edge<catalog.outboundStart||edge>=catalog.endExclusive)return false;
             return direction==0 ? edge<catalog.returnStart : edge>=catalog.returnStart;
         }

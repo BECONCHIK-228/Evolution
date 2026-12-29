@@ -275,7 +275,7 @@ namespace Panos.CityEditor
                     throw new InvalidDataException("Неверная привязка/масштаб: "+Ids[i]);
                 var renderers=model.GetComponentsInChildren<MeshRenderer>(true).Where(r=>r.enabled&&r.gameObject.activeInHierarchy).ToArray();
                 var colliders=model.GetComponentsInChildren<MeshCollider>(true).Where(c=>c.enabled).ToArray();
-                if(renderers.Length==0||colliders.Length==0||house.Height<1.6f||renderers.SelectMany(r=>r.sharedMaterials).Any(m=>!m||m.shader.name!="Universal Render Pipeline/Lit"||!AssetDatabase.GetAssetPath(m).StartsWith(Base+"/Materials/House_"+Ids[i]+"/",StringComparison.Ordinal)))
+                if(renderers.Length==0||colliders.Length==0||house.Height<1.6f||!QuarterRetailChecks.Valid(renderers, Base, Ids[i]))
                     throw new InvalidDataException("Модель/материалы/коллизия: "+Ids[i]);
                 if(colliders.Any(c=>c.isTrigger||!c.sharedMesh||!c.sharedMesh.isReadable||c.GetComponent<MeshRenderer>()?.enabled==true))
                     throw new InvalidDataException("Декоративная или нечитаемая коллизия: "+Ids[i]);

@@ -11,6 +11,36 @@ using Panos.City;
 
 namespace Panos.CityEditor
 {
+    internal static class QuarterRetailChecks
+    {
+        internal static bool Valid(MeshRenderer[] renderers, string root, string id)
+        {
+            const string graphics = "Assets/City/Buildings/QuarterRetailGraphics/";
+            string number = id == "89918276608" ? "83" : id == "107817450496" ? "85" : null;
+            int panels = 0;
+            foreach (var renderer in renderers)
+            {
+                var materials = renderer.sharedMaterials;
+                if (materials.Length == 0 || materials.Any(m => !m || m.shader.name != "Universal Render Pipeline/Lit"))
+                    return false;
+                if (number != null && renderer.name == "PhotoVerifiedRetail_" + number)
+                {
+                    var filter = renderer.GetComponent<MeshFilter>();
+                    if (!filter || !filter.sharedMesh || renderer.GetComponent<Collider>() || materials.Length != 1 ||
+                        AssetDatabase.GetAssetPath(filter.sharedMesh) != graphics + "PhotoLabels_" + number + ".asset" ||
+                        AssetDatabase.GetAssetPath(materials[0]) != graphics + "FrontagePanels.mat" ||
+                        AssetDatabase.GetAssetPath(materials[0].GetTexture("_BaseMap")) != graphics + "RetailFrontPrint.png")
+                        return false;
+                    panels++;
+                }
+                else if (materials.Any(m => !AssetDatabase.GetAssetPath(m).StartsWith(
+                    root + "/Materials/House_" + id + "/", StringComparison.Ordinal)))
+                    return false;
+            }
+            return panels == (number == null ? 0 : 1);
+        }
+    }
+
     // Builds the six exactly geo-referenced models without mutating unrelated
     // building overrides.  The FBX files remain editable in Blender, while
     // generated prefabs reference shared URP materials and only approved,
@@ -255,7 +285,7 @@ namespace Panos.CityEditor
                     throw new InvalidDataException("Неверная привязка/масштаб: "+Ids[i]);
                 var renderers=model.GetComponentsInChildren<MeshRenderer>(true).Where(r=>r.enabled&&r.gameObject.activeInHierarchy).ToArray();
                 var colliders=model.GetComponentsInChildren<MeshCollider>(true).Where(c=>c.enabled).ToArray();
-                if(renderers.Length==0||colliders.Length==0||house.Height<3||renderers.SelectMany(r=>r.sharedMaterials).Any(m=>!m||m.shader.name!="Universal Render Pipeline/Lit"||!AssetDatabase.GetAssetPath(m).StartsWith(Base+"/Materials/House_"+Ids[i]+"/",StringComparison.Ordinal)))
+                if(renderers.Length==0||colliders.Length==0||house.Height<3||!QuarterRetailChecks.Valid(renderers, Base, Ids[i]))
                     throw new InvalidDataException("Модель/материалы/коллизия: "+Ids[i]);
                 if(colliders.Any(c=>c.isTrigger||!c.sharedMesh||!c.sharedMesh.isReadable||c.GetComponent<MeshRenderer>()?.enabled==true))
                     throw new InvalidDataException("Декоративная или нечитаемая коллизия: "+Ids[i]);

@@ -20,7 +20,9 @@ namespace Panos.CityEditor
         static string Home=>Environment.GetEnvironmentVariable("ROUTE10_QA")??throw new InvalidOperationException("Set ROUTE10_QA");
         [Serializable] public class Probe{public string kind,id,name; public float x,y,z; public float radius=5;}
         [Serializable] public class CameraShot{public string name;public float x,y=1.3f,z,dx,dz,back=24,side=12,up=13;}
-        [Serializable] public class Plan{public int oldEdges=3,oldNodes=4;public bool closed=true,flatBridge,pairFinish;public float riverDepth=5.5f,riverWaterY=-2.35f;public int[] flatBridgeEdges;public BedCheck[] pairedBedChecks;public Probe[] probes;public BankSection[] bankSections;public Probe[] otherBridges;public Probe[] underFlyover;public Probe[] waterSeams;public RefinedRoad[] refinedRoads;public AccessPath[] accessPaths;public AlignedProp[] alignedPlatforms,pairedAligned;public Probe[] crossings;public int[] harmonizedBedEdges;public Probe[] allJunctionReferences;public Probe[] filletProbes,walkwayCells,roundedSignals;public MedSection[] medianSections,pairRoadSections;public Probe[] frontageWalkProbes,movedMedianPoles,joinedHighwayProbes,approachMaskProbes,rakitMedianProbes,globalMovedPoleProbes,nativeStopTopProbes;public Probe[] decorativeReferences;public AlignedProp[] relocatedDecorativeProps;public Probe[] decorativeJunctionProbes;public string expectedActiveGraphSHA;public float[] decorativeWireTerminals;public Probe[] fixtureChanges;public Probe[] roadContinuity;public CameraShot[] shots;public string citySha,sceneSha;}
+        [Serializable] public class ManualPoint { public int index; public float x,z; }
+        [Serializable] public class ManualAlignment { public string source; public ManualPoint[] points,crossings; }
+        [Serializable] public class Plan{public ManualAlignment manualAlignment;public int oldEdges=3,oldNodes=4;public bool closed=true,flatBridge,pairFinish;public float riverDepth=5.5f,riverWaterY=-2.35f;public int[] flatBridgeEdges;public BedCheck[] pairedBedChecks;public Probe[] probes;public BankSection[] bankSections;public Probe[] otherBridges;public Probe[] underFlyover;public Probe[] waterSeams;public RefinedRoad[] refinedRoads;public AccessPath[] accessPaths;public AlignedProp[] alignedPlatforms,pairedAligned;public Probe[] crossings;public int[] harmonizedBedEdges;public Probe[] allJunctionReferences;public Probe[] filletProbes,walkwayCells,roundedSignals;public MedSection[] medianSections,pairRoadSections;public Probe[] frontageWalkProbes,movedMedianPoles,joinedHighwayProbes,approachMaskProbes,rakitMedianProbes,globalMovedPoleProbes,nativeStopTopProbes;public Probe[] decorativeReferences;public AlignedProp[] relocatedDecorativeProps;public Probe[] decorativeJunctionProbes;public string expectedActiveGraphSHA;public float[] decorativeWireTerminals;public Probe[] fixtureChanges;public Probe[] roadContinuity;public CameraShot[] shots;public string citySha,sceneSha;}
         static Plan Spec()=>JsonUtility.FromJson<Plan>(File.ReadAllText(Path.Combine(Home,"plan.json")));
         static void Assert(bool q,string message){if(!q)throw new InvalidDataException(message);}
         static bool Fin(float f)=>!float.IsNaN(f)&&!float.IsInfinity(f);
@@ -685,7 +687,15 @@ namespace Panos.CityEditor
             var raw=Resources.Load<TextAsset>("Kemerovo/Route10DecorativeRails");
             Assert(raw,"Historical independent survey missing");
             var survey=JsonUtility.FromJson<DecorativeSurvey>(raw.text);
-            var crossings=survey.sections.Single().crossings;int flush=0;float crossingXZ=0,crossingY=0;
+            // Immutable manual centreline from d8f9965. Keep original elevation,
+            // crossing count and all unaffected survey positions.
+            var section=survey.sections.Single();
+            foreach(var edit in s.manualAlignment.points){
+                var p=section.points[edit.index];p.p.x=edit.x;p.p.z=edit.z;
+            }
+            foreach(var edit in s.manualAlignment.crossings)
+                section.crossings[edit.index].point=new Vector2(edit.x,edit.z);
+            var crossings=section.crossings;int flush=0;float crossingXZ=0,crossingY=0;
             Assert(crossings is {Length:>0},"Reference crossing placements missing");
             using(var vis=new TramVisual(n,c)){Assert(vis.DecorativeTileCount==0,"Counter tracks are rendered twice as both native and decorative layers");}
             foreach(var x in crossings){
@@ -793,6 +803,11 @@ namespace Panos.CityEditor
         static TramCar GetCar(TramDriver d)=>(TramCar)typeof(TramDriver).GetField("car",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(d);
         static void NativeGameplay(TramDriver tram){
             var n=Network();var baked=n.Bake();Assert(tram.StopCount==41,"Missing real route stop catalog");
+            var path=Chain(n,n.start);
+            int turn=path.FindIndex(i=>n.edges[i].a==1244);
+            Assert(turn>0,"Return terminus missing");
+            var outbound=path.Take(turn).ToHashSet();
+            var inbound=path.Skip(turn).ToHashSet();
             int outStops=0,returnStops=0,realBoards=0;float maxCenterError=0,maxProjectedStopOffset=0;
             var selected=new[]{0,7,8,tram.StopCount/2,tram.StopCount/2+5,tram.StopCount-1}.Distinct().ToHashSet();
             var view=(Camera)typeof(TramDriver).GetField("view",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(tram);
@@ -801,7 +816,7 @@ namespace Panos.CityEditor
             Vector3 ActualHead(int edge,float t){var c=baked[edge];float f=Mathf.Clamp01(t)*(c.distances.Length-1);int a=Mathf.FloorToInt(f),b=Mathf.Min(a+1,c.distances.Length-1);return c.At(Mathf.Lerp(c.distances[a],c.distances[b],f-a))+Vector3.up*n.edges[edge].RailHeight;}
             for(int j=0;j<tram.StopCount;j++){
                 var stop=tram.StopAt(j);Assert(stop!=null,$"Missing stop {j}");Assert(tram.FindNearestRoute(stop.Position,stop.direction,out int edge,out float t),$"Invalid native stop {j}");
-                Assert(stop.direction==0?edge>=3&&edge<1243:edge>=1243&&edge<2406,"Picker lost requested direction");
+                Assert((stop.direction==0?outbound:inbound).Contains(edge),"Picker lost requested direction");
                 if(stop.direction==0)outStops++;else returnStops++;
                 var target=n.Point(n.edges[edge],t);maxProjectedStopOffset=Mathf.Max(maxProjectedStopOffset,DistXZ(target,stop.Position));
                 if(!selected.Contains(j))continue;
@@ -817,7 +832,7 @@ namespace Panos.CityEditor
             var point=new Vector3(-2131,0,-2558);
             for(int direction=0;direction<2;direction++){
                 Assert(tram.FindNearestRoute(point,direction,out int i,out float t),"Nearest route selection failed");
-                Assert(direction==0?i<1243:i>=1243,"Nearest route ignored direction");
+                Assert((direction==0?outbound:inbound).Contains(i),"Nearest route ignored direction");
                 Assert(tram.BoardNearest(point,direction),"BoardNearest failed");
                 var target=n.Point(n.edges[i],t);var bodyPoint=tram.Journey.Behind(TramJourney.Length*.5f);float diff=Vector3.Distance(bodyPoint,ActualHead(i,t));Assert(DistXZ(bodyPoint,target)<.16f,"Nearest raw-axis projection error");
                 maxCenterError=Mathf.Max(maxCenterError,diff);Assert(diff<.16f,"Nearest boarding projection error "+diff);
