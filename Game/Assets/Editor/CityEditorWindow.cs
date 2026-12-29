@@ -717,7 +717,9 @@ namespace Panos.CityEditor
 
         private void SceneGui(SceneView view)
         {
-            if (EditorApplication.isPlayingOrWillChangePlaymode || !world || !view.camera) return;
+            if (EditorApplication.isPlayingOrWillChangePlaymode || !view.camera) return;
+            if(!world)world=FindFirstObjectByType<CityWorld>();
+            if(!world)return;
             Event input = Event.current;
             if (input.rawType == EventType.MouseUp) FinishHouseMove();
             if (input.rawType == EventType.MouseDown || input.rawType == EventType.MouseUp) scaleGizmo = Vector3.one;
@@ -725,6 +727,7 @@ namespace Panos.CityEditor
             {
                 ReadRails();
                 trackPreview?.Draw(view.camera);
+                world.DiscardStaleGroundClearanceEditorChunks();
                 int previous = world.LoadedCount;
                 world.ShowArea(view.camera.transform.position, 2, 3);
                 if (world.LoadingArea || world.LoadedCount != previous) view.Repaint();

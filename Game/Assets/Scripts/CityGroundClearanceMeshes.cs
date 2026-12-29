@@ -13,15 +13,30 @@ namespace Panos.City
         List<Stamp> groundClearStamps;
         HashSet<Mesh> groundClearProtectedMeshes;
         int groundClearMark;
+        List<MeshFilter> groundClearFilters;
+        int groundClearChildCount=-1;
+        Rect groundClearCoverage;
+        bool groundClearCoverageValid,groundClearHasCoverage,groundClearHasOriginalBounds;
+        Rect groundClearOriginalBounds;
+        HashSet<Mesh> groundClearOwnedClips=new();
+#if UNITY_EDITOR
+        readonly Dictionary<Collider,List<int>> groundClearSourceMaps=new();
+#endif
+        List<MeshFilter> GroundClearFilters()
+        {
+            if(groundClearFilters==null||groundClearChildCount!=transform.childCount)
+            {groundClearChildCount=transform.childCount;groundClearFilters=GetComponentsInChildren<MeshFilter>(true).ToList();groundClearCoverageValid=false;}
+            return groundClearFilters;
+        }
         private void BeginGroundClearance()
         {
             var asset=Resources.Load<CityGroundClearance>(CityGroundClearance.Resource);
-            if(!asset||asset.stamps==null||asset.stamps.Count==0)return;
-            // Do not change authored river banks, channels, bridge decks or their physics.
+            // Editor prepares the same protected groups even before the first mask,
+            // so preview and first-stroke incremental cut never guess ownership.
             if(GroundClearanceProtectedTerrain)return;
             groundClearStamps=new List<Stamp>();
-            foreach(var s in asset.stamps)if(s!=null&&s.Valid)groundClearStamps.Add(s);
-            if(groundClearStamps.Count>0)groundClearProtectedMeshes=new HashSet<Mesh>();
+            if(asset&&asset.stamps!=null)foreach(var s in asset.stamps)if(s!=null&&s.Valid)groundClearStamps.Add(s);
+            if(groundClearStamps.Count>0||!Application.isPlaying)groundClearProtectedMeshes=new HashSet<Mesh>();
         }
         public bool GroundClearanceProtectedTerrain=>LoadTomTerrain().ContainsKey(Cell);
         private void MarkGroundClearProtectedFromHere(){if(groundClearProtectedMeshes!=null)groundClearMark=ownedMeshes.Count;}
@@ -111,29 +126,92 @@ namespace Panos.City
             }
             changed=true;keep.AddRange(outside);
         }
-        private void ApplyGroundClearance()
+        private bool GroundClearCandidate(MeshFilter f,out Mesh old,out Layer layer,out MeshRenderer renderer,out MeshCollider col,out Bounds bounds)
         {
-            if(groundClearProtectedMeshes==null||groundClearStamps.Count==0)return;
+            old=f?f.sharedMesh:null;layer=f?GroundClearLayer(f.name):0;renderer=null;col=null;bounds=default;
+            if(!old||!old.isReadable||layer==0||groundClearProtectedMeshes!=null&&groundClearProtectedMeshes.Contains(old)||GroundClearProtectedAncestor(f.transform))return false;
+            renderer=f.GetComponent<MeshRenderer>();if(!renderer)return false;
+            if(layer==Layer.Paint&&f.name=="Декаль"&&Mathf.Abs(Vector3.Dot(f.transform.forward,Vector3.up))<.98f)return false;
+            col=f.GetComponent<MeshCollider>();
+            if(col&&col.sharedMesh!=old)return false;
+            bounds=WorldBounds(f.transform,old.bounds);
+            return bounds.max.y>=-.3f&&bounds.min.y<=.5f&&old.vertexCount>2;
+        }
+        bool GroundClearCoverage(out Rect bounds)
+        {
+            var filters=GroundClearFilters();
+            if(!groundClearCoverageValid)
+            {
+                groundClearCoverageValid=true;groundClearHasCoverage=false;
+                foreach(var f in filters)
+                if(GroundClearCandidate(f,out _,out _,out _,out _,out var b))
+                {
+                    var r=XZBounds(b);
+                    if(!groundClearHasCoverage){groundClearHasCoverage=true;groundClearCoverage=r;}
+                    else groundClearCoverage=Rect.MinMaxRect(Mathf.Min(groundClearCoverage.xMin,r.xMin),Mathf.Min(groundClearCoverage.yMin,r.yMin),Mathf.Max(groundClearCoverage.xMax,r.xMax),Mathf.Max(groundClearCoverage.yMax,r.yMax));
+                }
+                if(groundClearHasCoverage)
+                {
+                    var r=groundClearCoverage;
+                    if(!groundClearHasOriginalBounds){groundClearHasOriginalBounds=true;groundClearOriginalBounds=r;}
+                    else groundClearOriginalBounds=Rect.MinMaxRect(Mathf.Min(groundClearOriginalBounds.xMin,r.xMin),Mathf.Min(groundClearOriginalBounds.yMin,r.yMin),Mathf.Max(groundClearOriginalBounds.xMax,r.xMax),Mathf.Max(groundClearOriginalBounds.yMax,r.yMax));
+                }
+            }
+            bounds=groundClearCoverage;return groundClearHasCoverage;
+        }
+        public bool GroundClearanceOriginalIntersects(Rect[] footprints)
+        {
+            GroundClearCoverage(out _);
+            return groundClearHasOriginalBounds&&footprints.Any(r=>XYIntersects(r,groundClearOriginalBounds));
+        }
+        public bool GroundClearancePotential(IReadOnlyList<Stamp> stamps)
+        {
+            if(GroundClearanceProtectedTerrain||!GroundClearCoverage(out var coverage)||!stamps.Any(s=>XYIntersects(coverage,s.Footprint)))return false;
+            foreach(var f in GroundClearFilters())
+                if(GroundClearCandidate(f,out _,out var layer,out _,out _,out var bounds))
+                    foreach(var s in stamps)if((s.layers&layer)!=0&&XYIntersects(XZBounds(bounds),s.Footprint))return true;
+            return false;
+        }
+#if UNITY_EDITOR
+        public readonly struct GroundPreviewSource
+        {
+            public readonly MeshFilter filter;public readonly Mesh mesh;public readonly Layer layer;
+            public GroundPreviewSource(MeshFilter f,Mesh m,Layer l){filter=f;mesh=m;layer=l;}
+        }
+        // Preview must use the exact same candidate/height/ownership decisions as clipping.
+        public void GroundClearPreviewSources(Rect region,Layer layers,List<GroundPreviewSource> output)
+        {
+            if(groundClearProtectedMeshes==null||GroundClearanceProtectedTerrain||!GroundClearCoverage(out var coverage)||!XYIntersects(region,coverage))return;
+            foreach(var f in GroundClearFilters())
+                if(GroundClearCandidate(f,out var old,out var layer,out var renderer,out _,out var bounds)&&
+                    renderer.enabled&&(layer&layers)!=0&&XYIntersects(region,XZBounds(bounds)))
+                    output.Add(new GroundPreviewSource(f,old,layer));
+        }
+#endif
+        public bool ApplyGroundClearanceDelta(IReadOnlyList<Stamp> added)
+        {
+            if(groundClearProtectedMeshes==null)return false;
+            var delta=added.Where(s=>!groundClearStamps.Any(old=>ReferenceEquals(old,s)||old.Same(s))).ToArray();
+            if(delta.Length>0){ApplyGroundClearance(delta);groundClearStamps.AddRange(delta);}
+            return true;
+        }
+        private void ApplyGroundClearance(){if(groundClearProtectedMeshes!=null&&groundClearStamps!=null&&groundClearStamps.Count>0)GroundClearCoverage(out _);ApplyGroundClearance(groundClearStamps);}
+        private void ApplyGroundClearance(IReadOnlyList<Stamp> masks)
+        {
+            if(groundClearProtectedMeshes==null||masks==null||masks.Count==0)return;
             // Build emits owned meshes at full fidelity first; mask only designated at-grade
             // surfaces. Explicitly registered stage/bridge/yard meshes are never touched.
-            var stamps=groundClearStamps.Select(s=>(s,polygon:s.Polygon(),box:s.Footprint)).ToArray();
-            var network=Resources.Load<TramNetwork>(TramNetwork.Resource);
+            var indices=new Dictionary<Layer,CityGroundClearance.StampIndex>();
+            var candidates=new List<CityGroundClearance.Prepared>();
             var safe=new Dictionary<Stamp,bool>();
+            var network=Resources.Load<TramNetwork>(TramNetwork.Resource);
             bool Safe(Stamp stamp){if(!safe.TryGetValue(stamp,out bool value)){value=!CityGroundClearance.RailsProtected(stamp,network);safe[stamp]=value;}return value;}
-            foreach(var f in GetComponentsInChildren<MeshFilter>(true))
+            foreach(var f in GroundClearFilters())
             {
-                var old=f.sharedMesh;Layer layer=GroundClearLayer(f.name);
-                if(!old||!old.isReadable||layer==0||groundClearProtectedMeshes.Contains(old)||GroundClearProtectedAncestor(f.transform))continue;
-                var renderer=f.GetComponent<MeshRenderer>();if(!renderer)continue;
-                if(layer==Layer.Paint&&f.name=="Декаль"&&Mathf.Abs(Vector3.Dot(f.transform.forward,Vector3.up))<.98f)continue;
-                var col=f.GetComponent<MeshCollider>();
-                // Do not change any special simplified collider into a visual mesh.
-                if(col&&col.sharedMesh!=old)continue;
-                Bounds bounds=WorldBounds(f.transform,old.bounds);
-                if(bounds.max.y<-.3f||bounds.min.y> .5f)continue;
-                Rect box=XZBounds(bounds);
-                var relevant=stamps.Where(m=>(m.s.layers&layer)!=0&&XYIntersects(box,m.box)&&Safe(m.s)).ToArray();
-                if(relevant.Length==0)continue;
+                if(!GroundClearCandidate(f,out var old,out var layer,out var renderer,out var col,out var bounds))continue;
+                if(!indices.TryGetValue(layer,out var index))indices[layer]=index=new CityGroundClearance.StampIndex(masks,layer);
+                index.Query(XZBounds(bounds),candidates);
+                if(!candidates.Any(p=>Safe(p.stamp)))continue;
                 var positions=old.vertices;var normal=old.normals;var uv=old.uv;var uv2=old.uv2;var tangents=old.tangents;var colors=old.colors;
                 int nv=positions.Length;
                 if(nv<3)continue;
@@ -156,9 +234,10 @@ namespace Panos.City
                         if(lo>=-.30f&&hi<=.50f)
                         {
                             Rect bb=Rect.MinMaxRect(Mathf.Min(va.world.x,Mathf.Min(vb.world.x,vc.world.x)),Mathf.Min(va.world.z,Mathf.Min(vb.world.z,vc.world.z)),Mathf.Max(va.world.x,Mathf.Max(vb.world.x,vc.world.x)),Mathf.Max(va.world.z,Mathf.Max(vb.world.z,vc.world.z)));
-                            foreach(var s in relevant)
+                            index.Query(bb,candidates);
+                            foreach(var s in candidates)
                             {
-                                if(!XYIntersects(bb,s.box))continue;
+                                if(!Safe(s.stamp))continue;
                                 pieces??=new List<List<GroundV>>{new(){va,vb,vc}};
                                 var keep=new List<List<GroundV>>();
                                 foreach(var part in pieces)if(XYIntersects(FBounds(part),s.box))GroundSubtract(part,s.polygon,keep,ref split);else keep.Add(part);
@@ -177,6 +256,16 @@ namespace Panos.City
                     }
                 }
                 if(!changed||sub==null)continue;
+                // Discard unreferenced vertices and previous incremental fragments;
+                // repeated clicks cannot indefinitely grow unused arrays.
+                var compact=new List<GroundV>();var remap=new int[output.Count];Array.Fill(remap,-1);
+                foreach(var sm in sub)for(int j=0;j<sm.Count;j++)
+                {
+                    int oldIndex=sm[j],next=remap[oldIndex];
+                    if(next<0){next=compact.Count;remap[oldIndex]=next;compact.Add(output[oldIndex]);}
+                    sm[j]=next;
+                }
+                output=compact;
                 var mesh=new Mesh{name=old.name,indexFormat=output.Count>65535?IndexFormat.UInt32:IndexFormat.UInt16};
                 mesh.SetVertices(output.Select(v=>v.local).ToList());
                 if(hn)mesh.SetNormals(output.Select(v=>v.normal).ToList());
@@ -188,27 +277,40 @@ namespace Panos.City
                 for(int j=0;j<sub.Length;j++)mesh.SetTriangles(sub[j],j);
                 if(!hn)mesh.RecalculateNormals();
                 mesh.RecalculateBounds();
-                ownedMeshes.Add(mesh);f.sharedMesh=mesh;
+                ownedMeshes.Add(mesh);groundClearOwnedClips.Add(mesh);f.sharedMesh=mesh;
                 bool any=sourceTri.Count>0;renderer.enabled=renderer.enabled&&any;
-                if(!col)continue;
+                bool replacePrevious=groundClearOwnedClips.Remove(old);
+                if(!col){if(replacePrevious)DestroyPreviousGroundClip(old);continue;}
                 // Quad decal and native surface colliders both use the same clipped triangles.
                 col.sharedMesh=any?mesh:null;col.enabled=col.enabled&&any;
 #if UNITY_EDITOR
                 if(roadFaces.TryGetValue(col,out var faces)&&sub.Length==1)
                 {
-                    var indices=sub[0];var map=sourceTri;
+                    var faceIndices=sub[0];var map=sourceTri;
+                    // Compose to the original source triangle, not a chain of delegates
+                    // retaining every old clipped mesh and every old vertex list.
+                    if(groundClearSourceMaps.TryGetValue(col,out var previous))
+                        for(int j=0;j<map.Count;j++)map[j]=previous[map[j]];
+                    groundClearSourceMaps[col]=map;
+                    var finalVertices=output.Select(v=>v.local).ToArray();
                     bool Pick(int tri,out Road road,out Vector3[] corners)
                     {
                         road=null;corners=null;if(tri<0||tri>=map.Count)return false;int orig=map[tri];
                         int lo=0,hi=faces.Count;while(lo<hi){int m=(lo+hi)/2;if(faces[m].end<=orig)lo=m+1;else hi=m;}
                         if(lo>=faces.Count||orig<faces[lo].first)return false;
                         road=faces[lo].road;int k=tri*3;
-                        corners=new[]{output[indices[k]].local,output[indices[k+1]].local,output[indices[k+2]].local};return true;
+                        corners=new[]{finalVertices[faceIndices[k]],finalVertices[faceIndices[k+1]],finalVertices[faceIndices[k+2]]};return true;
                     }
                     quarterStageClips[col]=Pick;
                 }
 #endif
+                if(replacePrevious)DestroyPreviousGroundClip(old);
             }
+        }
+        void DestroyPreviousGroundClip(Mesh old)
+        {
+            ownedMeshes.Remove(old);
+            if(Application.isPlaying)Destroy(old);else DestroyImmediate(old);
         }
     }
 }

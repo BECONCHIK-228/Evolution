@@ -341,6 +341,50 @@ namespace Panos.City
         }
         static readonly int[] RailSides = { -1, 1 };
         static readonly float[] Fasteners = { -.91f, -.68f, .68f, .91f };
+        // The three original trial edges near Shakhterov 68/95 predate
+        // surveyed Route 10. Their old asphalt surface shares the concrete
+        // bed's height exactly. A later realignment can move the native centre
+        // just beyond RouteNearby(1.25) and accidentally expose the coplanar
+        // trial strip. The stable native ownership mask, not a wider tolerance
+        // on all route-0 tracks, prevents this. A user edit to any trial node,
+        // cubic handle, bed or ownership immediately releases this fallback.
+        static readonly Vector3[] OriginalTrialNodes={
+            new(1000.69226f,.10000004f,2013.4222f),new(992.915f,.10000067f,2000.0138f),
+            new(966.85443f,.100001924f,1952.2826f),new(875.55414f,.10000203f,1784.6835f)};
+        static readonly Vector3[] OriginalTrialFrom={
+            new(-2.5924275f,.00000021109979f,-4.4694824f),
+            new(-9.095174f,.0000007406144f,-15.680561f),
+            new(-30.44519f,.00000035176853f,-55.85997f)};
+        static readonly Vector3[] OriginalTrialTo={
+            new(2.5924275f,-.00000021109979f,4.4694824f),
+            new(8.675093f,-.00000010023339f,15.916814f),
+            new(30.433432f,-.000000034769375f,55.866375f)};
+        static bool OriginalTrialOwned(TramNetwork map,int index,TramNetwork.Curve curve)
+        {
+            if(index<0||index>=OriginalTrialFrom.Length||index>=map.edges.Count||
+                map.nodes.Count<OriginalTrialNodes.Length||!map.HasRoute(TramNetwork.KemerovoRoute))return false;
+            var edge=map.edges[index];
+            if(edge.a!=index||edge.b!=index+1||edge.route!=0||edge.authoredStage!=0||
+                edge.bed!=TramNetwork.Bed.Asphalt||edge.crossings is {Length:>0}||
+                edge.limit!=40f||edge.width!=.07f||edge.groove!=.035f||edge.spacing!=.65f||
+                edge.rust!=.55f||edge.SurfaceTransition!=3f||edge.counterStart!=0f||edge.counterEnd!=0f||edge.counterBed!=0)return false;
+            bool Same(Vector3 a,Vector3 b)=>(a-b).sqrMagnitude<.000004f;
+            if(!Same(map.nodes[edge.a].point,OriginalTrialNodes[index])||
+                !Same(map.nodes[edge.b].point,OriginalTrialNodes[index+1])||
+                !Same(edge.from,OriginalTrialFrom[index])||!Same(edge.to,OriginalTrialTo[index]))return false;
+            // Do not claim ownership of a manually repurposed trial branch.
+            foreach(var e in map.edges)
+                if((e.a==edge.a||e.a==edge.b||e.b==edge.a||e.b==edge.b)&&
+                    !(e.route==0&&e.a>=0&&e.a<3&&e.b==e.a+1&&map.edges[e.a]==e))return false;
+            float length=curve.Length;
+            for(int i=0;i<=4;i++)
+            {
+                float s=length*i*.25f;
+                if(!TramNetwork.CoversLegacy(curve.At(s),curve.Direction(s),1.25f))return false;
+            }
+            return true;
+        }
+
         public TramVisual(TramNetwork map,TramNetwork.Curve[] baked=null)
         {
             source = map;
@@ -354,9 +398,11 @@ namespace Panos.City
                 var edge=map.edges[i];
                 // Preserve original graph. If a standalone pre-route test track lies wholly on the
                 // real line, render the real line rather than a spurious third set of rails.
-                if (edge.route==0 && curve.Length>3 && map.RouteNearby(curve.At(0),1.25f,curve.Direction(0)) &&
-                    map.RouteNearby(curve.At(curve.Length*.25f),1.25f) && map.RouteNearby(middle,1.25f,curve.Direction(curve.Length/2)) &&
-                    map.RouteNearby(curve.At(curve.Length*.75f),1.25f) && map.RouteNearby(curve.At(curve.Length),1.25f,curve.Direction(curve.Length))) continue;
+                if (edge.route==0 && curve.Length>3 &&
+                    (OriginalTrialOwned(map,i,curve)||
+                     (map.RouteNearby(curve.At(0),1.25f,curve.Direction(0)) &&
+                      map.RouteNearby(curve.At(curve.Length*.25f),1.25f) && map.RouteNearby(middle,1.25f,curve.Direction(curve.Length/2)) &&
+                      map.RouteNearby(curve.At(curve.Length*.75f),1.25f) && map.RouteNearby(curve.At(curve.Length),1.25f,curve.Direction(curve.Length))))) continue;
                 var key = new Vector3Int(Mathf.FloorToInt(middle.x / TileSize), Mathf.FloorToInt(middle.z / TileSize),edge.authoredStage);
                 if (!tiles.TryGetValue(key, out var tile))
                     tiles.Add(key, tile = new Tile { bounds = new Bounds(middle, Vector3.one), stage=edge.authoredStage, cell=CityData.CellAt(middle) });

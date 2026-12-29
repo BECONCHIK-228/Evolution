@@ -214,6 +214,7 @@ namespace Panos.City
                 var road = new Road { Id = changed.id, Width = changed.width, Kind = changed.footpath ? (byte)0 : (byte)2, Points = RoadPoints(changed), Profile = changed.profile };
                 Roads.Add(road);
             }
+            CenterKuznetskyApproach(edits);
             if (RadugaEnabled(edits))
                 AlignApproach(Roads.Find(r => r.Id == RadugaNorth), Roads.Find(r => r.Id == RadugaSouth), edits.raduga.start);
             PrepareRadugaSouthStage(edits, materials, physics, collision);
@@ -225,6 +226,7 @@ namespace Panos.City
             PrepareFriendshipPark(edits, materials, physics, collision);
             PrepareQuarter8183Stage(edits, materials, physics, collision);
             PrepareExpansionYardStage(edits, materials, physics, collision);
+            PrepareAuroraCourts(edits, materials, physics, collision);
             SealGroundClearProtected();
             var yard = YardPrefab();
             // Intersections need the complete list, including roads drawn after this one.
@@ -461,6 +463,7 @@ namespace Panos.City
 
         private void RenderRoad(Road road, MeshBuffer sidewalks, MeshBuffer streets, MeshBuffer lines)
         {
+            if (TryRenderAuroraCourtRoad(road, sidewalks, streets, lines)) return;
 #if UNITY_EDITOR
             if (road.Points.Length >= 2)
             {

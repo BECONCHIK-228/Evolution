@@ -100,6 +100,51 @@ namespace Panos.CityEditor
                 Need(!Hits(squareCenter+new Vector3(1.7f,0,1.7f)).Any(Paint),"Square paint mask did not cut its corner");
                 Need(Hits(squareCenter+new Vector3(2.2f,0,2.2f)).Any(Paint),"Square erased outside");
                 Undo.PerformUndo();Cleared();
+
+                // Legacy and new shape semantics, including minimum 0.5m actual size.
+                Need(new Stamp{radius=.5f,square=true}.Width==1&&new Stamp{radius=.25f}.Valid,"Legacy square or 0.5m circle changed");
+                var center=p+new Vector3(10,0,-10);
+                var rect=new Stamp{center=new Vector2(center.x,center.z),radius=.5f,square=true,width=2.4f,length=4.8f,rotation=37,layers=Layer.Paint};
+                var poly=rect.Polygon();
+                Need(rect.Valid&&Mathf.Abs(Vector2.Distance(poly[0],poly[1])-2.4f)<.001f&&Mathf.Abs(Vector2.Distance(poly[1],poly[2])-4.8f)<.001f,"Wrong preview rectangle dimensions");
+                var direction=(poly[1]-poly[0]).normalized;
+                Need(Mathf.Abs(Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg-37)<.02f,"Wrong preview orientation");
+                var preview=new CityGroundClearPreview();
+                int ghost=preview.Measure(w,rect);Need(ghost>0,"No actual selected-surface ghost");
+                var chBefore=w.LoadedChunk(cell);
+                var u=new Vector3(direction.x,0,direction.y);var v=new Vector3(-direction.y,0,direction.x);
+                var inside=new List<Vector3>();var outside=new List<Vector3>();
+                foreach(float x in new[]{-1.10f,0f,1.10f})foreach(float z in new[]{-2.25f,0f,2.25f})inside.Add(center+u*x+v*z);
+                foreach(float q in new[]{-1f,1f}){outside.Add(center+u*(q*1.35f));outside.Add(center+v*(q*2.6f));}
+                Need(inside.Concat(outside).All(q=>Hits(q).Any(Paint)),"Rotated rectangle fixture incomplete");
+                CityGroundClearanceEditor.AppendDeferred(new[]{rect});
+                Need(Hits(center).Any(Paint)&&CityGroundClearanceEditor.Awaiting.Count==1,"MouseUp did not defer heavy apply");
+                CityGroundClearanceEditor.FlushAwaiting();
+                Need(w.LoadedChunk(cell)==chBefore,"Incremental cut rebuilt unrelated tile");
+                void RotatedCheck()
+                {
+                    Need(inside.All(q=>!Hits(q).Any(Paint))&&outside.All(q=>Hits(q).Any(Paint)),"Rotated preview/physical mask mismatch");
+                    Cleared();
+                }
+                RotatedCheck();
+                AssetDatabase.ImportAsset(CityGroundClearWindow.AssetPath,ImportAssetOptions.ForceUpdate);
+                var saved=AssetDatabase.LoadAssetAtPath<CityGroundClearance>(CityGroundClearWindow.AssetPath);
+                Need(saved.stamps.Any(s=>s.square&&Mathf.Abs(s.rotation-37)<.01f&&Mathf.Abs(s.width-2.4f)<.01f&&Mathf.Abs(s.length-4.8f)<.01f),"Rotated dimensions not persisted");
+                w.Rebuild(cell);Physics.SyncTransforms();RotatedCheck();
+                Undo.PerformUndo();Physics.SyncTransforms();Need(Hits(center).Any(Paint),"Rotated undo did not restore");Cleared();
+
+                var tiny=p+new Vector3(14,0,-12);
+                Need(Hits(tiny).Any(Paint),"Missing tiny test fixture");
+                CityGroundClearanceEditor.Append(new[]{new Stamp{center=new Vector2(tiny.x,tiny.z),radius=.25f,layers=Layer.Paint}});
+                Need(!Hits(tiny+Vector3.right*.22f).Any(Paint)&&Hits(tiny+Vector3.right*.31f).Any(Paint),"Minimum circle diameter mismatch");
+                Undo.PerformUndo();Physics.SyncTransforms();
+                var tinyRect=p+new Vector3(14,0,12);
+                var minRect=new Stamp{center=new Vector2(tinyRect.x,tinyRect.z),radius=.5f,square=true,width=.5f,length=.65f,rotation=-25,layers=Layer.Paint};
+                Need(minRect.Valid,"Minimum rectangle invalid");
+                CityGroundClearanceEditor.Append(new[]{minRect});
+                Need(!Hits(tinyRect).Any(Paint)&&Hits(tinyRect+Vector3.right*.6f).Any(Paint),"Minimum rectangle size mismatch");
+                Undo.PerformUndo();Cleared();
+                Debug.Log($"CITY_GROUND_CLEAR_PREVIEW_PASS ghostFaces={ghost}, width=2.4 length=4.8 rotation37, 9 interior/4 exterior rays, 0.5m min circle and rectangle, deferred append and unchanged chunk, saved dimensions, Undo");
                 Debug.Log($"CITY_GROUND_CLEAR_PASS {cell} {p} real road/walk/curb/decal cuts, outside geometry, source picking, circle+square, save+reimport, undo+redo, protected rail; paint rebuild {seconds:F3}s");
             }
             finally

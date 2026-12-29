@@ -61,7 +61,7 @@ namespace Panos.CityEditor
 
         private static void SceneGui(SceneView view)
         {
-            if (EditorApplication.isPlayingOrWillChangePlaymode || !Enabled) return;
+            if (EditorApplication.isPlayingOrWillChangePlaymode || !Enabled || CityGroundClearWindow.CapturesScene) return;
             if (!cachedWorld) cachedWorld = UnityEngine.Object.FindFirstObjectByType<CityWorld>();
             var world = cachedWorld;
             if (!world) return;

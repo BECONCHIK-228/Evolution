@@ -75,6 +75,14 @@ namespace Panos.City
             bool widen=p.tramTracks&&route&&route.HasRoute(TramNetwork.KemerovoRoute)&&
                 Mathf.Abs(north.Width-9)<.05f&&Mathf.Abs(south.Width-9)<.05f&&
                 !edits.roads.Any(e=>e.id==RakitNorth||e.id==RakitSouth);
+            // The straight Rakitiyanskogo rail pair is already centred at +/-1.725 m
+            // on this shared, measured world axis. On the non-boarding stretch before
+            // Lineynaya, the mapped carriageways used to drift by up to .77m laterally.
+            // Reclaim that inner width symmetrically while keeping the outer curb intact.
+            var straightOrigin=new Vector3(1308.22099861f,0,3012.29684099f);
+            var straightNormal=new Vector3(.95453623f,0,.29809494f);
+            float RakitStraightBlend(float s)=>widen?Mathf.SmoothStep(0,1,(s-1618)/17f)*Mathf.SmoothStep(0,1,(1703-s)/15f):0;
+            const float StraightHalfMedian=3.50f;
             float StopStart(Road r)=>r==north?1725f:1768f;
             float StopEnd(Road r)=>r==north?1756f:1800f;
             // A short additional inner-side recess only for the two actual platform sites.
@@ -102,12 +110,33 @@ namespace Panos.City
                     inset-=.65f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(lo,up,s))*
                         Mathf.SmoothStep(1,0,Mathf.InverseLerp(down,hi,s));
                 }
-                return inset;
+                float balance=RakitStraightBlend(s);
+                if(balance>0)
+                {
+                    float side=Side(r),projection=Vector3.Dot(Across(r,s),straightNormal);
+                    if(projection>.98f)
+                    {
+                        var edge=At(r,s,-side*r.Width*.5f,0)+CityData.Origin(ReferenceCell);
+                        float lateral=side*Vector3.Dot(edge-straightOrigin,straightNormal);
+                        float target=(StraightHalfMedian-lateral)/projection;
+                        // Both actual platforms and the crosswalk at 1761 stay untouched:
+                        // the correction has fully ended before either boarding taper.
+                        inset=Mathf.Lerp(inset,Mathf.Clamp(target,-.5f,r.Width-6.6f),balance);
+                    }
+                }
+                // Keep the new straight continuation seamlessly through s1450; the
+                // original north fork and its approach geometry are retained beyond 1478.
+                return UpperAvenueInset(r,s,Side(r),Mathf.Lerp(Mathf.Max(r.Width,3*p.threeLaneWidth),r.Width,Mix(s)),inset,p.tramTracks);
             }
             float Width(Road r, float s) => Mathf.Lerp(Mathf.Max(r.Width,3*p.threeLaneWidth),r.Width,Mix(s))-Inset(r,s);
             // Bus bays are only built at measured stop approaches; the paired tram platforms
             // at Lineynaya are in the median, not fictitious curbside bus pockets.
-            Vector3 P(Road r,float s,float d,float h) => At(r,s,Side(r)*(d+Inset(r,s)-r.Width*.5f),h);
+            Vector3 P(Road r,float s,float d,float h)
+            {
+                float inset=Inset(r,s),width=Width(r,s)+inset;
+                d=UpperAvenueLaneCoordinate(r,s,Side(r),width,inset,d+inset,p.tramTracks);
+                return At(r,s,Side(r)*(d-r.Width*.5f),h);
+            }
             Vector3 T(float s,float u,float y) => Vector3.Lerp(P(south,s,0,y),P(north,s,0,y),u);
             Quaternion Heading(Road r,float s) => Quaternion.LookRotation(Sample(r,s+.5f)-Sample(r,s-.5f));
             bool Junction(float s) => s > RakitCrossSouth-7 && s < RakitCrossNorth+7;
@@ -180,8 +209,18 @@ namespace Panos.City
                 bool outbound=r==north;
                 var group=RadugaGroup(root,outbound?"К Нартова":"К Шахтёров");
                 float W(float s)=>Width(r,s);
-                float D1(float s)=>Mathf.Lerp(Mathf.Max(r.Width,3*p.threeLaneWidth)/3,r.Width/2,Mix(s))-Inset(r,s)*.5f;
-                float D2(float s)=>Mathf.Lerp(2*Mathf.Max(r.Width,3*p.threeLaneWidth)/3,r.Width,Mix(s))-Inset(r,s);
+                float D1(float s)
+                {
+                    float original=Mathf.Lerp(Mathf.Lerp(Mathf.Max(r.Width,3*p.threeLaneWidth)/3,r.Width/2,Mix(s))-Inset(r,s)*.5f,W(s)/3,UpperAvenueBlend(s));
+                    float balance=RakitStraightBlend(s);
+                    if(balance<=0)return original;
+                    // A truly straight inner divider, with stable, usable lane widths.
+                    // The edge of the outer lane may follow the preserved roadside shape.
+                    float projection=Mathf.Max(.98f,Vector3.Dot(Across(r,s),straightNormal));
+                    float target=(outbound?3.85f:3.60f)/projection;
+                    return Mathf.Lerp(original,Mathf.Clamp(target,3.3f,W(s)-3.3f),balance);
+                }
+                float D2(float s)=>Mathf.Lerp(Mathf.Lerp(2*Mathf.Max(r.Width,3*p.threeLaneWidth)/3,r.Width,Mix(s))-Inset(r,s),W(s)*2/3,UpperAvenueBlend(s));
 #if UNITY_EDITOR
                 void RakitAvenueEnd(float s,bool low)
                 {

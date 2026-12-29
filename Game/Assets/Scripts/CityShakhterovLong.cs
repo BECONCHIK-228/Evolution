@@ -122,37 +122,15 @@ namespace Panos.City
                 return 1.65f*Mathf.Clamp01(Mathf.Min((s-lo)/9,(hi-s)/9));
             }
             float Outer(Road r,float s)=>Width(r)+Bay(r,s);
-            float MedianInset(Road r,float s)
-            {
-                // Midblock median alignment centred on both straight native rail axes.
-                // Leave the school boarding sites, access, and their fixed crossing intact.
-                float w=Width(r);
-                if(!p.tramTracks||Mathf.Abs(r.Width-9f)>.05f||w<10.8f)return 0;
-                var edge=At(r,s,-Side(r)*r.Width*.5f,0)+CityData.Origin(ReferenceCell);
-                var outwards=Side(r)*Across(r,s);
-                float delta=CenteredMedianDelta(edge,outwards,new Vector2(1189.2992785f,2361.3003883f),
-                    new Vector2(.473867178f,.880596331f),-50f,50f,18f,5.08f,.006f)*
-                    Mathf.SmoothStep(0,1,(1133f-s)/18f);
-                delta+=CenteredMedianDelta(edge,outwards,new Vector2(1033.2974339f,2075.3567628f),
-                    new Vector2(-.484218929f,-.874946872f),-45f,50f,14f,4.48f,-.0068f);
-                float existing=Mathf.Clamp(delta,-1.35f,w-9.75f);
-                // The long concrete tram reservation already accommodates two 2.85m
-                // rail beds. Give back up to 70cm on each side only in the measured
-                // uninterrupted midblocks with at least 1.15m existing bed clearance.
-                // Leave the bus/boarding pockets, 859 crossing, school junction/zebra,
-                // and the northern fork/seam entirely outside the narrowed windows.
-                float Window(float lo,float hi,float fade)=>Mathf.SmoothStep(0,1,(s-lo)/fade)*Mathf.SmoothStep(0,1,(hi-s)/fade);
-                // Exact new straight rails consume more of the east shoulder near s772.
-                // Keep 25cm more median there; every other accepted midblock retains its profile.
-                float trim=Mathf.Max(.45f*Window(756,847,18),.70f*Mathf.Max(Window(873,1118,18),
-                    Mathf.Max(Window(1228,1378,18),Window(1406,1446,14))));
-                return existing-trim;
-            }
+            float MedianInset(Road r,float s)=>UpperAvenueInset(r,s,Side(r),Width(r),0,p.tramTracks);
             Vector3 P(Road r,float s,float d,float h)
             {
-                // Preserve both outer curb lines and blend evenly across all three traffic
-                // lanes, including every marking and lane-path coordinate.
-                if(d<Width(r))d+=MedianInset(r,s)*Mathf.Clamp01(1-d/Width(r));
+                // The whole continuous avenue now uses one rail-frame centreline. Don't
+                // move the outside curb, bus bays, pavements or site entrances. Only the
+                // ordinary traffic lanes are distributed across the remaining width.
+                float w=Width(r),inset=MedianInset(r,s);
+                if(d<w)d+=inset*Mathf.Clamp01(1-d/w);
+                d=UpperAvenueLaneCoordinate(r,s,Side(r),w,inset,d,p.tramTracks);
                 return At(r,s,Side(r)*(d-r.Width*.5f),h);
             }
             bool Own(float s)=>s>=a&&s<b;

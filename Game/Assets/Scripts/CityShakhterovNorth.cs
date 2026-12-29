@@ -52,15 +52,22 @@ namespace Panos.City
             {
                 // The east-side platform spans s308–338. The rails now have the
                 // same spacing past it as through the junction; keep a full safe edge.
-                if(r==north)return route10BoardingBay ? .65f*Taper(s,290f,356f,18f):0f;
-                float west=Mathf.Max(SchoolWestShoulder(p,s,r.Width),route10BoardingBay
-                    ? boardingInset*Mathf.SmoothStep(0,1,Mathf.Clamp01((s-386f)/12f))
-                        *Mathf.SmoothStep(0,1,Mathf.Clamp01((444f-s)/16f)) : 0f);
-                // The contra carriageway remains at least 3.25 m per lane throughout.
-                return west+(route10BoardingBay ? .20f*Taper(s,312f,372f,18f):0f);
+                float original;
+                if(r==north)original=route10BoardingBay ? .65f*Taper(s,290f,356f,18f):0f;
+                else
+                {
+                    float west=Mathf.Max(SchoolWestShoulder(p,s,r.Width),route10BoardingBay
+                        ? boardingInset*Mathf.SmoothStep(0,1,Mathf.Clamp01((s-386f)/12f))
+                            *Mathf.SmoothStep(0,1,Mathf.Clamp01((444f-s)/16f)) : 0f);
+                    original=west+(route10BoardingBay ? .20f*Taper(s,312f,372f,18f):0f);
+                }
+                return UpperAvenueInset(r,s,Sign(r),Width(r,s),original,p.tramTracks);
             }
-            Vector3 P(Road r, float s, float d, float h) =>
-                At(r,s,Sign(r)*(d-r.Width*.5f),h);
+            Vector3 P(Road r, float s, float d, float h)
+            {
+                d=UpperAvenueLaneCoordinate(r,s,Sign(r),Width(r,s),Inner(r,s),d,p.tramTracks);
+                return At(r,s,Sign(r)*(d-r.Width*.5f),h);
+            }
             // d is metres outwards from the inner road edge. Vary width and retain continuous UVs.
             void Ribbon(MeshBuffer mesh, Road r, float a, float b, Func<float,float> left, Func<float,float> right,
                 Func<float,float> y0, Func<float,float> y1, bool faceRoad = false)
@@ -90,7 +97,7 @@ namespace Panos.City
                 var surface = new MeshBuffer();
 #if UNITY_EDITOR
                 AvenueEnd(road, start, Width(road,start), outbound, true, 2, p, Inner(road,start));
-                AvenueEnd(road, end, Width(road,end), outbound, false, 3, p);
+                AvenueEnd(road, end, Width(road,end), outbound, false, 3, p, Inner(road,end));
 #endif
                 Ribbon(surface,road,start,end,s=>Inner(road,s),s=>Outer(road,s),Flat,Flat);
                 AddMesh("Асфальт · расширение до трёх полос",surface,m[3],collision,physics[2],asphalt,group);
@@ -230,7 +237,7 @@ namespace Panos.City
             Vector3 T(float s,float u,float y)=>Vector3.Lerp(P(joined,s,Inner(joined,s),y),P(north,s,Inner(north,s),y),u);
 #if UNITY_EDITOR
             TramEnd(T(start,0,0), T(start,1,0), true, Width(north,start), 4, p);
-            TramEnd(T(end,0,0), T(end,1,0), false, Width(north,end), 6, p);
+            TramEnd(T(end,0,0), T(end,1,0), false, (Width(north,end)+Width(joined,end)-Inner(north,end)-Inner(joined,end))*.5f, 6, p);
 #endif
             var bed=new MeshBuffer();var rails=new MeshBuffer();var grooves=new MeshBuffer(); var junction=new MeshBuffer();
             for(float s=start;s<end;s+=1.5f)

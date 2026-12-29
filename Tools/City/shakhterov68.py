@@ -922,12 +922,106 @@ def disk_on(group,x,d,angle,u,v,z,rx,rz,k):
     face(group,[(x+(u+rx*cos(i*2*pi/36))*ca-v*sa,
                  d+(u+rx*cos(i*2*pi/36))*sa+v*ca,z+rz*sin(i*2*pi/36)) for i in range(36)],k)
 
+# 2025 panorama: one straight Begemag storefront, a single perpendicular
+# gray service return at the southern end. It must not trace the apartment
+# footprint recesses. Keep the adjoining Ozon cut and existing gable edge.
+BEGEMAG_START_X=93.2
+BEGEMAG_T=(BEGEMAG_START_X-RING[34][0])/(RING[35][0]-RING[34][0])
+_bg0=RING[1]
+_bg1=RING[2]
+_bglen=hypot(_bg1[0]-_bg0[0],_bg1[1]-_bg0[1])
+BEGEMAG_SIDE=((_bg0[0]-_bg1[0])/_bglen,(_bg0[1]-_bg1[1])/_bglen)
+def begemag_start(offset):
+    return segment_point(34,BEGEMAG_T,offset,portal_region(BEGEMAG_START_X))
+_bga=begemag_start(3.99)
+_bgb=(_bg0[0]+BEGEMAG_SIDE[0]*3.99,_bg0[1]+BEGEMAG_SIDE[1]*3.99)
+_bgl=hypot(_bgb[0]-_bga[0],_bgb[1]-_bga[1])
+BEGEMAG_F=((_bgb[0]-_bga[0])/_bgl,(_bgb[1]-_bga[1])/_bgl)
+BEGEMAG_N=(-BEGEMAG_F[1],BEGEMAG_F[0])
+BEGEMAG_ANGLE=math.atan2(BEGEMAG_F[1],BEGEMAG_F[0])
+def begemag_span(offset):
+    a=begemag_start(offset)
+    # Intersect the parallel front with the actual side-wall line.
+    n=BEGEMAG_N;s=BEGEMAG_SIDE
+    depth=((a[0]-_bg0[0])*n[0]+(a[1]-_bg0[1])*n[1])/(s[0]*n[0]+s[1]*n[1])
+    b=(_bg0[0]+s[0]*depth,_bg0[1]+s[1]*depth)
+    return a,b
+def begemag_point(offset,station):
+    a,b=begemag_span(offset)
+    return (a[0]+station*(b[0]-a[0]),a[1]+station*(b[1]-a[1]))
+def begemag_strip(group,inner,outer,low,high,mat,stop=0.0):
+    a,b=begemag_span(inner);c,d=begemag_span(outer)
+    f=BEGEMAG_F
+    if stop:
+        b=(b[0]-stop*f[0],b[1]-stop*f[1]);d=(d[0]-stop*f[0],d[1]-stop*f[1])
+    prism(group,[a,b,d,c],low,high,mat)
+def begemag_fill(group,outer,low,high,mat):
+    # The rear follows the existing residential shell; all front edges are
+    # mathematically straight and close against the unchanged gable.
+    a,b=begemag_span(outer)
+    rear=[begemag_start(.035),offset_vertex(35,.035),offset_vertex(0,.035),offset_vertex(1,.035)]
+    prism(group,rear+[b,a],low,high,mat)
+def begemag_storefront():
+    # Keep the existing .42m terrace height and two steps. The steps stop
+    # before the end pier; the grey return has no red fascia or fine glazing.
+    begemag_fill('GalleryFloor',4.72,0,.42,'Paving')
+    begemag_strip('GallerySteps',4.49,5.08,0,.28,'RedStep',1.25)
+    begemag_strip('GallerySteps',4.85,5.44,0,.14,'RedStep',1.25)
+    begemag_strip('GalleryLanding',5.32,5.80,0,.045,'Paving',1.25)
+    begemag_fill('GalleryCanopy',3.99,3.10,3.38,'Weathered')
+    # One uninterrupted fascia terminates at the gray pier.
+    begemag_strip('GalleryFascia',3.72,4.0,3.04,3.84,'RedSign',.48)
+    begemag_strip('GalleryFascia',3.71,4.02,3.81,3.90,'RedSign',.48)
+    # Close the terminal half-metre of the header with gray trim, exactly
+    # sharing the planar red end cut; no exposed open roof edge.
+    for inner,outer,low,high in ((3.72,4.0,3.04,3.84),(3.71,4.02,3.81,3.90)):
+        _,b=begemag_span(inner);_,d=begemag_span(outer);f=BEGEMAG_F
+        prism('BegemagEndCap',[(b[0]-.48*f[0],b[1]-.48*f[1]),b,d,(d[0]-.48*f[0],d[1]-.48*f[1])],low,high,'Weathered')
+
+    begemag_fill('BegemagShell',3.34,.42,3.10,'LightWall')
+    begemag_strip('BegemagShell',3.25,3.42,.42,.67,'Shadow')
+    a,b=begemag_span(3.36);L=math.dist(a,b)
+    F=BEGEMAG_F;N=BEGEMAG_N
+    x,d=(a[0]+b[0])*.5-N[0]*3.36,(a[1]+b[1])*.5-N[1]*3.36
+    p=plane('ShopFronts',x,d,BEGEMAG_ANGLE)
+    # Retain entry near the historic central frontage; use evenly spaced
+    # tall windows and restrained solid pale piers seen in the panorama.
+    door_u=(96.618728-x)*F[0]+(10.812849-d)*F[1]
+    # Use isolated RNG; every unaffected tenant keeps the legacy seed sequence.
+    rng=random.getstate();random.seed(681401)
+    for left,right in ((-L*.5+.32,door_u-1.10),(door_u+1.10,L*.5-.64)):
+        n=max(1,round((right-left)/2.0));w=(right-left)/n
+        for j in range(n):
+            u=left+(j+.5)*w
+            stencil(p,u,1.81,w-.17,2.30,'begemag','LightWall')
+            p(left+j*w,3.44,1.85,.21,.17,2.74,'Weathered')
+    random.setstate(rng)
+    entrance_door(p,'begemag',door_u,2.08)
+    p(L*.5-.33,3.52,2.12,.66,.42,3.40,'Weathered')
+    p(L*.5-.33,3.75,3.805,.66,.53,.19,'Weathered')
+    # New ramp frame follows the same straight facade. Offset planes of the
+    # main deck and the ramp intersect within 2 cm, retaining the .375m rise.
+    rx,rd=x+door_u*F[0],d+door_u*F[1]
+    rp=plane('RetailRailings',rx,rd,BEGEMAG_ANGLE)
+    rails(rp,'RetailRailings',rx,rd,BEGEMAG_ANGLE,(-1.65,1.65),'Silver',wide=True)
+    access_ramp(rp,rx,rd,BEGEMAG_ANGLE,10.0)
+    # Geometric assertions on all parallel layers and gable alignment.
+    for offset in (3.36,3.72,3.99,4.72,5.44):
+        i,j=begemag_span(offset)
+        assert abs((j[0]-i[0])*N[0]+(j[1]-i[1])*N[1])<1e-8
+        assert abs((j[0]-_bg0[0])*BEGEMAG_SIDE[1]-(j[1]-_bg0[1])*BEGEMAG_SIDE[0])<1e-8
+    print('S68_BEGEMAG_STRAIGHT_PASS:',L,'metres; ramp origin',rx,rd,'cos sin',*F,flush=True)
+
 def sign_placement(seg):
     edge,t,u,x,d,l,angle,spec=seg
     a,b,label,bg,fg,wall,style=spec
     if (not label and style!='dog') or l<1.6:return None
     # True mitered external edge, with enough end margin for neighboring fascia.
     reg=portal_region(x)
+    if style=='begemag':
+        left=begemag_point(4.021,.07);right=begemag_point(4.021,.43)
+        x,d=(left[0]+right[0])*.5,(left[1]+right[1])*.5
+        return x,d,BEGEMAG_ANGLE,6.6,spec
     if edge in STRAIGHT_GALLERY_EDGES and STRAIGHT_GALLERY_X[0]<=a<b<=STRAIGHT_GALLERY_X[1]:
         # A tenant may span several walls behind the straight fascia.
         # Its single sign uses the full contiguous frontal span, rather than
@@ -1257,13 +1351,13 @@ SOUTH_RETURN_EDGES=(1,)
 def south_end_details():
     # The gray end of the store closes the existing *actual* mitered deck exactly.
     # It extends only from the original wall to the outward edge of the red fascia.
-    i=1;v0=offset_vertex(i,.04);v1=offset_vertex(i,3.99)
+    i=1;v0=RING[i];v1=begemag_span(3.99)[1]
     vx,vd=v1[0]-v0[0],v1[1]-v0[1];l=hypot(vx,vd);a=math.atan2(vd,vx)
     x,d=(v0[0]+v1[0])*.5,(v0[1]+v1[1])*.5
     p=plane('BegemagEndCap',x,d,a)
     p(0,0,.33,l+.025,.20,.66,'Concrete')
     p(0,0,2.235,l+.025,.20,3.15,'Weathered')
-    p(0,0,3.805,l+.060,.24,.14,'LightWall')
+    p(0,0,3.805,l+.060,.24,.14,'Weathered')
     p(0,0,.72,l+.055,.23,.12,'Weathered')
     # A narrow maintenance path replaces the fictitious expansive wrap-around
     # red steps/canopy, from the end return to the bare gable. True end caps.
@@ -1333,13 +1427,16 @@ def commercial_strip():
     for seg in segments:
         edge,t,u,x,d,l,angle,spec=seg
         a,b,label,bg,fg,wall,style=spec
-        if style=='begemag' and edge in SOUTH_RETURN_EDGES:
-            # Keep draw order for the unchanged historic RNG sequence, but no
-            # red fascia, storefront glass or oversized commercial platform here.
+        if style=='begemag':
+            # Suppress all legacy kinked panels/roof/steps, preserving the
+            # old seed sequence for unrelated facade faces. Build once.
+            if edge==34:
+                begemag_storefront()
+                storefront_sign(seg)
             n=max(1,round(l/1.76));step=l/n;longest=preferred[spec]==seg
             for j in range(n):
                 off=(j-(n-1)*.5)*step
-                if step<.75 or (longest and abs(off)<.72):continue
+                if l<.6 or step<.75 or (longest and abs(off)<.72):continue
                 random.choice(['Glazing','DarkGlass','Curtain'])
             continue
         if edge==9:
@@ -1517,6 +1614,9 @@ else:
             preview('v8_ramp_%d.png'%i,eye,look,32,8,(1440,810))
             eye=(x-4*ca-5*sa,-(d-4*sa+5*ca),14)
             preview('v8_ramp_top_%d.png'%i,eye,look,32,8,(1440,810))
+    if 'begemagfix' in sys.argv:
+        preview('v15_begemag_corner.png',(133,-10,5.8),(104,-9,4),32,8,(1600,900))
+        preview('v15_begemag_top.png',(137,-35,31),(104,-9,5),38,8,(1600,900))
     if 'southfix' in sys.argv:
         preview('v11_south_end.png',(133,3,6.2),(100,-4,5),32,8,(1600,900))
         preview('v11_south_overhead.png',(132,9,37),(100,-2,7),38,8,(1600,900))

@@ -15,6 +15,9 @@ namespace Panos.City
         {
             public Vector3 point;
             public bool second;
+            // Keep an explicitly chosen route default after the boarding picker has
+            // temporarily selected the native branch to position the first bogies.
+            public bool configuredSwitchDefault;
         }
         [Serializable]
         public sealed class RoadCrossing

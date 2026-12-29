@@ -44,11 +44,83 @@ namespace Panos.CityEditor
             var s=Spec();Assert(Hash("Assets/Resources/Kemerovo/City.bytes")==s.citySha,"City.bytes changed");
             Assert(Hash(CityProject.ScenePath)==s.sceneSha,"Kemerovo scene changed");CityProject.Verify();CityEditorWindow.VerifyTram();
         }
+        // Infrastructure is audited on the two original directed loops, rather than
+        // on whatever user-selected turnouts happen to be active today.
+        static int NativeNext(TramNetwork net,int node,int route)
+        {
+            int a=net.Out(node),b=net.Out(node,true);
+            if(a>=0&&net.edges[a].route==route)return a;
+            if(b>=0&&net.edges[b].route==route)return b;
+            return -1;
+        }
         static List<int> Chain(TramNetwork net,int start)
         {
-            var order=new List<int>();var seen=new HashSet<int>();int e=start;
-            while(e>=0&&seen.Add(e)){order.Add(e);e=net.Next(net.edges[e].b);}
+            var order=new List<int>();var seen=new HashSet<int>();int e=start,route=net.edges[start].route;
+            while(e>=0&&seen.Add(e)){order.Add(e);e=NativeNext(net,net.edges[e].b,route);}
             if(Spec().closed)Assert(e==start,"Route 10 does not close back at the first edge");return order;
+        }
+        static void ConfiguredSwitchDefaults()
+        {
+            var net=Network();
+            var switches=new[]{(node:2407,primary:2384,alternative:2385,route:TramNetwork.KemerovoRoute),
+                (node:2834,primary:2766,alternative:2813,route:TramNetwork.SouthernCounterLoop)};
+            Assert(net.nodes.Select((n,i)=>(n,i)).Where(v=>v.n.configuredSwitchDefault).Select(v=>v.i).SequenceEqual(switches.Select(v=>v.node)),
+                "Configured switch defaults must apply only to the two requested junctions");
+            foreach(var s in switches)
+            {
+                Assert(net.Out(s.node)==s.primary&&net.Out(s.node,true)==s.alternative&&net.nodes[s.node].second&&net.Next(s.node)==s.alternative,
+                    "Incorrect authored switch default "+s.node);
+                var clone=U.Instantiate(net);
+                try
+                {
+                    TramDriver.SelectNativeRoute(clone,s.route);
+                    Assert(clone.Next(s.node)==s.primary,"Native approach selection was lost");
+                    TramDriver.RestoreConfiguredSwitchDefaults(clone,net);
+                    Assert(clone.Next(s.node)==s.alternative,"Boarding erased a configured switch default");
+                    // Pick a native incoming edge more than one tram length before this
+                    // junction. Exercise exactly the A/D operation used in the live driver.
+                    var curves=clone.Bake();
+                    int edge=clone.edges.FindIndex(e=>e.b==s.node&&e.route==s.route);
+                    Assert(edge>=0,"Missing incoming switch approach");
+                    float dist=curves[edge].Length;
+                    while(dist<35)
+                    {
+                        int prev=clone.edges.FindIndex(e=>e.b==clone.edges[edge].a&&e.route==s.route);
+                        Assert(prev>=0&&prev!=edge,"Cannot place tram before switch");
+                        edge=prev;dist+=curves[edge].Length;
+                    }
+                    var j=new TramJourney(clone,edge);
+                    Assert(j.SwitchAhead(out float ahead)==s.node&&!j.Locked(s.node),"Requested switch not ahead or already locked");
+                    var first=j.curves[s.primary];var second=j.curves[s.alternative];
+                    bool alternativeRight=Vector3.Dot(Vector3.Cross(Vector3.up,first.Direction(0)),second.At(6)-first.At(6))>=0;
+                    Assert(j.Choose(s.node,alternativeRight)&&clone.Next(s.node)==s.alternative,"A/D could not choose the alternative");
+                    Assert(j.Choose(s.node,!alternativeRight)&&clone.Next(s.node)==s.primary,"A/D could not return to native route");
+                    j.Advance(ahead+.05f);
+                    Assert(j.Current==s.primary&&j.Locked(s.node)&&!j.Choose(s.node,alternativeRight),"Native passage or occupied switch lock failed");
+                    Assert(net.Next(s.node)==s.alternative,"Driving changed the persistent asset's default");
+                }
+                finally{U.DestroyImmediate(clone);}
+            }
+            // With both configured exits active, the train has a different but
+            // continuous circuit through both loops and the ten connecting curves.
+            var combined=U.Instantiate(net);
+            try
+            {
+                const int start=2385;
+                var j=new TramJourney(combined,start);var order=new List<int>();var seen=new HashSet<int>();int e=start;
+                while(e>=0&&seen.Add(e)){order.Add(e);e=combined.Next(combined.edges[e].b);}
+                Assert(e==start&&order.Contains(2813)&&order.Count(i=>combined.edges[i].route==0)==10,"Configured combined route did not close");
+                Assert(order.Any(i=>combined.edges[i].route==TramNetwork.KemerovoRoute)&&order.Any(i=>combined.edges[i].route==TramNetwork.SouthernCounterLoop),"Combined route skipped one loop");
+                double length=order.Sum(i=>(double)j.curves[i].Length);var begin=j.Behind(0);int first=j.Current;float nose=j.nose;
+                double left=length;while(left>.0001){float step=(float)Math.Min(100,left);j.Advance(step);Assert(Math.Abs(j.LastMove-step)<.02f,"Configured route stalled");left-=step;}
+                Assert(j.Current==first&&Math.Abs(j.nose-nose)<.06f&&Vector3.Distance(begin,j.Behind(0))<.08f,"Configured circuit did not return to its starting point");
+                Debug.Log($"ROUTE10_SWITCH_DEFAULTS PASS nodes=2407,2834 exits=2385,2813 links=10 edges={order.Count} circuitMetres={length:F2} manualBothDirections=True independentRoutes=True");
+            }
+            finally{U.DestroyImmediate(combined);}
+        }
+        public static void CheckConfiguredSwitchDefaults()
+        {
+            BatchOnly();ConfiguredSwitchDefaults();
         }
         static void Graph()
         {
@@ -623,7 +695,7 @@ namespace Panos.CityEditor
             Assert(tram.FindNearestRoute(target,2,out int chosen,out float t)&&chosen==start&&Mathf.Abs(t-.53f)<.03f,"Picker selected the incorrect counter track");
             Assert(tram.BoardNearest(target,2)&&tram.Journey!=null,"Cannot board counter-loop using driving picker");
             try{
-                var j=tram.Journey;double length=chain.Sum(i=>(double)j.curves[i].Length);var begin=j.Behind(0);
+                var j=tram.Journey;Assert(j.map.Next(2834)==2813,"Counter boarding erased configured default");TramDriver.SelectNativeRoute(j.map,TramNetwork.SouthernCounterLoop);double length=chain.Sum(i=>(double)j.curves[i].Length);var begin=j.Behind(0);
                 Assert(new Vector2(target.x-j.Behind(TramJourney.Length*.5f).x,target.z-j.Behind(TramJourney.Length*.5f).z).magnitude<.18f,"Frame did not spawn centered on the selected native curve");
                 if(Environment.GetEnvironmentVariable("ROUTE10_NATIVE_PHOTOS")=="1"){
                     var car=GetCar(tram);car.Pose(j);var at=car.body.position+Vector3.up*1.7f;var f=car.body.forward;
@@ -776,7 +848,7 @@ namespace Panos.CityEditor
                 mx=Mathf.Max(mx,Mathf.Sqrt(min));dy=Mathf.Max(dy,Mathf.Abs(y-p.top));
             }
             float seam=0;
-            foreach(var i in list){var k=n.Next(n.edges[i].b);Assert(k>=0&&n.edges[k].a==n.edges[i].b,"Native ring not joined");
+            foreach(var i in list){var k=NativeNext(n,n.edges[i].b,TramNetwork.SouthernCounterLoop);Assert(k>=0&&n.edges[k].a==n.edges[i].b,"Native ring not joined");
                 seam=Mathf.Max(seam,Vector3.Distance(c[i].At(c[i].Length)+Vector3.up*n.edges[i].RailHeight,c[k].At(0)+Vector3.up*n.edges[k].RailHeight));}
             var clone=U.Instantiate(n);
             try{var i=list[list.Count/2];var p=clone.Point(clone.edges[i],.5f);int added=clone.Split(i,.5f);Assert(added>=0&&clone.edges.Count==n.edges.Count+1&&clone.edges.Count(e=>e.route==TramNetwork.SouthernCounterLoop)==list.Count+1,"Cannot split the new rails with the editable graph API");
@@ -814,7 +886,7 @@ namespace Panos.CityEditor
         public static void Run()
         {
             BatchOnly();SessionState.SetInt(Active+".fails",0);
-            Test("base-map and tram tools",Basic);Test("stage south miners",CityMinersSouthStageEditor.Verify);Test("stage Tsimlyanskaya",CityTsimlyanskayaStageEditor.Verify);Test("stage Barbarasha",CityBarbarashaEastStageEditor.Verify);Test("stage Raduga",CityRadugaSouthStageEditor.Verify);Test("actual graph / rail joints",Graph);Test("road below tram / Kuznetskiy bridge",Bridges);Test("native road decks, gallery and steps",BridgePaths);Test("right and left road below Naberezhnaya gallery",CorrectFlyover);Test("Tom riverbed and actual bank profile",TomBanks);Test("unchanged car roads on other river bridges",OtherTomBridges);Test("refined native roads and asphalt continuity",RoadRefinement);Test("short verified pedestrian access and revision heads",WalkAccess);Test("actual at-grade rail crossings",AsphaltCrossings);Test("relocated signals and widened zebra footprint",RevisedRoadFixtures);Test("actual aligned platform geometry and stop revisions",NativePlatforms);Test("matching concrete beds on paired tracks",NativeBeds);Test("gallery guardrails and clear walkway",WalkGuards);Test("contact wires on actual network",Wire);Test("sampled physical and references",Physical);Test("CPU diagnostics",CPU);
+            Test("base-map and tram tools",Basic);Test("stage south miners",CityMinersSouthStageEditor.Verify);Test("stage Tsimlyanskaya",CityTsimlyanskayaStageEditor.Verify);Test("stage Barbarasha",CityBarbarashaEastStageEditor.Verify);Test("stage Raduga",CityRadugaSouthStageEditor.Verify);Test("actual graph / rail joints",Graph);Test("configured turnout defaults and combined circuit",ConfiguredSwitchDefaults);Test("road below tram / Kuznetskiy bridge",Bridges);Test("native road decks, gallery and steps",BridgePaths);Test("right and left road below Naberezhnaya gallery",CorrectFlyover);Test("Tom riverbed and actual bank profile",TomBanks);Test("unchanged car roads on other river bridges",OtherTomBridges);Test("refined native roads and asphalt continuity",RoadRefinement);Test("short verified pedestrian access and revision heads",WalkAccess);Test("actual at-grade rail crossings",AsphaltCrossings);Test("relocated signals and widened zebra footprint",RevisedRoadFixtures);Test("actual aligned platform geometry and stop revisions",NativePlatforms);Test("matching concrete beds on paired tracks",NativeBeds);Test("gallery guardrails and clear walkway",WalkGuards);Test("contact wires on actual network",Wire);Test("sampled physical and references",Physical);Test("CPU diagnostics",CPU);
             Load();SessionState.SetBool(Active,true);Listen();EditorApplication.isPlaying=true;
         }
         static double started;
@@ -844,7 +916,11 @@ namespace Panos.CityEditor
             Test("native counter-loop: board, full lap, test speed, reverse and leave",()=>NativeCounterDrive(tram));
             Test("real tram full circuit and leave controls",()=>{
                 var n=Network();Assert(tram.Enter(n.start)&&tram.Journey!=null,"Cannot enter");
-                var run=tram.Journey;var order=Chain(run.map,n.start);double len=order.Sum(i=>(double)run.curves[i].Length);
+                var run=tram.Journey;AssertConfiguredEntry(n,run,n.start);
+                // The old pantograph/lap test intentionally follows the original route 10.
+                // Configured defaults are verified separately, including the combined circuit.
+                TramDriver.SelectNativeRoute(run.map,TramNetwork.KemerovoRoute);
+                var order=Chain(run.map,n.start);double len=order.Sum(i=>(double)run.curves[i].Length);
                 double todo=Spec().closed?len:len-13.1;var a=run.Behind(0);int steps=0;
                 var car=GetCar(tram);var head=car.body.Find("Полоз пантографа");
                 Assert(head,"Collector absent");float maxV=0,maxH=0;
@@ -893,6 +969,9 @@ namespace Panos.CityEditor
                 var target=n.Point(n.edges[i],t);var bodyPoint=tram.Journey.Behind(TramJourney.Length*.5f);float diff=Vector3.Distance(bodyPoint,ActualHead(i,t));Assert(DistXZ(bodyPoint,target)<.16f,"Nearest raw-axis projection error");
                 maxCenterError=Mathf.Max(maxCenterError,diff);Assert(diff<.16f,"Nearest boarding projection error "+diff);
                 if(direction==1){tram.Leave();continue;}
+                Assert(tram.Journey.map.Next(2407)==2385,"Main boarding erased configured default");
+                // This speed regression deliberately drives the independent native route.
+                TramDriver.SelectNativeRoute(tram.Journey.map,TramNetwork.KemerovoRoute);
                 // Third person orbit changes the actual camera; cabin does not respond.
                 tram.SetCabin(false);tram.SetThirdPersonOrbit(-20,25,18);var pos=view.transform.position;var rot=view.transform.rotation;
                 tram.SetThirdPersonOrbit(95,40,23);float orbitDelta=Vector3.Distance(pos,view.transform.position),orbitAngle=Quaternion.Angle(rot,view.transform.rotation);
@@ -947,8 +1026,24 @@ namespace Panos.CityEditor
             Debug.Log($"ROUTE10_GAMEPLAY_BOARD catalogue={tram.StopCount} outbound={outStops} return={returnStops} realStopBoardings={realBoards} nearestDirections=2 maxCenterError={maxCenterError:F3} maxSourceStopProjection={maxProjectedStopOffset:F3}");
             Assert(maxCenterError<.16f&&maxProjectedStopOffset<20f,"Excessive start position error");
         }
-        // Test the same two public Enter targets as the T-picker's start buttons.
-        // Checking every edge (not just return position) catches a shortcut at shared junctions.
+        // Read the expected position independently of the driver's temporary route clone.
+        // A 13 m vehicle started just before a turnout may already straddle its selected exit.
+        static void AssertConfiguredEntry(TramNetwork n,TramJourney j,int entry,float advanced=0){
+            Assert(j.map.Next(2407)==2385&&j.map.Next(2834)==2813,"T start erased configured defaults");
+            foreach(float back in new[]{TramJourney.Length,TramJourney.Length*.5f,0f}){
+                int edge=entry;float distance=TramJourney.Length+advanced-back;int guard=0;
+                while(distance>j.curves[edge].Length){
+                    distance-=j.curves[edge].Length;edge=n.Next(n.edges[edge].b);
+                    Assert(edge>=0&&++guard<n.edges.Count,"Configured start route disconnected");
+                }
+                var expected=j.curves[edge].At(distance)+Vector3.up*n.edges[edge].RailHeight;
+                Assert(Vector3.Distance(expected,j.Behind(back))<.035f,$"T start lost selected rail entry={entry} back={back} expectedEdge={edge}");
+                if(back==0)Assert(j.Current==edge||(Mathf.Abs(distance-j.curves[edge].Length)<.001f&&n.Next(n.edges[edge].b)==j.Current&&j.nose<.001f),"T start selected wrong nose edge");
+            }
+        }
+        // Test the actual default choices from both start buttons and both nearby approaches.
+        // With the owner's defaults, remaining on either separate native loop requires choosing
+        // that loop at its junction; verify those independent circuits explicitly thereafter.
         static void ManualPickerStarts(TramDriver tram){
             var n=Network();
             foreach(int route in new[]{TramNetwork.KemerovoRoute,TramNetwork.SouthernCounterLoop}){
@@ -956,6 +1051,10 @@ namespace Panos.CityEditor
                 Assert(entry>=0&&n.edges[entry].route==route&&tram.Enter(entry),"T start handler failed "+route);
                 try{
                     var j=tram.Journey;Assert(j!=null,"Missing journey after T start");
+                    AssertConfiguredEntry(n,j,entry);
+                    // The T buttons choose the starting rail; they no longer override future
+                    // switches. Explicitly select each native direction for this old lap check.
+                    TramDriver.SelectNativeRoute(j.map,route);
                     var expected=Enumerable.Range(0,n.edges.Count).Where(i=>n.edges[i].route==route).ToHashSet();
                     double length=expected.Sum(i=>(double)j.curves[i].Length);float smallest=expected.Min(i=>j.curves[i].Length);
                     Assert(smallest>.1f&&expected.Count>100,"Degenerate T start circuit");
@@ -978,12 +1077,23 @@ namespace Panos.CityEditor
                 }finally{tram.Leave();}
                 Assert(tram.Journey==null,"Could not leave T start journey");
             }
+            foreach(var pair in new[]{(node:2407,route:TramNetwork.KemerovoRoute),(node:2834,route:TramNetwork.SouthernCounterLoop)}){
+                int entry=n.edges.FindIndex(e=>e.b==pair.node&&e.route==pair.route);
+                Assert(entry>=0&&tram.Enter(entry),"Could not start on configured switch approach "+pair.node);
+                try{
+                    var j=tram.Journey;Assert(j!=null,"Missing switch approach journey");
+                    AssertConfiguredEntry(n,j,entry);
+                    float delta=Mathf.Max(0,j.curves[entry].Length+.05f-TramJourney.Length);
+                    if(delta>0){j.Advance(delta);Assert(Mathf.Abs(j.LastMove-delta)<.003f,"Default turnout passage stalled");AssertConfiguredEntry(n,j,entry,delta);}
+                    Debug.Log($"ROUTE10_DEFAULT_ENTRY node={pair.node} entry={entry} noseEdge={j.Current} nose={j.nose:F3} correctRail=True");
+                }finally{tram.Leave();}
+            }
         }
         // Focused grouped Edit + Play gate. Current route is the owner's manual map, not an
         // earlier generator output. Fixed southern survey and physical clearances remain independent.
         public static void RunManualPolish(){
             BatchOnly();SessionState.SetInt(Active+".fails",0);
-            Test("base-map and native tram tools",Basic);Test("full route graph and joints",Graph);
+            Test("base-map and native tram tools",Basic);Test("full route graph and joints",Graph);Test("configured turnout defaults and combined circuit",ConfiguredSwitchDefaults);
             Test("counter route topology, 7053 frozen owner observations and native crossings",NativeDecorativeIntegrity);
             Test("active route: both rails and all fixed roadway sockets",AsphaltCrossings);
             Test("southern route: physical asphalt and curb clearance under both rails",NativeCounterCrossingPavement);
@@ -1350,6 +1460,64 @@ namespace Panos.CityEditor
             Debug.Log($"ROUTE10_GLOBAL_CROSSING_EMBEDDED id={q.id} edge={a.edge} roadAnchor={r.point:F2} headY={a.y:F3} railCrossWeight={cv.CrossingAt(s):F4} gaugeRoadHits={asphalt}/2");
             return asphalt==2;
         }
+        // The global perpendicular section G1038 grazes the real, oblique 5.5m
+        // access crossing OSM 185967387 / KMC 190430604288 at its southern edge.
+        // Both actual crossing anchors and gauges must remain properly embedded;
+        // only the boundary section on the mapped left rail may be partial asphalt.
+        static bool ConfirmG1038CrossingEdge(CityWorld w,TramNetwork n,TramNetwork.Curve[] c,MedResult q)
+        {
+            if(q.id!="G1038@0.625"||Mathf.Abs(q.x-1074.4829f)>.02f||Mathf.Abs(q.z-2151.7615f)>.02f||
+                q.tracks==null||q.tracks.Length!=2||q.tracks[0].edge!=1445||q.tracks[1].edge!=1022||
+                Mathf.Abs(q.tracks[0].y-.10f)>.02f||Mathf.Abs(q.tracks[1].y-.10f)>.02f)return false;
+            var center=new Vector3(q.x,0,q.z);var dir=new Vector3(q.dx,0,q.dz).normalized;
+            var side=Vector3.Cross(Vector3.up,dir);
+            Vector2 XZ(Vector3 v)=>new Vector2(v.x,v.z);
+            bool Asphalt(Vector3 pos)
+            {
+                Cell(w,pos);var hits=Physics.RaycastAll(pos+Vector3.up*4,Vector3.down,8);
+                return hits.Any(v=>Hroad(w,v)&&Mathf.Abs(v.point.y-.10f)<.12f)&&
+                    !hits.Any(v=>(v.collider.name.Contains("Бордюр")||v.collider.name.Contains("Тротуар")||v.collider.name.Contains("дорожки"))&&v.point.y>.109f);
+            }
+            var anchors=new[]{new Vector2(1074.7012f,2154.832f),new Vector2(1077.1179f,2153.764f)};
+            var plan=Spec().crossings;
+            int deepHits=0,boundaryHits=0;
+            for(int i=0;i<2;i++)
+            {
+                var a=q.tracks[i];var e=n.edges[a.edge];var cv=c[a.edge];
+                if(e.route!=TramNetwork.KemerovoRoute)return false;
+                var r=e.crossings?.FirstOrDefault(v=>Vector2.Distance(v.point,anchors[i])<.04f);
+                int expectedCrossEdge=i==0?1444:1023;
+                if(r==null||Mathf.Abs(r.halfWidth-2.95f)>.02f||Mathf.Abs(r.top-.10f)>.02f||
+                    plan==null||!plan.Any(v=>v.name=="Переезд 185967387"&&v.id==expectedCrossEdge.ToString()&&
+                        Vector2.Distance(new Vector2(v.x,v.z),anchors[i])<.04f))return false;
+                var p=center+side*a.lateral;
+                float offset=Mathf.Abs(Vector2.Dot(XZ(p)-r.point,r.normal));
+                // The exact rail section is just inside the source crossing on the left,
+                // just outside it on the right, and cannot be an ordinary median shoulder.
+                if(i==0 && (offset<r.halfWidth-.40f||offset>r.halfWidth+.02f||r.Weight(p)<.9999f))return false;
+                if(i==1 && (offset<r.halfWidth-.02f||offset>r.halfWidth+.40f))return false;
+                float best=float.PositiveInfinity,s=0;
+                for(int j=1;j<cv.points.Length;j++)
+                {
+                    var u=cv.points[j-1];var v=cv.points[j]-u;var d=XZ(v);var uv=r.point-XZ(u);
+                    float t=Mathf.Clamp01(Vector2.Dot(uv,d)/Mathf.Max(.000001f,d.sqrMagnitude));
+                    float dd=(uv-d*t).sqrMagnitude;
+                    if(dd<best){best=dd;s=Mathf.Lerp(cv.distances[j-1],cv.distances[j],t);}
+                }
+                if(best>.65f*.65f||cv.CrossingAt(s)<.9999f||Mathf.Abs(cv.At(s).y+e.RailHeight-.10f)>.02f)return false;
+                var inner=cv.At(s);var cross=Vector3.Cross(Vector3.up,cv.Direction(s).normalized);
+                foreach(float gauge in new[]{-.76f,.76f})
+                {
+                    var pos=inner+cross*gauge;
+                    if(Mathf.Abs(Vector2.Dot(XZ(pos)-r.point,r.normal))>=r.halfWidth-.40f||!Asphalt(pos))return false;
+                    deepHits++;
+                }
+                if(i==0)foreach(float gauge in new[]{-.76f,.76f})if(Asphalt(p+side*gauge))boundaryHits++;
+            }
+            if(boundaryHits==0||deepHits!=4)return false;
+            Debug.Log($"ROUTE10_GLOBAL_CROSSING_EMBEDDED id={q.id} mappedRoad=185967387 boundaryGaugeHits={boundaryHits}/2 deepGaugeHits={deepHits}/4");
+            return true;
+        }
         static void CompareWholeCorridorRoads(MedReport ret,bool final,CityWorld w,TramNetwork n,TramNetwork.Curve[] c){
             bool eligible(MedResult q)=>q.tracks?.Length==2&&q.leftRoadWidth>=5.2f&&q.rightRoadWidth>=5.2f&&q.leftMargin> -8&&q.rightMargin> -8;
             var usable=ret.results.Where(eligible).ToArray();
@@ -1365,7 +1533,7 @@ namespace Panos.CityEditor
                 if(q==null||!eligible(q)){lost++;if(bad.Count<16)bad.Add($"lost previously separated physical corridor {o.id} ({o.x:F2},{o.z:F2})");continue;}
                 float oldMargin=Mathf.Min(o.leftMargin,o.rightMargin),newMargin=Mathf.Min(q.leftMargin,q.rightMargin);
                 if(oldMargin>=-.15f&&newMargin<-.35f){unsafeNew++;if(bad.Count<16)bad.Add($"new bed/road overlap {q.id} ({q.x:F2},{q.z:F2}) {oldMargin:F2}→{newMargin:F2}");}
-                if(newMargin>oldMargin+.15f)improved++;if(newMargin<oldMargin-.25f&&newMargin<-.15f){if(ConfirmG250Embedded(w,n,c,q))embedded++;else{worse++;if(bad.Count<16)bad.Add($"existing overlap worsened {q.id} ({q.x:F2},{q.z:F2}) {oldMargin:F2}→{newMargin:F2}");}}
+                if(newMargin>oldMargin+.15f)improved++;if(newMargin<oldMargin-.25f&&newMargin<-.15f){if(ConfirmG250Embedded(w,n,c,q)||ConfirmG1038CrossingEdge(w,n,c,q))embedded++;else{worse++;if(bad.Count<16)bad.Add($"existing overlap worsened {q.id} ({q.x:F2},{q.z:F2}) {oldMargin:F2}→{newMargin:F2}");}}
             }
             Debug.Log($"ROUTE10_GLOBAL_MEDIAN_ROAD_COMPARE preserved={before.results.Count(eligible)-lost} lost={lost} newOverlap={unsafeNew} worseOverlap={worse} intentionallyEmbeddedCrossing={embedded} improvedClearance={improved}");
             Assert(lost==0&&unsafeNew==0&&worse==0,string.Join("; ",bad));
