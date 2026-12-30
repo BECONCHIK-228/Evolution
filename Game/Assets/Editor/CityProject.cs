@@ -142,6 +142,12 @@ namespace Panos.CityEditor
 
         private static Texture2D BaseTexture(string name, int index)
         {
+            var upgraded=name switch{"Sidewalk"=>"Walk","Road" or "Paint-Asphalt"=>"Asphalt","Paint-Gravel"=>"Gravel",_=>null};
+            if(upgraded!=null)
+            {
+                var physical=Resources.Load<Texture2D>("Kemerovo/RoadSurfaces/"+upgraded+"-Color");
+                if(physical)return physical;
+            }
             string path = $"{Root}/{name}-Texture.asset";
             var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
             if (texture) return texture;

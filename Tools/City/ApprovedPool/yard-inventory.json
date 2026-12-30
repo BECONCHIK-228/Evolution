@@ -1,0 +1,215 @@
+{
+  "Park4K_PineSlim": {
+    "height": 5.1,
+    "radius": 1.24,
+    "seed": 60101,
+    "parts": {
+      "LOD0": {
+        "triangles": 2428,
+        "vertices": 3542,
+        "materials": [
+          "pineBark",
+          "Branches"
+        ]
+      },
+      "LOD1": {
+        "triangles": 238,
+        "vertices": 392,
+        "materials": [
+          "pineBark",
+          "Branches"
+        ]
+      }
+    }
+  },
+  "Park4K_PineBroad": {
+    "height": 5.6,
+    "radius": 2.13,
+    "seed": 60102,
+    "parts": {
+      "LOD0": {
+        "triangles": 2428,
+        "vertices": 3542,
+        "materials": [
+          "pineBark",
+          "Branches"
+        ]
+      },
+      "LOD1": {
+        "triangles": 238,
+        "vertices": 392,
+        "materials": [
+          "pineBark",
+          "Branches"
+        ]
+      }
+    }
+  },
+  "Park4K_PineSmall": {
+    "height": 2.8,
+    "radius": 1.05,
+    "seed": 60103,
+    "parts": {
+      "LOD0": {
+        "triangles": 2428,
+        "vertices": 3542,
+        "materials": [
+          "pineBark",
+          "Branches"
+        ]
+      },
+      "LOD1": {
+        "triangles": 238,
+        "vertices": 392,
+        "materials": [
+          "pineBark",
+          "Branches"
+        ]
+      }
+    }
+  },
+  "Park4K_LeafyHigh": {
+    "height": 6.4,
+    "radius": 2.12,
+    "seed": 60104,
+    "parts": {
+      "LOD0": {
+        "triangles": 1040,
+        "vertices": 1026,
+        "materials": [
+          "bark",
+          "Branches"
+        ]
+      },
+      "LOD1": {
+        "triangles": 100,
+        "vertices": 172,
+        "materials": [
+          "bark",
+          "Branches"
+        ]
+      }
+    }
+  },
+  "Park4K_LeafySmall": {
+    "height": 3.2,
+    "radius": 1.21,
+    "seed": 60105,
+    "parts": {
+      "LOD0": {
+        "triangles": 1040,
+        "vertices": 1026,
+        "materials": [
+          "bark",
+          "Branches"
+        ]
+      },
+      "LOD1": {
+        "triangles": 100,
+        "vertices": 172,
+        "materials": [
+          "bark",
+          "Branches"
+        ]
+      }
+    }
+  },
+  "Park4K_LeafyRound": {
+    "height": 4.2,
+    "radius": 2.22,
+    "seed": 60106,
+    "parts": {
+      "LOD0": {
+        "triangles": 1040,
+        "vertices": 1026,
+        "materials": [
+          "bark",
+          "Branches"
+        ]
+      },
+      "LOD1": {
+        "triangles": 100,
+        "vertices": 172,
+        "materials": [
+          "bark",
+          "Branches"
+        ]
+      }
+    }
+  },
+  "Park4K_ShrubWide": {
+    "height": 0.74,
+    "radius": 1.07,
+    "seed": 60107,
+    "parts": {
+      "LOD0": {
+        "triangles": 776,
+        "vertices": 1234,
+        "materials": [
+          "bark",
+          "Branches",
+          "foliage",
+          "leafLight",
+          "leafDark"
+        ]
+      },
+      "LOD1": {
+        "triangles": 52,
+        "vertices": 104,
+        "materials": [
+          "Branches"
+        ]
+      }
+    }
+  },
+  "Park4K_ShrubTall": {
+    "height": 1.44,
+    "radius": 0.88,
+    "seed": 60108,
+    "parts": {
+      "LOD0": {
+        "triangles": 776,
+        "vertices": 1234,
+        "materials": [
+          "bark",
+          "Branches",
+          "leafDark",
+          "foliage",
+          "leafLight"
+        ]
+      },
+      "LOD1": {
+        "triangles": 52,
+        "vertices": 104,
+        "materials": [
+          "Branches"
+        ]
+      }
+    }
+  },
+  "Park4K_ShrubLow": {
+    "height": 0.45,
+    "radius": 0.51,
+    "seed": 60109,
+    "parts": {
+      "LOD0": {
+        "triangles": 776,
+        "vertices": 1234,
+        "materials": [
+          "bark",
+          "Branches",
+          "foliage",
+          "leafLight",
+          "leafDark"
+        ]
+      },
+      "LOD1": {
+        "triangles": 52,
+        "vertices": 104,
+        "materials": [
+          "Branches"
+        ]
+      }
+    }
+  }
+}

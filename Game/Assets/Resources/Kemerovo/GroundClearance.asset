@@ -1,0 +1,2857 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8024a143b5056cab0e711887c21f992, type: 3}
+  m_Name: GroundClearance
+  m_EditorClassIdentifier: Assembly-CSharp::Panos.City.CityGroundClearance
+  stamps:
+  - center: {x: 926.749, y: 1655.9856}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.3518, y: 1656.3146}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.5517, y: 1656.3071}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.7515, y: 1656.2996}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.94415, y: 1656.2458}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.1402, y: 1656.2064}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.3372, y: 1656.1721}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.52893, y: 1656.1152}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.7192, y: 1656.0536}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.9092, y: 1655.9911}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.1062, y: 1655.9565}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.9091, y: 1655.9907}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.7167, y: 1656.0452}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.526, y: 1656.1056}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.3301, y: 1656.1458}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.1476, y: 1656.2275}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.96045, y: 1656.2982}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.7756, y: 1656.3745}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.62524, y: 1656.5065}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.8244, y: 1656.5245}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.01807, y: 1656.4745}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.20526, y: 1656.4144}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.75684, y: 1656.0171}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.8007, y: 1656.1477}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.7205, y: 1656.7471}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.85126, y: 1657.5859}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.652, y: 1657.6027}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.4527, y: 1657.6194}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.60223, y: 1657.7522}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.78284, y: 1657.8381}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.7991, y: 1658.0375}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.7316, y: 1658.2257}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.8862, y: 1658.3525}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.0798, y: 1658.4031}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.2448, y: 1658.2902}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.3687, y: 1658.1332}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.48535, y: 1657.9707}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.642, y: 1657.8464}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.79663, y: 1657.7195}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.8703, y: 1657.5336}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.0208, y: 1657.4019}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.1748, y: 1657.2742}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.3667, y: 1657.2179}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.5643, y: 1657.187}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.76196, y: 1657.1566}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.954, y: 1657.1007}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.1265, y: 1656.9996}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.305, y: 1656.9093}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.4694, y: 1656.7955}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.59045, y: 1656.6364}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.7485, y: 1656.5138}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.93115, y: 1656.4324}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.0645, y: 1656.2833}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.24115, y: 1656.1895}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.414, y: 1656.0889}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.5375, y: 1655.9315}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.65393, y: 1655.7689}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.78125, y: 1655.6963}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.6303, y: 1656.9945}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.9082, y: 1656.712}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.48346, y: 1656.2317}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 930.31665, y: 1655.6151}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 931.0211, y: 1655.0741}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 930.8214, y: 1655.0851}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 930.6238, y: 1655.1157}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 930.4264, y: 1655.1481}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 930.2294, y: 1655.1823}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 930.03235, y: 1655.2166}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.8571, y: 1655.313}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.6697, y: 1655.3828}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.52936, y: 1655.5253}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.367, y: 1655.6421}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.21106, y: 1655.7673}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.04407, y: 1655.8774}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.8817, y: 1655.9943}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.7621, y: 1656.1545}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.60364, y: 1656.2765}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.4421, y: 1656.3944}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.3033, y: 1656.4788}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 923.9444, y: 1657.444}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 923.81665, y: 1657.2902}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 923.6889, y: 1657.1362}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 923.5611, y: 1656.9824}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 923.4773, y: 1656.8008}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 923.6574, y: 1656.7139}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 923.8574, y: 1656.7137}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.05743, y: 1656.7136}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.255, y: 1656.6824}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.4544, y: 1656.6669}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.6544, y: 1656.669}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 924.8539, y: 1656.6545}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.0536, y: 1656.6649}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.2533, y: 1656.6753}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.45306, y: 1656.6849}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.64905, y: 1656.7247}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 925.84576, y: 1656.7609}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.0436, y: 1656.7902}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.24304, y: 1656.7751}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.4071, y: 1656.6608}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.5741, y: 1656.5507}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.7243, y: 1656.4186}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.87836, y: 1656.291}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.03845, y: 1656.1711}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.19934, y: 1656.0524}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.3299, y: 1655.9717}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.1827, y: 1656.9858}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.3717, y: 1657.0511}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.5607, y: 1657.1165}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.7497, y: 1657.1819}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 926.9474, y: 1657.212}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.1372, y: 1657.2749}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.33514, y: 1657.2462}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.533, y: 1657.2172}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.7329, y: 1657.211}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.9163, y: 1657.1312}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.074, y: 1657.0178}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 927.81384, y: 1656.85}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.01154, y: 1656.8196}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.2092, y: 1656.7892}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.4069, y: 1656.7589}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.5913, y: 1656.6814}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.78156, y: 1656.6196}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.9726, y: 1656.5604}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.15045, y: 1656.469}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.31384, y: 1656.3536}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.47626, y: 1656.2369}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.65967, y: 1656.1572}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 931.2107, y: 1654.9208}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 931.01105, y: 1654.9323}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 930.8289, y: 1655.0149}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 930.63873, y: 1655.0768}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 930.4604, y: 1655.1672}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 930.31036, y: 1655.2996}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 930.1499, y: 1655.419}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 930.02856, y: 1655.578}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.9111, y: 1655.7399}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.74945, y: 1655.8577}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.5991, y: 1655.9896}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.44507, y: 1656.1172}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.3145, y: 1656.2687}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.19324, y: 1656.4277}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 929.07513, y: 1656.5891}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 928.95856, y: 1656.7516}
+    radius: 0.5
+    square: 1
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 923.36896, y: 1652.3322}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 918.1671, y: 1654.7029}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 916.0493, y: 1656.0314}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 914.115, y: 1657.6151}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 916.55963, y: 1657.092}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 918.7353, y: 1655.8606}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 916.50885, y: 1654.7235}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 914.04584, y: 1655.1517}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 911.55, y: 1655.0082}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 909.2152, y: 1655.902}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 906.76575, y: 1656.4021}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 908.74677, y: 1654.8771}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 910.9424, y: 1653.6816}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 912.9986, y: 1652.2596}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 915.1511, y: 1650.9882}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 916.9274, y: 1649.9634}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 899.5701, y: 1659.7776}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 901.71747, y: 1658.4973}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 902.34845, y: 1656.0782}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 903.172, y: 1653.7178}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 900.6992, y: 1654.0856}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 899.2101, y: 1656.0938}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 898.8433, y: 1658.5667}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 901.2725, y: 1659.1573}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 918.9232, y: 1657.4192}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 917.053, y: 1657.5167}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 915.14954, y: 1659.1127}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 911.485, y: 1659.4636}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 909.20435, y: 1660.4877}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 906.73596, y: 1660.8839}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 904.24133, y: 1661.0479}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 901.75323, y: 1660.804}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 899.2542, y: 1660.7346}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 896.7862, y: 1661.1332}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 894.7899, y: 1662.6381}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 893.52954, y: 1665.117}
+    radius: 5
+    square: 0
+    width: 0
+    length: 0
+    rotation: 0
+    layers: 31
+  - center: {x: 903.799, y: 1665.6733}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 896.0888, y: 1669.8074}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 909.36035, y: 1662.7463}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 916.36304, y: 1658.8856}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 891.2015, y: 1672.4452}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 890.3631, y: 1672.9902}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 889.46423, y: 1673.4285}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 888.6361, y: 1673.989}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 881.4243, y: 1677.9331}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 880.6008, y: 1678.5004}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 879.70013, y: 1678.9348}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 878.7356, y: 1679.1989}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 877.8397, y: 1679.6432}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 876.94617, y: 1680.0922}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 876.05457, y: 1680.5449}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 875.2066, y: 1681.075}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 874.30585, y: 1681.5093}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 873.5076, y: 1682.1117}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 872.92096, y: 1682.9215}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 872.0335, y: 1683.3824}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 871.2325, y: 1683.9811}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 870.39355, y: 1684.5254}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 869.50354, y: 1684.9813}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 868.5835, y: 1685.373}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 867.68695, y: 1685.816}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 866.8516, y: 1686.3658}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 865.983, y: 1686.8612}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 865.07513, y: 1687.2806}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 864.1815, y: 1687.7294}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 863.27057, y: 1688.142}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 862.39465, y: 1688.6244}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 861.48285, y: 1689.035}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 860.5358, y: 1689.3562}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 997.19476, y: 1597.6156}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 998.05597, y: 1597.1073}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 998.87317, y: 1596.5309}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 999.71643, y: 1595.9934}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 1000.523, y: 1595.4023}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 1001.3303, y: 1594.8123}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 1002.2045, y: 1594.3267}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 1003.01465, y: 1593.7404}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 1003.82294, y: 1593.1516}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 1004.6625, y: 1592.6083}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 1003.85925, y: 1593.204}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 1003.0514, y: 1593.7933}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 1002.2111, y: 1594.3354}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 1001.4039, y: 1594.9257}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 1000.56726, y: 1595.4735}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 999.75464, y: 1596.0563}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 998.91327, y: 1596.5967}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 998.1027, y: 1597.1824}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 997.2945, y: 1597.7712}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 996.45544, y: 1598.3153}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 995.6454, y: 1598.9017}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 994.82025, y: 1599.4667}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 994.02484, y: 1600.0728}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 993.2593, y: 1600.7161}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 992.5231, y: 1601.3928}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 991.6638, y: 1601.9043}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 990.8001, y: 1602.4082}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 989.90094, y: 1602.8457}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 988.9778, y: 1603.2301}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 988.1635, y: 1603.8105}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 987.22955, y: 1604.1678}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 986.31647, y: 1604.5756}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 985.4185, y: 1605.0157}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 984.45654, y: 1605.289}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 983.8106, y: 1605.5151}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 985.2702, y: 1601.6147}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 984.6959, y: 1602.4333}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 984.0954, y: 1603.233}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 983.4868, y: 1604.0265}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 982.7891, y: 1604.7429}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 982.14154, y: 1605.5049}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 981.38293, y: 1606.1565}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 980.5954, y: 1606.7728}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 979.80164, y: 1607.3811}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 979.013, y: 1607.996}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 978.1948, y: 1608.5709}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 977.3938, y: 1609.1696}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 976.57697, y: 1609.7463}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 975.7293, y: 1610.277}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 974.87134, y: 1610.7906}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 974.0103, y: 1611.2992}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 973.1126, y: 1611.7397}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 972.2045, y: 1612.1584}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 971.3078, y: 1612.6011}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 970.35315, y: 1612.8987}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 969.42957, y: 1613.282}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 968.4863, y: 1613.6141}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 967.6286, y: 1614.1282}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 966.66705, y: 1614.4027}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 965.77045, y: 1614.8455}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 964.8759, y: 1615.2925}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 963.9698, y: 1615.7155}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 963.07556, y: 1616.1631}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 962.1815, y: 1616.6111}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 961.3219, y: 1617.1221}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 909.7266, y: 1713.1261}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 908.825, y: 1713.5587}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 907.98456, y: 1714.1006}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 907.2505, y: 1714.7797}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 906.4257, y: 1715.3451}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 905.5668, y: 1715.8572}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 904.6823, y: 1716.3239}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 903.80914, y: 1716.8113}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 902.9074, y: 1717.2435}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 902.0187, y: 1717.7019}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 901.1693, y: 1718.2297}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 900.2825, y: 1718.6919}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 899.3875, y: 1719.1381}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 898.495, y: 1719.5891}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 897.5979, y: 1720.0309}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 896.7243, y: 1720.5175}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 895.87555, y: 1721.0463}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 895.05426, y: 1721.6168}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 894.2237, y: 1722.1737}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 893.3845, y: 1722.7175}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 892.5534, y: 1723.2737}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 891.67914, y: 1723.7592}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 890.8248, y: 1724.2789}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 889.94934, y: 1724.7621}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 889.10004, y: 1725.2899}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 888.2227, y: 1725.7673}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 880.2342, y: 1730.0964}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 879.4974, y: 1730.7725}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 878.60767, y: 1731.229}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 877.7142, y: 1731.6781}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 877.59357, y: 1732.6708}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 878.02234, y: 1733.5742}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 877.28827, y: 1732.2007}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 877.8973, y: 1733.7964}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 877.82324, y: 1733.5477}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 877.6841, y: 1733.1494}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 926.08136, y: 1686.8469}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 926.0329, y: 1687.8457}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 926.01794, y: 1688.8456}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 62
+    layers: 31
+  - center: {x: 925.60254, y: 1689.2583}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 99
+    layers: 31
+  - center: {x: 703.80035, y: 1784.1396}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 77
+    layers: 31
+  - center: {x: 701.0099, y: 1786.5751}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 77
+    layers: 31
+  - center: {x: 700.87305, y: 1786.4648}
+    radius: 5
+    square: 1
+    width: 4
+    length: 10
+    rotation: 77
+    layers: 31
+  - center: {x: 898.22906, y: 1662.3923}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: 0
+    layers: 31
+  - center: {x: 892.5336, y: 1659.9508}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -27
+    layers: 31
+  - center: {x: 894.7728, y: 1658.6302}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -27
+    layers: 31
+  - center: {x: 905.17664, y: 1653.0641}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -27
+    layers: 31
+  - center: {x: 913.2137, y: 1648.8892}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -27
+    layers: 31
+  - center: {x: 919.21643, y: 1645.6907}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 917.89154, y: 1646.3542}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 926.3905, y: 1653.1876}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 926.37134, y: 1653.4536}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 923.057, y: 1655.2605}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 923.13226, y: 1655.3}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 927.0762, y: 1653.226}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 730.18097, y: 1764.1146}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 728.5262, y: 1756.2131}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 733.7058, y: 1761.5278}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 729.54156, y: 1754.0867}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 727.0723, y: 1754.4777}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 728.3709, y: 1756.6139}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 729.004, y: 1759.0323}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 727.0261, y: 1757.5034}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 725.7852, y: 1755.3331}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 726.21893, y: 1757.7952}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 727.7168, y: 1759.7968}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 734.6747, y: 1763.2751}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 733.4295, y: 1765.443}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 734.4831, y: 1765.1267}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 734.446, y: 1764.2865}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 734.833, y: 1763.7664}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 734.7225, y: 1764.239}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 734.817, y: 1764.0334}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 734.75336, y: 1764.5782}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 734.7057, y: 1764.8558}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 733.66864, y: 1766.1609}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 731.61975, y: 1767.2742}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 728.5479, y: 1766.4447}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 728.87164, y: 1766.7969}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 729.1184, y: 1766.8713}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 729.26, y: 1767.0529}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 729.4099, y: 1767.1254}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 729.4706, y: 1767.1437}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 729.56384, y: 1767.1439}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 729.6244, y: 1767.1621}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 729.7999, y: 1767.2697}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 729.86, y: 1767.2876}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 730.0068, y: 1767.3588}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 730.06635, y: 1767.3765}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 730.12573, y: 1767.3943}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 730.223, y: 1767.3414}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 730.4919, y: 1767.3948}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 730.5242, y: 1767.3773}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 730.68567, y: 1767.2896}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 730.93787, y: 1767.2021}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 730.964, y: 1767.2373}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 731.08057, y: 1767.2728}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 731.1967, y: 1767.3081}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 731.28674, y: 1767.3085}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 728.3736, y: 1751.3373}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 730.62024, y: 1755.686}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 724.19354, y: 1753.2681}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 722.1639, y: 1754.6273}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 724.2228, y: 1758.7986}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 839.5432, y: 1878.5443}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 838.1661, y: 1880.2595}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 838.95996, y: 1882.6301}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 840.4231, y: 1884.6572}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 842.2653, y: 1886.3472}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 844.73724, y: 1886.7207}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 847.2152, y: 1886.3895}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 849.1266, y: 1884.7781}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 850.70703, y: 1882.8411}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 851.7269, y: 1880.5586}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 852.19446, y: 1878.1027}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 852.0168, y: 1875.609}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 850.51825, y: 1873.6079}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 848.0381, y: 1873.2935}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 845.5752, y: 1873.7224}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 843.58966, y: 1875.2415}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 841.8617, y: 1877.0481}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 840.4189, y: 1879.0897}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 842.79614, y: 1880.3807}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 844.11365, y: 1886.4663}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 838.41614, y: 1886.5956}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 840.1526, y: 1888.1199}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 840.0759, y: 1888.0369}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 839.48315, y: 1883.6497}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31
+  - center: {x: 839.3467, y: 1883.5997}
+    radius: 5
+    square: 1
+    width: 10
+    length: 10
+    rotation: -28
+    layers: 31

@@ -349,6 +349,7 @@ namespace Panos.City
             var original=Roads.Find(r=>r.Id==road.Id)??road;
             var gaps=Junctions(original,path);
             Route10LegacyGaugeGap(road,path,gaps);
+            DkJunctionGap(road,path,length,gaps);
             bool shared=LogovoeShared(way);
             bool bridge=LogovoeBridge(way);
             bool shakhterov=ShakhterovSouth(way);

@@ -12,6 +12,7 @@ namespace Panos.CityEditor
     {
         private static readonly (string kind, string title, int category)[] Defaults =
         {
+            ("YardBalance","Балансир",1),("YardSteps","Бревно и ступени",1),("YardBars","Рукоход",1),
             ("Bench","Скамейка",1), ("Bin","Урна",1), ("Swing","Качели",1),
             ("Lamp","Фонарь",2), ("Fence","Ограда",2), ("Stop","Остановка",2),
             ("Sign","Знак",2), ("Signal","Светофор",2), ("Birch","Берёза",3),
@@ -54,13 +55,13 @@ namespace Panos.CityEditor
         }
         private static readonly (string path, string[] kinds)[] PlantBrushes =
         {
-            ("4K · Сосны/Смесь", new[] { "Park4K_PineYoung","Park4K_PineTall" }),
+            ("4K · Сосны/Смесь", new[] { "Park4K_PineYoung","Park4K_PineTall","Park4K_PineSlim","Park4K_PineBroad","Park4K_PineSmall" }),
             ("4K · Сосны/4 м", new[] { "Park4K_PineYoung" }),
             ("4K · Сосны/6 м", new[] { "Park4K_PineTall" }),
-            ("4K · Лиственные/Смесь", new[] { "Park4K_Leafy","Park4K_LeafyWide" }),
+            ("4K · Лиственные/Смесь", new[] { "Park4K_Leafy","Park4K_LeafyWide","Park4K_LeafySmall","Park4K_LeafyHigh","Park4K_LeafyRound" }),
             ("4K · Лиственные/4,5 м", new[] { "Park4K_Leafy" }),
             ("4K · Лиственные/5 м", new[] { "Park4K_LeafyWide" }),
-            ("4K · Кусты/Смесь", new[] { "Park4K_Shrub","Park4K_Hedge" }),
+            ("4K · Кусты/Смесь", new[] { "Park4K_Shrub","Park4K_Hedge","Park4K_ShrubWide","Park4K_ShrubTall","Park4K_ShrubLow" }),
             ("4K · Кусты/Куст", new[] { "Park4K_Shrub" }),
             ("4K · Кусты/Изгородь", new[] { "Park4K_Hedge" }),
             ("4K · Кусты/Бордовая изгородь", new[] { "Park4K_HedgeBurgundy" }),
@@ -282,6 +283,7 @@ namespace Panos.CityEditor
             else category = EditorGUILayout.Popup("Раздел", Mathf.Clamp(category, 0, Categories.Length - 1), Categories);
             snapProps = EditorGUILayout.Toggle("Привязка к сетке 1 м", snapProps);
             snapNeighbors = EditorGUILayout.Toggle("Привязка к объектам", snapNeighbors);
+            if(CityApprovedPool.Coverage(propKind))yardSnap=EditorGUILayout.Toggle(new GUIContent("Стыковать плитки","Подведи курсор к кромке. Cmd или Ctrl временно отключает привязки."),yardSnap);
             lineProps = EditorGUILayout.Toggle("Ряд по двум точкам", lineProps);
             if (lineProps)
                 spacing = EditorGUILayout.Slider("Шаг, м", spacing, .5f, 30);
@@ -395,6 +397,7 @@ namespace Panos.CityEditor
             if (!erasePlants)
             {
                 string kind = PlantBrushes[plant].kinds[0];
+                if(CityApprovedPool.Plant(kind))PlantVariationPanel();
                 if (DefaultPlantDensity(kind) == 0)
                     density = EditorGUILayout.Slider("Штук на 100 м²", density * 100, .5f, 25) / 100;
                 else if (CityChunk.Lawn(kind))
@@ -577,6 +580,7 @@ namespace Panos.CityEditor
                     continue;
                 obj.SetPositionAndRotation(p.position, p.Rotation);
                 obj.localScale = p.Size;
+                CityRoadSurfaceMaterials.ScaleKitSurface(obj,p);
                 if (old != tile && world.LoadedChunk(tile))
                 {
                     chunk.Props.Remove(p.id);
@@ -595,6 +599,7 @@ namespace Panos.CityEditor
                 prop.id = Guid.NewGuid().ToString("N");
             world.Street.props.Add(prop);
             world.LoadedChunk(tile)?.SpawnProp(prop);
+            if((CityApprovedPool.Coverage(prop.kind)||CityRoadKit.SurfaceLayer(prop.kind)!=0)&&Resources.Load<CityGroundClearance>(CityGroundClearance.Resource))dirtyCells.Add(tile);
         }
 
         private Vector3 SnapPoint(Vector3 point, bool moving)
@@ -648,15 +653,62 @@ namespace Panos.CityEditor
                 var name = hit.collider.name;
                 if ((name == "Поверхность" && !CityRoadKit.IsDeck(kind)) ||
                     (name is "Дорожное полотно" or "Тротуары и дорожки" or "Ручное покрытие" or "Бордюры") ||
+                    name.StartsWith("Двор · ",System.StringComparison.Ordinal)&&name!="Двор · Ограда" ||
                     name.StartsWith("Бордюры · ",System.StringComparison.Ordinal))
                     point.y = Mathf.Max(point.y, hit.point.y);
             }
             return point;
         }
 
-        private void StampProps(Vector3 point)
+        private bool SnapParkWalk(string kind,ref Vector3 point,out float angle)
         {
-            point = SnapPoint(point, false);
+            angle=stampYaw;
+            if(!yardSnap||!CityApprovedPool.TryEntry(kind,out var next)||next.Plant)return false;
+            float best=magnet*magnet;
+            bool found=false;
+            var target=point;
+            foreach(var p in world.Street.props)
+            {
+                if(!CityApprovedPool.TryEntry(p.kind,out var other)||other.Plant||p.tilt!=0||p.roll!=0||!string.IsNullOrEmpty(p.variant))continue;
+                for(int axis=0;axis<2;axis++)
+                {
+                    float oldHalf=axis==0?other.Step*Mathf.Abs(p.Size.x)*.5f:other.Radius*Mathf.Abs(p.Size.z);
+                    float newHalf=(axis==0?next.Step*.5f:next.Radius)*stampScale;
+                    var dir=p.Rotation*(axis==0?Vector3.right:Vector3.forward);
+                    var offset=dir*(oldHalf+newHalf);
+                    for(int sign=-1;sign<=1;sign+=2)
+                    {
+                        var candidate=p.position+offset*sign;
+                        candidate.y+=other.Height*p.Size.y-next.Height*stampScale;
+                        var delta=candidate-target;delta.y=0;
+                        var seam=p.position+dir*(oldHalf*sign)-target;seam.y=0;
+                        float priority=Mathf.Min(delta.sqrMagnitude,seam.sqrMagnitude);
+                        if(priority>best)continue;
+                        best=priority;angle=p.yaw;point=candidate;found=true;
+                    }
+                }
+            }
+            return found;
+        }
+
+        private bool ParkPlacement(string kind,ref Vector3 point,bool bypass,out float angle)
+        {
+            angle=stampYaw;
+            if(bypass)return false;
+            if(SnapParkWalk(kind,ref point,out angle))return true;
+            point=SnapPoint(point,false);return false;
+        }
+
+        private bool ResolveStampPoint(ref Vector3 point,bool bypass,out float angle)
+        {
+            if(!propPaste&&!randomKind&&!lineProps&&CityApprovedPool.Coverage(propKind))
+                return ParkPlacement(propKind,ref point,bypass,out angle);
+            point=SnapPoint(point,false);angle=stampYaw;return false;
+        }
+
+        private void StampProps(Vector3 point,bool bypass=false)
+        {
+            bool snapped=ResolveStampPoint(ref point,bypass,out float parkYaw);
             var batch = new List<Prop>();
             if (propPaste)
             {
@@ -703,7 +755,7 @@ namespace Panos.CityEditor
                         layer = activeLayer,
                         caption = kind == "Board" ? caption : null,
                         tint = letterColor,
-                        yaw = stampYaw + (length > 0 ? LineYaw(kind, delta) : 0)
+                        yaw = snapped?parkYaw:stampYaw + (length > 0 ? LineYaw(kind, delta) : 0)
                     });
                 }
             }
@@ -714,7 +766,8 @@ namespace Panos.CityEditor
             Physics.SyncTransforms();
             foreach (var p in batch)
             {
-                p.position = OnSurface(p.position, p.kind) + Vector3.up * p.elevation;
+                if(snapped)p.elevation=p.position.y-OnSurface(p.position,p.kind).y;
+                else p.position = OnSurface(p.position, p.kind) + Vector3.up * p.elevation;
                 AddProp(p);
                 selectedProps.Add(p.id);
             }
@@ -1060,6 +1113,8 @@ namespace Panos.CityEditor
                     float width = .63f + Rand() * .37f;
                     candidate.stretch = new Vector3(width, 1, width);
                 }
+                if(CityApprovedPool.Plant(candidate.kind)&&plantVariation>0)
+                    candidate.stretch=VariationSize(Rand(),Rand(),Rand());
                 var shape = Shape(candidate);
                 if (!strokeSpace.Add(p, shape)) continue;
                 TakePlant(pick);
@@ -1207,7 +1262,21 @@ namespace Panos.CityEditor
                 if (mode == Mode.Plants)
                     Handles.DrawWireDisc(point, Vector3.up, vegetationRadius);
                 else if (propPaste || propKind != null)
-                    Handles.DrawWireDisc(point, Vector3.up, .6f);
+                {
+                    if(!propPaste&&!lineProps&&!randomKind&&CityApprovedPool.TryEntry(propKind,out var coverage)&&!coverage.Plant)
+                    {
+                        bool joined=ResolveStampPoint(ref point,e.command||e.control,out float angle);
+                        if(joined)Handles.color=Color.green;
+                        else point=OnSurface(point,propKind);
+                        var rot=Quaternion.Euler(0,angle,0);
+                        var u=rot*Vector3.right*(coverage.Step*.5f*stampScale);
+                        var v=rot*Vector3.forward*(coverage.Radius*stampScale);
+                        var centre=point+Vector3.up*(coverage.Height*stampScale+.009f);
+                        yardOutline[0]=centre-u-v;yardOutline[1]=centre-u+v;yardOutline[2]=centre+u+v;yardOutline[3]=centre+u-v;
+                        Handles.DrawSolidRectangleWithOutline(yardOutline,new Color(0,.8f,.85f,.2f),Handles.color);
+                    }
+                    else Handles.DrawWireDisc(point,Vector3.up,.6f);
+                }
                 if (lineProps && lineStart.HasValue)
                     Handles.DrawDottedLine(lineStart.Value, point, 4);
             }
@@ -1220,7 +1289,7 @@ namespace Panos.CityEditor
             else if (e.type == EventType.MouseDown)
             {
                 if (propPaste || propKind != null)
-                    StampProps(point);
+                    StampProps(point,e.command||e.control);
             }
             else
                 return;

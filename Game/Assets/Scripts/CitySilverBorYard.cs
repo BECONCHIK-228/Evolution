@@ -160,7 +160,7 @@ namespace Panos.City {
           mesh.vertices=p.vertices;mesh.uv=p.uv;mesh.triangles=p.triangles;mesh.RecalculateBounds();if(!phys)mesh.RecalculateNormals();
           var o=new GameObject(p.name){hideFlags=HideFlags.DontSave|HideFlags.NotEditable};o.transform.SetParent(root.transform,false);
           if(!phys) {
-            o.AddComponent<MeshFilter>().sharedMesh=mesh;var ren=o.AddComponent<MeshRenderer>();
+            AttachStageMesh(o,mesh,p);var ren=o.AddComponent<MeshRenderer>();
             if(p.material=="Walk"||p.material=="CourtWalk"||p.material=="Entry") {
               ren.sharedMaterial=p.material=="Walk"?approvedWalk:p.material=="CourtWalk"?approvedCourt:approvedEntry;
               if(p.road)ren.shadowCastingMode=ShadowCastingMode.Off;

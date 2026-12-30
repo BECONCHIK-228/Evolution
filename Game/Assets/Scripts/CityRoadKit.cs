@@ -17,6 +17,17 @@ namespace Panos.City
         public const string PropPrefix = ResourceFolder + "/";
         public static bool IsProp(string key) => key != null && key.StartsWith(PropPrefix, StringComparison.Ordinal);
 
+        public static CityGroundClearance.Layer SurfaceLayer(string kind)=>kind switch
+        {
+            "RoadKit/Road2" or "RoadKit/Road3" or "RoadKit/RoadLane" or "RoadKit/Driveway" or "RoadKit/GravelShoulder"=>CityGroundClearance.Layer.Roads,
+            "RoadKit/Sidewalk" or "RoadKit/Ramp"=>CityGroundClearance.Layer.Walks,
+            "RoadKit/Verge"=>CityGroundClearance.Layer.Paint,
+            "RoadKit/Curb" or "RoadKit/Gutter"=>CityGroundClearance.Layer.Curbs,
+            "RoadKit/LaneDash" or "RoadKit/EdgeLine" or "RoadKit/StopLine" or "RoadKit/Zebra" or
+            "RoadKit/ArrowLeft" or "RoadKit/ArrowRight" or "RoadKit/ArrowStraight"=>CityGroundClearance.Layer.Markings,
+            _=>0
+        };
+
         public static bool IsDeck(string kind) => kind is "RoadKit/Road2" or "RoadKit/Road3" or "RoadKit/RoadLane" or
                     "RoadKit/Driveway" or "RoadKit/Sidewalk" or "RoadKit/Verge" or
                     "RoadKit/Ramp" or "RoadKit/TramBed" or "RoadKit/GravelShoulder";
@@ -59,8 +70,10 @@ namespace Panos.City
             {
                 var obj=GameObject.CreatePrimitive(type);obj.name=name;obj.transform.SetParent(root.transform,false);
                 obj.transform.SetLocalPositionAndRotation(position,rotation);obj.transform.localScale=scale;
-                var rend=obj.GetComponent<MeshRenderer>(); rend.sharedMaterial=resolver!=null?resolver(style):palette[PaletteIndex(style)];
-                if(resolver==null)
+                var rend=obj.GetComponent<MeshRenderer>();
+                var surface=CityRoadSurfaceMaterials.ForKitPart(kind,name);
+                rend.sharedMaterial=surface?surface:resolver!=null?resolver(style):palette[PaletteIndex(style)];
+                if(resolver==null&&!surface)
                 {
                     var props=new MaterialPropertyBlock(); props.SetColor("_BaseColor",Tint(style));rend.SetPropertyBlock(props);
                 }

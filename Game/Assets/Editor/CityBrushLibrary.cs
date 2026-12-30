@@ -139,8 +139,16 @@ namespace Panos.CityEditor
                 DragAndDrop.AcceptDrag();
                 ResetPropTool();
                 float elevation = DefaultElevation(key);
-                var position = OnSurface(SnapPoint(point.Value, false), key) + Vector3.up * elevation;
-                PlaceBatch(new(){new CityOverrides.Prop{kind=key,position=position,elevation=elevation,scale=stampScale,yaw=stampYaw,
+                var position=point.Value;
+                float angle=stampYaw;
+                bool snapped=CityApprovedPool.Coverage(key)&&ParkPlacement(key,ref position,input.command||input.control,out angle);
+                if(snapped)elevation=position.y-OnSurface(position,key).y;
+                else
+                {
+                    if(!CityApprovedPool.Coverage(key))position=SnapPoint(position,false);
+                    position=OnSurface(position,key)+Vector3.up*elevation;
+                }
+                PlaceBatch(new(){new CityOverrides.Prop{kind=key,position=position,elevation=elevation,scale=stampScale,yaw=angle,
                     caption=key=="Board"?caption:null,tint=letterColor}});
             }
             input.Use();

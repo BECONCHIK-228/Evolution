@@ -1,0 +1,407 @@
+[
+  {
+    "id": "89918255104",
+    "address": "улица Авроры 10",
+    "name": "Aurora10_Residential",
+    "pivot": {
+      "x": 928.9298095703125,
+      "z": 2306.83984375
+    },
+    "modelHeight": 0,
+    "expectedHeight": 30.82,
+    "blenderModel": true,
+    "modelScale": [
+      1,
+      1
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "kind": "residential",
+    "fbx": "Assets/City/Buildings/AuroraEastNorth/Aurora10_Residential.fbx",
+    "prefab": "Assets/City/Buildings/AuroraEastNorth/Aurora10_Residential.prefab",
+    "blend": "blend/Aurora10_Residential.blend",
+    "renderNodes": [
+      "LOD0",
+      "LOD1"
+    ],
+    "colliders": [
+      "COL_Body"
+    ],
+    "materials": {
+      "AuroraNorthFacade": "Assets/City/Buildings/AuroraEastNorth/Textures/AuroraNorthFacade.png"
+    },
+    "triangles": [
+      34242,
+      7438,
+      604
+    ],
+    "footprintXZ": [
+      [
+        -11.783498764038086,
+        54.98094940185547
+      ],
+      [
+        -47.213035583496094,
+        -9.762763977050781
+      ],
+      [
+        -40.21944808959961,
+        -19.236095428466797
+      ],
+      [
+        34.40199661254883,
+        -57.90866470336914
+      ],
+      [
+        47.213035583496094,
+        -33.22901916503906
+      ],
+      [
+        32.15089797973633,
+        -25.414356231689453
+      ],
+      [
+        28.375877380371094,
+        -32.68355178833008
+      ],
+      [
+        -26.16904067993164,
+        -4.386007785797119
+      ],
+      [
+        -2.317495107650757,
+        41.555755615234375
+      ],
+      [
+        36.48236846923828,
+        21.429100036621094
+      ],
+      [
+        44.27901840209961,
+        36.4461669921875
+      ],
+      [
+        2.8865935802459717,
+        57.90866470336914
+      ]
+    ],
+    "entranceFacades": [
+      {
+        "edge": 10,
+        "fraction": 0.24498,
+        "entrance": 1
+      },
+      {
+        "edge": 6,
+        "fraction": 0.04801,
+        "entrance": 10
+      },
+      {
+        "edge": 10,
+        "fraction": 0.69218,
+        "entrance": 2
+      },
+      {
+        "edge": 7,
+        "fraction": 0.94301,
+        "entrance": 3
+      },
+      {
+        "edge": 7,
+        "fraction": 0.66559,
+        "entrance": 4
+      },
+      {
+        "edge": 7,
+        "fraction": 0.25266,
+        "entrance": 5
+      },
+      {
+        "edge": 7,
+        "fraction": 0.05699,
+        "entrance": 6
+      },
+      {
+        "edge": 6,
+        "fraction": 0.84345,
+        "entrance": 7
+      },
+      {
+        "edge": 6,
+        "fraction": 0.50412,
+        "entrance": 8
+      },
+      {
+        "edge": 6,
+        "fraction": 0.16085,
+        "entrance": 9
+      }
+    ]
+  },
+  {
+    "id": "89918284800",
+    "address": "улица Авроры 14",
+    "name": "Aurora14_Residential",
+    "pivot": {
+      "x": 1035.1235790252686,
+      "z": 2452.3851623535156
+    },
+    "modelHeight": 0,
+    "expectedHeight": 30.97,
+    "blenderModel": true,
+    "modelScale": [
+      1,
+      1
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "kind": "residential",
+    "fbx": "Assets/City/Buildings/AuroraEastNorth/Aurora14_Residential.fbx",
+    "prefab": "Assets/City/Buildings/AuroraEastNorth/Aurora14_Residential.prefab",
+    "blend": "blend/Aurora14_Residential.blend",
+    "renderNodes": [
+      "LOD0",
+      "LOD1"
+    ],
+    "colliders": [
+      "COL_Body"
+    ],
+    "materials": {
+      "AuroraNorthFacade": "Assets/City/Buildings/AuroraEastNorth/Textures/AuroraNorthFacade.png"
+    },
+    "triangles": [
+      28316,
+      7250,
+      708
+    ],
+    "footprintXZ": [
+      [
+        -62.224586486816406,
+        9.823989868164062
+      ],
+      [
+        -48.572547912597656,
+        2.666114091873169
+      ],
+      [
+        -34.36405944824219,
+        29.716873168945312
+      ],
+      [
+        44.00711441040039,
+        -11.38247013092041
+      ],
+      [
+        29.286436080932617,
+        -39.412845611572266
+      ],
+      [
+        42.597015380859375,
+        -46.392608642578125
+      ],
+      [
+        62.224586486816406,
+        -9.011354446411133
+      ],
+      [
+        47.213035583496094,
+        -1.141029953956604
+      ],
+      [
+        48.80018615722656,
+        1.8980059623718262
+      ],
+      [
+        -25.73273277282715,
+        40.99359130859375
+      ],
+      [
+        -27.23135757446289,
+        38.12153244018555
+      ],
+      [
+        -43.01435470581055,
+        46.392608642578125
+      ]
+    ],
+    "entranceFacades": [
+      {
+        "edge": 1,
+        "fraction": 0.4125,
+        "entrance": 1
+      },
+      {
+        "edge": 1,
+        "fraction": 0.96,
+        "entrance": 2
+      },
+      {
+        "edge": 8,
+        "fraction": 0.8546,
+        "entrance": 3
+      },
+      {
+        "edge": 2,
+        "fraction": 0.3786,
+        "entrance": 4
+      },
+      {
+        "edge": 8,
+        "fraction": 0.625,
+        "entrance": 4
+      },
+      {
+        "edge": 2,
+        "fraction": 0.5969,
+        "entrance": 5
+      },
+      {
+        "edge": 8,
+        "fraction": 0.4015,
+        "entrance": 5
+      },
+      {
+        "edge": 2,
+        "fraction": 0.8095,
+        "entrance": 6
+      },
+      {
+        "edge": 8,
+        "fraction": 0.1779,
+        "entrance": 6
+      },
+      {
+        "edge": 3,
+        "fraction": 0.04,
+        "entrance": 7
+      },
+      {
+        "edge": 3,
+        "fraction": 0.6258,
+        "entrance": 8
+      }
+    ]
+  },
+  {
+    "id": "89918263296",
+    "address": "улица Авроры 10А",
+    "name": "Aurora10A_Kindergarten238",
+    "pivot": {
+      "x": 984.9638671875,
+      "z": 2401.7178649902344
+    },
+    "modelHeight": 0,
+    "expectedHeight": 8.49,
+    "blenderModel": true,
+    "modelScale": [
+      1,
+      1
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "kind": "public building",
+    "fbx": "Assets/City/Buildings/AuroraEastNorth/Aurora10A_Kindergarten238.fbx",
+    "prefab": "Assets/City/Buildings/AuroraEastNorth/Aurora10A_Kindergarten238.prefab",
+    "blend": "blend/Aurora10A_Kindergarten238.blend",
+    "renderNodes": [
+      "LOD0",
+      "LOD1"
+    ],
+    "colliders": [
+      "COL_Body"
+    ],
+    "materials": {
+      "AuroraNorthFacade": "Assets/City/Buildings/AuroraEastNorth/Textures/AuroraNorthFacade.png"
+    },
+    "triangles": [
+      4391,
+      915,
+      72
+    ],
+    "footprintXZ": [
+      [
+        -32.748451232910156,
+        -11.866711616516113
+      ],
+      [
+        -11.685486793518066,
+        -11.376903533935547
+      ],
+      [
+        -11.268148422241211,
+        -28.943199157714844
+      ],
+      [
+        8.852642059326172,
+        -28.475656509399414
+      ],
+      [
+        8.264573097229004,
+        -3.5622398853302
+      ],
+      [
+        11.691810607910156,
+        -3.473184108734131
+      ],
+      [
+        11.8435697555542,
+        -9.918611526489258
+      ],
+      [
+        33.20372772216797,
+        -9.417672157287598
+      ],
+      [
+        32.6915397644043,
+        12.234067916870117
+      ],
+      [
+        10.920365333557129,
+        11.710864067077637
+      ],
+      [
+        11.103741645812988,
+        3.8739359378814697
+      ],
+      [
+        8.100167274475098,
+        3.8071439266204834
+      ],
+      [
+        7.505775451660156,
+        28.943199157714844
+      ],
+      [
+        -12.988089561462402,
+        28.453392028808594
+      ],
+      [
+        -12.501194953918457,
+        7.892588138580322
+      ],
+      [
+        -33.20372772216797,
+        7.402780055999756
+      ]
+    ],
+    "entranceFacades": [
+      {
+        "edge": 7,
+        "fraction": 0.44,
+        "entrance": 1
+      }
+    ]
+  }
+]

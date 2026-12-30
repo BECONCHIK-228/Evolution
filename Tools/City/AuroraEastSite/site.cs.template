@@ -1,0 +1,90 @@
+// Aurora east: a local addition to two existing streamed cells; no changes to routes, road graphs, buildings or school.
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+namespace Panos.City {
+  public sealed partial class CityChunk {
+    public bool AuroraEastSiteActive {get; private set;}
+    private static readonly StageReadCacheEntry[] auroraEastCaches=new StageReadCacheEntry[2];
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ClearAuroraEastCaches(){auroraEastCaches[0]=auroraEastCaches[1]=null;}
+    private static readonly HashSet<string> auroraEastFootprints=new(){__IDS__};
+    private static readonly (int cell,string kind,float x,float z,float yaw,float scale)[] auroraEastPlants={
+__PLANTS__
+    };
+    public const string AuroraEastSitePreference="Panos.AuroraEastSite.Show";
+    private void BuildAuroraEastSite(Material[] palette,PhysicsMaterial[] physics,bool collision) {
+      AuroraEastSiteActive=false;if(Cell.y!=2||Cell.x<0||Cell.x>1)return;
+#if UNITY_EDITOR
+      if(!UnityEditor.EditorPrefs.GetBool(AuroraEastSitePreference,true))return;
+#endif
+      // An intentional future replacement of a building footprint takes precedence over this site plan.
+      if(overrides)foreach(var h in overrides.buildings)if(auroraEastFootprints.Contains(h.id)&&
+       (h.deleted||h.copy!=null||h.offset.sqrMagnitude>.001f||Mathf.Abs(h.rotationY)>.05f||
+        (h.outline!=null&&h.outline.Length>0)||(h.modelScale.x>0&&Mathf.Abs(h.modelScale.x-1)>.003f)||
+        (h.modelScale.y>0&&Mathf.Abs(h.modelScale.y-1)>.003f)))return;
+      var asset=Resources.Load<TextAsset>("Kemerovo/AuroraEastSite_"+Cell.x+"_2");
+      var walk=Resources.Load<Material>("Kemerovo/ApprovedWalks/Walk");
+      var court=Resources.Load<Material>("Kemerovo/ApprovedWalks/CourtWalk");
+      var entry=Resources.Load<Material>("Kemerovo/ApprovedWalks/Entry");
+      var grain=Resources.Load<Texture2D>("Kemerovo/Q7684GroundGrain");
+      if(!asset||!walk||!court||!entry||!grain)return;
+      GameObject root=null;var created=new List<Mesh>();
+      try {
+        StagePart[] parts=ReadHeavyStage(asset,ref auroraEastCaches[Cell.x]);
+        root=new GameObject("Аврора Восток · дворы и больничный сад"){hideFlags=HideFlags.DontSave};
+        root.transform.SetParent(transform,false);
+        foreach(var p in parts){
+          bool phy=p.material=="PhysicsOnly";if(phy&&!collision)continue;
+          var o=new GameObject(p.name){hideFlags=HideFlags.DontSave|HideFlags.NotEditable};o.transform.SetParent(root.transform,false);
+          var m=new Mesh{name=p.name,indexFormat=p.vertices.Length>65535?IndexFormat.UInt32:IndexFormat.UInt16};created.Add(m);
+          m.vertices=p.vertices;if(!phy)m.uv=p.uv;m.triangles=p.triangles;m.RecalculateBounds();
+          if(!phy){
+            m.RecalculateNormals();
+            o.AddComponent<MeshFilter>().sharedMesh=m; // AURORA_EAST_GROUND_HOOK
+            var ren=o.AddComponent<MeshRenderer>();
+            if(p.material is "Walk" or "CourtWalk" or "PavedEntry")ren.sharedMaterial=p.material=="Walk"?walk:p.material=="CourtWalk"?court:entry;
+            else{
+              var (idx,tint)=p.material switch{
+                "Sand"=>(2,new Color(.76f,.68f,.47f)),
+                "FineGravel"=>(2,new Color(.59f,.55f,.46f)),
+                "RubberDark"=>(3,new Color(.42f,.29f,.26f)),
+                "Deck"=>(2,new Color(.55f,.50f,.42f)),
+                "GardenTimber"=>(4,new Color(.80f,.66f,.45f)),
+                "BenchMetal"=>(4,new Color(.23f,.27f,.26f)),
+                "BenchWood"=>(4,new Color(.71f,.49f,.23f)),
+                "MetalGarden"=>(4,new Color(.22f,.28f,.26f)),
+                "MetalOlive"=>(4,new Color(.21f,.31f,.24f)),
+                "CherryRoof"=>(4,new Color(.51f,.20f,.17f)),
+                _=>StageMaterial(p.material)};
+              ren.sharedMaterial=palette[idx];var props=MaterialProperties(ren.sharedMaterial);props.SetColor("_BaseColor",tint);
+              if(p.material is "Sand" or "RubberDark" or "FineGravel"){props.SetTexture("_BaseMap",grain);props.SetVector("_BaseMap_ST",new Vector4(2.4f,2.4f,0,0));}
+              CityStageMaterialCache.Apply(root,ren,props,palette);
+            }
+            if(p.material is "Road" or "Walk" or "CourtWalk" or "PavedEntry" or "Paint" or "Sand" or "FineGravel" or "RubberDark")ren.shadowCastingMode=ShadowCastingMode.Off;
+          }
+          if(collision&&p.solid){var c=o.AddComponent<MeshCollider>();c.sharedMesh=m;c.sharedMaterial=physics[p.material=="Sand"||p.material=="FineGravel"?1:2];}
+        }
+        var prefabs=new Dictionary<string,GameObject>();var manual=new List<Vector2>();if(overrides)foreach(var p in overrides.props)if(Vegetation(p.kind))manual.Add(new Vector2(p.position.x,p.position.z));
+        foreach(var p in auroraEastPlants)if(p.cell==Cell.x){
+          var lp=new Vector3(p.x,0,p.z);var world=transform.TransformPoint(lp);bool duplicate=false;
+          foreach(var mp in manual)if((mp-new Vector2(world.x,world.z)).sqrMagnitude<5.76f){duplicate=true;break;}
+          if(duplicate)continue;
+          if(!prefabs.TryGetValue(p.kind,out var prefab)){
+            if(!CityApprovedPool.Plant(p.kind))throw new InvalidOperationException(p.kind);
+            prefab=Resources.Load<GameObject>("Street/"+p.kind); if(!prefab)throw new InvalidOperationException(p.kind);prefabs.Add(p.kind,prefab);
+          }
+          var obj=Instantiate(prefab,root.transform,false);obj.name=p.kind;
+          obj.transform.SetLocalPositionAndRotation(lp,Quaternion.Euler(0,p.yaw,0));obj.transform.localScale=Vector3.one*p.scale;
+          if(!collision)foreach(var col in obj.GetComponentsInChildren<Collider>(true))col.enabled=false;
+        }
+        ownedMeshes.AddRange(created);AuroraEastSiteActive=true;
+      }catch(Exception e){
+        if(root){if(Application.isPlaying)Destroy(root);else DestroyImmediate(root);}
+        foreach(var m in created){if(Application.isPlaying)Destroy(m);else DestroyImmediate(m);}
+        Debug.LogError("Аврора Восток · не удалось загрузить дворы; исходная карта сохранена: "+e.Message);
+      }
+    }
+  }
+}

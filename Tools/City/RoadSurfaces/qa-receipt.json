@@ -1,0 +1,209 @@
+{
+  "unity": "6000.3.31f1",
+  "checks": [
+    "ROAD_SURFACE_QUALITY_PASS",
+    "SURFACE_ACTUAL_CAPTURE_DONE hits=354",
+    "SURFACE_PLAY PASS",
+    "CITY_GROUND_CLEAR_PREVIEW_PASS",
+    "CITY_GROUND_CLEAR_PASS",
+    "CITY_GROUND_PARK_PASS"
+  ],
+  "sameRayHits": 354,
+  "sameRayPositions": 177,
+  "roadTextureSize": 2048,
+  "normalSize": 1024,
+  "curbSize": 1024,
+  "benchmark": {
+    "A1": {
+      "median": 1421.6095,
+      "p95": 1463.768
+    },
+    "B1": {
+      "median": 1429.7515,
+      "p95": 1470.639
+    },
+    "B2": {
+      "median": 1442.3095,
+      "p95": 1519.514
+    },
+    "A2": {
+      "median": 1484.254,
+      "p95": 1597.055
+    },
+    "combined": {
+      "A_median": 1457.3135,
+      "B_median": 1439.9065,
+      "A_p95": 1520.434,
+      "B_p95": 1484.281
+    }
+  },
+  "inventory": "All mesh geometry counts unchanged, shared material/texture growth scoped and justified. Windows FPS not measured.",
+  "finalTramAndRoadGeometry": {
+    "Unity": "6000.3.31f1 Mac",
+    "tram": {
+      "nativeBedStyles": 6,
+      "mineralTurfAsphalt": 2048,
+      "railMetalMap": [
+        512,
+        2048
+      ],
+      "timberMap": [
+        1024,
+        256
+      ],
+      "gauge": 1.524,
+      "ordinaryGrassChanged": false,
+      "nativeTramNetworkUnchanged": true
+    },
+    "checks": [
+      "TRAM_FINISH_PASS",
+      "ROAD_SURFACE_QUALITY_PASS 35 road/43 walk+median batches, 10 kit pieces/10 custom slots",
+      "SURFACE_PLAY PASS frame 4",
+      "YARD_PASS",
+      "YARD_GEOMETRY_PASS",
+      "YARD_EDITOR_FOOTPRINT_PASS",
+      "YARD_PLAY_PHYSICS_PASS 34",
+      "APPROVED_POOL_NATIVE PASS=18",
+      "KEMEROVO_DATA_PASS 924",
+      "KEMEROVO_DESTINATIONS_PASS 6",
+      "CITY_GROUND_CLEAR_PREVIEW_PASS",
+      "CITY_GROUND_CLEAR_PASS",
+      "CITY_GROUND_PARK_PASS",
+      "ROUTE10_FINAL PASS failures=0"
+    ],
+    "MTS": {
+      "deviationCm": [
+        43.64,
+        2.18
+      ]
+    },
+    "house60": {
+      "westCm": [
+        40.63,
+        9.42
+      ],
+      "eastCm": [
+        25.47,
+        6.17
+      ],
+      "sections": 234,
+      "fixturesPreserved": 35
+    },
+    "DK": {
+      "westTurnDegrees": [
+        23.3616,
+        0.672
+      ],
+      "eastTurnDegrees": [
+        5.2149,
+        0.2587
+      ],
+      "asphaltHits": 540,
+      "cellSeamM": 0,
+      "acceptedFillets": 3,
+      "invasionWalkHits": 0,
+      "invasionWalkProbes": 6
+    },
+    "Rakit": {
+      "zebraBars": 48,
+      "maxKinkDeg": [
+        40.6,
+        0
+      ]
+    },
+    "Kuzbassenergo": {
+      "sections": 221,
+      "maxRoadTurn6mDeg": [
+        6.63,
+        3.52
+      ],
+      "medianM": [
+        18.225,
+        13.545
+      ],
+      "laneCountEach": 3,
+      "poleCenterClearanceM": 0.38,
+      "maxMedianImbalanceM": 0.378
+    },
+    "BridgeSouth": {
+      "sections": 361,
+      "westAbruptCm": [
+        96.94,
+        1.72
+      ],
+      "eastAbruptCm": [
+        91.27,
+        1.3
+      ],
+      "minRoadWidthM": [
+        9.0045,
+        9.0051
+      ]
+    },
+    "Volkova": {
+      "sections": 333,
+      "junctionSamples": 15120,
+      "innerKinkCm": [
+        [
+          11.23,
+          5.15
+        ],
+        [
+          11.17,
+          6.83
+        ]
+      ],
+      "outerKinkCm": [
+        [
+          14.42,
+          8.7
+        ],
+        [
+          8.43,
+          2.97
+        ]
+      ],
+      "railSamplesUnchanged": true
+    },
+    "unresolved": "One long two-lane open-ballast screenshot lacks matching surroundings; not edited speculatively.",
+    "inventory": {
+      "gate": "PASS, 81 changes, concrete growth justifications, 0 violations",
+      "radugaResidentTriangles": [
+        8027862,
+        8052399
+      ],
+      "parkResidentTriangles": [
+        7730951,
+        7754838
+      ],
+      "bridgeResidentTriangles": [
+        494711,
+        499537
+      ],
+      "denseSharedTextureMemoryEstimateBytes": [
+        562816610,
+        600497036
+      ],
+      "WindowsFPSMeasured": false,
+      "fullFinalCPUABBAMeasured": false
+    },
+    "protectedAssets": {
+      "TramNetwork": "131e4dd165234e111d90e98d9e2efbc1c2117caceb64543742d2b0347304a7c2",
+      "ManualEdits": "95410093cfec0cca6b68a262fc8cf46280047f17826242c9fdd662e0783da18c",
+      "GroundClearance": "84a0b0a30df7fcc9065d8268dcffa00af0a8fc6d68b2de5a86450da55cb08972"
+    },
+    "installedGameFilesComparedWithStage": 110
+  },
+  "publicationVerification": {
+    "remoteBase": "6d351aa77f1d541f5cb28caae3264bbbfe6c6da2",
+    "mainAndArtemMapSameBase": true,
+    "latestNativeNetworkHash": "913b4b99c757bc9dfcc383b64d781728d7812d82c5f5e0529aa9e6e09e6edc88",
+    "additionalNativeBedChanges": 7,
+    "otherNumericDifferencesFloat32Identical": true,
+    "unityRoute10Final": "PASS failures=0",
+    "unityAssetGuidsChecked": 2383,
+    "duplicates": 0,
+    "orphans": 0,
+    "windowsPlayerNotTested": true
+  }
+}

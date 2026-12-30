@@ -26,8 +26,8 @@ namespace Panos.CityEditor
         {
             if (!model || !FinishPanel(key)) return;
             var materials = model.GetComponentsInChildren<MeshRenderer>().SelectMany(r => r.sharedMaterials)
-                .Where(CityFinish.Supports).GroupBy(m => m.name).Select(g => g.First()).ToArray();
-            var names = materials.Select(m => m.name).ToArray();
+                .Where(CityFinish.Supports).GroupBy(CityFinish.SlotName).Select(g => g.First()).ToArray();
+            var names = materials.Select(CityFinish.SlotName).ToArray();
             var options = new[] { "Все непрозрачные" }.Concat(names).ToArray();
             int index = EditorGUILayout.Popup("Материал", Array.IndexOf(names, finishSlot) + 1, options);
             var name = index == 0 ? "" : names[index - 1];

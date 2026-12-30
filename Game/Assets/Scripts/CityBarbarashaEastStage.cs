@@ -152,7 +152,7 @@ namespace Panos.City
                     string label=isRoad?"Дорожное полотно":isVerge?"Ручное покрытие":p.name;
                     var obj=new GameObject(label){hideFlags=HideFlags.DontSave|HideFlags.NotEditable};
                     obj.transform.SetParent(root.transform,false);
-                    obj.AddComponent<MeshFilter>().sharedMesh=mesh;
+                    AttachStageMesh(obj,mesh,p);
                     var renderer=obj.AddComponent<MeshRenderer>();
                     var (index,color)=JunctionMaterial(p.material);
                     if(p.material=="SignalOrange"){index=4;color=new Color(.97f,.46f,.055f);}

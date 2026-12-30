@@ -411,7 +411,7 @@ namespace Panos.City
             foreach(var k in Fixtures)
                 if(k.Key&&R10FObstacleKind(k.Value)&&Mathf.Abs(k.Key.position.y)<.45f)localProps.Add(k.Key.position-origin);
             var filled=new R10FGrid();
-            foreach(var spec in route10FilletSpecs)
+            foreach(var spec in System.Linq.Enumerable.Concat(JunctionsIncludingDk(),VolkovaNoses()))
             {
                 if(spec.cell!=Cell)continue;
                 bool valid=true;foreach(var g in spec.guards)if(!R10FGuard(g)){valid=false;break;}if(!valid)continue;

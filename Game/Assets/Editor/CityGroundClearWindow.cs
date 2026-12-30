@@ -59,7 +59,7 @@ namespace Panos.CityEditor
                 rectWidth=Mathf.Clamp(EditorGUILayout.FloatField("Ширина, м",rectWidth),.5f,160f);
                 rectLength=Mathf.Clamp(EditorGUILayout.FloatField("Длина, м",rectLength),.5f,160f);
                 rotation=EditorGUILayout.Slider("Поворот, °",rotation,-180,180);
-                EditorGUILayout.LabelField("Размер области", $"{rectWidth:0.##} × {rectLength:0.##} м · Q/E поворот");
+                GUILayout.Label($"{rectWidth:0.##} × {rectLength:0.##} м · Q/E ±1° · Shift + Q/E ±15°",EditorStyles.wordWrappedMiniLabel);
             }
             else radius=EditorGUILayout.Slider("Диаметр, м",radius*2,.5f,160f)*.5f;
             EditorGUILayout.HelpBox("Зелёный предпросмотр показывает только реальные выбранные поверхности, которые будут убраны. Контур на земле соответствует точному размеру и углу.",MessageType.None);
@@ -153,7 +153,7 @@ namespace Panos.CityEditor
             if(e.rawType==EventType.MouseLeaveWindow&&cursorView==view&&!painting)
             {cursorView=null;cursorPosition=null;view.Repaint();}
             if(e.type==EventType.KeyDown&&square&&!e.alt&&!e.command&&!e.control&&(e.keyCode==KeyCode.Q||e.keyCode==KeyCode.E)&&!EditorGUIUtility.editingTextField)
-            {rotation=Mathf.DeltaAngle(0,rotation+(e.keyCode==KeyCode.Q?-1:1)*(e.shift?15f:5f));lastSafety=null;e.Use();view.Repaint();Repaint();return;}
+            {rotation=Mathf.DeltaAngle(0,rotation+(e.keyCode==KeyCode.Q?-1:1)*(e.shift?15f:1f));lastSafety=null;e.Use();view.Repaint();Repaint();return;}
             if(e.type==EventType.Layout&&!e.alt)HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
             if(e.type==EventType.Repaint)
             {

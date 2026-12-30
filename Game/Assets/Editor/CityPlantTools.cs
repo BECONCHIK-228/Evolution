@@ -86,10 +86,13 @@ namespace Panos.CityEditor
         private static MeshFilter[] CatalogVisibleFilters(GameObject model)
         {
             var filters=model.GetComponentsInChildren<MeshFilter>();
-            if(!CityApprovedPool.Plant(model.name))return filters;
-            var near=model.GetComponentInChildren<LODGroup>();
-            if(!near)return filters;
-            var first=new HashSet<Renderer>(near.GetLODs()[0].renderers);
+            if (!CityApprovedPool.Plant(model.name) && model.name is not ("YardBalance" or "YardSteps" or "YardBars"))
+                return filters;
+            var near = model.GetComponentInChildren<LODGroup>();
+            if (!near) return filters;
+            var lods=near.GetLODs();
+            if (lods.Length==0 || lods[0].renderers==null || lods[0].renderers.Length==0) return filters;
+            var first=new HashSet<Renderer>(lods[0].renderers);
             return filters.Where(f=>f.TryGetComponent<Renderer>(out var r)&&first.Contains(r)).ToArray();
         }
         [MenuItem("pAnos/Кемерово/Объекты/Утверждённый пул")]
@@ -225,9 +228,43 @@ namespace Panos.CityEditor
         [MenuItem("pAnos/Кемерово/Зелень/Архив · прежние виды/Сосны/Старая")]
         private static void SelectPineOld() => OpenPlantTool("PineOld", false);
 
+        float plantVariation=.1f;
+        int plantSequence=System.Environment.TickCount;
+        void PlantVariationPanel()
+        {
+            plantVariation=EditorGUILayout.Slider("Разброс формы",plantVariation,0,.24f);
+            GUILayout.Label("0 — исходные пропорции. Вариант сохраняется с растением.",EditorStyles.wordWrappedMiniLabel);
+        }
+        Vector3 VariationSize(float x,float y,float z)=>Vector3.one+new Vector3(x*2-1,y*2-1,z*2-1)*plantVariation;
+        int? sampledPlant;
+        Vector4 plantSamples;
+        // The ghost and the stamp share one random draw. Moving the pointer
+        // does not change the plant, allocate a Random or create a history record.
+        void NextPlantPose(out Vector3 stretch,out float yaw)
+        {
+            stretch=Vector3.one;
+            yaw=plantYaw;
+            if(plantVariation<=0||!CityApprovedPool.Plant(singleKind))return;
+            if(sampledPlant!=plantSequence)
+            {
+                var rng=new System.Random(plantSequence);
+                float Value()=>(float)rng.NextDouble();
+                plantSamples=new Vector4(Value(),Value(),Value(),Value());
+                sampledPlant=plantSequence;
+            }
+            stretch=VariationSize(plantSamples.x,plantSamples.y,plantSamples.z);
+            yaw+=(plantSamples.w*2-1)*plantVariation*150;
+        }
+        CityOverrides.Prop NextPlant(Vector3 point)
+        {
+            NextPlantPose(out var stretch,out var yaw);
+            return new CityOverrides.Prop{kind=singleKind,position=point,scale=plantScale,yaw=yaw,stretch=stretch};
+        }
+
         private void SinglePlantPanel()
         {
             DrawCatalog(Catalog.Where(x => x.category == 3).ToArray(), true);
+            if(CityApprovedPool.Plant(singleKind))PlantVariationPanel();
             plantSurface = EditorGUILayout.Popup("Основание", plantSurface, new[] { "Под курсором", "Уровень земли" });
             plantYaw = EditorGUILayout.Slider("Поворот, °", plantYaw, -180, 180);
             plantScale = EditorGUILayout.Slider("Масштаб", plantScale, .05f, 5);
@@ -269,14 +306,20 @@ namespace Panos.CityEditor
                 return;
             }
             // Draw only into this camera. No scene objects or colliders to save or pick.
-            var pose = Matrix4x4.TRS(world.transform.TransformPoint(point), Quaternion.Euler(0, plantYaw, 0), Vector3.one * plantScale);
+            NextPlantPose(out var stretch,out var yaw);
+            var pose = world.transform.localToWorldMatrix * Matrix4x4.TRS(point,Quaternion.Euler(0,yaw,0),stretch*plantScale);
             var filters = CatalogVisibleFilters(model);
-            float bottom = float.PositiveInfinity;
-            foreach (var f in filters)
-                if (f.sharedMesh && f.TryGetComponent<MeshRenderer>(out var r))
-                    bottom = Mathf.Min(bottom, r.bounds.min.y);
-            if (!float.IsFinite(bottom)) return;
-            pose *= Matrix4x4.Translate(Vector3.down * bottom);
+            // Approved plants use their authored pivot in CityChunk.Place,
+            // not the lowest leaf of the near LOD. Existing models keep their grounding.
+            if (!CityApprovedPool.Plant(singleKind))
+            {
+                float bottom = float.PositiveInfinity;
+                foreach (var f in filters)
+                    if (f.sharedMesh && f.TryGetComponent<MeshRenderer>(out var r))
+                        bottom = Mathf.Min(bottom, r.bounds.min.y);
+                if (!float.IsFinite(bottom)) return;
+                pose *= Matrix4x4.Translate(Vector3.down * bottom);
+            }
             foreach (var f in filters)
             {
                 if (!f.sharedMesh || !f.TryGetComponent<MeshRenderer>(out var r)) continue;
@@ -291,8 +334,10 @@ namespace Panos.CityEditor
 
         private void PlaceSinglePlant(Vector3 point)
         {
-            PlaceBatch(new() { new CityOverrides.Prop { kind = singleKind, position = point, scale = plantScale,
-                yaw = plantYaw, elevation = point.y - OnSurface(point).y } });
+            var next=NextPlant(point);
+            next.elevation=point.y-OnSurface(point).y;
+            PlaceBatch(new(){next});
+            plantSequence++;
         }
     }
 }

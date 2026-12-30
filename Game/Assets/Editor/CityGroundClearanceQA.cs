@@ -21,6 +21,76 @@ namespace Panos.CityEditor
         static bool Paint(RaycastHit h)=>h.collider.name=="Ручное покрытие";
         static bool Ground(RaycastHit h)=>h.collider.name=="Рельеф";
         static bool Decal(RaycastHit h)=>h.collider.name=="Декаль";
+        public static void CheckPark()
+        {
+            Need(Application.isBatchMode,"Batch only");
+            var asset=Resources.Load<CityGroundClearance>(CityGroundClearance.Resource);
+            Need(!asset||asset.stamps.Count==0,"Use empty disposable test copy");
+            EditorSceneManager.OpenScene(CityProject.ScenePath);
+            var w=UnityEngine.Object.FindFirstObjectByType<CityWorld>();
+            var p=new Vector3(906.77f,0,1656.40f);
+            w.ShowArea(p,1);Physics.SyncTransforms();
+            bool Park(Vector3 v)=>Hits(v).Any(h=>h.collider.name=="FriendshipPark_Surface_Collision");
+            var preview=new CityGroundClearPreview();
+            Stamp At(Vector3 v,Layer layer)=>new Stamp{center=new Vector2(v.x,v.z),layers=layer,radius=.25f};
+            Need(Park(p)&&preview.Measure(w,At(p,Layer.Paint))>0,"Missing park lawn");
+            w.ApplyGroundClearanceAppend(new[]{At(p,Layer.Curbs)});
+            Need(Park(p)&&preview.Measure(w,At(p,Layer.Paint))>0,"Curb mask touched turf");
+            var cut=At(p,Layer.Paint);
+            cut.square=true;cut.width=1;cut.length=2;cut.rotation=62;
+            w.ApplyGroundClearanceAppend(new[]{cut});
+            Need(!Park(p)&&Hits(p).Any(Ground)&&preview.Measure(w,At(p,Layer.Paint))==0,"Lawn or collider remained");
+            var next=new[]{Vector3.left,Vector3.right,Vector3.forward,Vector3.back}.Select(d=>p+d*2).First(v=>Park(v)&&preview.Measure(w,At(v,Layer.Paint))>0);
+            w.ApplyGroundClearanceAppend(new[]{At(next,Layer.Paint)});
+            Need(!Park(next)&&!Park(p),"Repeated park cut");
+            w.Rebuild(w.CellAt(p));Physics.SyncTransforms();
+            Need(Park(p)&&Park(next),"Restoring park collision failed");
+            var edge=new Vector3(913.82f,0,1712.31f);
+            bool Paved()=>Hits(edge).Any(h=>h.collider.name=="Yard5864_Paving");
+            Need(Paved(),"Missing yard paving");
+            w.ApplyGroundClearanceAppend(new[]{At(edge,Layer.All)});
+            Need(!Paved()&&Hits(edge).Any(Ground),"Yard fragment remained");
+            w.Rebuild(w.CellAt(edge));Physics.SyncTransforms();
+            Need(Paved(),"Restoring yard paving failed");
+            var walk=new Vector3(838.17f,0,1880.26f);
+            var lawn=new Vector3(839.3467f,0,1883.5997f);
+            var trail=new Vector3(840.15f,0,1888.12f);
+            bool Trail(RaycastHit h)=>h.collider.name=="Грунтовые тропинки";
+            Need(Hits(walk).Any(Walk)&&Hits(trail).Any(Trail),"Missing Aurora paths");
+            var courtyard=new Stamp{center=new Vector2(839.3467f,1883.5997f),square=true,width=10,length=10,rotation=-28,layers=Layer.Walks};
+            Need(preview.Measure(w,courtyard)>0,"Missing yard preview");
+            w.ApplyGroundClearanceAppend(new[]{courtyard});
+            Need(!Hits(walk).Any(Walk)&&!Hits(trail).Any(Trail)&&Hits(lawn).Any(Paint),"Walk layer isolation");
+            w.ApplyGroundClearanceAppend(new[]{At(lawn,Layer.All)});
+            Need(Hits(lawn).Any(Ground)&&!Hits(lawn).Any(Paint),"Remaining lawn");
+            w.Rebuild(w.CellAt(walk));Physics.SyncTransforms();
+            Need(Hits(walk).Any(Walk)&&Hits(trail).Any(Trail),"Restoring Aurora paths");
+            var chunk=w.LoadedChunk(w.CellAt(lawn));
+            var obj=new GameObject("Unknown future paving");
+            obj.transform.SetParent(chunk.transform,false);
+            obj.transform.position=lawn+Vector3.up*.29f;
+            var mesh=new Mesh{vertices=new[]{Vector3.left,Vector3.forward,Vector3.right,Vector3.back},
+                triangles=new[]{0,1,2,0,2,3}};
+            try
+            {
+                obj.AddComponent<MeshFilter>().sharedMesh=mesh;
+                obj.AddComponent<MeshRenderer>();
+                var col=obj.AddComponent<MeshCollider>();
+                col.sharedMesh=mesh;
+                obj.AddComponent<CityGroundSurface>().layer=Layer.Walks;
+                Physics.SyncTransforms();
+                Need(Hits(lawn).Any(h=>h.collider==col),"Fixture missing");
+                w.ApplyGroundClearanceAppend(new[]{At(lawn,Layer.Walks)});
+                Need(!Hits(lawn).Any(h=>h.collider==col)&&Hits(lawn).Any(Paint),"Custom ground layer");
+                Need(Hits(lawn+Vector3.left*.6f).Any(h=>h.collider==col),"Lost exterior of custom surface");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(obj);
+                UnityEngine.Object.DestroyImmediate(mesh);
+            }
+            Debug.Log("CITY_GROUND_PARK_PASS separate layers, rectangle, repeat, restore");
+        }
         public static void Check()
         {
             Need(Application.isBatchMode,"Batch only");EditorSceneManager.OpenScene(CityProject.ScenePath);

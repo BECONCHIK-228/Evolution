@@ -1,0 +1,348 @@
+{
+  "group": "southwest",
+  "buildings": [
+    {
+      "id": "89918234624",
+      "key": "99",
+      "name": "Shakhterov99",
+      "address": "Кемерово, проспект Шахтёров, 99",
+      "fbx": "models/Shakhterov99.fbx",
+      "blend": "models/Shakhterov99.blend",
+      "originalPivotXZ": [
+        1004.1677856445312,
+        2169.682456970215
+      ],
+      "footprintRingUnityXZ": [
+        [
+          -29.41606330871582,
+          7.614287853240967
+        ],
+        [
+          22.852462768554688,
+          -20.015335083007812
+        ],
+        [
+          29.41606330871582,
+          -7.603156089782715
+        ],
+        [
+          -22.85878562927246,
+          20.015335083007812
+        ]
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "worldOffset": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "yaw": 0,
+      "lod0": "LOD0",
+      "lod1": "LOD1",
+      "collider": "COL_Shell",
+      "material": "AuroraSW_Facades",
+      "stories": 15,
+      "heightParapetM": 44.35,
+      "heightTopM": 46.13,
+      "sha256": "b8f3e1aaa3fed9b21e7ebcd097125149bfb98cf303ea6610fb7ccdc0c0d1de2f",
+      "sourceSha256": "5b38ce8759f7d646e8fe322f2f1d08013f59a3648eae0c1d44877ab5c6178d9b",
+      "qa": "qa/Shakhterov99.json",
+      "entrancesWorldXZ": [
+        {
+          "caption": "1",
+          "kind": "res",
+          "wall": [
+            1019.749,
+            2169.389
+          ],
+          "bottomOfStair": [
+            1020.899,
+            2171.564
+          ]
+        },
+        {
+          "caption": "2",
+          "kind": "res",
+          "wall": [
+            995.458,
+            2182.222
+          ],
+          "bottomOfStair": [
+            996.607,
+            2184.398
+          ]
+        },
+        {
+          "caption": "KDL",
+          "kind": "kdl",
+          "wall": [
+            998.429,
+            2164.781
+          ],
+          "bottomOfStair": [
+            997.037,
+            2162.146
+          ]
+        },
+        {
+          "caption": "Шармэль",
+          "kind": "sharm",
+          "wall": [
+            1004.44,
+            2161.603
+          ],
+          "bottomOfStair": [
+            1003.048,
+            2158.969
+          ]
+        }
+      ]
+    },
+    {
+      "id": "89918252032",
+      "key": "101A",
+      "name": "Shakhterov101A",
+      "address": "Кемерово, проспект Шахтёров, 101А",
+      "fbx": "models/Shakhterov101A.fbx",
+      "blend": "models/Shakhterov101A.blend",
+      "originalPivotXZ": [
+        1003.48486328125,
+        2239.775100708008
+      ],
+      "footprintRingUnityXZ": [
+        [
+          2.9024016857147217,
+          20.967121124267578
+        ],
+        [
+          0.38572224974632263,
+          22.258434295654297
+        ],
+        [
+          -18.141592025756836,
+          -13.89830207824707
+        ],
+        [
+          -16.491207122802734,
+          -14.74433422088623
+        ],
+        [
+          -18.698043823242188,
+          -19.052417755126953
+        ],
+        [
+          -4.76777982711792,
+          -26.188030242919922
+        ],
+        [
+          -2.8581385612487793,
+          -22.469942092895508
+        ],
+        [
+          -0.5564517378807068,
+          -23.63880157470703
+        ],
+        [
+          18.698043823242188,
+          13.920565605163574
+        ],
+        [
+          16.390033721923828,
+          15.100558280944824
+        ],
+        [
+          18.647457122802734,
+          19.497697830200195
+        ],
+        [
+          5.577164173126221,
+          26.188030242919922
+        ]
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "worldOffset": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "yaw": 0,
+      "lod0": "LOD0",
+      "lod1": "LOD1",
+      "collider": "COL_Shell",
+      "material": "AuroraSW_Facades",
+      "stories": 10,
+      "heightParapetM": 30.65,
+      "heightTopM": 32.43,
+      "sha256": "ea7b1f4ce1881d6fbf2fd949625bf2532d6cacb74136a7e999c178cfaf2edf08",
+      "sourceSha256": "c74a21dbc4d938eb609a5ee63ff5fa5e65825cad7f8b3ebf4f7d21e609538923",
+      "qa": "qa/Shakhterov101A.json",
+      "entrancesWorldXZ": [
+        {
+          "caption": "1",
+          "kind": "res",
+          "wall": [
+            999.088,
+            2252.7
+          ],
+          "bottomOfStair": [
+            996.899,
+            2253.822
+          ]
+        },
+        {
+          "caption": "1",
+          "kind": "res",
+          "wall": [
+            1016.581,
+            2242.769
+          ],
+          "bottomOfStair": [
+            1018.771,
+            2241.647
+          ]
+        },
+        {
+          "caption": "2",
+          "kind": "res",
+          "wall": [
+            988.88,
+            2232.778
+          ],
+          "bottomOfStair": [
+            986.69,
+            2233.9
+          ]
+        },
+        {
+          "caption": "2",
+          "kind": "res",
+          "wall": [
+            1006.02,
+            2222.167
+          ],
+          "bottomOfStair": [
+            1008.209,
+            2221.045
+          ]
+        }
+      ]
+    },
+    {
+      "id": "89918300160",
+      "key": "103",
+      "name": "Shakhterov103",
+      "address": "Кемерово, проспект Шахтёров, 103",
+      "fbx": "models/Shakhterov103.fbx",
+      "blend": "models/Shakhterov103.blend",
+      "originalPivotXZ": [
+        1055.4340686798096,
+        2264.226531982422
+      ],
+      "footprintRingUnityXZ": [
+        [
+          -28.205148696899414,
+          7.770135879516602
+        ],
+        [
+          21.5972843170166,
+          -19.714771270751953
+        ],
+        [
+          28.205148696899414,
+          -7.75900411605835
+        ],
+        [
+          -21.603607177734375,
+          19.714771270751953
+        ]
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "worldOffset": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "yaw": 0,
+      "lod0": "LOD0",
+      "lod1": "LOD1",
+      "collider": "COL_Shell",
+      "material": "AuroraSW_Facades",
+      "stories": 15,
+      "heightParapetM": 44.35,
+      "heightTopM": 46.13,
+      "sha256": "662649de226b341f39be85394e74e380b8b991266b1b4786f511bb8b0fcdccdd",
+      "sourceSha256": "ae18a8f5d4a09e0ee99e7717263a9e267f7e7694675b94647669dfc17377cf08",
+      "qa": "qa/Shakhterov103.json",
+      "entrancesWorldXZ": [
+        {
+          "caption": "2",
+          "kind": "res",
+          "wall": [
+            1048.065,
+            2276.09
+          ],
+          "bottomOfStair": [
+            1049.253,
+            2278.244
+          ]
+        },
+        {
+          "caption": "1 (approx.)",
+          "kind": "res",
+          "wall": [
+            1069.404,
+            2264.319
+          ],
+          "bottomOfStair": [
+            1070.593,
+            2266.473
+          ]
+        },
+        {
+          "caption": "Торговый вход",
+          "kind": "furniture",
+          "wall": [
+            1081.26,
+            2252.163
+          ],
+          "bottomOfStair": [
+            1083.869,
+            2250.722
+          ]
+        }
+      ]
+    }
+  ],
+  "sharedTexture": "models/AuroraSW_Facades.png",
+  "sharedTextureSha256": "f93959e4b9312f19ae9b009511c72011d340bdbb3921c868828ecf157e7a7232",
+  "material": "AuroraSW_Facades",
+  "preview": "qa/previews.jpg",
+  "physics": "COL_Shell, static nonconvex; only LOD0/LOD1 drawn",
+  "references": "sources/REFERENCES.md",
+  "qa": "qa/roundtrip.json",
+  "sourceAxis": "X local KMC X, Blender Y=-KMC Z, Blender Z=up. Standard in Evolution. Coordinates in metres."
+}

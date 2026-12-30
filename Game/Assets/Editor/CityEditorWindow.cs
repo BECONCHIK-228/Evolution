@@ -10,13 +10,13 @@ namespace Panos.CityEditor
 {
     internal sealed partial class CityEditorWindow : EditorWindow
     {
-        private enum Mode { Navigate, House, Road, AddRoad, Brush, Rectangle, Objects, Plants, NewHouse, PaintArt, EnvironmentView, Inspect, Tram, FloorClone }
+        private enum Mode { Navigate, House, Road, AddRoad, Brush, Rectangle, Objects, Plants, NewHouse, PaintArt, EnvironmentView, Inspect, Tram, FloorClone, Yard }
         private static readonly (Mode mode, string label)[] CityTools =
         {
             (Mode.Navigate, "Обзор"), (Mode.House, "Дом"), (Mode.AddRoad, "Дорога"),
             (Mode.Brush, "Кисть"), (Mode.Rectangle, "Прямоугольник"), (Mode.Objects, "Объекты"),
             (Mode.Plants, "Зелень"), (Mode.NewHouse, "Новый дом"), (Mode.PaintArt, "Декали"),
-            (Mode.EnvironmentView, "Атмосфера"), (Mode.Inspect, "Проверка"), (Mode.Tram, "Трамвай"), (Mode.FloorClone, "Клон пола")
+            (Mode.EnvironmentView, "Атмосфера"), (Mode.Inspect, "Проверка"), (Mode.Tram, "Трамвай"), (Mode.FloorClone, "Клон пола"), (Mode.Yard, "Дворы")
         };
         private static readonly string[] CityToolNames = CityTools.Select(tool => tool.label).ToArray();
         private static readonly string[] RoadTabs = { "Строительство", "Правка дорог" };
@@ -105,6 +105,7 @@ namespace Panos.CityEditor
 
         private void OnDisable()
         {
+            CancelYardMoveDrag();
             ReleaseFloorBrush();
             CancelRoadDrag();
             ResetSketch();
@@ -129,6 +130,8 @@ namespace Panos.CityEditor
 
         private void Refresh()
         {
+            RefreshYardMoveSelection();
+            if (yardPlan) AssetDatabase.SaveAssetIfDirty(yardPlan);
             CancelRoadDrag();
             DropRailPreview();
             CancelRails();
@@ -152,6 +155,7 @@ namespace Panos.CityEditor
             {
                 CityGroundClearWindow.DisableCapture();
                 if (mode == Mode.FloorClone) EndFloorStroke();
+                if (mode == Mode.Yard) CancelYardMoveDrag();
                 CancelRoadDrag();
                 FinishHouseMove();
                 ResetPropTool();
@@ -289,6 +293,7 @@ namespace Panos.CityEditor
                     NewRoadPanel();
                     break;
                 case Mode.PaintArt: DrawArt(); break;
+                case Mode.Yard: DrawYard(); break;
                 case Mode.FloorClone: DrawFloorBrush(); break;
                 case Mode.EnvironmentView: DrawAtmosphere(); break;
                 case Mode.Inspect: DrawInspection(); break;
@@ -739,7 +744,7 @@ namespace Panos.CityEditor
             if(mode==Mode.EnvironmentView){AtmosphereScene(view);return;}
             if(mode==Mode.Inspect){InspectionScene();return;}
             if (mode == Mode.Navigate) { NavigateSelection(input); return; }
-            if (input.alt && mode!=Mode.Objects && roadDrag == null && sketchControl == 0 && !railDragOwner) return;
+            if (input.alt && mode!=Mode.Objects && roadDrag == null && sketchControl == 0 && !railDragOwner && yardMoveOriginal==null) return;
 
             var ray = HandleUtility.GUIPointToWorldRay(input.mousePosition);
             if (mode == Mode.Tram)
@@ -748,6 +753,7 @@ namespace Panos.CityEditor
                 finally { EndRailGesture(view, input); }
                 return;
             }
+            if (mode == Mode.Yard) { YardScene(view, ray); return; }
             if (mode == Mode.FloorClone) { FloorScene(view, ray); return; }
             if(mode==Mode.PaintArt){ArtScene(view,ray);return;}
             if (mode is Mode.Objects or Mode.Plants) { PropsScene(view, ray); return; }

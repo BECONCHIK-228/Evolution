@@ -50,6 +50,36 @@ namespace Panos.City
             return new Road { Id = next, Width = a.Width, Kind = 2, Points = list.ToArray() };
         }
 
+        // A 4m zebra used to inherit a hard OSM tangent change inside a single
+        // stripe. Fair only this fork's existing axes in station-space. The
+        // symmetric kernel exactly preserves straight lines, and the original
+        // source points, endpoints, two junction connections and rails stay
+        // editable. The input curve is evaluated once per half metre here,
+        // never smoothed independently for individual markings or sidewalks.
+        static void FairRakitFork(Road r)
+        {
+            const int lo=1473,hi=1575,pad=10,n=(hi-lo)*2+1;
+            var raw=new Vector3[n+4*pad];
+            for(int j=0;j<raw.Length;j++)raw[j]=Sample(r,lo-pad+j*.5f);
+            var revised=new List<Vector3>(r.Points.Length+n);
+            foreach(var p in r.Points)if(Station(p)<lo)revised.Add(p);
+            for(int j=0;j<n;j++)
+            {
+                float s=lo+j*.5f;
+                Vector3 p=raw[j+2*pad],weighted=Vector3.zero;float total=0;
+                for(int k=-9;k<=9;k++)
+                {
+                    float v=1-k*k*.01f;float w=v*v;
+                    // Work with local differences to avoid cancellation at kilometre scale.
+                    weighted+=w*(raw[j+2*pad+2*k]-p);total+=w;
+                }
+                float fade=Mathf.SmoothStep(0,1,(s-lo)/15f)*Mathf.SmoothStep(0,1,(hi-s)/13f);
+                revised.Add(p+fade*Vector3.ClampMagnitude(weighted/total,.9f));
+            }
+            foreach(var p in r.Points)if(Station(p)>hi)revised.Add(p);
+            r.Points=revised.ToArray();
+        }
+
         private void BuildRakitRoad(CityData data, CityOverrides edits, Material[] m, PhysicsMaterial[] physics, bool collision)
         {
             if (!RakitEnabled(edits) || Cell != new Vector2Int(1,2) && Cell != new Vector2Int(1,3)) return;
@@ -59,6 +89,16 @@ namespace Panos.City
             var south = RakitAxis(data, edits, RadugaSouthNext, RakitSouth);
             if (north.Points.Length < 2 || south.Points.Length < 2 || Station(north.Points[^1]) < b || Station(south.Points[^1]) < b)
                 throw new InvalidOperationException("Не хватает осей Ракитянского.");
+            // The join is entirely in owner (1,2). Opt out when the player has
+            // drawn either approach, edited its two relevant source IDs here,
+            // or disabled the authored road; don't rewrite map/override data.
+            if(Cell==new Vector2Int(1,2)&&p.junctionDetails&&p.tramTracks&&
+               !edits.roads.Any(e=>e.cell==Cell&&
+                (e.id==RakitNorth||e.id==RakitSouth||e.id==RadugaNorth||e.id==RadugaSouthNext)&&
+                e.points!=null&&e.points.Length>=2)&&Mathf.Abs(north.Width-9)<.02f&&Mathf.Abs(south.Width-9)<.02f)
+            {
+                FairRakitFork(north);FairRakitFork(south);
+            }
             var root = RadugaGroup(transform, $"Ракитянского · {a:0}–{b:0} м");
             root.localPosition = CityData.Origin(ReferenceCell)-CityData.Origin(Cell);
             var asphalt = CityRoadKit.Tint(CityRoadKit.Style.Asphalt); var white = new Color(.84f,.83f,.75f);
@@ -260,7 +300,10 @@ namespace Panos.City
                             for(float d=.25f;d<W(s)-.2f;d+=.82f)
                             {
                                 float x=d,y=Mathf.Min(d+.42f,W(s)-.15f);
-                                Ribbon(zebra,r,s-2,s+2,_=>x,_=>y,.092f,.092f);
+                                // Four metre stripe: cut one straight chord, not four
+                                // bent slats; all four ends remain on the actual road.
+                                zebra.Quad(P(r,s-2,x,.092f),P(r,s-2,y,.092f),
+                                    P(r,s+2,y,.092f),P(r,s+2,x,.092f),true);
                             }
                             if(s!=Lineynaya)
                             {

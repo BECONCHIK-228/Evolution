@@ -1,0 +1,559 @@
+{
+  "status": "PASS",
+  "violations": [],
+  "inventoryChanges": [
+    {
+      "metric": "raduga-r2.total.residentTriangles",
+      "baseline": 8027862,
+      "candidate": 8052399,
+      "delta": 24537,
+      "approval": "Requested road seam/edge smoothing; dense subdivision for fitted road, sidewalk and paint profiles. Total resident growth 0.306%; full native route, masks and widths verified."
+    },
+    {
+      "metric": "raduga-r2.total.nearTriangles",
+      "baseline": 7603492,
+      "candidate": 7628029,
+      "delta": 24537,
+      "approval": "Requested road seam/edge smoothing; dense subdivision for fitted road, sidewalk and paint profiles. Total resident growth 0.323%; full native route, masks and widths verified."
+    },
+    {
+      "metric": "raduga-r2.total.farTriangles",
+      "baseline": 5728654,
+      "candidate": 5753191,
+      "delta": 24537,
+      "approval": "Requested road seam/edge smoothing; dense subdivision for fitted road, sidewalk and paint profiles. Total resident growth 0.428%; full native route, masks and widths verified."
+    },
+    {
+      "metric": "raduga-r2.total.uniqueMaterials",
+      "baseline": 1307,
+      "candidate": 1314,
+      "delta": 7,
+      "approval": "Requested common high-resolution road plus tram maps; no per-instance texture duplicates, six native styles and actual Play materials verified."
+    },
+    {
+      "metric": "raduga-r2.total.textureImporterCount",
+      "baseline": 177,
+      "candidate": 187,
+      "delta": 10,
+      "approval": "Requested common high-resolution road plus tram maps; no per-instance texture duplicates, six native styles and actual Play materials verified."
+    },
+    {
+      "metric": "raduga-r2.other.residentTriangles",
+      "baseline": 1442050,
+      "candidate": 1453506,
+      "delta": 11456,
+      "approval": "Authored MinersSouthStage local resection around MTS; existing 69 other road records invariant, matching native surface/picking; exact rail topology unchanged."
+    },
+    {
+      "metric": "raduga-r2.other.nearTriangles",
+      "baseline": 1336502,
+      "candidate": 1347958,
+      "delta": 11456,
+      "approval": "Authored MinersSouthStage local resection around MTS; existing 69 other road records invariant, matching native surface/picking; exact rail topology unchanged."
+    },
+    {
+      "metric": "raduga-r2.other.farTriangles",
+      "baseline": 1237024,
+      "candidate": 1248480,
+      "delta": 11456,
+      "approval": "Authored MinersSouthStage local resection around MTS; existing 69 other road records invariant, matching native surface/picking; exact rail topology unchanged."
+    },
+    {
+      "metric": "raduga-r2.other.nearVertices",
+      "baseline": 1783403,
+      "candidate": 1790352,
+      "delta": 6949,
+      "approval": "Authored MinersSouthStage local resection around MTS; existing 69 other road records invariant, matching native surface/picking; exact rail topology unchanged."
+    },
+    {
+      "metric": "raduga-r2.other.farVertices",
+      "baseline": 1622765,
+      "candidate": 1629714,
+      "delta": 6949,
+      "approval": "Authored MinersSouthStage local resection around MTS; existing 69 other road records invariant, matching native surface/picking; exact rail topology unchanged."
+    },
+    {
+      "metric": "raduga-r2.other.collisionTriangles",
+      "baseline": 301805,
+      "candidate": 307948,
+      "delta": 6143,
+      "approval": "Authored MinersSouthStage local resection around MTS; existing 69 other road records invariant, matching native surface/picking; exact rail topology unchanged."
+    },
+    {
+      "metric": "raduga-r2.rail-in-hierarchy.residentTriangles",
+      "baseline": 104427,
+      "candidate": 104429,
+      "delta": 2,
+      "approval": "Two triangles/four vertices from local authored mesh subdivision only; the native tram network and generated tram batch counts unchanged, verified gauge and both complete routes."
+    },
+    {
+      "metric": "raduga-r2.rail-in-hierarchy.nearTriangles",
+      "baseline": 104427,
+      "candidate": 104429,
+      "delta": 2,
+      "approval": "Two triangles/four vertices from local authored mesh subdivision only; the native tram network and generated tram batch counts unchanged, verified gauge and both complete routes."
+    },
+    {
+      "metric": "raduga-r2.rail-in-hierarchy.farTriangles",
+      "baseline": 104427,
+      "candidate": 104429,
+      "delta": 2,
+      "approval": "Two triangles/four vertices from local authored mesh subdivision only; the native tram network and generated tram batch counts unchanged, verified gauge and both complete routes."
+    },
+    {
+      "metric": "raduga-r2.rail-in-hierarchy.nearVertices",
+      "baseline": 164737,
+      "candidate": 164741,
+      "delta": 4,
+      "approval": "Two triangles/four vertices from local authored mesh subdivision only; the native tram network and generated tram batch counts unchanged, verified gauge and both complete routes."
+    },
+    {
+      "metric": "raduga-r2.rail-in-hierarchy.farVertices",
+      "baseline": 164737,
+      "candidate": 164741,
+      "delta": 4,
+      "approval": "Two triangles/four vertices from local authored mesh subdivision only; the native tram network and generated tram batch counts unchanged, verified gauge and both complete routes."
+    },
+    {
+      "metric": "raduga-r2.roads.residentTriangles",
+      "baseline": 159218,
+      "candidate": 170586,
+      "delta": 11368,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "raduga-r2.roads.nearTriangles",
+      "baseline": 159218,
+      "candidate": 170586,
+      "delta": 11368,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "raduga-r2.roads.farTriangles",
+      "baseline": 159218,
+      "candidate": 170586,
+      "delta": 11368,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "raduga-r2.roads.nearVertices",
+      "baseline": 161586,
+      "candidate": 168078,
+      "delta": 6492,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "raduga-r2.roads.farVertices",
+      "baseline": 161586,
+      "candidate": 168078,
+      "delta": 6492,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "raduga-r2.roads.collisionTriangles",
+      "baseline": 116159,
+      "candidate": 126613,
+      "delta": 10454,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "raduga-r2.walkways.residentTriangles",
+      "baseline": 467085,
+      "candidate": 468796,
+      "delta": 1711,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "raduga-r2.walkways.nearTriangles",
+      "baseline": 466993,
+      "candidate": 468704,
+      "delta": 1711,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "raduga-r2.walkways.farTriangles",
+      "baseline": 465745,
+      "candidate": 467456,
+      "delta": 1711,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "raduga-r2.walkways.nearVertices",
+      "baseline": 706289,
+      "candidate": 708915,
+      "delta": 2626,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "raduga-r2.walkways.farVertices",
+      "baseline": 703793,
+      "candidate": 706419,
+      "delta": 2626,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "raduga-r2.walkways.collisionTriangles",
+      "baseline": 283251,
+      "candidate": 284962,
+      "delta": 1711,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "raduga-r2.informational.textureMemoryEstimate",
+      "baseline": 562816610,
+      "candidate": 600497036
+    },
+    {
+      "metric": "raduga-r2.informational.instancingEnabledSlots",
+      "baseline": 1826,
+      "candidate": 2007
+    },
+    {
+      "metric": "raduga-r2.informational.duplicateInstanceKeySlots",
+      "baseline": 1092,
+      "candidate": 1106
+    },
+    {
+      "metric": "park-r1.total.residentTriangles",
+      "baseline": 7730951,
+      "candidate": 7754838,
+      "delta": 23887,
+      "approval": "Requested road seam/edge smoothing; dense subdivision for fitted road, sidewalk and paint profiles. Total resident growth 0.309%; full native route, masks and widths verified."
+    },
+    {
+      "metric": "park-r1.total.nearTriangles",
+      "baseline": 7306581,
+      "candidate": 7330468,
+      "delta": 23887,
+      "approval": "Requested road seam/edge smoothing; dense subdivision for fitted road, sidewalk and paint profiles. Total resident growth 0.327%; full native route, masks and widths verified."
+    },
+    {
+      "metric": "park-r1.total.farTriangles",
+      "baseline": 5431743,
+      "candidate": 5455630,
+      "delta": 23887,
+      "approval": "Requested road seam/edge smoothing; dense subdivision for fitted road, sidewalk and paint profiles. Total resident growth 0.44%; full native route, masks and widths verified."
+    },
+    {
+      "metric": "park-r1.total.uniqueMaterials",
+      "baseline": 1306,
+      "candidate": 1313,
+      "delta": 7,
+      "approval": "Requested common high-resolution road plus tram maps; no per-instance texture duplicates, six native styles and actual Play materials verified."
+    },
+    {
+      "metric": "park-r1.total.textureImporterCount",
+      "baseline": 177,
+      "candidate": 187,
+      "delta": 10,
+      "approval": "Requested common high-resolution road plus tram maps; no per-instance texture duplicates, six native styles and actual Play materials verified."
+    },
+    {
+      "metric": "park-r1.other.residentTriangles",
+      "baseline": 1419074,
+      "candidate": 1430530,
+      "delta": 11456,
+      "approval": "Authored MinersSouthStage local resection around MTS; existing 69 other road records invariant, matching native surface/picking; exact rail topology unchanged."
+    },
+    {
+      "metric": "park-r1.other.nearTriangles",
+      "baseline": 1313526,
+      "candidate": 1324982,
+      "delta": 11456,
+      "approval": "Authored MinersSouthStage local resection around MTS; existing 69 other road records invariant, matching native surface/picking; exact rail topology unchanged."
+    },
+    {
+      "metric": "park-r1.other.farTriangles",
+      "baseline": 1214048,
+      "candidate": 1225504,
+      "delta": 11456,
+      "approval": "Authored MinersSouthStage local resection around MTS; existing 69 other road records invariant, matching native surface/picking; exact rail topology unchanged."
+    },
+    {
+      "metric": "park-r1.other.nearVertices",
+      "baseline": 1755763,
+      "candidate": 1762712,
+      "delta": 6949,
+      "approval": "Authored MinersSouthStage local resection around MTS; existing 69 other road records invariant, matching native surface/picking; exact rail topology unchanged."
+    },
+    {
+      "metric": "park-r1.other.farVertices",
+      "baseline": 1595125,
+      "candidate": 1602074,
+      "delta": 6949,
+      "approval": "Authored MinersSouthStage local resection around MTS; existing 69 other road records invariant, matching native surface/picking; exact rail topology unchanged."
+    },
+    {
+      "metric": "park-r1.other.collisionTriangles",
+      "baseline": 299781,
+      "candidate": 305924,
+      "delta": 6143,
+      "approval": "Authored MinersSouthStage local resection around MTS; existing 69 other road records invariant, matching native surface/picking; exact rail topology unchanged."
+    },
+    {
+      "metric": "park-r1.rail-in-hierarchy.residentTriangles",
+      "baseline": 83297,
+      "candidate": 83299,
+      "delta": 2,
+      "approval": "Two triangles/four vertices from local authored mesh subdivision only; the native tram network and generated tram batch counts unchanged, verified gauge and both complete routes."
+    },
+    {
+      "metric": "park-r1.rail-in-hierarchy.nearTriangles",
+      "baseline": 83297,
+      "candidate": 83299,
+      "delta": 2,
+      "approval": "Two triangles/four vertices from local authored mesh subdivision only; the native tram network and generated tram batch counts unchanged, verified gauge and both complete routes."
+    },
+    {
+      "metric": "park-r1.rail-in-hierarchy.farTriangles",
+      "baseline": 83297,
+      "candidate": 83299,
+      "delta": 2,
+      "approval": "Two triangles/four vertices from local authored mesh subdivision only; the native tram network and generated tram batch counts unchanged, verified gauge and both complete routes."
+    },
+    {
+      "metric": "park-r1.rail-in-hierarchy.nearVertices",
+      "baseline": 112395,
+      "candidate": 112399,
+      "delta": 4,
+      "approval": "Two triangles/four vertices from local authored mesh subdivision only; the native tram network and generated tram batch counts unchanged, verified gauge and both complete routes."
+    },
+    {
+      "metric": "park-r1.rail-in-hierarchy.farVertices",
+      "baseline": 112395,
+      "candidate": 112399,
+      "delta": 4,
+      "approval": "Two triangles/four vertices from local authored mesh subdivision only; the native tram network and generated tram batch counts unchanged, verified gauge and both complete routes."
+    },
+    {
+      "metric": "park-r1.roads.residentTriangles",
+      "baseline": 107939,
+      "candidate": 119034,
+      "delta": 11095,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "park-r1.roads.nearTriangles",
+      "baseline": 107939,
+      "candidate": 119034,
+      "delta": 11095,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "park-r1.roads.farTriangles",
+      "baseline": 107939,
+      "candidate": 119034,
+      "delta": 11095,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "park-r1.roads.nearVertices",
+      "baseline": 106549,
+      "candidate": 112762,
+      "delta": 6213,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "park-r1.roads.farVertices",
+      "baseline": 106549,
+      "candidate": 112762,
+      "delta": 6213,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "park-r1.roads.collisionTriangles",
+      "baseline": 85906,
+      "candidate": 96233,
+      "delta": 10327,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "park-r1.walkways.residentTriangles",
+      "baseline": 439942,
+      "candidate": 441276,
+      "delta": 1334,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "park-r1.walkways.nearTriangles",
+      "baseline": 439850,
+      "candidate": 441184,
+      "delta": 1334,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "park-r1.walkways.farTriangles",
+      "baseline": 438602,
+      "candidate": 439936,
+      "delta": 1334,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "park-r1.walkways.nearVertices",
+      "baseline": 674185,
+      "candidate": 676151,
+      "delta": 1966,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "park-r1.walkways.farVertices",
+      "baseline": 671689,
+      "candidate": 673655,
+      "delta": 1966,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "park-r1.walkways.collisionTriangles",
+      "baseline": 256180,
+      "candidate": 257514,
+      "delta": 1334,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "park-r1.informational.textureMemoryEstimate",
+      "baseline": 562816610,
+      "candidate": 600497036
+    },
+    {
+      "metric": "park-r1.informational.instancingEnabledSlots",
+      "baseline": 1826,
+      "candidate": 1950
+    },
+    {
+      "metric": "bridge-r1.total.residentTriangles",
+      "baseline": 494711,
+      "candidate": 499537,
+      "delta": 4826,
+      "approval": "Requested road seam/edge smoothing; dense subdivision for fitted road, sidewalk and paint profiles. Total resident growth 0.976%; full native route, masks and widths verified."
+    },
+    {
+      "metric": "bridge-r1.total.nearTriangles",
+      "baseline": 494711,
+      "candidate": 499537,
+      "delta": 4826,
+      "approval": "Requested road seam/edge smoothing; dense subdivision for fitted road, sidewalk and paint profiles. Total resident growth 0.976%; full native route, masks and widths verified."
+    },
+    {
+      "metric": "bridge-r1.total.farTriangles",
+      "baseline": 494711,
+      "candidate": 499537,
+      "delta": 4826,
+      "approval": "Requested road seam/edge smoothing; dense subdivision for fitted road, sidewalk and paint profiles. Total resident growth 0.976%; full native route, masks and widths verified."
+    },
+    {
+      "metric": "bridge-r1.total.uniqueMaterials",
+      "baseline": 15,
+      "candidate": 20,
+      "delta": 5,
+      "approval": "Requested common high-resolution road plus tram maps; no per-instance texture duplicates, six native styles and actual Play materials verified."
+    },
+    {
+      "metric": "bridge-r1.total.textureImporterCount",
+      "baseline": 0,
+      "candidate": 6,
+      "delta": 6,
+      "approval": "Requested common high-resolution road plus tram maps; no per-instance texture duplicates, six native styles and actual Play materials verified."
+    },
+    {
+      "metric": "bridge-r1.roads.residentTriangles",
+      "baseline": 36730,
+      "candidate": 38731,
+      "delta": 2001,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "bridge-r1.roads.nearTriangles",
+      "baseline": 36730,
+      "candidate": 38731,
+      "delta": 2001,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "bridge-r1.roads.farTriangles",
+      "baseline": 36730,
+      "candidate": 38731,
+      "delta": 2001,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "bridge-r1.roads.nearVertices",
+      "baseline": 43589,
+      "candidate": 46040,
+      "delta": 2451,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "bridge-r1.roads.farVertices",
+      "baseline": 43589,
+      "candidate": 46040,
+      "delta": 2451,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "bridge-r1.roads.collisionTriangles",
+      "baseline": 19162,
+      "candidate": 19897,
+      "delta": 735,
+      "approval": "Extra local tessellation of the requested smooth asphalt edges, bridge taper, approach paths and road collision; native contact pole/lanes and crossings verified."
+    },
+    {
+      "metric": "bridge-r1.walkways.residentTriangles",
+      "baseline": 143328,
+      "candidate": 146153,
+      "delta": 2825,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "bridge-r1.walkways.nearTriangles",
+      "baseline": 143328,
+      "candidate": 146153,
+      "delta": 2825,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "bridge-r1.walkways.farTriangles",
+      "baseline": 143328,
+      "candidate": 146153,
+      "delta": 2825,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "bridge-r1.walkways.nearVertices",
+      "baseline": 374530,
+      "candidate": 378850,
+      "delta": 4320,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "bridge-r1.walkways.farVertices",
+      "baseline": 374530,
+      "candidate": 378850,
+      "delta": 4320,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "bridge-r1.walkways.collisionTriangles",
+      "baseline": 143184,
+      "candidate": 146009,
+      "delta": 2825,
+      "approval": "Local matching sidewalk/corner subdivision follows new road profile; six corridor edits, native pedestrian and ground-clear geometry checked."
+    },
+    {
+      "metric": "bridge-r1.informational.textureMemoryEstimate",
+      "baseline": 235122,
+      "candidate": 21173455
+    },
+    {
+      "metric": "bridge-r1.informational.instancingEnabledSlots",
+      "baseline": 0,
+      "candidate": 47
+    },
+    {
+      "metric": "bridge-r1.informational.duplicateInstanceKeySlots",
+      "baseline": 0,
+      "candidate": 23
+    }
+  ],
+  "cpu": [],
+  "note": "Not an FPS test; visual/physical regression tests and Windows player needed."
+}

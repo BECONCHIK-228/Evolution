@@ -49,7 +49,7 @@ namespace Panos.CityEditor
                 if(!result)throw new InvalidDataException("failed approved hedge variant");
             }finally{Object.DestroyImmediate(root);}
         }
-        static void BuildPlant(CityApprovedPool.Entry e)
+                static void BuildPlant(CityApprovedPool.Entry e,bool play=false)
         {
             if(e.Kind=="Park4K_HedgeBurgundy"){BuildBurgundyHedge(e);return;}
             var path=Base+"/Models/"+e.Kind+".fbx";
@@ -63,7 +63,7 @@ namespace Panos.CityEditor
             var root=new GameObject(e.Kind);
             try
             {
-                var art=Object.Instantiate(asset,root.transform,false);art.name="Botany";
+                var art=Object.Instantiate(asset,root.transform,false);art.name=play?"Playground":"Botany";
                 foreach(var group in art.GetComponentsInChildren<LODGroup>(true))Object.DestroyImmediate(group);
                 var high=new List<Renderer>();var low=new List<Renderer>();
                 foreach(var rend in art.GetComponentsInChildren<MeshRenderer>())
@@ -73,7 +73,7 @@ namespace Panos.CityEditor
                     var label=mesh.name+" "+rend.name;
                     if(label.Contains("_LOD0"))high.Add(rend);else if(label.Contains("_LOD1"))low.Add(rend);
                     else throw new InvalidDataException("Неопределённый LOD "+label);
-                    rend.sharedMaterials=rend.sharedMaterials.Select(m=>PlantMat(m.name)).ToArray();
+                    rend.sharedMaterials=rend.sharedMaterials.Select(m=>play?SurfaceMat(m.name.Substring(3)):PlantMat(m.name)).ToArray();
                 }
                 if(high.Count!=1||low.Count!=1)throw new InvalidDataException("два независимых LOD обязательны:"+e.Kind);
                 var lod=root.AddComponent<LODGroup>();lod.fadeMode=LODFadeMode.None;
@@ -81,7 +81,8 @@ namespace Panos.CityEditor
                 // distance, then lower geometry; both thresholds are per model, not global.
                 lod.SetLODs(new[]{new LOD(e.Tree?.065f:.08f,high.ToArray()),new LOD(e.Tree?.005f:.018f,low.ToArray())});
                 lod.RecalculateBounds();
-                if(e.Tree)
+                if(play)PlayPhysics(root,e.Kind);
+                else if(e.Tree)
                 {
                     float r=Mathf.Max(.035f,e.Height*(e.Kind.Contains("Pine")?.018f:.021f));
                     var trunk=root.AddComponent<CapsuleCollider>();trunk.radius=r;
@@ -91,6 +92,115 @@ namespace Panos.CityEditor
                 Save(root,e.Kind);
             }finally{Object.DestroyImmediate(root);}
         }
+        public static void BuildYardAssets()
+        {
+            if(!Application.isBatchMode)throw new InvalidOperationException("Только в копии проекта");
+            foreach(var e in CityApprovedPool.Entries)
+                if(e.Plant&&!File.Exists(Streets+"/"+e.Kind+".prefab"))BuildPlant(e);
+            foreach(string kind in new[]{"YardBalance","YardSteps","YardBars"})
+                BuildPlant(new CityApprovedPool.Entry(kind,kind,0,0,false),true);
+            AssetDatabase.SaveAssets();
+        }
+        static void PlayPhysics(GameObject root,string kind)
+        {
+            void Box(float x,float y,float z,float w,float h,float d)
+            {
+                var c=root.AddComponent<BoxCollider>();c.center=new(x,y,z);c.size=new(w,h,d);
+            }
+            if(kind=="YardSteps")
+            {
+                for(int i=-3;i<=3;i++)
+                {
+                    float h=.186f+.075f*(3-Mathf.Abs(i));
+                    Box(i*.65f,h/2,0,.36f,h,.36f);
+                }
+                // FBX export maps Blender Y to Unity -Z.
+                Box(0,.96f,-.48f,3.9f,.07f,.07f);
+                for(int i=-1;i<=1;i++)Box(i*1.95f,.52f,-.48f,.11f,1.04f,.11f);
+            }
+            else if(kind=="YardBalance")
+            {
+                Box(0,.55f,0,3.04f,.12f,.22f);
+                Box(0,.28f,0,.28f,.56f,.40f);
+                foreach(int i in new[]{-1,1})
+                {
+                    Box(i*1.29f,.645f,0,.47f,.08f,.38f);
+                    Box(i*1.5f,.725f,0,.065f,.22f,.38f);
+                    Box(i*.96f,.75f,0,.06f,.32f,.06f); // vertical handle stem
+                    Box(i*1.28f,.40f,0,.155f,.18f,.155f); // rubber stop
+                    Box(i*.96f,.91f,0,.06f,.06f,.48f);
+                }
+            }
+            else
+            {
+                foreach(int i in new[]{-1,1})
+                {
+                    Box(0,2.07f,i*.43f,2.8f,.1f,.1f);
+                    foreach(int j in new[]{-1,1})Box(i*1.4f,1.09f,j*.43f,.11f,2.18f,.11f);
+                    for(int j=1;j<=4;j++)Box(i*1.4f,j*.27f,0,.048f,.048f,.86f);
+                }
+                for(int j=-4;j<=4;j++)Box(j*.31f,2.07f,0,.044f,.044f,.86f);
+            }
+        }
+        // Collider.Raycast deliberately isolates each test from the active city's geometry.
+        // Also check open space; an oversized solid bounds box cannot pass.
+        public static void VerifyYardPlayPhysics()
+        {
+            if(!Application.isBatchMode)throw new InvalidOperationException("Только в отдельной batch-копии");
+            int probes=0;
+            foreach(string kind in new[]{"YardBalance","YardBars","YardSteps"})
+            {
+                var asset=Resources.Load<GameObject>("Street/"+kind);
+                if(!asset)throw new InvalidDataException("Нет модели: "+kind);
+                var go=Object.Instantiate(asset);
+                try
+                {
+                    go.transform.position=new Vector3(12,20,-7);
+                    go.transform.rotation=Quaternion.Euler(0,37,0);
+                    var boxes=go.GetComponentsInChildren<Collider>();
+                    if(boxes.Length==0||boxes.Any(c=>c is not BoxCollider||c.isTrigger||!c.enabled))
+                        throw new InvalidDataException("Неверные коллайдеры: "+kind);
+                    Physics.SyncTransforms();
+                    void Probe(Vector3 at,Vector3 direction,float range,bool expected)
+                    {
+                        probes++;
+                        var ray=new Ray(go.transform.TransformPoint(at),go.transform.TransformDirection(direction));
+                        if(boxes.Any(c=>c.Raycast(ray,out _,range))!=expected)
+                            throw new InvalidDataException(kind+" физика: "+at+" / "+direction);
+                    }
+                    if(kind=="YardSteps")
+                    {
+                        for(int i=-3;i<=3;i++)
+                        {
+                            float h=.186f+.075f*(3-Mathf.Abs(i));
+                            Probe(new Vector3(i*.65f,h+.1f,0),Vector3.down,.15f,true);
+                            if(i<3)Probe(new Vector3(i*.65f+.325f,1,0),Vector3.down,1.1f,false);
+                        }
+                        Probe(new Vector3(.65f,1.12f,-.48f),Vector3.down,.22f,true);
+                    }
+                    else if(kind=="YardBalance")
+                    {
+                        Probe(new Vector3(0,1.1f,0),Vector3.down,.55f,true);
+                        foreach(int i in new[]{-1,1})
+                        {
+                            Probe(new Vector3(i*1.29f,.85f,.13f),Vector3.down,.24f,true);
+                            Probe(new Vector3(i*.96f,.75f,.2f),Vector3.back,.25f,true);
+                            Probe(new Vector3(i*1.28f,.4f,.25f),Vector3.back,.28f,true);
+                        }
+                        Probe(new Vector3(.5f,.34f,.3f),Vector3.back,.6f,false);
+                    }
+                    else
+                    {
+                        for(int i=-4;i<=4;i++)Probe(new Vector3(i*.31f,2.24f,0),Vector3.down,.25f,true);
+                        Probe(new Vector3(0,1.5f,.65f),Vector3.back,1.3f,false);
+                        foreach(int i in new[]{-1,1})Probe(new Vector3(i*1.4f,1.22f,0),Vector3.down,.2f,true);
+                    }
+                }
+                finally{Object.DestroyImmediate(go);}
+            }
+            Debug.Log("YARD_PLAY_PHYSICS_PASS probes="+probes);
+        }
+
         static void Save(GameObject root,string kind)
         {
             var p=PrefabUtility.SaveAsPrefabAsset(root,Streets+"/"+kind+".prefab");

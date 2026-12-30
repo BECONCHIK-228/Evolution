@@ -105,7 +105,7 @@ namespace Panos.City
                     mesh.vertices=p.vertices;mesh.uv=p.uv;mesh.triangles=p.triangles;mesh.RecalculateNormals();mesh.RecalculateBounds();
                     bool soil=p.material=="Grass",road=p.road&&p.material=="Road";
                     var obj=new GameObject(soil?"Ручное покрытие":road?"Дорожное полотно":p.name){hideFlags=HideFlags.DontSave|HideFlags.NotEditable};obj.transform.SetParent(root.transform,false);
-                    obj.AddComponent<MeshFilter>().sharedMesh=mesh;var renderer=obj.AddComponent<MeshRenderer>();var(index,color)=Quarter8183Material(p.material);renderer.sharedMaterial=palette[index];
+                    AttachStageMesh(obj,mesh,p);var renderer=obj.AddComponent<MeshRenderer>();var(index,color)=Quarter8183Material(p.material);renderer.sharedMaterial=palette[index];
                     var block=MaterialProperties(renderer.sharedMaterial);block.SetColor("_BaseColor",color);
                     Texture2D tile=p.material switch {"Pavers"=>pavers,"ComfortPavers"=>comfortPavers,"TanPavers"=>tanPavers,"RosePavers"=>rosePavers,_=>null};
                     if(tile){block.SetTexture("_BaseMap",tile);block.SetVector("_BaseMap_ST",new Vector4(1,1,0,0));}
@@ -155,12 +155,12 @@ namespace Panos.City
         }
         // Exactly the west shoulder of the older intersection before its actual
         // crossing. Preserve original vertices, UV, normals and road-face owner
-        // mapping for retained triangles. Only clipped triangles allocate vertices.
+        // mapping for retained triangles, including tangent frames for textured pavement. Only clipped triangles allocate vertices.
         private const float QuarterPhotoR5End=263f;
         private struct QuarterPhotoVertex
         {
-            public Vector3 v,n;public Vector2 uv,stage;public int index;
-            public static QuarterPhotoVertex Between(QuarterPhotoVertex a,QuarterPhotoVertex b,float k)=>new(){v=Vector3.LerpUnclamped(a.v,b.v,k),n=Vector3.LerpUnclamped(a.n,b.n,k).normalized,uv=Vector2.LerpUnclamped(a.uv,b.uv,k),stage=Vector2.LerpUnclamped(a.stage,b.stage,k),index=-1};
+            public Vector3 v,n;public Vector2 uv,stage;public Vector4 tangent;public int index;
+            public static QuarterPhotoVertex Between(QuarterPhotoVertex a,QuarterPhotoVertex b,float k)=>new(){v=Vector3.LerpUnclamped(a.v,b.v,k),n=Vector3.LerpUnclamped(a.n,b.n,k).normalized,uv=Vector2.LerpUnclamped(a.uv,b.uv,k),tangent=Vector4.LerpUnclamped(a.tangent,b.tangent,k),stage=Vector2.LerpUnclamped(a.stage,b.stage,k),index=-1};
         }
         private static List<QuarterPhotoVertex> QuarterPhotoClip(List<QuarterPhotoVertex> src,int axis,float cut,bool positive)
         {
@@ -187,11 +187,19 @@ namespace Panos.City
                 var v0=mesh0.vertices;var uv0=mesh0.uv;var n0=mesh0.normals;var idx0=mesh0.triangles;
                 if(v0.Length==0||idx0.Length<3)continue;
                 var positions=new List<Vector3>(v0);var uvs=new List<Vector2>(uv0.Length==v0.Length?uv0:new Vector2[v0.Length]);var normals=new List<Vector3>(n0.Length==v0.Length?n0:new Vector3[v0.Length]);var indices=new List<int>(idx0.Length);
+                // Stage pavement now uses PBR normal maps. Keep the existing
+                // tangent stream through this historical clipping step.
+                List<Vector4> tangents=null;
+                if(mesh0.HasVertexAttribute(VertexAttribute.Tangent))
+                {
+                    var t=mesh0.tangents;
+                    if(t.Length==v0.Length)tangents=new List<Vector4>(t);
+                }
                 var localToChunk=transform.worldToLocalMatrix*mf.transform.localToWorldMatrix;
                 var projected=new QuarterPhotoVertex[v0.Length];
                 for(int i=0;i<v0.Length;i++)
                 {
-                    var a=localToChunk.MultiplyPoint3x4(v0[i]);projected[i]=new QuarterPhotoVertex{v=v0[i],uv=uvs[i],n=normals[i],stage=new Vector2(StageX(a),StageT(a)),index=i};
+                    var a=localToChunk.MultiplyPoint3x4(v0[i]);projected[i]=new QuarterPhotoVertex{v=v0[i],uv=uvs[i],n=normals[i],tangent=tangents!=null?tangents[i]:default,stage=new Vector2(StageX(a),StageT(a)),index=i};
                 }
                 var collider=mf.GetComponent<MeshCollider>();
 #if UNITY_EDITOR
@@ -209,7 +217,7 @@ namespace Panos.City
 #endif
                 int Vertex(QuarterPhotoVertex v)
                 {
-                    if(v.index>=0)return v.index;int i=positions.Count;positions.Add(v.v);uvs.Add(v.uv);normals.Add(v.n);return i;
+                    if(v.index>=0)return v.index;int i=positions.Count;positions.Add(v.v);uvs.Add(v.uv);normals.Add(v.n);tangents?.Add(v.tangent);return i;
                 }
                 void Emit(QuarterPhotoVertex a,QuarterPhotoVertex b,QuarterPhotoVertex c,int oldTri)
                 {
@@ -234,7 +242,7 @@ namespace Panos.City
                 }
                 if(!modified)continue;
                 var mesh=new Mesh{name=nm,indexFormat=positions.Count>65535?IndexFormat.UInt32:IndexFormat.UInt16};
-                mesh.SetVertices(positions);mesh.SetUVs(0,uvs);mesh.SetTriangles(indices,0);if(n0.Length==v0.Length)mesh.SetNormals(normals);else mesh.RecalculateNormals();mesh.RecalculateBounds();
+                mesh.SetVertices(positions);mesh.SetUVs(0,uvs);mesh.SetTriangles(indices,0);if(n0.Length==v0.Length)mesh.SetNormals(normals);else mesh.RecalculateNormals();if(tangents!=null)mesh.SetTangents(tangents);mesh.RecalculateBounds();
                 ownedMeshes.Add(mesh);mf.sharedMesh=mesh;
                 if(collider){collider.sharedMesh=null;if(indices.Count>0)collider.sharedMesh=mesh;}
 #if UNITY_EDITOR

@@ -84,6 +84,11 @@ namespace Panos.City
         public static bool Supports(Material source) =>
             source && source.renderQueue < 3000 && !source.IsKeywordEnabled("_ALPHATEST_ON");
 
+        // Stable serialized slot name, independent of the Unity asset filename.
+        // The only alias is the known stock RoadKit surface migration.
+        public static string SlotName(Material source) =>
+            CityRoadSurfaceMaterials.LegacyKitSlot(source) ?? (source ? source.name : null);
+
         public static CityFinish ForSlot(Slot[] slots, string name)
         {
             var fallback = default(CityFinish);
@@ -105,7 +110,7 @@ namespace Panos.City
                 for (int i = 0; i < sources.Length; i++)
                 {
                     if (!sources[i]) continue;
-                    var value = ForSlot(slots, sources[i].name);
+                    var value = ForSlot(slots, SlotName(sources[i]));
                     if (value.Active) value.Apply(renderer, i);
                 }
             }

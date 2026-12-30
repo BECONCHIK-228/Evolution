@@ -8,6 +8,7 @@ namespace Panos.City
     public sealed class TramVisual : System.IDisposable
     {
         readonly Dictionary<int, Material> materials = new();
+        readonly Dictionary<int, Material> trackMetals = new();
         // Build detailed sleepers/fasteners only near the viewer. Keep a light mesh of the full
         // surveyed route visible in the overview; tile meshes also let Unity frustum-cull by block.
         sealed class Tile
@@ -36,6 +37,21 @@ namespace Panos.City
         readonly Dictionary<int,List<int>> surfacePairs=new();
         readonly Dictionary<Vector2Int,List<(int edge,int segment)>> visualRailIndex=new();
         public const int Steel = 0xC9CED1, Iron = 0x39383A, Black = 0x1B2226, Red = 0xB63224, Cream = 0xF5E9CE;
+        const int SleeperTimber = 0x685346, CrossingAsphalt=0x505054;
+        static bool TrackMetal(int rgb)=>rgb==Steel||rgb==Iron||(rgb&0xFFFF)==0x402D;
+        // The vehicle uses Paint(); only real swept track metal receives railway wear textures.
+        public Material TrackPaint(int rgb)
+        {
+            if(!TrackMetal(rgb))return Paint(rgb);
+            if(trackMetals.TryGetValue(rgb,out var mat))return mat;
+            var polished=rgb==Steel;
+            var template=Resources.Load<Material>("Kemerovo/TramFinish/"+(polished?"RailHeadDetailed":"RailWeatheredDetailed"));
+            if(!template)return Paint(rgb);
+            mat=new Material(template) { hideFlags=HideFlags.HideAndDontSave };
+            mat.color=new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,255);
+            if(rgb==Iron)mat.SetFloat("_Metallic",.46f);
+            return trackMetals[rgb]=mat;
+        }
         public Material Paint(int rgb)
         {
             if (materials.TryGetValue(rgb, out var mat)) return mat;
@@ -43,6 +59,17 @@ namespace Panos.City
             mat.color = new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
             mat.SetFloat("_Metallic", rgb == Steel ? .85f : .08f);
             mat.SetFloat("_Smoothness", rgb == Steel ? .77f : .32f);
+            if (rgb == SleeperTimber)
+            {
+                var grain = Resources.Load<Texture2D>("Kemerovo/TramFinish/SleeperGrain");
+                if (grain) mat.SetTexture("_BaseMap", grain);
+            }
+            else if(rgb==CrossingAsphalt)
+            {
+                var asphalt=Resources.Load<Texture2D>("Kemerovo/RoadSurfaces/Asphalt-Color");
+                if(asphalt)mat.SetTexture("_BaseMap",asphalt);
+                mat.SetFloat("_Smoothness",.15f);
+            }
             return materials[rgb] = mat;
         }
 
@@ -51,7 +78,53 @@ namespace Panos.City
             readonly List<Vector3> vertices = new();
             readonly List<int> indices = new();
             List<Color> colors;
+            // UVs carry physical top-face timber/asphalt projection, or cover weights in the
+            // native bed batch. The real rail metal receives metric UVs as well.
+            List<Vector2> texCoords;
+            public void TimberUV(Vector3 a,Vector3 b,float width)
+            {
+                texCoords ??= new List<Vector2>();
+                // A fixed metre scale across sleepers and turns. Vary phase per physical sleeper.
+                float u = Mathf.Repeat(a.x*.1517f+a.z*.0773f,1f);
+                float v = Mathf.Repeat(a.x*.3869f-a.z*.1941f,1f);
+                float du=width/2.56f,dv=Vector3.Distance(a,b)/.64f;
+                texCoords.Add(new Vector2(u,v)); texCoords.Add(new Vector2(u,v+dv));
+                texCoords.Add(new Vector2(u+du,v+dv)); texCoords.Add(new Vector2(u+du,v));
+            }
+            void FourUV(Vector2 a,Vector2 b,Vector2 c,Vector2 d)
+            {
+                texCoords??=new List<Vector2>();texCoords.Add(a);texCoords.Add(b);texCoords.Add(c);texCoords.Add(d);
+            }
+            // One cross-section repeat per 0.16 m; longitudinal scratches stay aligned
+            // along the native curve even on a bend. Mill details do not stretch with edge length.
+            public void RailCapUV(float cross,float width,float start,float length)
+            {
+                float u=(cross-width*.5f)/.16f,v=start/2.56f;
+                float a=width/.16f,b=length/2.56f;
+                FourUV(new Vector2(u,v),new Vector2(u,v+b),new Vector2(u+a,v+b),new Vector2(u+a,v));
+            }
+            public void RailSideUV(float cross,float depth,float start,float length,bool right)
+            {
+                float u=cross/.16f,v=start/2.56f,a=depth/.16f,b=length/2.56f;
+                if(right)FourUV(new Vector2(u,v),new Vector2(u,v+b),new Vector2(u+a,v+b),new Vector2(u+a,v));
+                else FourUV(new Vector2(u,v),new Vector2(u+a,v),new Vector2(u+a,v+b),new Vector2(u,v+b));
+            }
+            public void TimberEndUV(Vector3 p,float depth,float length,bool right)
+            {
+                // Dark end grain cut at the ends of the same wooden sleeper.
+                float u=Mathf.Repeat(p.x*.1517f+p.z*.0773f,1f),v=Mathf.Repeat(p.x*.3869f-p.z*.1941f,1f);
+                float a=depth/.64f,b=length/.64f;
+                if(right)FourUV(new Vector2(u,v),new Vector2(u,v+b),new Vector2(u+a,v+b),new Vector2(u+a,v));
+                else FourUV(new Vector2(u,v),new Vector2(u+a,v),new Vector2(u+a,v+b),new Vector2(u,v+b));
+            }
             public int Count=>vertices.Count;
+            public void WorldTopQuad(Vector3 a,Vector3 b,Vector3 c,Vector3 d)
+            {
+                Quad(a,b,c,d);
+                texCoords??=new List<Vector2>();
+                Vector2 UV(Vector3 p)=>new(p.x*.2f,p.z*.2f);
+                texCoords.Add(UV(a));texCoords.Add(UV(b));texCoords.Add(UV(c));texCoords.Add(UV(d));
+            }
             public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d)
             {
                 int n = vertices.Count;
@@ -59,10 +132,12 @@ namespace Panos.City
                 indices.Add(n); indices.Add(n + 1); indices.Add(n + 2);
                 indices.Add(n); indices.Add(n + 2); indices.Add(n + 3);
             }
-            public void ColoredQuad(Vector3 a,Vector3 b,Vector3 c,Vector3 d,Color ca,Color cb,Color cc,Color cd)
+            public void ColoredQuad(Vector3 a,Vector3 b,Vector3 c,Vector3 d,Color ca,Color cb,Color cc,Color cd,Vector2 ua,Vector2 ub,Vector2 uc,Vector2 ud)
             {
                 if(colors==null)colors=new List<Color>();
                 Quad(a,b,c,d);colors.Add(ca);colors.Add(cb);colors.Add(cc);colors.Add(cd);
+                texCoords??=new List<Vector2>();
+                texCoords.Add(ua);texCoords.Add(ub);texCoords.Add(uc);texCoords.Add(ud);
             }
             public Mesh Build(Mesh reuse = null)
             {
@@ -71,6 +146,7 @@ namespace Panos.City
                 var format = vertices.Count <= 65535 ? IndexFormat.UInt16 : IndexFormat.UInt32;
                 if (m.indexFormat != format) m.indexFormat = format;
                 m.SetVertices(vertices); m.SetTriangles(indices, 0); if(colors!=null&&colors.Count==vertices.Count)m.SetColors(colors); m.RecalculateNormals();
+                if (texCoords!=null && texCoords.Count==vertices.Count) m.SetUVs(0,texCoords);
                 // Tiles are static until they are discarded; keep only the GPU copy.
                 if (!reuse) m.UploadMeshData(true);
                 return m;
@@ -83,52 +159,62 @@ namespace Panos.City
             return b;
         }
 
-        void Strip(Vector3 a, Vector3 b, Vector3 x, Vector3 y, float center, float width, float height, float depth, int top, int side)
+        void Strip(Vector3 a, Vector3 b, Vector3 x, Vector3 y, float center, float width, float height, float depth, int top, int side,float along=0)
         {
             var up = Vector3.up * height;
             var l = a + x * (center - width / 2) + up;
             var r = a + x * (center + width / 2) + up;
             var u = b + y * (center - width / 2) + up;
             var v = b + y * (center + width / 2) + up;
-            Get(top).Quad(l, u, v, r);
+            var cap=Get(top);
+            cap.Quad(l, u, v, r);
+            float length=Vector3.Distance(a,b);
+            if(top==SleeperTimber)cap.TimberUV(a,b,width);
+            else if(TrackMetal(top))cap.RailCapUV(center,width,along,length);
             if (depth <= 0) return;
             var down = Vector3.down * depth;
-            Get(side).Quad(l, l + down, u + down, u);
-            Get(side).Quad(r, v, v + down, r + down);
+            var sides=Get(side);
+            sides.Quad(l, l + down, u + down, u);
+            if(TrackMetal(side))sides.RailSideUV(center-width*.5f,depth,along,length,false);
+            else if(side==SleeperTimber)sides.TimberEndUV(l,depth,length,false);
+            sides.Quad(r, v, v + down, r + down);
+            if(TrackMetal(side))sides.RailSideUV(center+width*.5f,depth,along,length,true);
+            else if(side==SleeperTimber)sides.TimberEndUV(r,depth,length,true);
         }
 
         // One opaque vertex-coloured ballast/deck mesh per tile, rather than a new material per colour step.
         // Railhead curves and physical crossing weights remain owned by TramNetwork.
         readonly struct SurfaceLook
         {
-            public readonly Color color;public readonly float width,open;
-            public SurfaceLook(Color c,float w,float o){color=c;width=w;open=o;}
-            public static SurfaceLook Lerp(SurfaceLook a,SurfaceLook b,float t)=>new(Color.Lerp(a.color,b.color,t),Mathf.Lerp(a.width,b.width,t),Mathf.Lerp(a.open,b.open,t));
+            public readonly Color color;public readonly float width,open,aggregate;public readonly Vector2 cover;
+            public SurfaceLook(Color c,float w,float o,float g,Vector2 cover){color=c;width=w;open=o;aggregate=g;this.cover=cover;}
+            public static SurfaceLook Lerp(SurfaceLook a,SurfaceLook b,float t)=>new(Color.Lerp(a.color,b.color,t),Mathf.Lerp(a.width,b.width,t),Mathf.Lerp(a.open,b.open,t),Mathf.Lerp(a.aggregate,b.aggregate,t),Vector2.Lerp(a.cover,b.cover,t));
         }
         public readonly struct SurfacePreview
         {
-            public readonly Color color;public readonly float width,height,openness;
-            public SurfacePreview(Color c,float w,float h,float o){color=c;width=w;height=h;openness=o;}
+            public readonly Color color;public readonly float width,height,openness,aggregate;public readonly Vector2 cover;
+            public SurfacePreview(Color c,float w,float h,float o,float g=0,Vector2 cover=default){color=c;width=w;height=h;openness=o;aggregate=g;this.cover=cover;}
         }
         static Color BedTint(TramNetwork.Bed bed)=>ColorFrom(bed switch {
             TramNetwork.Bed.Grass=>0x647D40,TramNetwork.Bed.Ballast=>0x736D64,
             TramNetwork.Bed.Separate=>0x81796E,TramNetwork.Bed.Concrete=>0xACAAA3,
             TramNetwork.Bed.Depot=>0x887F75,_=>0x505054});
         static Color ColorFrom(int rgb)=>new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,255);
-        static SurfaceLook EdgeLook(TramNetwork.Edge e)=>new(BedTint(e.bed),e.bed==TramNetwork.Bed.Separate?3.4f:2.85f,e.Raised?1:0);
+        static SurfaceLook EdgeLook(TramNetwork.Edge e)=>new(BedTint(e.bed),e.bed==TramNetwork.Bed.Separate?3.4f:2.85f,e.Raised?1:0, e.bed is TramNetwork.Bed.Ballast or TramNetwork.Bed.Separate?1f:0f,
+            e.bed==TramNetwork.Bed.Grass?Vector2.right:e.bed==TramNetwork.Bed.Asphalt?Vector2.up:Vector2.zero);
         void BuildNodeSurfaces()
         {
-            var totals=new Dictionary<(int,int,int),(Color color,float width,float open,int n)>();
+            var totals=new Dictionary<(int,int,int),(Color color,float width,float open,float aggregate,Vector2 cover,int n)>();
             foreach(var e in source.edges)
             {
                 var look=EdgeLook(e);
-                void Add(int node){var key=(node,e.route,e.authoredStage);totals.TryGetValue(key,out var t);totals[key]=(t.color+look.color,t.width+look.width,t.open+look.open,t.n+1);}
+                void Add(int node){var key=(node,e.route,e.authoredStage);totals.TryGetValue(key,out var t);totals[key]=(t.color+look.color,t.width+look.width,t.open+look.open,t.aggregate+look.aggregate,t.cover+look.cover,t.n+1);}
                 Add(e.a);Add(e.b);
             }
             foreach(var p in totals)
             {
                 var t=p.Value;var c=t.color/t.n;c.a=1;
-                nodeSurfaces[p.Key]=new SurfaceLook(c,t.width/t.n,t.open/t.n);
+                nodeSurfaces[p.Key]=new SurfaceLook(c,t.width/t.n,t.open/t.n,t.aggregate/t.n,t.cover/t.n);
             }
         }
         SurfaceLook OwnLook(int index,float s)
@@ -211,7 +297,7 @@ namespace Panos.City
             if(q.weight>0)
             {
                 bool paired=TryMainLineLook(c.At(metres),c.Direction(metres),out var mate);
-                return SurfaceLook.Lerp(own,new SurfaceLook(paired?mate.color:own.color,q.width>=1.68f?q.width:0,paired?mate.open:q.open),q.weight);
+                return SurfaceLook.Lerp(own,new SurfaceLook(paired?mate.color:own.color,q.width>=1.68f?q.width:0,paired?mate.open:q.open,paired?mate.aggregate:own.aggregate,paired?mate.cover:own.cover),q.weight);
             }
             // Both tracks read one same transverse station. Averaging the two already-eased
             // material anchors eliminates staggered white/ballast seams without moving railheads.
@@ -286,13 +372,13 @@ namespace Panos.City
             float y=head.y-Mathf.Lerp(.022f,.218f,open)-.004f*crossing;
             y=Mathf.Lerp(y,roadTop-.026f,blend);
             var baseColor=Color.Lerp(look.color,ColorFrom(0x505054),crossing*.14f);
-            return new SurfacePreview(Color.Lerp(baseColor,ColorFrom(0x505054),blend),width,y,open);
+            return new SurfacePreview(Color.Lerp(baseColor,ColorFrom(0x505054),blend),width,y,open,look.aggregate*(1f-blend),Vector2.Lerp(look.cover,Vector2.up,blend));
         }
         // Distinguish the shared material from the local, physically different crossing mask.
         public SurfacePreview PreviewPairedBase(int edgeIndex,float metres)
         {
             var c=curves[edgeIndex];var s=Mathf.Clamp(metres,0,c.Length);var look=Look(edgeIndex,s);
-            return new SurfacePreview(look.color,look.width,c.At(s).y,look.open);
+            return new SurfacePreview(look.color,look.width,c.At(s).y,look.open,look.aggregate,look.cover);
         }
         public float PreviewRoadShade(int edgeIndex,float metres)
         {
@@ -314,17 +400,17 @@ namespace Panos.City
             // Interpolate across the cross section, too: an oblique road boundary is diagonal
             // over the rail bed, not a series of full-width dark rectangles.
             int slices=roads!=null&&(ca>.0001f||cb>.0001f)?8:1;
-            void V(Vector3 p,Vector3 side,float off,SurfaceLook look,float cross,out Vector3 q,out Color color)
-            {var v=SurfacePoint(p,side,off,look,cross,roads,feather);q=p+side*off;q.y=v.height;color=v.color;}
+            void V(Vector3 p,Vector3 side,float off,SurfaceLook look,float cross,out Vector3 q,out Color color,out Vector2 cover)
+            {var v=SurfacePoint(p,side,off,look,cross,roads,feather);q=p+side*off;q.y=v.height;color=v.color;color.a=v.aggregate;cover=v.cover;}
             for(int j=0;j<slices;j++)
             {
                 float u=(float)j/slices-.5f,v=(float)(j+1)/slices-.5f;
-                V(a,sa,wa*u,la,ca,out var l,out var cl);V(b,sb,wb*u,lb,cb,out var q,out var cq);
-                V(b,sb,wb*v,lb,cb,out var r,out var cr);V(a,sa,wa*v,la,ca,out var p,out var cp);
-                buffer.ColoredQuad(l,q,r,p,cl,cq,cr,cp);
+                V(a,sa,wa*u,la,ca,out var l,out var cl,out var ul);V(b,sb,wb*u,lb,cb,out var q,out var cq,out var uq);
+                V(b,sb,wb*v,lb,cb,out var r,out var cr,out var ur);V(a,sa,wa*v,la,ca,out var p,out var cp,out var up);
+                buffer.ColoredQuad(l,q,r,p,cl,cq,cr,cp,ul,uq,ur,up);
                 if(depth<=0)continue;var down=Vector3.down*depth;
-                if(j==0)buffer.ColoredQuad(l,l+down,q+down,q,cl,cl,cq,cq);
-                if(j==slices-1)buffer.ColoredQuad(p,r,r+down,p+down,cp,cr,cr,cp);
+                if(j==0)buffer.ColoredQuad(l,l+down,q+down,q,cl,cl,cq,cq,ul,ul,uq,uq);
+                if(j==slices-1)buffer.ColoredQuad(p,r,r+down,p+down,cp,cr,cr,cp,up,ur,ur,up);
             }
         }
         Material SurfaceMaterial()
@@ -333,6 +419,16 @@ namespace Panos.City
             var shader=Resources.Load<Shader>("TramSurface");if(!shader)shader=Shader.Find("Panos/TramSurface");
             surfaceMaterial=new Material(shader?shader:Shader.Find("Universal Render Pipeline/Lit")){hideFlags=HideFlags.HideAndDontSave};
             if(!shader)surfaceMaterial.color=ColorFrom(0x736D64);
+            else
+            {
+                // Both LODs, the road editor and the drivable network share the one resource.
+                var finish=Resources.Load<Texture2D>("Kemerovo/TramFinish/BedMineral2k");
+                if(finish)surfaceMaterial.SetTexture("_BedDetail",finish);
+                var grass=Resources.Load<Texture2D>("Kemerovo/TramFinish/GrassTurf2k");
+                if(grass)surfaceMaterial.SetTexture("_GrassDetail",grass);
+                var asphalt=Resources.Load<Texture2D>("Kemerovo/RoadSurfaces/Asphalt-Color");
+                if(asphalt)surfaceMaterial.SetTexture("_AsphaltDetail",asphalt);
+            }
             return surfaceMaterial;
         }
         void FinishSurface(Buffer surface,List<(Mesh mesh,Material material)> batches)
@@ -526,8 +622,8 @@ namespace Panos.City
                     var vl=new Vector3(l.x,y,l.y);var vr=new Vector3(r.x,y,r.y);
                     if(previous)
                     {
-                        if(Vector3.Cross(vl-pl,pr-pl).y>0)buffer.Quad(pl,vl,vr,pr);
-                        else buffer.Quad(pl,pr,vr,vl);
+                        if(Vector3.Cross(vl-pl,pr-pl).y>0)buffer.WorldTopQuad(pl,vl,vr,pr);
+                        else buffer.WorldTopQuad(pl,pr,vr,vl);
                     }
                     previous=true;pl=vl;pr=vr;
                 }
@@ -577,17 +673,17 @@ namespace Panos.City
                         {
                             if(op>.08f)
                             {
-                                Strip(pa,pb,x,y,center,Mathf.Lerp(.035f,.15f,op),-.112f*op-.02f*(1-op),.021f*op,rust,Iron);
-                                Strip(pa,pb,x,y,center,.026f,-.024f,.09f*op,rust,rust);
+                                Strip(pa,pb,x,y,center,Mathf.Lerp(.035f,.15f,op),-.112f*op-.02f*(1-op),.021f*op,rust,Iron,c.distances[previous]);
+                                Strip(pa,pb,x,y,center,.026f,-.024f,.09f*op,rust,rust,c.distances[previous]);
                             }
                             if(op<.92f)
                             {
                                 Strip(sa,sb,x,y,center-sign*(edge.width+edge.groove)*.5f,edge.groove*(1-op),.004f,0,Black,Black);
-                                Strip(sa,sb,x,y,center-sign*(edge.width*.5f+edge.groove+.012f),.024f*(1-op),.014f,.014f*(1-op),Iron,rust);
+                                Strip(sa,sb,x,y,center-sign*(edge.width*.5f+edge.groove+.012f),.024f*(1-op),.014f,.014f*(1-op),Iron,rust,c.distances[previous]);
                             }
                         }
                         // Both LODs draw the same native railhead and gauge. No geometry edit here.
-                        Strip(a,b,x,y,center,edge.width,rail,fine?.028f:0,Steel,rust);
+                        Strip(a,b,x,y,center,edge.width,rail,fine?.028f:0,Steel,rust,c.distances[previous]);
                     }
                     previous=i;
                 }
@@ -601,16 +697,16 @@ namespace Panos.City
                     float tieWidth=Mathf.Lerp(1.65f,2.52f,open);
                     tieWidth=Mathf.Lerp(tieWidth,Mathf.Min(tieWidth,q.ties),q.weight);
                     if(tieWidth<1.6f||q.weight>.99f&&q.mask!=3||!TieClear(p,forward,side,tieWidth,edge.crossings))continue;
-                    Strip(p-forward*.12f,p+forward*.12f,side,side,0,tieWidth,-Mathf.Lerp(.026f,.132f,open),.086f*open,0x685346,Iron);
+                    Strip(p-forward*.12f,p+forward*.12f,side,side,0,tieWidth,-Mathf.Lerp(.026f,.132f,open),.086f*open,SleeperTimber,SleeperTimber,s-.12f);
                     if(open>.45f)foreach(float dx in Fasteners)
-                        Strip(p-forward*.055f,p+forward*.055f,side,side,dx,.075f*open,-Mathf.Lerp(.026f,.098f,open),.035f*open,Iron,rust);
+                        Strip(p-forward*.055f,p+forward*.055f,side,side,dx,.075f*open,-Mathf.Lerp(.026f,.098f,open),.035f*open,Iron,rust,s-.055f);
                 }
                 if(edge.bed is TramNetwork.Bed.Concrete or TramNetwork.Bed.Depot)
                     for(float s=1.5f;s<c.Length;s+=3)
                     {
                         if(c.CrossingAt(s)>.08f||Look(index,s).open>.15f)continue;
                         var p=c.At(s);var f=c.Direction(s);var side=Vector3.Cross(Vector3.up,f).normalized;var v=PreviewSurface(index,s);p.y=v.height+.002f;
-                        Strip(p-f*.012f,p+f*.012f,side,side,0,v.width,0,0,Iron,Iron);
+                        Strip(p-f*.012f,p+f*.012f,side,side,0,v.width,0,0,Iron,Iron,s-.012f);
                     }
             }
             var batches = moving && tile.coarse != null ? tile.coarse : new List<(Mesh mesh, Material material)>(buffers.Count + 1);
@@ -634,7 +730,7 @@ namespace Panos.City
                 used++;
             }
             if (surface.Count > 0) Append(surface, SurfaceMaterial(), "Трамвайный путь · плавное основание");
-            foreach (var pair in buffers) Append(pair.Value, Paint(pair.Key), "Трамвайный путь");
+            foreach (var pair in buffers) Append(pair.Value, TrackPaint(pair.Key), "Трамвайный путь");
             buffers.Clear();
             while (batches.Count > used)
             {
@@ -732,7 +828,7 @@ namespace Panos.City
             }
             foreach(var mesh in crossingInfills)
                 if(GeometryUtility.TestPlanesAABB(frustum,mesh.bounds))
-                    Graphics.RenderMesh(new RenderParams(Paint(0x505054)){camera=camera,worldBounds=mesh.bounds,
+                    Graphics.RenderMesh(new RenderParams(Paint(CrossingAsphalt)){camera=camera,worldBounds=mesh.bounds,
                         receiveShadows=true,shadowCastingMode=ShadowCastingMode.Off},mesh,0,Matrix4x4.identity);
         }
 
@@ -761,6 +857,7 @@ namespace Panos.City
             foreach (var tile in tiles.Values) { ClearTile(tile.fine); ClearTile(tile.coarse); }
             foreach(var mesh in crossingInfills)Release(mesh);crossingInfills.Clear();
             foreach (var material in materials.Values) Release(material);
+            foreach(var material in trackMetals.Values) Release(material);trackMetals.Clear();
             Release(surfaceMaterial);surfaceMaterial=null;nodeSurfaces.Clear();surfacePairs.Clear();visualRailIndex.Clear();
             tiles.Clear(); materials.Clear();
         }

@@ -1,0 +1,99 @@
+{
+  "unity": "6000.3.31f1",
+  "platform": "OSXEditor / Metal",
+  "results": {
+    "suite": [
+      "YARD_PASS 27 records, 13 finishes, 5 markings, 3 fences, 28 degree seam, streaming, undo, redo, picking, masks",
+      "YARD_GEOMETRY_PASS long rotated seam, no overlaps, planar and closed paths, mirrored solid curb, no duplicate chunk face, parking paint, 6 posts",
+      "YARD_EDITOR_FOOTPRINT_PASS bands=19 broad-tile/top-stripe/stripe-gap/miter",
+      "CITY_GROUND_MODULE_PASS approved paver and RoadKit, original level on grout, partial/repeat cut, layer isolation, light hull, physics material",
+      "YARD_PLAY_PHYSICS_PASS probes=34",
+      "APPROVED_POOL_NATIVE PASS=18 sharedAtlas=4096x2048 line=2",
+      "KEMEROVO_CUSTOM_CURBS_PASS",
+      "TRAM_PASS: пути, смещение, 6 покрытий, стрелка, тележки, блокировка, реверс, тупик и тормоз.",
+      "KEMEROVO_DATA_PASS: 924 участков, 9 вокруг камеры.",
+      "KEMEROVO_DESTINATIONS_PASS: все шесть прежних контрольных точек покрыты.",
+      "YARD_DEMO_CAPTURE_PASS"
+    ],
+    "ground": [
+      "CITY_GROUND_CLEAR_PREVIEW_PASS ghostFaces=18, width=2.4 length=4.8 rotation37, 9 interior/4 exterior rays, 0.5m min circle and rectangle, deferred append and unchanged chunk, saved dimensions, Undo",
+      "CITY_GROUND_CLEAR_PASS (2, 3) (3000.00, 0.00, 3500.00) real road/walk/curb/decal cuts, outside geometry, source picking, circle+square, save+reimport, undo+redo, protected rail; paint rebuild 0.164s",
+      "CITY_GROUND_PARK_PASS separate layers, rectangle, repeat, restore"
+    ],
+    "existing_aurora": [
+      "AE_ALL_HOUSES_PASS 17",
+      "KEMEROVO_DATA_PASS: 924 участков, 9 вокруг камеры.",
+      "KEMEROVO_DESTINATIONS_PASS: все шесть прежних контрольных точек покрыты.",
+      "AE_SITE_PASS plants=123 trees=93 4kAtlases=1 solidMeshes=17 physical=702/702",
+      "AE_GROUND_BRUSH_PASS actual site walk mask + collision + restore"
+    ],
+    "route": [
+      "KEMEROVO_DATA_PASS: 924 участков, 9 вокруг камеры.",
+      "KEMEROVO_DESTINATIONS_PASS: все шесть прежних контрольных точек покрыты.",
+      "TRAM_PASS: пути, смещение, 6 покрытий, стрелка, тележки, блокировка, реверс, тупик и тормоз.",
+      "ROUTE10_FINAL PASS failures=0"
+    ],
+    "performance": [
+      "CITY_PERF_AUDIT_PASS 3 scopes"
+    ]
+  },
+  "performance_gate": {
+    "changes": 0,
+    "violations": 0,
+    "scopes": 3,
+    "note": "No authored yard plan in inventory; new models load only when placed. Windows FPS not measured."
+  },
+  "existing_masks_preserved": 406,
+  "notes": [
+    "Tests executed on disposable copy of live feature/yard-workshop.",
+    "Known Unity QuickSearch startup exception did not affect route test; route returned PASS failures=0.",
+    "Demo fixtures not installed."
+  ],
+  "revision_v2": {
+    "unity": [
+      "YARD_PBR_PASS 13 shared materials, 12 tangent normals, 13 top colliders, physical UVs, user tint, shared grass, accurate swatches.",
+      "YARD_MOVE_PASS 6/6 rigid translations; free offset; unchanged records until drop; rotated tile and smoothed paths; both chunk colliders; Undo/Redo; persistent mask; reload; cancel/overlap/bounds guards; tree and playground editable",
+      "HOUSE72_NATIVE_PASS rays=42",
+      "YARD_PASS",
+      "TRAM_PASS",
+      "KEMEROVO_DATA_PASS 924",
+      "KEMEROVO_DESTINATIONS_PASS 6",
+      "ROUTE10_FINAL PASS failures=0"
+    ],
+    "house72": {
+      "id": "89918301184",
+      "nearTriangles": 31582,
+      "farTriangles": 6782,
+      "colliderTriangles": 1438,
+      "retainedEntrances": 7,
+      "openPassages": 2,
+      "blenderRayCount": 180,
+      "nativeRayCount": 42
+    },
+    "inventory": {
+      "scopes": 3,
+      "changes": 24,
+      "violationsAfterAddressedGrowth": 0,
+      "nearDelta": -582,
+      "farDelta": 568,
+      "materialsDelta": 1,
+      "atlasDelta": 1,
+      "colliderTriangleDelta": 1034,
+      "reason": "Address-specific requested reconstruction with crowns/gallery/open passages and dedicated collision; native/visual probes."
+    },
+    "limitations": "No authored yard plan in inventory; no Windows FPS test, physical mouse gesture not driven; frontage landscaping unchanged."
+  },
+  "house72_wider_arches": {
+    "widths": [
+      4.5,
+      4.3
+    ],
+    "height": 3.9,
+    "nearTriangles": 31484,
+    "farTriangles": 6816,
+    "colliderTriangles": 1426,
+    "blenderRayCount": 280,
+    "nativeRayCount": 86,
+    "outdoorCanopiesRemovedAbovePassages": true
+  }
+}

@@ -48,7 +48,7 @@ namespace Panos.City
             const float boardingInset=.90f;
             float Taper(float s,float a,float b,float fade)=>Mathf.SmoothStep(0,1,Mathf.Clamp01((s-a)/fade))
                 *Mathf.SmoothStep(0,1,Mathf.Clamp01((b-s)/fade));
-            float Inner(Road r,float s)
+            float SourceInner(Road r,float s)
             {
                 // The east-side platform spans s308–338. The rails now have the
                 // same spacing past it as through the junction; keep a full safe edge.
@@ -62,6 +62,43 @@ namespace Panos.City
                     original=west+(route10BoardingBay ? .20f*Taper(s,312f,372f,18f):0f);
                 }
                 return UpperAvenueInset(r,s,Sign(r),Width(r,s),original,p.tramTracks);
+            }
+            // №60: the west boarding island ends at s428. Its old 16 m pinch and
+            // the following 30 m blend to the upper avenue acted on unrelated axes:
+            // a visible two-sided dogleg against one continuous pair of rails.
+            // Match both existing sockets and tangents with one broad transition.
+            // Nothing at/before the island or at/after the upper straight is moved.
+            const float edgeStart=428f, edgeEnd=504f, edgeLength=edgeEnd-edgeStart;
+            Vector3 sectionNormal=new(RadugaForward.z,0,-RadugaForward.x);
+            bool EaseEdge(Road r)=>route10BoardingBay && Mathf.Abs(r.Width-9f)<.05f
+                && Width(r,edgeStart)>=10.8f
+                && Mathf.Abs(Station(Sample(r,edgeStart))-edgeStart)<.1f
+                && Mathf.Abs(Station(Sample(r,edgeEnd))-edgeEnd)<.1f;
+            Vector4 EdgeCoefficients(Road r)
+            {
+                if(!EaseEdge(r))return default;
+                float X(float s)=>Vector3.Dot(At(r,s,Sign(r)*(SourceInner(r,s)-r.Width*.5f),0)-RadugaOrigin,sectionNormal);
+                // One-sided tangents: use the protected platform and the finished
+                // straight itself, not the kinks which are being replaced.
+                float a=X(edgeStart), b=X(edgeEnd);
+                float da=(a-X(edgeStart-1f))*edgeLength, db=(X(edgeEnd+1f)-b)*edgeLength;
+                float delta=b-a;
+                return new Vector4(a,da,3f*delta-2f*da-db,da+db-2f*delta);
+            }
+            Vector4 eastFit=EdgeCoefficients(north),westFit=EdgeCoefficients(joined);
+            float Inner(Road r,float s)
+            {
+                if(s<=edgeStart||s>=edgeEnd)return SourceInner(r,s);
+                var fit=r==north?eastFit:westFit;
+                if(fit==default)return SourceInner(r,s);
+                float t=(s-edgeStart)/edgeLength;
+                float x=fit.x+t*(fit.y+t*(fit.z+t*fit.w));
+                float outward=Sign(r)*Vector3.Dot(Across(r,s),sectionNormal);
+                if(Mathf.Abs(outward)<.94f)return SourceInner(r,s);
+                float axis=Vector3.Dot(Sample(r,s)-RadugaOrigin,sectionNormal);
+                // Convert to the road's own normal, so edge paint, mesh, collider,
+                // tram bed and lane paths all use precisely the same cross-section.
+                return Mathf.Clamp((x-axis)/outward+r.Width*.5f,-2f,Width(r,s)-9.75f);
             }
             Vector3 P(Road r, float s, float d, float h)
             {

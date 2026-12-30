@@ -50,6 +50,7 @@ namespace Panos.City
             internal Vector3[] alignedRoute;
             internal float[] stations;
             internal bool orderedStations;
+            internal System.Func<Vector3,Vector3> laneAlignment;
             public int LaneCount => Kind == 0 ? 0 : Profile?.lanes ?? (Kind == 1 ? 1 : 2);
 
             // Ordered lane centres in chunk coordinates, for drawing and future traffic.
@@ -65,6 +66,7 @@ namespace Panos.City
                 {
                     var tangent = path[Mathf.Min(path.Length - 1, i + 1)] - path[Mathf.Max(0, i - 1)];
                     result[i] = path[i] + Vector3.Cross(tangent, Vector3.up).normalized * shift;
+                    if(laneAlignment!=null)result[i]=laneAlignment(result[i]);
                 }
                 if (Profile?.oneWay != true && index >= (LaneCount + 1) / 2) System.Array.Reverse(result);
                 return result;
@@ -104,6 +106,19 @@ namespace Panos.City
             int triangle = hit.triangleIndex;
             var collider = hit.collider;
             if (triangle < 0 || !collider) return false;
+            if (!groundClearSourceMaps.TryGetValue(collider, out var cut))
+                return OriginalRoadFace(collider, triangle, out road, out corners);
+            if (triangle >= cut.source.Count || !OriginalRoadFace(collider, cut.source[triangle], out road, out _))
+                return false;
+            int k = triangle * 3;
+            corners = new[] { cut.vertices[cut.indices[k]], cut.vertices[cut.indices[k+1]], cut.vertices[cut.indices[k+2]] };
+            return true;
+        }
+
+        private bool OriginalRoadFace(Collider collider, int triangle, out Road road, out Vector3[] corners)
+        {
+            road = null;
+            corners = null;
             if (quarterStageClips.TryGetValue(collider,out var clipped))
                 return clipped(triangle,out road,out corners);
             if (stageFaces.TryGetValue(collider, out var stage))
@@ -123,10 +138,10 @@ namespace Panos.City
             while (lo < hi)
             {
                 int mid = (lo + hi) / 2;
-                if (faces[mid].end <= hit.triangleIndex) lo = mid + 1;
+                if (faces[mid].end <= triangle) lo = mid + 1;
                 else hi = mid;
             }
-            if (lo == faces.Count || hit.triangleIndex < faces[lo].first) return false;
+            if (lo == faces.Count || triangle < faces[lo].first) return false;
             road = faces[lo].road;
             corners = faces[lo].corners;
             return true;
@@ -215,6 +230,8 @@ namespace Panos.City
                 Roads.Add(road);
             }
             CenterKuznetskyApproach(edits);
+            PrepareDkApproach(edits);
+            PrepareVolkovaApproach(edits);
             if (RadugaEnabled(edits))
                 AlignApproach(Roads.Find(r => r.Id == RadugaNorth), Roads.Find(r => r.Id == RadugaSouth), edits.raduga.start);
             PrepareRadugaSouthStage(edits, materials, physics, collision);
@@ -231,6 +248,7 @@ namespace Panos.City
             PrepareRedDistrictYards(edits, materials, physics, collision);
             PrepareAuroraCourts(edits, materials, physics, collision);
             SealGroundClearProtected();
+            BuildAuroraEastSite(materials, physics, collision);
             var yard = YardPrefab();
             // Intersections need the complete list, including roads drawn after this one.
             foreach (var road in Roads)
@@ -329,6 +347,7 @@ namespace Panos.City
                     if (CityData.CellAt(prop.position) == cell) SpawnProp(prop);
             }
             FinishDetails(materials);
+            BuildYardPlan(materials, physics, collision);
             ApplyGroundClearance();
             if (reader.BaseStream.Position != reader.BaseStream.Length)
                 throw new InvalidDataException($"Неверная длина участка {cell}.");
@@ -485,6 +504,7 @@ namespace Panos.City
             if (TryRenderRadugaMallRearRoad(road, sidewalks, streets, lines)) return;
             if (TryRenderExpansionYardStageRoad(road, sidewalks, streets, lines)) return;
             if (TryRenderQuarter8183StageRoad(road, sidewalks, streets, lines)) return;
+            if (RenderBridgeSouthSeam(road, sidewalks, streets, lines)) return;
             if (road.Profile != null)
             {
                 ProfileRoad(road, sidewalks, streets, lines);
@@ -556,10 +576,16 @@ namespace Panos.City
             => AddMesh(label, data, material, collision, physics, default, tint, false, parent);
 
         private void AddMesh(string label, MeshBuffer data, Material material, bool collision,
-            PhysicsMaterial physics = null, CityFinish finish = default, Color? tint = null, bool soil = false, Transform parent = null)
+            PhysicsMaterial physics = null, CityFinish finish = default, Color? tint = null, bool soil = false, Transform parent = null, CityGroundClearance.Layer groundLayer = 0)
         {
             if (data.Vertices.Count == 0) return;
             FitRoute10RailShoulder(label, data);
+            // Only our generated surface meshes get the shared tangent-normal
+            // variant. Preserve imported materials, user finishes and track colour.
+            var detailedSurface=CityRoadSurfaceMaterials.ForGenerated(label,material,finish,groundLayer);
+            bool roadDetail=detailedSurface!=material;
+            material=detailedSurface;
+            var projection=roadDetail?(parent?parent:transform).localToWorldMatrix:Matrix4x4.identity;
             // Reuse vertices on horizontal surfaces and coplanar vertical facade triangles.
             // Their UVs and normals coincide. Keep triangle order for road picking.
             var source = data.Vertices;
@@ -593,8 +619,9 @@ namespace Panos.City
                     }
                     indices[j] = vertices.Count;
                     vertices.Add(p);
-                    uv.Add(horizontal ? new Vector2(p.x, p.z) * .2f :
-                        new Vector2(Mathf.Abs(normal.z) >= Mathf.Abs(normal.x) ? p.x : p.z, p.y) * .2f);
+                    var projected=roadDetail?projection.MultiplyPoint3x4(p):p;
+                    uv.Add(horizontal ? new Vector2(projected.x, projected.z) * .2f :
+                        new Vector2(Mathf.Abs(normal.z) >= Mathf.Abs(normal.x) ? projected.x : projected.z, projected.y) * .2f);
                 }
                 previousNormal = planar ? face : default;
             }
@@ -603,10 +630,13 @@ namespace Panos.City
             mesh.SetTriangles(indices, 0);
             mesh.SetUVs(0, uv);
             mesh.RecalculateNormals();
+            if(roadDetail)mesh.RecalculateTangents();
             ownedMeshes.Add(mesh);
             var child = new GameObject(label) { hideFlags = HideFlags.DontSave | HideFlags.NotEditable };
             child.transform.SetParent(parent ? parent : transform, false);
-            child.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var filter = child.AddComponent<MeshFilter>();
+            filter.sharedMesh = mesh;
+            RegisterGround(filter, groundLayer);
             var renderer = child.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = material;
             if (finish.Active) finish.Apply(renderer, 0, tint);
