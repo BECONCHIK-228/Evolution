@@ -7,8 +7,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: SilverSouthAtlas
-    second: {fileID: 2100000, guid: bb2d6855761971085ee2a0c3b4f1e43d, type: 2}
+      name: Emerald19_Atlas
+    second: {fileID: 2100000, guid: 025f7b6b847a51a699dd87744fc328b7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Emerald19Flowers_Atlas
+    second: {fileID: 2100000, guid: f8411dd2a27d5453814ebd642ecc1e01, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

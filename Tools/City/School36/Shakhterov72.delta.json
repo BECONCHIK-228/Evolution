@@ -1,0 +1,66 @@
+{
+  "destination": "Game/Assets/Resources/Kemerovo/RedDistrict/Plan_1_2.json",
+  "operation": "appendUniquePlantPlacements",
+  "resource": "RedNorthYards_1_2",
+  "baseSha256": "806ba6203daebe96ebbf53acdac7d7087bb40e7541bb54918483b67717ed63cd",
+  "currentGuard": "20fdb854",
+  "plants": [
+    {
+      "kind": "Park4K_LeafyWide",
+      "x": 204.604,
+      "y": 0.0,
+      "z": 206.198,
+      "yaw": 185,
+      "scale": 0.9
+    },
+    {
+      "kind": "Park4K_Shrub",
+      "x": 203.173,
+      "y": 0.0,
+      "z": 202.032,
+      "yaw": 114,
+      "scale": 1.15
+    },
+    {
+      "kind": "Park4K_Shrub",
+      "x": 197.295,
+      "y": 0.0,
+      "z": 187.151,
+      "yaw": 74,
+      "scale": 1.22
+    },
+    {
+      "kind": "Park4K_Shrub",
+      "x": 190.046,
+      "y": 0.0,
+      "z": 171.521,
+      "yaw": 97,
+      "scale": 1.2
+    },
+    {
+      "kind": "Park4K_Leafy",
+      "x": 181.773,
+      "y": 0.0,
+      "z": 152.21,
+      "yaw": 13,
+      "scale": 0.86
+    },
+    {
+      "kind": "Park4K_Shrub",
+      "x": 180.054,
+      "y": 0.0,
+      "z": 146.223,
+      "yaw": 65,
+      "scale": 1.15
+    },
+    {
+      "kind": "Park4K_Shrub",
+      "x": 169.537,
+      "y": 0.0,
+      "z": 121.777,
+      "yaw": 342,
+      "scale": 1.15
+    }
+  ],
+  "formula": "Merge append onto actual current plan, preserve all original layers, guards and bounds; only add unique exact positions from these polygons."
+}

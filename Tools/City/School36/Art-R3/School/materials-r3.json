@@ -1,0 +1,42 @@
+{
+  "materials": {
+    "SchoolMarigold": "Kemerovo/SchoolSports/SchoolMarigold",
+    "SchoolGardenCurb": "Kemerovo/SchoolSports/SchoolGardenCurb"
+  },
+  "atlas": {
+    "pixels": [
+      4096,
+      4096
+    ],
+    "originalProcedural": true,
+    "alphaClip": true,
+    "mips": true,
+    "materialShared": true
+  },
+  "files": [
+    {
+      "file": "SchoolMarigold4K.png",
+      "sha256": "1ecf39bdb5a3fea51130c5f56139d51b10d97ee9726b9a5e0589a4ff7b64a9f5"
+    },
+    {
+      "file": "SchoolGardenCurb.mat.meta",
+      "sha256": "1ae25a8fbaedad6f5f0087f76d708c8614a95a1174ea907d6f3a90e23ba7ab64"
+    },
+    {
+      "file": "SchoolMarigold.mat.meta",
+      "sha256": "0861322748f926195ab09e6207e01b6a08d5610a7d5e7f253b4cdd43fa1bd839"
+    },
+    {
+      "file": "SchoolMarigold4K.png.meta",
+      "sha256": "118db229c837acae0b4efc9e3586d98c0d9e23054f0eace1efdfbb1514ccf8ef"
+    },
+    {
+      "file": "SchoolMarigold.mat",
+      "sha256": "287035ffb6115f334c7754d2cf691084a8c9ad7c02a5f0e9ed7cf9496ecb55f9"
+    },
+    {
+      "file": "SchoolGardenCurb.mat",
+      "sha256": "6ede9b9523e1cd18b8c7df57fd1ddf08c10be4ca86b31ed3c91806f1dbf11cc4"
+    }
+  ]
+}

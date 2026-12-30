@@ -3,7 +3,12 @@ guid: ca89af875dacd4031bef4347f43ca21d
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Kindergarten238_Facades
+    second: {fileID: 2100000, guid: 7a75b338f61d4d52a77c418e4df1d5ca, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

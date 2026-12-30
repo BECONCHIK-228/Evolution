@@ -1,0 +1,60 @@
+{
+  "id": "558412131328",
+  "address": "Красный квартал · Шахтёров, 72В",
+  "key": "Shakhterov72V",
+  "cell": [
+    1,
+    2
+  ],
+  "nativePrefabPath": "Game/Assets/City/Buildings/Middle12/Shakhterov72V.prefab",
+  "retainsNativeIDAndFootprint": true,
+  "meshes": {
+    "LOD0": 7252,
+    "LOD1": 1556,
+    "COL_Shell": 104
+  },
+  "sourcePhotoGallery": "https://yandex.ru/maps/org/48183007768/gallery/",
+  "exteriorPhotographsReviewed": [
+    "https://avatars.mds.yandex.net/get-altay/1001354/2a0000016147c0471e8ecc8f379606dbee78/M",
+    "https://avatars.mds.yandex.net/get-altay/10456159/2a0000018ae75e8237f7591e35cca07188d0/M",
+    "https://avatars.mds.yandex.net/get-altay/10829645/2a0000018a7d82abcab55dcc1006d5be1a0a/M",
+    "https://avatars.mds.yandex.net/get-altay/10141118/2a0000018a7c8aa1f2d4a2882b0fa0d93d0c/M",
+    "https://avatars.mds.yandex.net/get-altay/1001354/2a0000016147c0158065db944b489c0a8d70/M",
+    "https://avatars.mds.yandex.net/get-altay/1031166/2a0000016147c02dd88dd17712515a6b017d/M",
+    "https://avatars.mds.yandex.net/get-altay/3598710/2a000001848ed57f5e0d05711bd05865c31a/M",
+    "https://avatars.mds.yandex.net/get-altay/11622009/2a0000019149fe889a6dd511916552fbf252/M",
+    "https://avatars.mds.yandex.net/get-altay/14540206/2a0000019543eb85f54170ea2566498ca90b/M",
+    "https://avatars.mds.yandex.net/get-altay/18190072/2a0000019eab4e4c9d40159039831565c637/M",
+    "https://avatars.mds.yandex.net/get-altay/10829645/2a0000018a7d82abcab55dcc1006d5be1a0a/L",
+    "https://avatars.mds.yandex.net/get-altay/3598710/2a000001848ed57f5e0d05711bd05865c31a/L"
+  ],
+  "panoramas": [
+    "https://yandex.ru/maps/64/kemerovo/?ll=86.129262,55.405945&panorama%5Bpoint%5D=86.129262,55.405945&panorama%5Bdirection%5D=-73.8,10&panorama%5Bid%5D=1587522883_676887443_23_1749463734"
+  ],
+  "satelliteSources": [
+    "Яндекс.Карты — спутниковая мозаика, проверенная независимо и визуально сверенная",
+    "ArcGIS World Imagery — открытый снимок для сверки силуэта"
+  ],
+  "publicVerification": [
+    "https://sds-stroy.ru/cases/zhilye-kompleksy/"
+  ],
+  "sourceFindings": [
+    "Кремовые и лососевые плоскости штукатурки, выраженный красный козырёк, два этажа, белый цвет оконных переплётов.",
+    "Объёмные разноцветные буквы ПЛАНЕТА ДЕТСТВА по обе стороны от вручную выполненного синего кольца-планеты; размер букв и состав декоративных звезд воссозданы по публичным фото.",
+    "Фактура прохода у фасада — серое мелкое мощение; зелёное обрамление — кусты, без точной схемы зелени/внутреннего двора.",
+    "Главная фасадная группа и декоративный газон моделируются как замкнутые игровые наружные объёмы; никаких внутренних помещений, охраны, точного режима ограждений или скрытых маршрутов."
+  ],
+  "geometryQA": "Tools/City/Kindergarten238/reimport.json",
+  "pavingQA": {
+    "pavingM2": 75.31874099999801,
+    "grassM2": 28.080580500002437,
+    "overlapExistingM2": 0.0,
+    "decorativePlanters": 0,
+    "poolPlants": 2,
+    "triangles": 14,
+    "noPrivateSiteLayout": true
+  },
+  "groundAsset": "Game/Assets/Resources/Kemerovo/Kindergarten238Art_1_2.bytes",
+  "overlayIntegration": "Append only layer-fragment.json to Plan_1_2.json using existing RedEditorGuard; guard placeholder must be replaced with actual computed checksum after import, update only this new layer. Preserve all prior RDS4 layers.",
+  "knownLimitations": "Public facades reconstructed proportionally to their appearance in 2025 panorama and photo references. The visible roof palette and silhouette are supported, exact engineering dimensions, unseen sides, all private landscaping and internal layout not asserted. Variations in dated paint are resolved in favor of muted 2025 palette. Blender mirror is intentional for the established import convention. Unity QA pending."
+}

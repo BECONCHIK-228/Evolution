@@ -228,6 +228,7 @@ namespace Panos.City
             PrepareExpansionYardStage(edits, materials, physics, collision);
             PrepareQuarter7684Yard(edits, materials, physics, collision);
             PrepareSilverBorYard(edits, materials, physics, collision);
+            PrepareRedDistrictYards(edits, materials, physics, collision);
             PrepareAuroraCourts(edits, materials, physics, collision);
             SealGroundClearProtected();
             var yard = YardPrefab();
@@ -392,6 +393,7 @@ namespace Panos.City
                 // negative X scale. Disable only audited optional colliders
                 // before the model can activate; keep all renderer flags.
                 if(admitted)RegisterStaticHouseColliders(house.Id, house.Model, model.transform);
+                AttachRedEntry(house, changed.model);
                 if(stageInactive)placement.SetActive(true);
                 // Leave unmodified slots on their shared materials for the URP SRP Batcher.
                 CityFinish.ApplyModel(house.Model, changed.finishes);

@@ -26,8 +26,32 @@ namespace Panos.CityEditor
         }
         static Material SurfaceMat(string name) =>
             Resources.Load<Material>(name=="Gravel"?"Kemerovo/FriendshipGravel":"Kemerovo/FriendshipParkMaterials/FP_"+name);
+        // Colour variant: reuse the approved geometry, existing alpha atlas, LODs and bark.
+        static void BuildBurgundyHedge(CityApprovedPool.Entry e)
+        {
+            var source=AssetDatabase.LoadAssetAtPath<GameObject>(Streets+"/Park4K_Hedge.prefab");
+            if(!source)throw new InvalidDataException("missing approved hedge");
+            var root=Object.Instantiate(source);root.name=e.Kind;
+            try {
+                foreach(var t in root.GetComponentsInChildren<Transform>(true))
+                    if(t.name.StartsWith("Park4K_Hedge",StringComparison.Ordinal)&&t.name!=e.Kind)
+                        t.name=e.Kind+t.name.Substring("Park4K_Hedge".Length);
+                foreach(var r in root.GetComponentsInChildren<Renderer>(true))
+                    r.sharedMaterials=r.sharedMaterials.Select(m=>{
+                        var stem=Path.GetFileNameWithoutExtension(AssetDatabase.GetAssetPath(m));
+                        if(stem=="FP_bark")return m;
+                        var tint=AssetDatabase.LoadAssetAtPath<Material>(Base+"/PlantMaterials/"+stem+"_Burgundy.mat");
+                        if(!tint)throw new InvalidDataException("missing shared hedge tint "+stem);
+                        if(tint.mainTexture!=m.mainTexture)throw new InvalidDataException("hedge atlas drift");
+                        return tint;
+                    }).ToArray();
+                var result=PrefabUtility.SaveAsPrefabAsset(root,Streets+"/"+e.Kind+".prefab");
+                if(!result)throw new InvalidDataException("failed approved hedge variant");
+            }finally{Object.DestroyImmediate(root);}
+        }
         static void BuildPlant(CityApprovedPool.Entry e)
         {
+            if(e.Kind=="Park4K_HedgeBurgundy"){BuildBurgundyHedge(e);return;}
             var path=Base+"/Models/"+e.Kind+".fbx";
             var importer=AssetImporter.GetAtPath(path) as ModelImporter;
             if(!importer)throw new InvalidDataException("missing "+path);

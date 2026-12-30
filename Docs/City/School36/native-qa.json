@@ -1,0 +1,206 @@
+{
+  "runtimeScope": "native QA, Unity macOS Metal. Earlier three Route10 runs at red district baseline; current no track/bridge/CityChunk/ManualEdits delta. Repeated roads and 6 destinations; no current new Play route claimed if not run.",
+  "newLayers": 2,
+  "totalLayers": 7,
+  "addedPlants": 12,
+  "totalPlants": 140,
+  "modelCounts": [
+    {
+      "id": "-4540438528",
+      "lodGroups": 1,
+      "highTris": 23461,
+      "lowTris": 4602,
+      "collisionTris": 916,
+      "highMaterials": 1,
+      "lowMaterials": 1,
+      "materials": [
+        "SBor_Facades_8799a375f57c"
+      ]
+    },
+    {
+      "id": "89918301184",
+      "lodGroups": 1,
+      "highTris": 36033,
+      "lowTris": 8455,
+      "collisionTris": 748,
+      "highMaterials": 1,
+      "lowMaterials": 1,
+      "materials": [
+        "M12_Middle_Facades_b622c6b522db"
+      ]
+    },
+    {
+      "id": "558412131328",
+      "lodGroups": 1,
+      "highTris": 7252,
+      "lowTris": 1556,
+      "collisionTris": 104,
+      "highMaterials": 1,
+      "lowMaterials": 1,
+      "materials": [
+        "Kindergarten238_Facades"
+      ]
+    },
+    {
+      "id": "326932763648",
+      "lodGroups": 1,
+      "highTris": 19398,
+      "lowTris": 540,
+      "collisionTris": 42,
+      "highMaterials": 2,
+      "lowMaterials": 2,
+      "materials": [
+        "Emerald19_Atlas",
+        "Emerald19Flowers_Atlas"
+      ]
+    },
+    {
+      "id": "505042345984",
+      "lodGroups": 1,
+      "highTris": 5891,
+      "lowTris": 1177,
+      "collisionTris": 104,
+      "highMaterials": 1,
+      "lowMaterials": 1,
+      "materials": [
+        "South12_Atlas_34025ab8b534"
+      ]
+    }
+  ],
+  "textureImports": [
+    {
+      "name": "SBor_Facades",
+      "format": "DXT1",
+      "width": 1024,
+      "height": 1024,
+      "mips": 11,
+      "readable": false
+    },
+    {
+      "name": "M12_Middle_Facades",
+      "format": "DXT1",
+      "width": 2048,
+      "height": 2048,
+      "mips": 12,
+      "readable": false
+    },
+    {
+      "name": "Kindergarten238_Facades",
+      "format": "DXT1",
+      "width": 2048,
+      "height": 2048,
+      "mips": 12,
+      "readable": false
+    },
+    {
+      "name": "Emerald19Facade",
+      "format": "DXT1",
+      "width": 4096,
+      "height": 4096,
+      "mips": 13,
+      "readable": false
+    },
+    {
+      "name": "Emerald19Flowers",
+      "format": "DXT1",
+      "width": 4096,
+      "height": 4096,
+      "mips": 13,
+      "readable": false
+    },
+    {
+      "name": "South12_Atlas",
+      "format": "DXT1",
+      "width": 2048,
+      "height": 2048,
+      "mips": 12,
+      "readable": false
+    },
+    {
+      "name": "RubberGrain2K",
+      "format": "DXT1",
+      "width": 2048,
+      "height": 2048,
+      "mips": 12,
+      "readable": false
+    },
+    {
+      "name": "TurfFiber2K",
+      "format": "DXT1",
+      "width": 2048,
+      "height": 2048,
+      "mips": 12,
+      "readable": false
+    }
+  ],
+  "lodSilhouetteIoU": [
+    {
+      "id": "-4540438528",
+      "iou": 0.9939
+    },
+    {
+      "id": "89918301184",
+      "iou": 0.9999
+    },
+    {
+      "id": "558412131328",
+      "iou": 0.9984
+    },
+    {
+      "id": "326932763648",
+      "iou": 0.9986
+    },
+    {
+      "id": "505042345984",
+      "iou": 0.9988
+    }
+  ],
+  "outlineIdentityAndRoadProbes": {
+    "addresses": 53,
+    "oldRoadPoints": 8274,
+    "availableCells": 924,
+    "destinations": 6,
+    "identicalManualBindings": 107
+  },
+  "surfaceProbes": 26,
+  "arch": [
+    40,
+    16,
+    10
+  ],
+  "scopeOverlapM2": [
+    {
+      "newGroundM2": 7094.154717871919,
+      "overlapM2": 0.0
+    },
+    {
+      "newGroundM2": 7094.154717871919,
+      "overlapM2": 0.0
+    },
+    {
+      "newGroundM2": 75.31879204482539,
+      "overlapM2": 0.0
+    }
+  ],
+  "publicPlatformSamples": 27,
+  "decorativeFenceTriangles": 17796,
+  "decorativeFenceFarTriangles": 4068,
+  "fenceUniqueLOD": true,
+  "fenceVisiblePixels": [
+    3155,
+    2702
+  ],
+  "decorativeFenceRenderGroups": 4,
+  "decorativeFenceColliders": 0,
+  "miniTools": [
+    "MiniQA actual model inspection + global scan",
+    "MiniSelection actual clipboard command in QA (original restored)",
+    "MiniContour valid/invalid geometry and cell bounds native smoke",
+    "MiniPreflight before package validation + tests",
+    "MiniBindings actual 107 identical bindings"
+  ],
+  "timing": {
+    "warmNineCellForcedConstructionMsNoAllDistrictLayers": 782.2,
+    "withAllSevenLayers": 824.9
+  }
+}

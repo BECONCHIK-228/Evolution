@@ -1,0 +1,199 @@
+{
+  "visualOnly": true,
+  "delta": {
+    "replaced": [
+      {
+        "resource": "School36Sports_1_1",
+        "removedNames": [
+          "SG_FenceR2_Near_6_12",
+          "SG_FenceR2_Near_7_12"
+        ],
+        "retained": 90,
+        "removedTris": 17796
+      },
+      {
+        "resource": "School36Landscape_1_1",
+        "removedNames": [
+          "GardenRailPosts_5_13_SchoolFence",
+          "GardenRailBars_5_13_SchoolFence",
+          "GardenRailOrnament_5_13_SchoolFence",
+          "GardenRailBars_6_13_SchoolFence",
+          "GardenRailOrnament_6_13_SchoolFence",
+          "GardenRailPosts_6_13_SchoolFence",
+          "GardenRailBars_6_14_SchoolFence",
+          "GardenRailOrnament_6_14_SchoolFence",
+          "GardenRailPosts_6_14_SchoolFence"
+        ],
+        "retained": 103,
+        "removedTris": 12024
+      },
+      {
+        "resource": "School36Landscape_1_2",
+        "removedNames": [],
+        "retained": 11,
+        "removedTris": 0
+      }
+    ],
+    "parts": [
+      {
+        "part": "ArtFenceSector_08_25",
+        "near": 6708,
+        "far": 1560
+      },
+      {
+        "part": "ArtFenceSector_08_26",
+        "near": 10416,
+        "far": 2408
+      },
+      {
+        "part": "ArtFenceSector_08_27",
+        "near": 11916,
+        "far": 2764
+      },
+      {
+        "part": "ArtFenceSector_08_28",
+        "near": 2976,
+        "far": 688
+      },
+      {
+        "part": "ArtFenceSector_09_25",
+        "near": 2976,
+        "far": 688
+      },
+      {
+        "part": "ArtFenceSector_09_28",
+        "near": 3720,
+        "far": 860
+      },
+      {
+        "part": "ArtFenceSector_09_30",
+        "near": 756,
+        "far": 184
+      },
+      {
+        "part": "ArtFenceSector_10_25",
+        "near": 9672,
+        "far": 2236
+      },
+      {
+        "part": "ArtFenceSector_10_30",
+        "near": 6696,
+        "far": 1548
+      },
+      {
+        "part": "ArtFenceSector_10_31",
+        "near": 11233,
+        "far": 2636
+      },
+      {
+        "part": "ArtFenceSector_11_25",
+        "near": 13392,
+        "far": 3096
+      },
+      {
+        "part": "ArtFenceSector_12_24",
+        "near": 6696,
+        "far": 1548
+      },
+      {
+        "part": "ArtFenceSector_12_25",
+        "near": 4464,
+        "far": 1032
+      },
+      {
+        "part": "ArtFenceSector_12_29",
+        "near": 8928,
+        "far": 2064
+      },
+      {
+        "part": "ArtFenceSector_12_30",
+        "near": 9672,
+        "far": 2236
+      },
+      {
+        "part": "ArtFenceSector_12_31",
+        "near": 3064,
+        "far": 760
+      },
+      {
+        "part": "ArtFenceSector_13_24",
+        "near": 10416,
+        "far": 2408
+      },
+      {
+        "part": "ArtFenceSector_13_28",
+        "near": 11172,
+        "far": 2592
+      },
+      {
+        "part": "ArtFenceSector_14_24",
+        "near": 1500,
+        "far": 356
+      },
+      {
+        "part": "ArtFenceSector_14_25",
+        "near": 4464,
+        "far": 1032
+      },
+      {
+        "part": "ArtFenceSector_14_26",
+        "near": 6696,
+        "far": 1548
+      },
+      {
+        "part": "ArtFenceSector_14_27",
+        "near": 10416,
+        "far": 2408
+      },
+      {
+        "part": "ArtFenceSector_14_28",
+        "near": 7440,
+        "far": 1720
+      },
+      {
+        "part": "ArtFenceSector_15_25",
+        "near": 2232,
+        "far": 516
+      },
+      {
+        "part": "ArtFenceSector_15_26",
+        "near": 5220,
+        "far": 1216
+      },
+      {
+        "part": "ArtFenceSector_10_00",
+        "near": 1557,
+        "far": 398
+      },
+      {
+        "part": "ArtFenceSector_11_00",
+        "near": 10416,
+        "far": 2408
+      },
+      {
+        "part": "ArtFenceSector_12_00",
+        "near": 10491,
+        "far": 2468
+      }
+    ],
+    "scopedLayers": 2,
+    "sectors": 28
+  },
+  "runtimeQA": {
+    "near": 195305,
+    "far": 45378,
+    "layers": 14
+  },
+  "sources": [
+    {
+      "resource": "School36ArtFence_1_1",
+      "nearSHA": "357d89eb3d3b4a33d722f4294ddb2feda1c9e49c198e637c1ab020c4b810748f",
+      "lowSHA": "a0a083cf9c9354f082581171ff32114d0dbf6015a6a76116df22ac2ebd68ee72"
+    },
+    {
+      "resource": "School36ArtFence_1_2",
+      "nearSHA": "7a914f7b80466e46ca01c8789471f0fb2a48d91e4e491d9b515423b073e39ecc",
+      "lowSHA": "4e1e979781add38fb9258931bc169ed0686313063e84f0b71ebe682957b2cf4b"
+    }
+  ]
+}

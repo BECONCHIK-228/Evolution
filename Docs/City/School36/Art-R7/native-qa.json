@@ -1,0 +1,286 @@
+{
+  "layers": 19,
+  "plants": 611,
+  "burgundy": 83,
+  "probePass": 104,
+  "probeCount": 104,
+  "schoolFenceSectors": 33,
+  "schoolFenceNearTris": 222137,
+  "schoolFenceFarTris": 49242,
+  "sportNearTris": 8441,
+  "sportFarTris": 385,
+  "sportNearRenderers": 31,
+  "sportFarRenderers": 5,
+  "sportLod": true,
+  "sportTexMip": true,
+  "greenLayers": 2,
+  "greenPlants": 52,
+  "netLayers": 1,
+  "netSectors": 16,
+  "walkLayers": 1,
+  "netNearTris": 3406,
+  "netFarTris": 2074,
+  "netNoActiveCollider": true,
+  "walkNoActiveCollider": true,
+  "netGridMip": true,
+  "greenNoActiveCollider": true,
+  "metrics": [
+    {
+      "name": "Красный квартал · Север 0,1",
+      "mats": 3,
+      "plants": 0,
+      "renderers": 3,
+      "colliders": 1,
+      "tris": 85,
+      "physical": 56
+    },
+    {
+      "name": "Красный квартал · Юг 0,1",
+      "mats": 4,
+      "plants": 0,
+      "renderers": 18,
+      "colliders": 8,
+      "tris": 1254,
+      "physical": 256
+    },
+    {
+      "name": "Красный квартал · Север 1,1",
+      "mats": 11,
+      "plants": 12,
+      "renderers": 66,
+      "colliders": 9,
+      "tris": 13421,
+      "physical": 1693
+    },
+    {
+      "name": "Красный квартал · Юг 1,1",
+      "mats": 13,
+      "plants": 18,
+      "renderers": 152,
+      "colliders": 21,
+      "tris": 32269,
+      "physical": 3675
+    },
+    {
+      "name": "Красный квартал · Школа 36 · спорт",
+      "mats": 12,
+      "plants": 1,
+      "renderers": 86,
+      "colliders": 11,
+      "tris": 15882,
+      "physical": 954
+    },
+    {
+      "name": "Красный квартал · Антошка · художественный двор",
+      "mats": 21,
+      "plants": 84,
+      "renderers": 189,
+      "colliders": 1,
+      "tris": 105833,
+      "physical": 3247
+    },
+    {
+      "name": "Красный квартал · Изумрудный город · художественный двор",
+      "mats": 19,
+      "plants": 106,
+      "renderers": 288,
+      "colliders": 7,
+      "tris": 142243,
+      "physical": 2491
+    },
+    {
+      "name": "Красный квартал · Школа 36 · художественный сад 1",
+      "mats": 15,
+      "plants": 91,
+      "renderers": 272,
+      "colliders": 13,
+      "tris": 126626,
+      "physical": 5166
+    },
+    {
+      "name": "Красный квартал · Школа 36 · художественный атриум",
+      "mats": 9,
+      "plants": 15,
+      "renderers": 35,
+      "colliders": 0,
+      "tris": 13946,
+      "physical": 0
+    },
+    {
+      "name": "Красный квартал · Школа 36 · художественная ограда 1_1",
+      "mats": 1,
+      "plants": 0,
+      "renderers": 50,
+      "colliders": 0,
+      "tris": 211094,
+      "physical": 0
+    },
+    {
+      "name": "Красный квартал · Школа 36 · художественная зелень 1_1",
+      "mats": 15,
+      "plants": 47,
+      "renderers": 143,
+      "colliders": 0,
+      "tris": 62014,
+      "physical": 0
+    },
+    {
+      "name": "Красный квартал · Школа 36 · спортивная сетка 1_1",
+      "mats": 2,
+      "plants": 0,
+      "renderers": 32,
+      "colliders": 0,
+      "tris": 5480,
+      "physical": 0
+    },
+    {
+      "name": "Красный квартал · Школа 36 · общественный тротуар 1_1",
+      "mats": 1,
+      "plants": 0,
+      "renderers": 3,
+      "colliders": 0,
+      "tris": 33,
+      "physical": 0
+    },
+    {
+      "name": "Красный квартал · Школа 36 · художественная ограда R7 1_1",
+      "mats": 1,
+      "plants": 0,
+      "renderers": 10,
+      "colliders": 0,
+      "tris": 32784,
+      "physical": 0
+    },
+    {
+      "name": "Красный квартал · Север 1,2",
+      "mats": 12,
+      "plants": 101,
+      "renderers": 283,
+      "colliders": 16,
+      "tris": 119191,
+      "physical": 5455
+    },
+    {
+      "name": "Красный квартал · №238 · художественный двор",
+      "mats": 17,
+      "plants": 129,
+      "renderers": 271,
+      "colliders": 2,
+      "tris": 136745,
+      "physical": 1543
+    },
+    {
+      "name": "Красный квартал · Школа 36 · художественный сад 2",
+      "mats": 9,
+      "plants": 2,
+      "renderers": 13,
+      "colliders": 2,
+      "tris": 2338,
+      "physical": 116
+    },
+    {
+      "name": "Красный квартал · Школа 36 · художественная ограда 1_2",
+      "mats": 1,
+      "plants": 0,
+      "renderers": 6,
+      "colliders": 0,
+      "tris": 27501,
+      "physical": 0
+    },
+    {
+      "name": "Красный квартал · Школа 36 · художественная зелень 1_2",
+      "mats": 10,
+      "plants": 5,
+      "renderers": 16,
+      "colliders": 0,
+      "tris": 6786,
+      "physical": 0
+    }
+  ],
+  "errors": [],
+  "hedgeSharedAtlas": true,
+  "paveMip": true,
+  "flower4KMip": true,
+  "atriumNoHardPhysics": true,
+  "scope": "fictional sports art and generic public sidewalk, no true school perimeter/access geometry",
+  "timingMs": [
+    785.9,
+    930.9
+  ],
+  "oldRoadPoints": 8274,
+  "oldBuildings": 53,
+  "oldCells": 924,
+  "destinations": 6,
+  "r7ScopeAudit": {
+    "resources": [
+      {
+        "stem": "School36SportsNet_1_1",
+        "kind": "net",
+        "nearTriangles": 3406,
+        "farTriangles": 2074,
+        "groups": 16,
+        "visualOnly": true
+      },
+      {
+        "stem": "School36PublicWalk_1_1",
+        "kind": "walk",
+        "nearTriangles": 33,
+        "farTriangles": 0,
+        "groups": 3,
+        "visualOnly": true
+      },
+      {
+        "stem": "School36ArtFenceR7_1_1",
+        "kind": "fence",
+        "nearTriangles": 26832,
+        "farTriangles": 5952,
+        "groups": 5,
+        "visualOnly": true
+      }
+    ],
+    "priorR6ByteExact": true,
+    "newNetGroups": 16,
+    "newFenceGroups": 5,
+    "walkLayers": 1
+  },
+  "r7GeometryAudit": [
+    {
+      "stem": "School36SportsNet_1_1",
+      "sportOverlapNearM2": 0.0,
+      "sportOverlapFarM2": 0.0,
+      "visualOnly": true
+    },
+    {
+      "stem": "School36PublicWalk_1_1",
+      "artGroundM2": 261.6326469713822,
+      "oldVisualOverlapM2": 0.0,
+      "selfOverlapM2": 0.0,
+      "visualOnly": true
+    },
+    {
+      "stem": "School36ArtFenceR7_1_1",
+      "oldDecorOverlapM2": 0.0,
+      "visualOnly": true
+    }
+  ],
+  "tintAudit": {
+    "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolBallNetGrid.mat",
+    "beforeSHA256": "a06773ef2d7d5e9063d86cb25de45ce8172893086a5a821ecb4a260486ca7699",
+    "afterSHA256": "38b4e57a0f141c10f32193c3b73e5d5ef74ac1834d814527ed0dd86d92dd21d9",
+    "changedProperties": [
+      "_BaseColor",
+      "_Color"
+    ],
+    "tintRGBA": [
+      0.72,
+      0.76,
+      0.77,
+      1
+    ],
+    "sameMetaSHA256": "36889ada789d86e5d844e57ab48c5b69225bec0a9a2a9cb890abc5879b58ba93",
+    "sameGridTextureSHA256": "0009660e600ff6a8cf4beabe5ec5a9b0e8eb16310d05a444a012d8d0ccd1697e",
+    "sameGridTextureMetaSHA256": "7438c7814f64fd9b2bc4be0b33c6eb848078ff163d0f2bf0fa7c416f4563e88e",
+    "alphaMipGeometryUnchanged": true,
+    "solidMaterialUnchanged": true
+  }
+}

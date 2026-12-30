@@ -1,0 +1,146 @@
+{
+  "before": {
+    "COL_Shell": {
+      "triangles": 90,
+      "bounds": [
+        [
+          -29.4825,
+          -33.5574,
+          -0.055
+        ],
+        [
+          29.4825,
+          33.5574,
+          7.5
+        ]
+      ],
+      "meshName": "COL_Shell",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materialSlots": 1
+    },
+    "LOD0": {
+      "triangles": 2820,
+      "bounds": [
+        [
+          -29.6065,
+          -33.6815,
+          -0.055
+        ],
+        [
+          29.6065,
+          33.6815,
+          8.42
+        ]
+      ],
+      "meshName": "LOD0",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materialSlots": 1
+    },
+    "LOD1": {
+      "triangles": 702,
+      "bounds": [
+        [
+          -29.6065,
+          -33.6815,
+          -0.055
+        ],
+        [
+          29.6065,
+          33.6815,
+          8.42
+        ]
+      ],
+      "meshName": "LOD1",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materialSlots": 1
+    }
+  },
+  "after": {
+    "COL_Shell": {
+      "triangles": 104,
+      "bounds": [
+        [
+          -29.4825,
+          -33.5574,
+          -0.0
+        ],
+        [
+          29.4825,
+          33.5574,
+          7.18
+        ]
+      ],
+      "meshName": "COL_Shell",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materialSlots": 1
+    },
+    "LOD0": {
+      "triangles": 7252,
+      "bounds": [
+        [
+          -29.5718,
+          -33.6468,
+          -0.0
+        ],
+        [
+          29.5533,
+          33.6468,
+          8.18
+        ]
+      ],
+      "meshName": "LOD0",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materialSlots": 1
+    },
+    "LOD1": {
+      "triangles": 1556,
+      "bounds": [
+        [
+          -29.5533,
+          -33.6283,
+          -0.0
+        ],
+        [
+          29.5533,
+          33.6283,
+          8.18
+        ]
+      ],
+      "meshName": "LOD1",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materialSlots": 1
+    }
+  },
+  "publicFacadeSupportRays": [
+    0.45,
+    0.45,
+    0.45,
+    0.3
+  ],
+  "id": "558412131328",
+  "sha256": "b07eaafe258aa1d43a42261dc1ea01ff3a9ce89a7446569250c3e847d9fa670d"
+}

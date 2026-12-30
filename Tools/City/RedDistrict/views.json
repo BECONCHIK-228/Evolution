@@ -1,0 +1,335 @@
+{
+  "method": "Native Unity URP renders; world metres, vertical field of view. Overview 2047:702 fitted to 11 ground vertices; other views aspect 1240:780.",
+  "views": [
+    {
+      "key": "00-overview",
+      "eye": [
+        1611.8126384736777,
+        270.7720830024836,
+        1722.5309581807273
+      ],
+      "target": [
+        1545.9666174311915,
+        205.06451265340542,
+        1759.229959688853
+      ],
+      "fov": 45.4797381260086,
+      "refURL": "native camera fit, 11 marked reference ground vertices; no screenshot pixels in game"
+    },
+    {
+      "key": "01-zags",
+      "eye": [
+        1540,
+        1.65,
+        1908.5
+      ],
+      "target": [
+        1523.5,
+        3.8,
+        1918.7
+      ],
+      "fov": 60,
+      "refURL": "photo frontage; gameplay view not matched pano"
+    },
+    {
+      "key": "02-ozon",
+      "eye": [
+        1603.2,
+        1.65,
+        2027.1
+      ],
+      "target": [
+        1593.64,
+        2.7,
+        2032.43
+      ],
+      "fov": 60,
+      "refURL": "address no.13 Ozon photo"
+    },
+    {
+      "key": "03-alisa",
+      "eye": [
+        1569.6,
+        1.65,
+        1998.3
+      ],
+      "target": [
+        1574.87,
+        2.7,
+        2007.81
+      ],
+      "fov": 60,
+      "refURL": "address no.13 Alice photo"
+    },
+    {
+      "key": "04-ws-0",
+      "eye": [
+        929.413,
+        1.66,
+        1713.161
+      ],
+      "target": [
+        933.252,
+        2.7,
+        1720.179
+      ],
+      "fov": 56,
+      "refURL": "Рыбатория"
+    },
+    {
+      "key": "05-ws-5",
+      "eye": [
+        953.756,
+        1.66,
+        1751.752
+      ],
+      "target": [
+        946.734,
+        2.46,
+        1755.585
+      ],
+      "fov": 56,
+      "refURL": "Подъезд 3"
+    },
+    {
+      "key": "06-ws-8",
+      "eye": [
+        923.912,
+        1.66,
+        1767.008
+      ],
+      "target": [
+        930.928,
+        2.62,
+        1763.165
+      ],
+      "fov": 56,
+      "refURL": "Булочная-кондитерская №1"
+    },
+    {
+      "key": "07-ws-19",
+      "eye": [
+        958.87108,
+        1.1079999999999999,
+        1694.03908
+      ],
+      "target": [
+        964.723,
+        2.81,
+        1704.331
+      ],
+      "fov": 70,
+      "refURL": "Забей"
+    },
+    {
+      "key": "08-ws-32",
+      "eye": [
+        1086.22,
+        1.66,
+        1731.772
+      ],
+      "target": [
+        1079.316,
+        1.9,
+        1735.813
+      ],
+      "fov": 56,
+      "refURL": "Подъезд 5"
+    },
+    {
+      "key": "09-magnit",
+      "eye": [
+        1314.31058072,
+        1.75,
+        1522.23385538
+      ],
+      "target": [
+        1309.00445,
+        2.8,
+        1539.434
+      ],
+      "fov": 65,
+      "refURL": "Магнит / Магнит Аптека"
+    },
+    {
+      "key": "10-pyat",
+      "eye": [
+        1132.9992505,
+        1.75,
+        1584.24415862
+      ],
+      "target": [
+        1150.16185,
+        2.8,
+        1589.6705
+      ],
+      "fov": 65,
+      "refURL": "Пятёрочка"
+    },
+    {
+      "key": "11-school-yard",
+      "eye": [
+        1402,
+        26,
+        1860
+      ],
+      "target": [
+        1366,
+        3,
+        1944
+      ],
+      "fov": 64,
+      "refURL": "school and playground relationship"
+    },
+    {
+      "key": "12-north",
+      "eye": [
+        1403,
+        26,
+        2178
+      ],
+      "target": [
+        1381,
+        3,
+        2254
+      ],
+      "fov": 62,
+      "refURL": "center yard and existing approches"
+    },
+    {
+      "key": "13-south",
+      "eye": [
+        1207,
+        23,
+        1680
+      ],
+      "target": [
+        1202,
+        3,
+        1770
+      ],
+      "fov": 64,
+      "refURL": "south street + yard"
+    },
+    {
+      "key": "14-72-from-street",
+      "eye": [
+        1183.34,
+        1.66,
+        2240.88
+      ],
+      "target": [
+        1202,
+        1.58,
+        2233.03
+      ],
+      "fov": 65,
+      "refURL": "72 arch official footage and gallery"
+    },
+    {
+      "key": "15-72-from-yard",
+      "eye": [
+        1216.7,
+        1.66,
+        2226.84
+      ],
+      "target": [
+        1193.25,
+        1.45,
+        2236.72
+      ],
+      "fov": 65,
+      "refURL": "72 arch reverse"
+    },
+    {
+      "key": "16-60B-preserved-trail",
+      "eye": [
+        1108.3,
+        1.77,
+        1605.95
+      ],
+      "target": [
+        1068.58,
+        1.0,
+        1628.15
+      ],
+      "fov": 64,
+      "refURL": "original native 60B pedestrian road"
+    },
+    {
+      "key": "17-62B",
+      "eye": [
+        1229.8,
+        1.68,
+        1707.1
+      ],
+      "target": [
+        1219.71,
+        1.6,
+        1701.94
+      ],
+      "fov": 62,
+      "refURL": "62B courtyard entry"
+    },
+    {
+      "key": "18-zags-forecourt",
+      "eye": [
+        1544.5,
+        2.1,
+        1904.3
+      ],
+      "target": [
+        1524.7,
+        2.5,
+        1918.9
+      ],
+      "fov": 69,
+      "refURL": "registry office approach, bench and beds"
+    },
+    {
+      "key": "19-north-yard",
+      "eye": [
+        1418,
+        15.2,
+        2164
+      ],
+      "target": [
+        1360,
+        0.5,
+        2215
+      ],
+      "fov": 64,
+      "refURL": "north yard"
+    },
+    {
+      "key": "20-south-yard",
+      "eye": [
+        1113,
+        15.5,
+        1693
+      ],
+      "target": [
+        1044,
+        0.9,
+        1757
+      ],
+      "fov": 64,
+      "refURL": "protected base and south yard"
+    },
+    {
+      "key": "v21",
+      "eye": [
+        1456.30705,
+        1.68,
+        1770.43605
+      ],
+      "target": [
+        1442.08,
+        2.8,
+        1765.683
+      ],
+      "fov": 64,
+      "refURL": "Beauty Point"
+    }
+  ]
+}

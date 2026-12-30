@@ -1,0 +1,182 @@
+{
+  "layers": 14,
+  "plants": 559,
+  "burgundy": 79,
+  "probePass": 104,
+  "probeCount": 104,
+  "schoolFenceSectors": 28,
+  "schoolFenceNearTris": 195305,
+  "schoolFenceFarTris": 45378,
+  "metrics": [
+    {
+      "name": "Красный квартал · Север 0,1",
+      "mats": 3,
+      "plants": 0,
+      "renderers": 3,
+      "colliders": 1,
+      "tris": 85,
+      "physical": 56
+    },
+    {
+      "name": "Красный квартал · Юг 0,1",
+      "mats": 4,
+      "plants": 0,
+      "renderers": 18,
+      "colliders": 8,
+      "tris": 1254,
+      "physical": 256
+    },
+    {
+      "name": "Красный квартал · Север 1,1",
+      "mats": 11,
+      "plants": 12,
+      "renderers": 66,
+      "colliders": 9,
+      "tris": 13421,
+      "physical": 1693
+    },
+    {
+      "name": "Красный квартал · Юг 1,1",
+      "mats": 13,
+      "plants": 18,
+      "renderers": 152,
+      "colliders": 21,
+      "tris": 32269,
+      "physical": 3675
+    },
+    {
+      "name": "Красный квартал · Школа 36 · спорт",
+      "mats": 11,
+      "plants": 1,
+      "renderers": 81,
+      "colliders": 11,
+      "tris": 15497,
+      "physical": 954
+    },
+    {
+      "name": "Красный квартал · Антошка · художественный двор",
+      "mats": 21,
+      "plants": 84,
+      "renderers": 189,
+      "colliders": 1,
+      "tris": 105833,
+      "physical": 3247
+    },
+    {
+      "name": "Красный квартал · Изумрудный город · художественный двор",
+      "mats": 19,
+      "plants": 106,
+      "renderers": 288,
+      "colliders": 7,
+      "tris": 142243,
+      "physical": 2491
+    },
+    {
+      "name": "Красный квартал · Школа 36 · художественный сад 1",
+      "mats": 14,
+      "plants": 91,
+      "renderers": 271,
+      "colliders": 13,
+      "tris": 126890,
+      "physical": 5166
+    },
+    {
+      "name": "Красный квартал · Школа 36 · художественный атриум",
+      "mats": 9,
+      "plants": 15,
+      "renderers": 35,
+      "colliders": 0,
+      "tris": 13946,
+      "physical": 0
+    },
+    {
+      "name": "Красный квартал · Школа 36 · художественная ограда 1_1",
+      "mats": 1,
+      "plants": 0,
+      "renderers": 50,
+      "colliders": 0,
+      "tris": 212945,
+      "physical": 0
+    },
+    {
+      "name": "Красный квартал · Север 1,2",
+      "mats": 12,
+      "plants": 101,
+      "renderers": 283,
+      "colliders": 16,
+      "tris": 119191,
+      "physical": 5455
+    },
+    {
+      "name": "Красный квартал · №238 · художественный двор",
+      "mats": 17,
+      "plants": 129,
+      "renderers": 271,
+      "colliders": 2,
+      "tris": 136745,
+      "physical": 1543
+    },
+    {
+      "name": "Красный квартал · Школа 36 · художественный сад 2",
+      "mats": 9,
+      "plants": 2,
+      "renderers": 13,
+      "colliders": 2,
+      "tris": 2338,
+      "physical": 116
+    },
+    {
+      "name": "Красный квартал · Школа 36 · художественная ограда 1_2",
+      "mats": 1,
+      "plants": 0,
+      "renderers": 6,
+      "colliders": 0,
+      "tris": 27738,
+      "physical": 0
+    }
+  ],
+  "errors": [],
+  "hedgeSharedAtlas": true,
+  "paveMip": true,
+  "flower4KMip": true,
+  "atriumNoHardPhysics": true,
+  "scope": "opaque exterior art; no real access or security geometry",
+  "timingMs": [
+    841.0,
+    983.6
+  ],
+  "oldRoadPoints": 8274,
+  "oldBuildings": 53,
+  "oldCells": 924,
+  "destinations": 6,
+  "model": {
+    "id": "-4540438528",
+    "colliderSHA": "fa8ad5b7f4a089d5cdf00fd26a7bc8bcfc5444eecc7a1b364afa7ea647c57bf6",
+    "meshNames": "SBor11B_LOD0|SBor11B_LOD1||COL_SBor11B_Entrances|COL_SBor11B_Shell",
+    "colliderTriangles": 916,
+    "nearTriangles": 25165,
+    "farTriangles": 5706,
+    "materialSlots": 1,
+    "lodGroups": 1,
+    "uniqueLODs": true
+  },
+  "sameLowerGeometryFaces": 3477,
+  "sameVisualBounds": true,
+  "sameColliderSHA": true,
+  "r4ScopePreserved": true,
+  "surfaceAudit": {
+    "scope": "fictional existing game-art shade/material/rounded edging, no physical footprint or real access changes",
+    "originalAreaM2": 565.8428619829938,
+    "newAreaM2": 565.8428619541228,
+    "symmetricDifferenceM2": 2.8870999813079834e-08,
+    "overlapM2": 9.760260581970215e-07,
+    "originalGroupCount": 3,
+    "newGroupCount": 2,
+    "unchangedBlocks": 100,
+    "physicalBlocksUnchanged": 13,
+    "newMaterialNames": [
+      "CourtWalk",
+      "KG238Paving"
+    ]
+  }
+}

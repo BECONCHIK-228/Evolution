@@ -5449,6 +5449,57 @@ MonoBehaviour:
     roof: []
     copy:
       rid: -2
+  - finishes: []
+    wallFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    roofFinish:
+      pattern: 0
+      grainMM: 0
+      contrast: 0
+      relief: 0
+      roughness: 0
+      metallic: 0
+      wetness: 0
+      dirt: 0
+      fade: 0
+      wear: 0
+      rust: 0
+      direction: 0
+      seed: 0
+      tint: {r: 0, g: 0, b: 0, a: 0}
+    id: 606531411968
+    model: {fileID: 2190391134492711124, guid: 966a67abc894a4fd590c72a469882dcc, type: 3}
+    blenderModel: 1
+    deleted: 0
+    offset: {x: 0, y: 0, z: 0}
+    rotationY: 0
+    height: 0
+    modelHeight: 0
+    modelScale: {x: 1, y: 1}
+    floors: 0
+    facade: 0
+    wallColors: 
+    windows: 0
+    balconies: 0
+    entrances: 0
+    pitched: 0
+    outline: []
+    roof: []
+    copy:
+      rid: -2
   roads:
   - pavement:
       pattern: 0

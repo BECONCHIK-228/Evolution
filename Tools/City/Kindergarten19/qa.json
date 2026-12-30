@@ -1,0 +1,35 @@
+{
+  "collisionTrianglesBefore": 42,
+  "collisionTrianglesAfter": 42,
+  "identicalCollisionWorldFacesAt0_1mm": true,
+  "objects": [
+    {
+      "name": "House_326932763648_Collision",
+      "triangles": 42,
+      "materials": [
+        "Emerald19_Atlas"
+      ],
+      "zeroArea": 0
+    },
+    {
+      "name": "House_326932763648_LOD0",
+      "triangles": 19398,
+      "materials": [
+        "Emerald19_Atlas",
+        "Emerald19Flowers_Atlas"
+      ],
+      "zeroArea": 0
+    },
+    {
+      "name": "House_326932763648_LOD1",
+      "triangles": 540,
+      "materials": [
+        "Emerald19_Atlas",
+        "Emerald19Flowers_Atlas"
+      ],
+      "zeroArea": 0
+    }
+  ],
+  "nativeUnityRun": false,
+  "fbxSHA": "9029764ffaf9a0d222d18c8ab4ab6506e9a360d982fca52b6cd5bee73622a68b"
+}

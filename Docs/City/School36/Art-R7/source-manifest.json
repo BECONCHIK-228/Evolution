@@ -1,0 +1,910 @@
+{
+  "base": "6d351aa77f1d541f5cb28caae3264bbbfe6c6da2",
+  "scope": "combined fictional school visual art R4–R7; prior real access not reconstructed",
+  "files": [
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36Sports_1_1.bytes",
+      "before": "b608fe7b53be42ef2e39cd1633f4f8ca645f2957b2d6790b533cb57684d24add",
+      "sha": "ee39991b62e94d59929d4bd6e7f723cff24dd4bc093a6934e7c4373232abc1fc",
+      "size": 478548,
+      "group": "RemoveSupersededArtFence",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36Landscape_1_1.bytes",
+      "before": "f41494190f56d0babdcb004971fcdbfe19bbb493cef62e9fb5ad74b5bc98dab6",
+      "sha": "c6700733397cb3b56db9b637f169ef30e311a2f545b99bfb9cc9d22347b60b9e",
+      "size": 951133,
+      "group": "SchoolR6Seam",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36ArtFence_1_1.bytes",
+      "before": null,
+      "sha": "357d89eb3d3b4a33d722f4294ddb2feda1c9e49c198e637c1ab020c4b810748f",
+      "size": 4350619,
+      "group": "SchoolArtFence",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36ArtFence_1_1.bytes.meta",
+      "before": null,
+      "sha": "29b6b0d2295cdd68e0f09076f11d449112044a8d28ce21d40bb1d4c6c42c0cf4",
+      "size": 158,
+      "group": "SchoolArtFence",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/FenceLow.bytes",
+      "before": "ab6d24ca275d7b8019dfe72731670c683b4bbcef60e19b78f28dda8b19bd69de",
+      "sha": "c034b7e221fd170e17e9f5966457677e605ff3a683cc032c405d39780ed583da",
+      "size": 1213343,
+      "group": "SchoolR6FenceFar",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36ArtFence_1_2.bytes",
+      "before": null,
+      "sha": "7a914f7b80466e46ca01c8789471f0fb2a48d91e4e491d9b515423b073e39ecc",
+      "size": 566721,
+      "group": "SchoolArtFence",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36ArtFence_1_2.bytes.meta",
+      "before": null,
+      "sha": "6758bf536ebc098fb2c509896c24207418b5b63b5ef26d07cb099e364033a5dd",
+      "size": 158,
+      "group": "SchoolArtFence",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36ArtFence_1_2_Low.bytes",
+      "before": null,
+      "sha": "d0a1f39e0c149f63908db630f5fe881419bc0265c70b1ace08303a0964143c22",
+      "size": 160477,
+      "group": "SchoolR6FenceFar",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36ArtFence_1_2_Low.bytes.meta",
+      "before": null,
+      "sha": "7806afae74bda973ddde1c436b7597fa3c1432c75a8f1ae755148cb791825f4b",
+      "size": 158,
+      "group": "SchoolArtFenceLOD",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Scripts/CityRedDistrictYards.cs",
+      "before": "b95b6e177f2aeb3c4d10f962cb47bb6f384d653a1bdb3744d57fe0e720c497bf",
+      "sha": "6f6b8f99c7714671dd57f13d377cdea744485f66d7dee45f8bd0d8a818088434",
+      "size": 18536,
+      "group": "SchoolR7Runtime",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/RedDistrict/Plan_1_1.json",
+      "before": "6c9f39d330f60c5f5497d749faf6f387ee00bb33199397cc606d4e9549ab9f6c",
+      "sha": "a5d3e81c6e69bffe3d6dd68a397479aa8847c9770f6f73a7466f2aecf64d5ce5",
+      "size": 49925,
+      "group": "SchoolR4",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/RedDistrict/Plan_1_2.json",
+      "before": "9d87a66698882ff933325df21772b62161d533963c9c08f83037ff7497857c48",
+      "sha": "5c00ad406705e6431fb76865263a683c074bb8105d8e2151e3fb38867d69338d",
+      "size": 30809,
+      "group": "SchoolR4",
+      "kind": "runtime"
+    },
+    {
+      "target": "Docs/City/School36/Art-R4/36-whole-a.jpg",
+      "before": null,
+      "sha": "8b1980bd89b65cadf29107e28ead434b65c6d3c9066b6d629f685c902c4ca5d4",
+      "size": 357302,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R4/36-whole-b.jpg",
+      "before": null,
+      "sha": "7dd1790e2c47fa402c782b8a88ebe32fe764a87805416cfbf2dc259f22623532",
+      "size": 246771,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R4/school-art-eye-d.jpg",
+      "before": null,
+      "sha": "577683214f646ddfb60f088055b86d84798f9f2e61be50f11d12950229c1b473",
+      "size": 177307,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R4/school-art-eye-a.jpg",
+      "before": null,
+      "sha": "cb45926dce3273b8435f7609d8068add82b9d68d7f5d48f67a10751cf3f9eee9",
+      "size": 153866,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R4.md",
+      "before": null,
+      "sha": "c9c4ff5a50cb71813c889fb99bf611a6c2f195f5c082700ac65b5f910b5bfe0d",
+      "size": 2471,
+      "group": "R5Docs",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R3.md",
+      "before": "c5d143744ca98c6f200df0914bda4a3f3dc433b8af85f8321eb80c0d84e4a566",
+      "sha": "3ce21e7f18cc565d152ad8a49e8c84bf835df365911ecf2b7c287c517ee2f9dd",
+      "size": 5213,
+      "group": "SourceDocs",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/README.md",
+      "before": "0f7a23cec7f8146c27a09363105dde88414fd01db78d74c08f17299a9bd5ef3f",
+      "sha": "59ed108d15b94de42dce9fa8928654c58bfbe340af0c4ed91e31e7fa263ab7a2",
+      "size": 7502,
+      "group": "R7Docs",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/STATUS.md",
+      "before": "d8fa303d5e381f0f37e2f882965033c9dc9177918ad2d8cbd742f36ac40b0630",
+      "sha": "6cec37cb5a0f880236fe0fc5636867b50bc7138be1a146700f30ba3af21db343",
+      "size": 88493,
+      "group": "R7Docs",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/DEV_LOG.md",
+      "before": "7dc9c6706c718623a8627e1a5ba66c1e968b03535cb72934fd02f69e74f7a37f",
+      "sha": "4f74523683e155749aab6d1734741b0d20a2bee137078523b99e909c2d6c0759",
+      "size": 270836,
+      "group": "R7Docs",
+      "kind": "source"
+    },
+    {
+      "target": "PROJECT_CONTEXT.md",
+      "before": "ab7a3cf1dcdc35a52c239af2cf6df0db5a9165b614382eacb645cc38740edd24",
+      "sha": "ee1cbd40eb1f4d3a831b43465e54999e3ec011332b9f3e27c7d28e34233a9670",
+      "size": 11611,
+      "group": "R7Docs",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R4/native-qa.json",
+      "before": null,
+      "sha": "b39e78ef675c4f4a6f3aece47c0ebe6b78b72b0fbec9571434e1a084b34dd3b1",
+      "size": 7586,
+      "group": "SourceDocs",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR4/fence_r4.py",
+      "before": null,
+      "sha": "195ae2287ce9864904a467044df3522086790f1606da94306be8801796bb0716",
+      "size": 13330,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR4/context_art.py",
+      "before": null,
+      "sha": "707d5d2a96d65b7102d714ba462c71d4d82807bee740fc616c50f8905ff4095d",
+      "size": 6176,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR4/design.py",
+      "before": null,
+      "sha": "e92dcae37bf870c92946a30f7db173e6c3127f17165168fb2dd6cb35fc885dd5",
+      "size": 1885,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR4/envelope_test.py",
+      "before": null,
+      "sha": "7b752231d76f3d872cdd3eb20e9e672e849b312cf030940cedc144507c38acff",
+      "size": 1069,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR4/README.md",
+      "before": null,
+      "sha": "6a9a3386f068897ccd4d4eccf182331b1ce39a5bc39a7fb34f04170c6b427a08",
+      "size": 395,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR4.manifest.json",
+      "before": null,
+      "sha": "0ab984b63e13c47cb2ca3d4f1a5485a9f1928ccec808ff0c54af51d50c20a7cf",
+      "size": 4369,
+      "group": "SourceDocs",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R4/source-manifest.json",
+      "before": null,
+      "sha": "9d5a102473dea0bc1c5fe8a0aef1ba5fb01a144fcc28c1916cea265f79b06046",
+      "size": 8251,
+      "group": "SourceDocs",
+      "kind": "source"
+    },
+    {
+      "target": "Game/Assets/City/Models/District1213/SilverNorth/SBor11B.fbx",
+      "before": "ad8d3b20f62e19a2a0a4746eea4f8a3f46b3af723cde2602f952913954c9f965",
+      "sha": "61b4ae11c88e48135b727ec680b9293d444dd89ebfd5f70e6fbdcf7576ecebed",
+      "size": 672684,
+      "group": "SchoolFacadeR6Connector",
+      "kind": "runtime"
+    },
+    {
+      "target": "Art/Blender/Microdistrict1213/silver-north/SBor11B.blend",
+      "before": "a1c22a984ac0a7f02edf0ae863db1366ece4b1c41db64dbc3e7995a99c05b97d",
+      "sha": "1c067e4b0b4c134feddb8962f9f3a11ec878783b4ec624a4cdc193ae28f4e25c",
+      "size": 1173336,
+      "group": "SchoolFacadeR6Connector",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolFacadeR5/visual_surface.py",
+      "before": null,
+      "sha": "7723526d6eff976b9361d107a06e9ce2b05afb6782f59ea45a3d6c4822e5968e",
+      "size": 6426,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R5/rainbow-edge.jpg",
+      "before": null,
+      "sha": "52eb6b8655fe41f6b35da5717749a136bf218ca49601e79f97f5aa2e917ea56f",
+      "size": 181227,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R5/junction-coping.jpg",
+      "before": null,
+      "sha": "ef3c0c44d61267fd22d8b95db1de68ee3c0d8aaf8da2611496c5899255b61b9d",
+      "size": 214708,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R5/annex-relief.jpg",
+      "before": null,
+      "sha": "b85139f5b70f05e8f01b03b3df97dd9a863bbf9c6fdb9f1ddbd4e22775eb2c6d",
+      "size": 181401,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R5/blank-d.jpg",
+      "before": null,
+      "sha": "bd1e6af71e14f19ef6e73a67fbf66d4c02f0aee9c7050fbfa4d5691d678aa78a",
+      "size": 272408,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R5/school-mid-b.jpg",
+      "before": null,
+      "sha": "f4268c333d2d62b2fbeccb1d08bb7fce65d5b178206d6d398992fa4a8583c61d",
+      "size": 215649,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R5/school-mid-a.jpg",
+      "before": null,
+      "sha": "c7407395394cde50d509a0e1bd681b98704529e5f1aac5941c6bbf65fdc8ca34",
+      "size": 290318,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R5/school-art-eye-d.jpg",
+      "before": null,
+      "sha": "577683214f646ddfb60f088055b86d84798f9f2e61be50f11d12950229c1b473",
+      "size": 177307,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R5.md",
+      "before": null,
+      "sha": "6aed64a50a3c4270aa8e39b2f8235a7781d8de49d30b95fe7d76af371bc09108",
+      "size": 3308,
+      "group": "R6Docs",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R5/native-qa.json",
+      "before": null,
+      "sha": "9cc99c96df672ebaa588d9a6bdc11d9e02d5fb768532bd201745e565cf2d4f2f",
+      "size": 4718,
+      "group": "R5Docs",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolFacadeR5/repair_visual.py",
+      "before": null,
+      "sha": "146ec5b147cdd52fbfe52472a8d6a85bd99c5a9d3d4c710c898523066dda817b",
+      "size": 8848,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolFacadeR5/render.py",
+      "before": null,
+      "sha": "3d6b6e9d4943d839952ae6a0198123e60f594eb813bbc8a8c474de0ed71f5f6d",
+      "size": 1481,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolFacadeR5/README.md",
+      "before": null,
+      "sha": "cda4cc60b449888f0a89c7fd14e654a8c2cbbc4a1f625eafd5cad79b65d53858",
+      "size": 414,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolFacadeR5/manifest.json",
+      "before": null,
+      "sha": "612b0e91a5d9a6b47f516bf9d6c6f6b87e493d15af5f2f341f528bb874012fca",
+      "size": 306,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R5/source-manifest.json",
+      "before": null,
+      "sha": "51a7fe8ce0c6c8c0433885657fc11e3b9a941dd2050054fb9a152b9ce04c1dd4",
+      "size": 12717,
+      "group": "R5Docs",
+      "kind": "source"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SportSurfaceLow.bytes",
+      "before": null,
+      "sha": "c169be9146c59573b4a943ea7fad1af22d0f496edd3872c34c28d4eaea0b5765",
+      "size": 12863,
+      "group": "SchoolSportLow",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SportSurfaceLow.bytes.meta",
+      "before": null,
+      "sha": "6c31e693db298db72e783ad8d47ae4bc0ba3d217ce69916858628f8679c2a569",
+      "size": 158,
+      "group": "SchoolSportLow",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolSportSurfaceLowAtlas2K.png",
+      "before": null,
+      "sha": "1ddf1bae3d4048bcad7357ec8c7c4cf3e840efc44ed91e4d17aac34946d5d91a",
+      "size": 1060894,
+      "group": "SchoolSportLowTexture",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolSportSurfaceLowAtlas2K.png.meta",
+      "before": null,
+      "sha": "be796569625a0752708932ef00d099450198e7ea97ccc18c776a050c5f7dc8ce",
+      "size": 2655,
+      "group": "SchoolSportLowTexture",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolSportSurfaceLow.mat.meta",
+      "before": null,
+      "sha": "d8236f04796882ffd8a83a774b9db8a6ee0ccf8f74939da2e90ef78459f41c65",
+      "size": 188,
+      "group": "SchoolSportLowTexture",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolSportSurfaceLow.mat",
+      "before": null,
+      "sha": "19ac81adb312b2c3176a0719f21c8b156313e5a256ff2ed5b52875a40c6d027f",
+      "size": 3903,
+      "group": "SchoolSportLowTexture",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36GreenArt_1_1.bytes",
+      "before": null,
+      "sha": "5b1d9ba5634059f03a4c714907769286d657e689b9ef4348e44e05e329d3557c",
+      "size": 182691,
+      "group": "SchoolR6GreenArt",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36GreenArt_1_1.bytes.meta",
+      "before": null,
+      "sha": "2e2b9772ba1a65f313a77437fbd4e4a56c2ee485a004287963ac372e2f97ca0a",
+      "size": 158,
+      "group": "SchoolR6GreenArt",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36GreenArt_1_2.bytes",
+      "before": null,
+      "sha": "d98ee2b3727867642dd8d5512aa938109775b8febafc6eaaf8491613d33e7f15",
+      "size": 17212,
+      "group": "SchoolR6GreenArt",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36GreenArt_1_2.bytes.meta",
+      "before": null,
+      "sha": "52f2d257253080330628c8efe2fe71db1bde0de4c730fb1f1ae7c62954ea7043",
+      "size": 158,
+      "group": "SchoolR6GreenArt",
+      "kind": "runtime"
+    },
+    {
+      "target": "Docs/City/School36/Art-R6/36-whole-a.jpg",
+      "before": null,
+      "sha": "c199d9bf4cae4a7674646c42b376a275bb4ce290616b1537238f82aa3cc39928",
+      "size": 355539,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R6/school-mid-b.jpg",
+      "before": null,
+      "sha": "2365326b96b7d7b99ffc19e9b6d4fa6cf8b75268be4d3e34722af6718753a017",
+      "size": 221921,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R6/school-mid-a.jpg",
+      "before": null,
+      "sha": "75c6eb29ecf25dc51720014e6aef3fd19a6c4df3195a01c466dd810c07d31156",
+      "size": 279509,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R6/36-track-close.jpg",
+      "before": null,
+      "sha": "45c2152ff96b14d4b7b0204044544d36b3aaf5c19de156f178dbc27ec773d73a",
+      "size": 220366,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R6/36-court-close.jpg",
+      "before": null,
+      "sha": "6ba217b928e7d201c58bf000f6cd839b92e3dcc2d309dbae21605a554ddf51c6",
+      "size": 161581,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R6/green-art-eye-2.jpg",
+      "before": null,
+      "sha": "27c094141a1b2dc8e905cc6ffcfa5b96fa850643cb6adbb00c75caa8428976a2",
+      "size": 211898,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R6/green-art-eye-3.jpg",
+      "before": null,
+      "sha": "4e8f39af8793ab189d73505960d47ae8e24aab4a01dd7248e132af690c5aa86d",
+      "size": 234736,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R6/36-eye-paving.jpg",
+      "before": null,
+      "sha": "510f398a337727a59d25461ccbfbf432487c93f2a6a67cda8639027788bec877",
+      "size": 325953,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R6/junction-coping.jpg",
+      "before": null,
+      "sha": "1c9c9da5dc307c9b580415891aa79954e43cf8f29a3c094253397b6a88d1bebd",
+      "size": 214601,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R6/opaque-connector-art.jpg",
+      "before": null,
+      "sha": "ae5ac4d6d2f8f00b8605b426dd934284c7bfb7947211898ff5a72f02f8ef7e2e",
+      "size": 186094,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R6.md",
+      "before": null,
+      "sha": "034544939f86054221c32ac68fddbb9908d2ceaec6fca964122991a74689930b",
+      "size": 4818,
+      "group": "R7Docs",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R6/native-qa.json",
+      "before": null,
+      "sha": "e5ee58c119ff74c227f5425e9c0c18ad579585780908671316196132f1cf9c8a",
+      "size": 6174,
+      "group": "R6Docs",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR6/Connector/connector_art.py",
+      "before": null,
+      "sha": "d89c08189a975d94b540af34829a0d6c9b148754e735ef54be87f07ba38d3589",
+      "size": 4062,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR6/Connector/select_art.py",
+      "before": null,
+      "sha": "83b18dd758366f78c70a9dd2a94c10bfd07e4bdcf846fa956f13c3f68ac0d3f0",
+      "size": 1108,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR6/Connector/render.py",
+      "before": null,
+      "sha": "3d6b6e9d4943d839952ae6a0198123e60f594eb813bbc8a8c474de0ed71f5f6d",
+      "size": 1481,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR6/green_art.py",
+      "before": null,
+      "sha": "66621064feb0859f35a137be631fa8bb4c119d4e245139a2a07402c7e07d6e34",
+      "size": 16385,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR6/green_context.py",
+      "before": null,
+      "sha": "9acd518c1ff2c9d3029e62e0b1eca200e52dd4d63dc329d3af45c40dde4881a1",
+      "size": 3542,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR6/common.py",
+      "before": null,
+      "sha": "84a01e1f367a9bee2dbf4dbff5279630a40bfbc50717dbbba4c4e1eefbf4ee76",
+      "size": 3812,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR6/sport_low.py",
+      "before": null,
+      "sha": "f4975b72010a566ab2fe2250c5d065494b77f950fcd8a5d854c49bb7e3c599bf",
+      "size": 6159,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR6/fence_low.py",
+      "before": null,
+      "sha": "f8865efb7aaea3aa78ce7700c246bec192137925ae65e78be8a774923a134dac",
+      "size": 3385,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR6/bench_remove.py",
+      "before": null,
+      "sha": "7936b099b945b9899ff8160d37265c560038d26732288c4c1e466fbcf6975562",
+      "size": 2932,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR6/soft_stitch.py",
+      "before": null,
+      "sha": "038caa631f0422463f80e6331dca0974ddce8aec9ce967f939aa23250cdcd8fc",
+      "size": 2136,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR6/README.md",
+      "before": null,
+      "sha": "68923573bf8ed452e7cfda93f669fa9f2bab59fbd91cb1b0538faa7082cf7774",
+      "size": 430,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R6/source-manifest.json",
+      "before": null,
+      "sha": "e4d1fb9d7555ee8619a848cd3bc8f26a3f6e9f351af52b39fa0d8bab4c00a0d6",
+      "size": 21653,
+      "group": "R6Docs",
+      "kind": "source"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36SportsNet_1_1.bytes",
+      "before": null,
+      "sha": "6e5742856c847a28f4688b0b3cbcaf1116dd4cacfd1a948905b2c86da02e1772",
+      "size": 79212,
+      "group": "R7ArtVisual",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36SportsNet_1_1.bytes.meta",
+      "before": null,
+      "sha": "393ff33775cf61645288484eed361a967ee6c27b9fd91ef6be579f9857e2fff9",
+      "size": 158,
+      "group": "R7ArtVisual",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36SportsNet_1_1_Low.bytes",
+      "before": null,
+      "sha": "6d9c5a25a480756caf175c013a08ae5f21c7bc04abc084cc562391f2d4beaa0c",
+      "size": 49068,
+      "group": "R7ArtFarLOD",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36SportsNet_1_1_Low.bytes.meta",
+      "before": null,
+      "sha": "ec282f4ae96a70333d311a7fb48c1516eb0b3813359e707eee36ac450e5568ab",
+      "size": 158,
+      "group": "R7ArtFarLOD",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36PublicWalk_1_1.bytes",
+      "before": null,
+      "sha": "836631deb61dba714657ca1116504c710a7ad51e6c1b57f261aba4e53d1098c8",
+      "size": 1385,
+      "group": "R7ArtVisual",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36PublicWalk_1_1.bytes.meta",
+      "before": null,
+      "sha": "2aae934112b1494b4bad14034631bb735f30dc57fbd0f28800a92b0b2031c574",
+      "size": 158,
+      "group": "R7ArtVisual",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36ArtFenceR7_1_1.bytes",
+      "before": null,
+      "sha": "0f79958ae4b4a06c9db1da38420a443ae07b18efdf030f87986dccb56a4be749",
+      "size": 674936,
+      "group": "R7ArtVisual",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36ArtFenceR7_1_1.bytes.meta",
+      "before": null,
+      "sha": "e65ca066b5e22ffc383addc5a609c5d6284b7669171df4735f80750465d22be0",
+      "size": 158,
+      "group": "R7ArtVisual",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36ArtFenceR7_1_1_Low.bytes",
+      "before": null,
+      "sha": "11facf6a394e477db68ff90b66e023fed330528c7c4f4ad1eff17184938c840e",
+      "size": 188216,
+      "group": "R7ArtFarLOD",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36ArtFenceR7_1_1_Low.bytes.meta",
+      "before": null,
+      "sha": "ef18aa4d66474025ce2ef46ce62e801225e55c2b89491cb9b474a6711ef7f2b4",
+      "size": 158,
+      "group": "R7ArtFarLOD",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolBallNetGrid512.png",
+      "before": null,
+      "sha": "0009660e600ff6a8cf4beabe5ec5a9b0e8eb16310d05a444a012d8d0ccd1697e",
+      "size": 1874,
+      "group": "SchoolR7NetMaterial",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolBallNetGrid.mat",
+      "before": null,
+      "sha": "38b4e57a0f141c10f32193c3b73e5d5ef74ac1834d814527ed0dd86d92dd21d9",
+      "size": 3947,
+      "group": "R7NetSoftSilver",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolBallNet.mat.meta",
+      "before": null,
+      "sha": "da218db11dc85b22ca8466328d6aeaf874f62b1387c3bdfb2fff1d9f85657d09",
+      "size": 188,
+      "group": "SchoolR7NetMaterial",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolBallNet.mat",
+      "before": null,
+      "sha": "f7e3ecba1324e82db6a47c6ae4d5cbc84837afeb6cf4fa41895e70cecaef9797",
+      "size": 3807,
+      "group": "SchoolR7NetMaterial",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolBallNetGrid.mat.meta",
+      "before": null,
+      "sha": "36889ada789d86e5d844e57ab48c5b69225bec0a9a2a9cb890abc5879b58ba93",
+      "size": 188,
+      "group": "SchoolR7NetMaterial",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolBallNetGrid512.png.meta",
+      "before": null,
+      "sha": "7438c7814f64fd9b2bc4be0b33c6eb848078ff163d0f2bf0fa7c416f4563e88e",
+      "size": 2653,
+      "group": "SchoolR7NetMaterial",
+      "kind": "runtime"
+    },
+    {
+      "target": "Docs/City/School36/Art-R7/art-side-north.jpg",
+      "before": null,
+      "sha": "d903de28efe864786c436786eb5288670b915429c8e46f168ed06f77dee484b9",
+      "size": 222189,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R7/art-side-south.jpg",
+      "before": null,
+      "sha": "8407d34ffae14e2621df5d72f1d436419930ef483912ef981a8b31bca9b7050b",
+      "size": 303643,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R7/art-side-east.jpg",
+      "before": null,
+      "sha": "1cc74ff661cbc989a22ee3c9cc3c68d7328b7b34cc728dce629d30d8407b8812",
+      "size": 279412,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R7/art-side-west.jpg",
+      "before": null,
+      "sha": "88cae1acb80ab71d13670ab0645e90a7a8a350611773ff89c6e5105fc3bb95fd",
+      "size": 228252,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R7/sport-net-school-art.jpg",
+      "before": null,
+      "sha": "f011cc1d96540d5b49cc33a39814ef9420755942ca330a0c69cf4c48003d61e3",
+      "size": 224668,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R7/sport-net-art-close.jpg",
+      "before": null,
+      "sha": "0268093bb0c56d253b79a540793ade1d96fad72a329d0ce66c1632e1e062d677",
+      "size": 193094,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R7/sport-net-medium-art.jpg",
+      "before": null,
+      "sha": "350691a516f3adf7e927e0e6fe9bca7f8d3b86daceb7a6104a4c0d3b8c340134",
+      "size": 226766,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R7/public-street-walk.jpg",
+      "before": null,
+      "sha": "76e5296f8b527bb0fc068bad8fbc04e5273e65aac4f74c09fee786fb39ea911f",
+      "size": 156122,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R7/36-eye-paving.jpg",
+      "before": null,
+      "sha": "510f398a337727a59d25461ccbfbf432487c93f2a6a67cda8639027788bec877",
+      "size": 325953,
+      "group": "NativeVisual",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R7.md",
+      "before": null,
+      "sha": "223975a0339d3e18ef08442593cccb94f36625ffe560577ef0ca20fcf179042a",
+      "size": 3434,
+      "group": "R7Docs",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R7/native-qa.json",
+      "before": null,
+      "sha": "33c7a1242f3d7359322d472fa6cffcb33c633deb3662d0fc813457fa2572e1eb",
+      "size": 7359,
+      "group": "R7Docs",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR7/context_r7.py",
+      "before": null,
+      "sha": "e8e092233a930d6b6e2f1633ae7497ea88d2fb6915b526ddcde86f6eb37299a1",
+      "size": 3489,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR7/sport_screens.py",
+      "before": null,
+      "sha": "455d5a35cb52ae6eea9ba23bf8fff94305144745abef02062184c9c5da44420f",
+      "size": 9282,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR7/public_walk.py",
+      "before": null,
+      "sha": "e5e65bc52dc2b2c4ee31e5684ce081d56b7ee9f9b34a525e432e14b38655a72e",
+      "size": 3533,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR7/dark_art.py",
+      "before": null,
+      "sha": "920f3687e83bef29cd9fdab7e4387e6638654717c6984bd8c2fde84e11c9f150",
+      "size": 7081,
+      "group": "DCCSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR7/README.md",
+      "before": null,
+      "sha": "09eb267756da87e9a85bf7d7bcfc5f4d74fea2e57bde2f69a188e0542481f2e5",
+      "size": 458,
+      "group": "DCCSource",
+      "kind": "source"
+    }
+  ]
+}

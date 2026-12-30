@@ -26,6 +26,7 @@ namespace Panos.City
             new("Park4K_LeafyWide","4K · Лиственное 5 м",5,2,true),
             new("Park4K_Shrub","4K · Куст 0,82 м",.82f,.69f,false),
             new("Park4K_Hedge","4K · Изгородь 0,54 м",.54f,.67f,false),
+            new("Park4K_HedgeBurgundy","4K · Бордовая изгородь",.54f,.67f,false),
             new("ParkWalkGravel","Парк · Минеральная дорожка",.075f,1,false,4),
             new("ParkWalkPaving","Парк · Брусчатка трёх цветов",.097f,1.16f,false,4.64f),
             new("ParkWalkPavingPale","Парк · Светлая брусчатка",.097f,1.16f,false,4.64f),

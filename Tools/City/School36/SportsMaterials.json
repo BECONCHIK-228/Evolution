@@ -1,0 +1,176 @@
+{
+  "materials": {
+    "SchoolTrack": {
+      "path": "Kemerovo/SchoolSports/SchoolTrack",
+      "texture": "RubberGrain2K.png",
+      "rgbTint": [
+        0.52,
+        0.22,
+        0.21
+      ],
+      "tiledMetres": 2.0,
+      "provenance": "Original procedural texture; observed base tone from public sporting context, not a photograph. reddish brown rubber running lanes"
+    },
+    "SchoolCourtRed": {
+      "path": "Kemerovo/SchoolSports/SchoolCourtRed",
+      "texture": "RubberGrain2K.png",
+      "rgbTint": [
+        0.48,
+        0.23,
+        0.22
+      ],
+      "tiledMetres": 2.0,
+      "provenance": "Original procedural texture; observed base tone from public sporting context, not a photograph. muted red sports court"
+    },
+    "SchoolCourtDark": {
+      "path": "Kemerovo/SchoolSports/SchoolCourtDark",
+      "texture": "RubberGrain2K.png",
+      "rgbTint": [
+        0.26,
+        0.26,
+        0.3
+      ],
+      "tiledMetres": 2.0,
+      "provenance": "Original procedural texture; observed base tone from public sporting context, not a photograph. graphite/purple court"
+    },
+    "SchoolCourtGreen": {
+      "path": "Kemerovo/SchoolSports/SchoolCourtGreen",
+      "texture": "RubberGrain2K.png",
+      "rgbTint": [
+        0.27,
+        0.44,
+        0.4
+      ],
+      "tiledMetres": 2.0,
+      "provenance": "Original procedural texture; observed base tone from public sporting context, not a photograph. dark green sports court"
+    },
+    "SchoolTurf": {
+      "path": "Kemerovo/SchoolSports/SchoolTurf",
+      "texture": "TurfFiber2K.png",
+      "rgbTint": [
+        0.25,
+        0.43,
+        0.33
+      ],
+      "tiledMetres": 2.0,
+      "provenance": "Original procedural texture; observed base tone from public sporting context, not a photograph. deep green game football field"
+    },
+    "SchoolNaturalTurf": {
+      "path": "Kemerovo/SchoolSports/SchoolNaturalTurf",
+      "texture": "TurfFiber2K.png",
+      "rgbTint": [
+        0.49,
+        0.54,
+        0.32
+      ],
+      "tiledMetres": 2.0,
+      "provenance": "Original procedural texture; observed base tone from public sporting context, not a photograph. muted olive ground inside athletics oval, visual approximation"
+    },
+    "SchoolFence": {
+      "path": "Kemerovo/SchoolSports/SchoolFence",
+      "texture": null,
+      "rgbTint": [
+        0.115,
+        0.133,
+        0.125
+      ],
+      "tiledMetres": 2.0,
+      "provenance": "Original procedural texture; observed base tone from public sporting context, not a photograph. dark painted decorative metal, visible aesthetic motif"
+    }
+  },
+  "assets": [
+    {
+      "file": "RubberGrain2K.png",
+      "sha256": "6c60fa310a7fd263a77b8e24a7789cec7fb17101d83545717c897e6315998b81",
+      "bytes": 3983049
+    },
+    {
+      "file": "RubberGrain2K.png.meta",
+      "sha256": "45efa5a0999341f3d711b14c105942b5e88dd0e93e805e07efcb2588b3de7ea2",
+      "bytes": 2652
+    },
+    {
+      "file": "SchoolCourtDark.mat",
+      "sha256": "693249c3d01daa20f600bdc012d990bdaa73172aca04c1a308e9303c4b07eda2",
+      "bytes": 3914
+    },
+    {
+      "file": "SchoolCourtDark.mat.meta",
+      "sha256": "8f7f63efa696b75c6a87018a038b2e330da9d4ba4de0fdf423da27ea4e5aa761",
+      "bytes": 188
+    },
+    {
+      "file": "SchoolCourtGreen.mat",
+      "sha256": "d5c1d50e65ed484e82403df9ada2ff97e45e9203f00a3876279cc4d7df9dc28c",
+      "bytes": 3914
+    },
+    {
+      "file": "SchoolCourtGreen.mat.meta",
+      "sha256": "7b50e8068549f6d956d5d7e08831caa4ca644f7477389a4d08b85afafefd23f4",
+      "bytes": 188
+    },
+    {
+      "file": "SchoolCourtRed.mat",
+      "sha256": "fa29a9f5276a9069421aff183640d8ee458174ede40041b6c05a1d3463d8f13f",
+      "bytes": 3915
+    },
+    {
+      "file": "SchoolCourtRed.mat.meta",
+      "sha256": "ec473e3683b4bcde241be29e2c8b75e49b561918eab10567594b1021d3354db1",
+      "bytes": 188
+    },
+    {
+      "file": "SchoolFence.mat",
+      "sha256": "4c973e8292776cfc4f58f6455349ed2014437700cc0856acc5a3808f80eb7033",
+      "bytes": 3808
+    },
+    {
+      "file": "SchoolFence.mat.meta",
+      "sha256": "3691b2058b637d6bed18e772f8f1fa6fe3e0837394c59b96bc4af29d7d57e71f",
+      "bytes": 188
+    },
+    {
+      "file": "SchoolNaturalTurf.mat",
+      "sha256": "87f440382850ab53a860fcd125099f9e65560ce4da1315f11e1b700e8b469218",
+      "bytes": 3917
+    },
+    {
+      "file": "SchoolNaturalTurf.mat.meta",
+      "sha256": "12f6633a1826dc9a7ee18a75c176a904ca2bbaaf0637a7e1a563453b42640918",
+      "bytes": 188
+    },
+    {
+      "file": "SchoolTrack.mat",
+      "sha256": "364325b1ddfcd43a49b1d977cff00433bd6cb8c33dbe36f1dd6f4985a1645a40",
+      "bytes": 3912
+    },
+    {
+      "file": "SchoolTrack.mat.meta",
+      "sha256": "018d7c17fb6c18cbb1777c086f4c71313c9a608c4b8762a41725edb1de2570c4",
+      "bytes": 188
+    },
+    {
+      "file": "SchoolTurf.mat",
+      "sha256": "af4872b24fb28cb2e1e6bb9afd3c466bc5e34124d6fd85409551178279458c18",
+      "bytes": 3910
+    },
+    {
+      "file": "SchoolTurf.mat.meta",
+      "sha256": "645bde73f077b9e844f6ebdb61a63c9e23e3003a03b9a2cd855db40633298dbe",
+      "bytes": 188
+    },
+    {
+      "file": "TurfFiber2K.png",
+      "sha256": "b9a5704570c9eb94963132beced96b7d4262bd4f73123e5120e8fbfc8f99ec3d",
+      "bytes": 3157210
+    },
+    {
+      "file": "TurfFiber2K.png.meta",
+      "sha256": "ac8e9c339a1ce2845197a2d51f4d8e5090f71cb7ce921139f4a8f3419ad20cce",
+      "bytes": 2652
+    }
+  ],
+  "source": "material_assets.py",
+  "noExternalImages": true,
+  "budget": "two 2048² compressed RGB shared texture maps + mip levels; no separate maps for each court"
+}

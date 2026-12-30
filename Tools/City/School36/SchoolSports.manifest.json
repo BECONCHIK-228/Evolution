@@ -1,0 +1,481 @@
+{
+  "schema": "SchoolSportsRDS4/1",
+  "frame": "Tile-local XZ metres, local Y above existing ground; yaw0. Separate visuals and simplified physics shells. Native school details are not reconstructed.",
+  "resources": [
+    {
+      "file": "School36Sports_1_1.bytes",
+      "cell": [
+        1,
+        1
+      ],
+      "originWorldXZ": [
+        1024,
+        1024
+      ],
+      "sha256": "9f1903a7fe5b602dfa41367e70dfd860e42afb4c9935f1cfa87ca539d160f000",
+      "length": 557106,
+      "groups": [
+        {
+          "mat": "Curb",
+          "triangles": 79,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 61,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 186,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 46,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 57,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 146,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 25,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 2,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PhysicsOnly",
+          "triangles": 114,
+          "collisionOnly": true
+        },
+        {
+          "mat": "PhysicsOnly",
+          "triangles": 121,
+          "collisionOnly": true
+        },
+        {
+          "mat": "PhysicsOnly",
+          "triangles": 296,
+          "collisionOnly": true
+        },
+        {
+          "mat": "PhysicsOnly",
+          "triangles": 50,
+          "collisionOnly": true
+        },
+        {
+          "mat": "PhysicsOnly",
+          "triangles": 79,
+          "collisionOnly": true
+        },
+        {
+          "mat": "PhysicsOnly",
+          "triangles": 221,
+          "collisionOnly": true
+        },
+        {
+          "mat": "PhysicsOnly",
+          "triangles": 23,
+          "collisionOnly": true
+        },
+        {
+          "mat": "PhysicsOnly",
+          "triangles": 43,
+          "collisionOnly": true
+        },
+        {
+          "mat": "SchoolTrack",
+          "triangles": 53,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolTrack",
+          "triangles": 101,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolTrack",
+          "triangles": 25,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolTrack",
+          "triangles": 39,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolTrack",
+          "triangles": 103,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolTrack",
+          "triangles": 9,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolTrack",
+          "triangles": 4,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolTurf",
+          "triangles": 6,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolTurf",
+          "triangles": 8,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolCourtRed",
+          "triangles": 2,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolCourtDark",
+          "triangles": 2,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolCourtGreen",
+          "triangles": 2,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolCourtGreen",
+          "triangles": 3,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Sand",
+          "triangles": 8,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Sand",
+          "triangles": 1,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Sand",
+          "triangles": 1,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PhysicsOnly",
+          "triangles": 5,
+          "collisionOnly": true
+        },
+        {
+          "mat": "PhysicsOnly",
+          "triangles": 1,
+          "collisionOnly": true
+        },
+        {
+          "mat": "PhysicsOnly",
+          "triangles": 1,
+          "collisionOnly": true
+        },
+        {
+          "mat": "CourtWalk",
+          "triangles": 106,
+          "collisionOnly": false
+        },
+        {
+          "mat": "CourtWalk",
+          "triangles": 26,
+          "collisionOnly": false
+        },
+        {
+          "mat": "CourtWalk",
+          "triangles": 92,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolNaturalTurf",
+          "triangles": 53,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolNaturalTurf",
+          "triangles": 47,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolNaturalTurf",
+          "triangles": 54,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolNaturalTurf",
+          "triangles": 24,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolNaturalTurf",
+          "triangles": 8,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 672,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 493,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 984,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 369,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 159,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 246,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 50,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 987,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 344,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Steel",
+          "triangles": 120,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 1440,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Steel",
+          "triangles": 56,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 20,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Steel",
+          "triangles": 564,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintBlue",
+          "triangles": 56,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 20,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Steel",
+          "triangles": 456,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintBlue",
+          "triangles": 36,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Steel",
+          "triangles": 28,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 4,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintRed",
+          "triangles": 48,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintRed",
+          "triangles": 360,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 120,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintBlue",
+          "triangles": 36,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Steel",
+          "triangles": 28,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 4,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintRed",
+          "triangles": 48,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintRed",
+          "triangles": 360,
+          "collisionOnly": false
+        },
+        {
+          "mat": "PaintedLine",
+          "triangles": 120,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolFence",
+          "triangles": 280,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolFence",
+          "triangles": 1020,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolFence",
+          "triangles": 5040,
+          "collisionOnly": false
+        },
+        {
+          "mat": "SchoolFence",
+          "triangles": 3120,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 18,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 66,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 174,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 34,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 194,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 4,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 76,
+          "collisionOnly": false
+        },
+        {
+          "mat": "Curb",
+          "triangles": 60,
+          "collisionOnly": false
+        }
+      ]
+    }
+  ],
+  "materialMappings": {
+    "SchoolTrack": "Kemerovo/SchoolSports/SchoolTrack",
+    "SchoolCourtRed": "Kemerovo/SchoolSports/SchoolCourtRed",
+    "SchoolCourtDark": "Kemerovo/SchoolSports/SchoolCourtDark",
+    "SchoolCourtGreen": "Kemerovo/SchoolSports/SchoolCourtGreen",
+    "SchoolTurf": "Kemerovo/SchoolSports/SchoolTurf",
+    "SchoolNaturalTurf": "Kemerovo/SchoolSports/SchoolNaturalTurf",
+    "SchoolFence": "Kemerovo/SchoolSports/SchoolFence"
+  },
+  "materialFallback": {
+    "SchoolTrack": "PaintRed",
+    "SchoolTurf": "PaintGreen",
+    "SchoolNaturalTurf": "Grass",
+    "SchoolCourtRed": "PaintRed",
+    "SchoolCourtDark": "RubberDark",
+    "SchoolCourtGreen": "PaintGreen",
+    "SchoolFence": "Steel"
+  },
+  "surfaceAreaM2": {
+    "Curb": 39.44,
+    "SchoolTrack": 1532.94,
+    "SchoolTurf": 2279.96,
+    "SchoolCourtRed": 350.28,
+    "SchoolCourtDark": 536.87,
+    "SchoolCourtGreen": 516.56,
+    "Sand": 259.13,
+    "CourtWalk": 99.65,
+    "SchoolNaturalTurf": 1488.56
+  },
+  "sourceGuards": {
+    "Game/Assets/Resources/Kemerovo/City.bytes": "b023c79adb145b3666b8d1e02389eef2ebe576d60376867c9dddedec506d4628",
+    "Game/Assets/City/ManualEdits.asset": "1cde4d5edb9404c30d66768a0f9f05edc6fc993ea6a46ec0f47e83ec7b5d2dcf",
+    "Game/Assets/Resources/Kemerovo/RedDistrict/Plan_0_1.json": "3aaaab8b5db83d30a82388b477f5d667228a7e2b5e13f82981c9c680e10bd1d0",
+    "Game/Assets/Resources/Kemerovo/RedDistrict/Plan_1_1.json": "5a72f86d05a07619bfd439385c4a537b41194a6f02c95ec969ad860d304119fa",
+    "Game/Assets/Resources/Kemerovo/RedDistrict/Plan_1_2.json": "806ba6203daebe96ebbf53acdac7d7087bb40e7541bb54918483b67717ed63cd"
+  },
+  "numPark4K": 1,
+  "placementSHA256": "88ff8c23a2038f8c9495617ad5c046b7f83e44502211f1f306e8f126aafb5388",
+  "noSecurityDetails": true,
+  "publicSportArtOnly": true
+}

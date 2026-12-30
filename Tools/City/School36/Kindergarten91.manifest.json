@@ -1,0 +1,38 @@
+{
+  "schema": "Evolution.SourceBundle.1",
+  "baseCommit": "6d351aa77f1d541f5cb28caae3264bbbfe6c6da2",
+  "baseline": "RedDistrict dirty baseline incl modified South12_Atlas.png; deps use real working-tree hashes",
+  "objectId": "505042345984",
+  "place": "Шахтёров, 66А: детский сад №91 «Антошка»",
+  "replace": [
+    {
+      "source": "output/House_505042345984.blend",
+      "target": "Art/Blender/Microdistrict1213/south/House_505042345984.blend",
+      "beforeSHA256": "a563ec73f0489a650d6e232b7193e768f0cd0e00933bfd480ef19bf1ad07a203",
+      "afterSHA256": "5b52a0d4f3f018488c988753aece4eec8222868a3671152ce27c0c785b5e0e40",
+      "bytes": 1655234
+    },
+    {
+      "source": "output/House_505042345984.fbx",
+      "target": "Game/Assets/City/Buildings/South12/House_505042345984.fbx",
+      "beforeSHA256": "aa6fd4bb052a910679764219219cd5fe0c81ac02153dfddd562d1eae6e201d7d",
+      "afterSHA256": "2dc2d0f410c2ec3be49d61fbf8894dcf4fb71c8888d9acdae31455ebe3ea577f",
+      "bytes": 179756
+    }
+  ],
+  "appendDelta": {
+    "source": "output/Plan_1_1.append.json",
+    "sha256": "3c8dacdbf3dbd3db59092582bfad5c1beb734c6c3e340375f6f7f1952586e3fa",
+    "target": "Game/Assets/Resources/Kemerovo/RedDistrict/Plan_1_1.json",
+    "layer": "RedNorthYards_1_1",
+    "count": 2
+  },
+  "preserve": {
+    "Game/Assets/City/Buildings/South12/Prefabs/House_505042345984.prefab": "a33b2dd25e8e7c247927b9809224228820cdf31320c86ee0f03d1218020df4ce",
+    "Game/Assets/City/Buildings/South12/House_505042345984.fbx.meta": "87c40a27a9e0107e4aade7642df1e5b59797bb99ab6c4954870417d6f8fcebd3",
+    "Game/Assets/City/Buildings/South12/South12_Atlas.png": "2ae6c70115f95b32f13ccf5c5a29a2287466aef2b0e021e646b7764ce079ef07",
+    "Game/Assets/City/Buildings/South12/South12_Atlas.mat": "1013496480bf433bcad3a29ffb83dfab233c76b2789b83f7b22e968bac999644",
+    "Tools/City/Microdistrict1213/south/source/build.py": "f11189c0ce5bd9472a79a52cbc0488d38ae0ef9ab133af9d12a8d0ec92002528"
+  },
+  "notes": "No existing assets except the two replace entries should be overwritten. Merge the two plant submissions idempotently; keep existing art and plan. Do not copy reference images, Unity cache, or QA images to Assets."
+}

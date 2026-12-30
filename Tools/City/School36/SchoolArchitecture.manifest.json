@@ -1,0 +1,98 @@
+{
+  "records": [
+    {
+      "id": "-4540438528",
+      "key": "11B",
+      "source": "models/SBor11B.fbx",
+      "target": "Game/Assets/City/Models/District1213/SilverNorth/SBor11B.fbx",
+      "originalsha256": "abeac0e1a7355213901e2e1c594624d98782cefb8128d96169b487510b29e8ff",
+      "sha256": "ad8d3b20f62e19a2a0a4746eea4f8a3f46b3af723cde2602f952913954c9f965"
+    },
+    {
+      "id": "-4540438528",
+      "key": "11B",
+      "source": "models/SBor11B.blend",
+      "target": "Art/Blender/Microdistrict1213/silver-north/SBor11B.blend",
+      "originalsha256": "6c2cf56da254edbaf6977e66a8460237e687b25cee4c5b8f990d4b0f3a4ca359",
+      "sha256": "a1c22a984ac0a7f02edf0ae863db1366ece4b1c41db64dbc3e7995a99c05b97d"
+    },
+    {
+      "id": "-4540438528",
+      "key": "11B",
+      "source": "textures/SBor_Facades.png",
+      "target": "Game/Assets/City/Models/District1213/SilverNorth/SBor_Facades.png",
+      "originalsha256": "143765c285b46cee6464b3eaa38c5c389e93d2b8e77b1fd35d485197b1a01b9d",
+      "sha256": "4bcfc5f1fd96e693c583add9addbaf56b090a1cd04af8552a8dd7d9f2592852a"
+    }
+  ],
+  "objects": [
+    {
+      "id": "-4540438528",
+      "key": "11B",
+      "assetPath": "Assets/City/Models/District1213/SilverNorth/SBor11B.fbx",
+      "prefab": "Assets/City/Models/District1213/SilverNorth/SBor11B.prefab",
+      "prefabGuid": "372481d3e271a499196b60b9c82c5822",
+      "fbxGuid": "91d75d6cdeaa04d7f927a6c67fb24198",
+      "material": "SBor_Facades",
+      "near": "SBor11B_LOD0",
+      "far": "SBor11B_LOD1",
+      "colliders": [
+        "COL_SBor11B_Shell",
+        "COL_SBor11B_Entrances"
+      ],
+      "pivot": [
+        1366.4241943359375,
+        250.01504516601562,
+        1943.5303344726562
+      ],
+      "tile": [
+        1,
+        1
+      ],
+      "rotationY": 0,
+      "blenderModel": true,
+      "modelHeight": 0,
+      "modelScale": [
+        1,
+        1
+      ],
+      "triangles": {
+        "SBor11B_LOD0": 23461,
+        "SBor11B_LOD1": 4602,
+        "COL_SBor11B_Shell": 844,
+        "COL_SBor11B_Entrances": 72
+      },
+      "height": 14.54,
+      "nativeArea": 8488.67433964222
+    }
+  ],
+  "guards": {
+    "Game/Assets/City/Models/District1213/SilverNorth/SBor11B.fbx.meta": "3264926a2c3ad704654b178aaa625ebbc4a7c0d7a9729e6ed0eaca1082746f2c",
+    "Game/Assets/City/Models/District1213/SilverNorth/SBor11B.prefab": "0ff240cb0029013e4ae205b236679ea2e1c140ac59bc9ced6a7bd1b58897d598",
+    "Game/Assets/City/Models/District1213/SilverNorth/SBor11B.prefab.meta": "071f8d0953871b4d479a9e46f71f3a4ef9c58008d2c7f083c1dd77dbbee00ff6",
+    "Game/Assets/City/Models/District1213/SilverNorth/SBor_Facades.png.meta": "6db38c8ae5bbbdc5c858dfb2cd0bba2e4f4360cab2d8cb645839bebdc35fc013",
+    "Game/Assets/City/Models/District1213/SilverNorth/IntegrationMaterials/SBor_Facades_8799a375f57c.mat": "b66025e7ba571ce5e735c94d9fa454fdce28babdef9714da2482fda6585047a1",
+    "Game/Assets/City/Models/District1213/SilverNorth/IntegrationMaterials/SBor_Facades_8799a375f57c.mat.meta": "d8aa3b6e8bd62e0dc8cab5ce78b55766a8293427ab89c76fe60bc5fd775beb6c"
+  },
+  "atlas": {
+    "changedCells": [
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "unchangedPixelsOutsideChangedCells": true,
+    "dimension": [
+      1024,
+      1024
+    ],
+    "commonExistingMaterialUnchanged": true
+  },
+  "registration": "Existing ID -4540438528; do not re-register. Names and existing prefab GUID unchanged; verify imported MeshFilter and MeshCollider bindings. No prefab patch required if hashes match and IDs bind. No edits to roads, yards, city data, code or other models.",
+  "scope": "Public exterior art only, no interiors or site-access changes"
+}

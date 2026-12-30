@@ -1,0 +1,734 @@
+{
+  "base": "6d351aa77f1d541f5cb28caae3264bbbfe6c6da2",
+  "scope": "staged game art, editable sources and documentation; no external private layout; no Git publishing",
+  "files": [
+    {
+      "target": "Game/Assets/Resources/Kemerovo/RedSouthYards_1_1.bytes",
+      "before": "df77e9e820f95d51c896946255f4827bf2a302a83501f45de2de7fb59bdc675f",
+      "sha": "c0b44d8d7bd1d93445516d0f95f6c07659dc487bc20332d076f9cc562d1e2689",
+      "size": 543978,
+      "group": "IntegrationMask",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/RedNorthYards_1_1.bytes",
+      "before": "f3784fe0dfa7ae632b0ab7026cfc659e3ea1d65d0b217b1c414a566d7f26b355",
+      "sha": "d3dceccd2b27617b1da9a9b9bce4f73e69fd80e3c79f0157bd259a7a6d0287bd",
+      "size": 146866,
+      "group": "IntegrationMask",
+      "kind": "runtime"
+    },
+    {
+      "target": "Tools/City/School36/ArtReplacementAudit.json",
+      "before": null,
+      "sha": "551f86a97f6ea71ec221d6ceeaff1500443f20202e381bbb49d51a8c2230609e",
+      "size": 8741,
+      "group": "Integration",
+      "kind": "source"
+    },
+    {
+      "target": "Game/Assets/Scripts/CityRedDistrictYards.cs",
+      "before": "e330d48da58b3e87b41627df384999ec08deb064e752e6a9f0d845069237ebfc",
+      "sha": "b95b6e177f2aeb3c4d10f962cb47bb6f384d653a1bdb3744d57fe0e720c497bf",
+      "size": 12221,
+      "group": "Integration",
+      "kind": "runtime"
+    },
+    {
+      "target": ".agents/skills/city-build/SKILL.md",
+      "before": "c3162c95b65bb2c40e1df20a92d58b5837994b669f1446298c26639dd0801a56",
+      "sha": "9e319930530278f16cf0bb43a64acf43de2054f5b5048ef286c968e740d3d416",
+      "size": 22046,
+      "group": "IntegrationRules",
+      "kind": "source"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36Landscape_1_1.bytes",
+      "before": null,
+      "sha": "f41494190f56d0babdcb004971fcdbfe19bbb493cef62e9fb5ad74b5bc98dab6",
+      "size": 1245258,
+      "group": "SchoolGroundsR3",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36Landscape_1_1.bytes.meta",
+      "before": null,
+      "sha": "85f4c6d4a92f9d71f72d055ccffe87b1414cfdbcfdf19de2abc7ca0289dcbb3f",
+      "size": 158,
+      "group": "SchoolGroundsR3",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36Landscape_1_2.bytes",
+      "before": null,
+      "sha": "ae360553ffe434ecf58b4048801271c3fab5ab6d27baf3947767efc3273f1c8c",
+      "size": 29135,
+      "group": "SchoolGroundsR3",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36Landscape_1_2.bytes.meta",
+      "before": null,
+      "sha": "270b3e2a2cf2f3c01506a188057b540341e772d21bcf90661087a2299ed4b5ed",
+      "size": 158,
+      "group": "SchoolGroundsR3",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolMarigold4K.png",
+      "before": null,
+      "sha": "1ecf39bdb5a3fea51130c5f56139d51b10d97ee9726b9a5e0589a4ff7b64a9f5",
+      "size": 4917364,
+      "group": "SchoolGroundsR3",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolGardenCurb.mat.meta",
+      "before": null,
+      "sha": "1ae25a8fbaedad6f5f0087f76d708c8614a95a1174ea907d6f3a90e23ba7ab64",
+      "size": 188,
+      "group": "SchoolGroundsR3",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolMarigold.mat.meta",
+      "before": null,
+      "sha": "0861322748f926195ab09e6207e01b6a08d5610a7d5e7f253b4cdd43fa1bd839",
+      "size": 188,
+      "group": "SchoolGroundsR3",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolMarigold4K.png.meta",
+      "before": null,
+      "sha": "118db229c837acae0b4efc9e3586d98c0d9e23054f0eace1efdfbb1514ccf8ef",
+      "size": 2656,
+      "group": "SchoolGroundsR3",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolMarigold.mat",
+      "before": null,
+      "sha": "f57e010fc50e5377ecab107f459229873559b61a8c87e0396c84ffccefef3d8f",
+      "size": 3926,
+      "group": "SchoolGroundsR3",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/SchoolSports/SchoolGardenCurb.mat",
+      "before": null,
+      "sha": "3fe7fb9ca7073f65d1aea57601b29d489c451f95e84c7d4ff864b8c9d09dc46a",
+      "size": 3934,
+      "group": "SchoolGroundsR3",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36Sports_1_1.bytes",
+      "before": "61318373016b173d15ea7cf849cf72dc9d2e986afa7d45723d98ea903b6fd0e6",
+      "sha": "b608fe7b53be42ef2e39cd1633f4f8ca645f2957b2d6790b533cb57684d24add",
+      "size": 879434,
+      "group": "SchoolGroundsR3",
+      "kind": "runtime"
+    },
+    {
+      "target": "Tools/City/School36/SchoolArtR3.manifest.json",
+      "before": null,
+      "sha": "b57292a9752a6174346800f430d5cf28caf2691d034d7263c0d0cfd7f2e40044",
+      "size": 10561,
+      "group": "Integration",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/SportFlushR3.manifest.json",
+      "before": null,
+      "sha": "fee0a6a4df54a39a949c846abf4ae303df8b414fd43a55abc0b1811303551472",
+      "size": 1399,
+      "group": "Integration",
+      "kind": "source"
+    },
+    {
+      "target": "Game/Assets/City/Buildings/SilverSouth/House_326932763648.fbx",
+      "before": "9029764ffaf9a0d222d18c8ab4ab6506e9a360d982fca52b6cd5bee73622a68b",
+      "sha": "0e071092a87631b148dd0849c9f3c51c484450db5e50572f0ce695565d87a3c7",
+      "size": 517756,
+      "group": "KG19Canopy",
+      "kind": "runtime"
+    },
+    {
+      "target": "Art/Blender/Microdistrict1213/silver-south/House_326932763648.blend",
+      "before": "fee1a8c7739ccb68a1f09890614d6d49c38792eba54bd811b305c34950f5a331",
+      "sha": "d2498deb4bdbb942a8fa1ef8fb4a93479883193d3b1edcd1efd6b3d1927e0040",
+      "size": 13053256,
+      "group": "KG19Canopy",
+      "kind": "blender"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/Kindergarten19Art_1_1.bytes",
+      "before": null,
+      "sha": "f4275fa8f332ed3e1f3f0951d05e6caa5266cd2cf82baab2aa99fa8b94f260d2",
+      "size": 1085683,
+      "group": "DecorativeArtRows",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/Kindergarten19Art_1_1.bytes.meta",
+      "before": null,
+      "sha": "fc8502e9a5e7c6bcb34a730a0e25f0e0e1f2a3825981307eff4f4c7ad1060304",
+      "size": 158,
+      "group": "KG19Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Tools/City/School36/Kindergarten19Art.manifest.json",
+      "before": null,
+      "sha": "0a17d44ae62682e07b9ac9d26de10e026d1e3d5777621efeb7ab4be53cf0536e",
+      "size": 1011,
+      "group": "Integration",
+      "kind": "source"
+    },
+    {
+      "target": "Art/Blender/Microdistrict1213/south/House_505042345984.blend",
+      "before": "5b52a0d4f3f018488c988753aece4eec8222868a3671152ce27c0c785b5e0e40",
+      "sha": "a31684f104842d52aec7893b497512360945134465cca62540de739ffedebdac",
+      "size": 1675576,
+      "group": "KG91Redo",
+      "kind": "blender"
+    },
+    {
+      "target": "Game/Assets/City/Buildings/South12/House_505042345984.fbx",
+      "before": "2dc2d0f410c2ec3be49d61fbf8894dcf4fb71c8888d9acdae31455ebe3ea577f",
+      "sha": "81d3db4660b0c6db5585374a40b885ffdf429ae7095ea17babb0e6f4de7d8080",
+      "size": 228972,
+      "group": "KG91Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Scripts/CityApprovedPool.cs",
+      "before": "0f6850abaa8272557820543a5147d3f753fb41c1a242491b612e6384a525fd81",
+      "sha": "62df41d6de70e99c35e49b9c9f5f2ebe4f90f2b1baca10b749b6488956be66ba",
+      "size": 2466,
+      "group": "Integration",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Editor/CityProps.cs",
+      "before": "2941de4f97d808c718a04640b165eda3217f21fa1d6137fc5673a3ef6d645d7d",
+      "sha": "9486bef9bd1ac8afa16916e3f5421f753464c9680b20636dc216f877ead3ce4e",
+      "size": 60826,
+      "group": "Integration",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Editor/CityApprovedPoolBuilder.cs",
+      "before": "242bafe294111d6c3b761ba7fb3e4c7790db26e276d9da1d96fb00b02fca6fa6",
+      "sha": "5f5144be9945563f46fc6ece749e40de7e0b6d688410e03f3a9a7a9e29db43e8",
+      "size": 11304,
+      "group": "Integration",
+      "kind": "runtime"
+    },
+    {
+      "target": "Tools/City/Kindergarten238/V2/ground.json",
+      "before": null,
+      "sha": "a1a9e99a4883f21b79a6bde545f11f02f5bdc91de776a822d13f715d257daf97",
+      "size": 657016,
+      "group": "KG238Redo",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/Kindergarten238/V2/yard-qa.json",
+      "before": null,
+      "sha": "d346adf4a1af761448075ce915c18a031a119da0e331e5a03a817a79946c58e5",
+      "size": 2851,
+      "group": "KG238Redo",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/Kindergarten238/V2/garden.py",
+      "before": null,
+      "sha": "cfab016d0cd89dce0c330054f06855ae362290445007ea8d61eb09dc74ae00a2",
+      "size": 23295,
+      "group": "KG238Redo",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/Kindergarten238/V2/artistic_materials.py",
+      "before": null,
+      "sha": "32bea97eb1e23b317ab38790fd88cc52601df95aa6d8d2a7b0ef87e2a19ad6bb",
+      "size": 3731,
+      "group": "KG238Redo",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/Kindergarten238/V2/manifest.json",
+      "before": null,
+      "sha": "fe68d7e53b5fba4db51126e61a1fb9d0f072ec75de56eaa5d020509f8aae27c9",
+      "size": 19605,
+      "group": "KG238Redo",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/Kindergarten238/V2/replace-mask.json",
+      "before": null,
+      "sha": "8ff4ab01368599abbcdf125415345c4c44822bb87d8c17bab3202cc1ab6b003e",
+      "size": 8105,
+      "group": "KG238Redo",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/Kindergarten238/V2/layer-fragment.json",
+      "before": null,
+      "sha": "a5115c2190e9c951c29c5f4219f35471670c7938c15b89b73bae7b3a2ecbbd51",
+      "size": 15054,
+      "group": "KG238Redo",
+      "kind": "source"
+    },
+    {
+      "target": "Game/Assets/City/ApprovedPool/PlantMaterials/FP_Branches_Burgundy.mat.meta",
+      "before": null,
+      "sha": "d88e1ebd60128318a8c7c9a622bca386c1964c8430ae5017133c476f3f4dce7b",
+      "size": 188,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/City/ApprovedPool/PlantMaterials/FP_leafLight_Burgundy.mat",
+      "before": null,
+      "sha": "f88078a9f702547daccf6b6a214a859de56398f8116932986f4c7967824d3caa",
+      "size": 3849,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/City/ApprovedPool/PlantMaterials/FP_foliage_Burgundy.mat",
+      "before": null,
+      "sha": "b92a4a0bbf72a75cebe0a484ab622929d8c43cfc1cc52c767fe6c7b32b3a6400",
+      "size": 3852,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/City/ApprovedPool/PlantMaterials/FP_foliage_Burgundy.mat.meta",
+      "before": null,
+      "sha": "cd98d89deec0a40db401d86955087b4ce62e066f3c0f73999e6cdac09f5e40ef",
+      "size": 188,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/City/ApprovedPool/PlantMaterials/FP_leafLight_Burgundy.mat.meta",
+      "before": null,
+      "sha": "2d861b9607aaf389e9a1537c5e88b4c34b28ad0551debf91e83b48466d852517",
+      "size": 188,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/City/ApprovedPool/PlantMaterials/FP_leafDark_Burgundy.mat.meta",
+      "before": null,
+      "sha": "db689bbb58508fbdd0619f7959534348e36e702af4badd4d8e96dfbcc4596c95",
+      "size": 188,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/City/ApprovedPool/PlantMaterials/FP_leafDark_Burgundy.mat",
+      "before": null,
+      "sha": "68dc487ee982ca504e782697fd970f695d755c807372097976665d64fb60cc3c",
+      "size": 3854,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/City/ApprovedPool/PlantMaterials/FP_Branches_Burgundy.mat",
+      "before": null,
+      "sha": "ba4a030c5754a2d7028978d6c65927fa0e57993ee0f8161037c6ecb6b9fb14f4",
+      "size": 3950,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/Kindergarten238Art_1_2.bytes",
+      "before": "88014477f2b315239060d540b18a80b3d7723853a21f50a5b9246dbf8d793dc5",
+      "sha": "f742a04375f003bd904048ad606e4aecf71a92e6b5e3625598a403e8a66795be",
+      "size": 414661,
+      "group": "DecorativeArtRows",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/ApprovedWalks/KG238Paving.mat",
+      "before": null,
+      "sha": "2f50fdc90436ccff92b9a1168bde5232d316b75ca8662e2076468d405c04783b",
+      "size": 3903,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/ApprovedWalks/KG238Paving.mat.meta",
+      "before": null,
+      "sha": "fc30f4e94ba345b8aff112507bccdeb8d4ea866df828488f4c7dcb357d7cefdb",
+      "size": 188,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/ApprovedWalks/KG238Paving.png.meta",
+      "before": null,
+      "sha": "f040aebfda6975440016ae65bee2126e74da3ce084ad49331b43a35678c3b8ca",
+      "size": 2652,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/ApprovedWalks/KG238Paving.png",
+      "before": null,
+      "sha": "ae2b4ed1f2c7f9bb42cb62cef60717d00547fafd45b14c58aa91c350cc7611bf",
+      "size": 2993817,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Street/Park4K_HedgeBurgundy.prefab.meta",
+      "before": null,
+      "sha": "57a827dc66f20390232a39f5bbb53dd817f750a6ee6718de3f8cf3d7bf6c7950",
+      "size": 154,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Street/Park4K_HedgeBurgundy.prefab",
+      "before": null,
+      "sha": "166f1717f7990feae87f52e2d6f6b04ea74121ccf921e02322199c5ea40697c2",
+      "size": 8186,
+      "group": "KG238Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Docs/City/Kindergarten238/README.md",
+      "before": "15f37e3035e057a6e85ea44adc895374f4fcfeb8a069eb9e7963acf5c0fbe33d",
+      "sha": "82b63fda09db3002fd7f507029b6a29f79494786a278a0739f09e926f25ce418",
+      "size": 5699,
+      "group": "KG238Redo",
+      "kind": "source"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/Kindergarten91Art_1_1.bytes",
+      "before": null,
+      "sha": "0b5584b5423e3095787b6d3663de856fe9995f4bf1de992947ab19310bffa17d",
+      "size": 659442,
+      "group": "DecorativeArtRows",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/Kindergarten91Art_1_1.bytes.meta",
+      "before": null,
+      "sha": "9a3fb2af2ae2779cc4135ba6fd207b45d4a1f7226751319c94b0bfe0a4e07212",
+      "size": 158,
+      "group": "KG91Redo",
+      "kind": "runtime"
+    },
+    {
+      "target": "Tools/City/School36/Kindergarten91Art.manifest.json",
+      "before": null,
+      "sha": "ef56a0d2f2e287b39acf2192aad95e5697fc7a296f396a18a8e6b7bd7bb05292",
+      "size": 3637,
+      "group": "Integration",
+      "kind": "source"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/RedDistrict/Plan_1_1.json",
+      "before": "132990815ef42c038aa5939dc60fef75433bbb0d8ca2e4035273b3fc7e2b5d63",
+      "sha": "6c9f39d330f60c5f5497d749faf6f387ee00bb33199397cc606d4e9549ab9f6c",
+      "size": 41910,
+      "group": "Integration",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/RedDistrict/Plan_1_2.json",
+      "before": "10ad5db2a6578fd0d77013f3d69bf45c871dfb5f2f894f29c989f8fbaddc1d1a",
+      "sha": "9d87a66698882ff933325df21772b62161d533963c9c08f83037ff7497857c48",
+      "size": 29562,
+      "group": "Integration",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36AtriumArt_1_1.bytes",
+      "before": null,
+      "sha": "e011a9e9a5b1fc0ae77a385c2ce10100ab8d2d552c4e4f57b8668ab42c4bb1f6",
+      "size": 19487,
+      "group": "SchoolAtriumArt",
+      "kind": "runtime"
+    },
+    {
+      "target": "Game/Assets/Resources/Kemerovo/School36AtriumArt_1_1.bytes.meta",
+      "before": null,
+      "sha": "dfa46fd2dc95c871d6f7e7535d48b3a7ab10088397224db00337a0c770e2653a",
+      "size": 158,
+      "group": "SchoolAtriumArt",
+      "kind": "runtime"
+    },
+    {
+      "target": "Tools/City/School36/SchoolAtriumArt.manifest.json",
+      "before": null,
+      "sha": "56eb620c4f309cefcba87c8db723299398d6f10960c6c86e454bf127287b48bc",
+      "size": 1867,
+      "group": "Integration",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/DecorativeArtRows.manifest.json",
+      "before": null,
+      "sha": "4ddd2aa862bf359ef40b28ca118319f63bb81117fbfa487ce84cd959f1b130ef",
+      "size": 1113,
+      "group": "Integration",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/Kindergarten19Art/source/refine.py",
+      "before": null,
+      "sha": "9a5e01951aa44f334033e64a86afedb27f8042810917f1492b27a29802c4d948",
+      "size": 1813,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/Kindergarten19Art/source/flower_sites.py",
+      "before": null,
+      "sha": "d1346a56ef9394c0d974a24bfd6250cb4ad8e6ef0e49e46d45d9b0ee48dc91ab",
+      "size": 1583,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/Kindergarten19Art/source/export.py",
+      "before": null,
+      "sha": "24fe60550a4d5cf9e2a87c7b48baeec5a3195af63cedeb5144b4a689492798f6",
+      "size": 19144,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/Kindergarten19Art/source/validate.py",
+      "before": null,
+      "sha": "1aa65921e68188330ffa746f2414baa130be8f3f2f18767b5d56d68d380007c2",
+      "size": 3622,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/Kindergarten19Art/output/design.json",
+      "before": null,
+      "sha": "8cdfce14daf632aaeffab2e83ddd43bf6a44494c7ff648a55da53ec749a4d42a",
+      "size": 110220,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/Kindergarten19Art/output/ownership.json",
+      "before": null,
+      "sha": "541277c608fa6411fc0cc0db97947e0703da41744b64ee7fc13ad01e8508776b",
+      "size": 15146,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/Art-R3/Kindergarten19Canopy/patch.py",
+      "before": null,
+      "sha": "b8d0c45f709fbbd57fcfbd7866605011d8b2b30edd00dd1c8ebc3997e3e7570f",
+      "size": 2920,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/Art-R3/Kindergarten19Canopy/verify.py",
+      "before": null,
+      "sha": "22d725b08594a26bfecb8b65178fb6478563fe15c816e69a18f7704244e9e971",
+      "size": 1257,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/Art-R3/Kindergarten91/build_yard.py",
+      "before": null,
+      "sha": "b472a3cf5c31f7bbbb2e4a2991402df36cfed8ed141d31ee184a90351bd55340",
+      "size": 22200,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/Art-R3/Kindergarten91/house_no_old_court.py",
+      "before": null,
+      "sha": "21927c4c3918f87c33d2ffa50b904c0973c727500e5bce0d8546f21cff08724a",
+      "size": 8268,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/Art-R3/Kindergarten91/banner.py",
+      "before": null,
+      "sha": "d1b2df49e07591abd2e18e8fcc975c4fe399b675c4df193266579e169c8aa26e",
+      "size": 1927,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/Art-R3/Kindergarten91/art-design.json",
+      "before": null,
+      "sha": "81d5df21421475b390fb472a33d584aeb6278d96225dd5f623eb2c63efb77e51",
+      "size": 84355,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/Art-R3/School/landscape.py",
+      "before": null,
+      "sha": "905117e65282ed78288e113e6f9f1271f82fc151feffeb13c3720e46ef60b90e",
+      "size": 25522,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/Art-R3/School/refine_landscape.py",
+      "before": null,
+      "sha": "fbdd9f1ca77d2d9751dc6195b8ef6d7bc04a264a422cadc21add8edfa9d8923a",
+      "size": 6404,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/Art-R3/School/atrium_art.py",
+      "before": null,
+      "sha": "ba7b5365a176b0ee6d1e8662de7686815bb5aec6b4bd40f9f16781d5c3ef122f",
+      "size": 6159,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/Art-R3/School/flower_asset.py",
+      "before": null,
+      "sha": "4dabf4598eb43b40a2365cf7c4ff3a717fd4c31d129a01ea2587d3958cceed29",
+      "size": 6210,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/Art-R3/School/flush_sport.py",
+      "before": null,
+      "sha": "d2ec4e2c59f93a9509b9f8833dd374b776c9bce7696c6763c5fd0e19915c70a8",
+      "size": 5707,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/Art-R3/School/materials-r3.json",
+      "before": null,
+      "sha": "728f72f9aa5bfb4197f2434604e919386361167d23a653fa317c84f5cc424f10",
+      "size": 1147,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Tools/City/School36/Art-R3/README.md",
+      "before": null,
+      "sha": "a9d6a441ce7ef4d2923bb9dc3223c84ce50725686b5280223a9f2ead35abde67",
+      "size": 996,
+      "group": "IntegrationSource",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R3/native-qa.json",
+      "before": null,
+      "sha": "b67c8648251d2e8a527dc08d4e245cf86bda5113b15e274a52ed782cf5a0bad7",
+      "size": 3840,
+      "group": "IntegrationDocs",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R3/Kindergarten19-art.jpg",
+      "before": null,
+      "sha": "9173ceccb29460d6beb3df5c48457d0cf83aaa1d3ba7b73dd91820d14da4e2d0",
+      "size": 260967,
+      "group": "NativeVisualQA",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R3/Kindergarten91-art.jpg",
+      "before": null,
+      "sha": "dbb8280b6587db42eda22777eab40902598eb91e7e61280630c8c9bb8e7b9236",
+      "size": 173778,
+      "group": "NativeVisualQA",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R3/Kindergarten238-art.jpg",
+      "before": null,
+      "sha": "f013b1f30fd6c509d5f5441d23d1b23ced633e564d8d856935186c9076d2d625",
+      "size": 182384,
+      "group": "NativeVisualQA",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R3/School36-landscape.jpg",
+      "before": null,
+      "sha": "bce0c1e5fd9b08276bd00a28c3fbf6f6091b79020eaa94d4f7d5d3164cd29361",
+      "size": 252314,
+      "group": "NativeVisualQA",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R3/School36-sports.jpg",
+      "before": null,
+      "sha": "3494b930bfbed856b1d8479a6298ee1752f736f254f3e907438b9e32fda698e6",
+      "size": 211687,
+      "group": "NativeVisualQA",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R3/Decorative-garden-style.jpg",
+      "before": null,
+      "sha": "5185a1367a5733cbd057ff2c979476654a09e06bdb9fd81765067938ea3bc3e2",
+      "size": 192768,
+      "group": "NativeVisualQA",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/Art-R3.md",
+      "before": null,
+      "sha": "c5d143744ca98c6f200df0914bda4a3f3dc433b8af85f8321eb80c0d84e4a566",
+      "size": 4896,
+      "group": "IntegrationDocs",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/City/School36/README.md",
+      "before": "382e9b3c99e10ecc056e1017d7898e86164a6e54e85ddbc280d36aeb6c334160",
+      "sha": "0f7a23cec7f8146c27a09363105dde88414fd01db78d74c08f17299a9bd5ef3f",
+      "size": 6893,
+      "group": "IntegrationDocs",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/STATUS.md",
+      "before": "1e58a43a0f7a1c4ed7b829ca3dd18637002ac9c4f49de0a9ecf1e13cd21087f2",
+      "sha": "d8fa303d5e381f0f37e2f882965033c9dc9177918ad2d8cbd742f36ac40b0630",
+      "size": 87609,
+      "group": "IntegrationDocs",
+      "kind": "source"
+    },
+    {
+      "target": "Docs/DEV_LOG.md",
+      "before": "19e9235389b4119a7d4bd431adfebc3b84f41a726d2e4608a66bbf6c0513cf84",
+      "sha": "7dc9c6706c718623a8627e1a5ba66c1e968b03535cb72934fd02f69e74f7a37f",
+      "size": 269402,
+      "group": "IntegrationDocs",
+      "kind": "source"
+    },
+    {
+      "target": "PROJECT_CONTEXT.md",
+      "before": "822eb9a0440ff4fbe0f578c767c7c48f448d21b54552b2c259b162e147e532f3",
+      "sha": "ab7a3cf1dcdc35a52c239af2cf6df0db5a9165b614382eacb645cc38740edd24",
+      "size": 11274,
+      "group": "IntegrationDocs",
+      "kind": "source"
+    }
+  ]
+}

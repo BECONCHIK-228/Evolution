@@ -1,0 +1,29 @@
+{
+  "schema": "SchoolSportsFenceR2/1",
+  "originalSHA256": "9f1903a7fe5b602dfa41367e70dfd860e42afb4c9935f1cfa87ca539d160f000",
+  "resourceSHA256": "61318373016b173d15ea7cf849cf72dc9d2e986afa7d45723d98ea903b6fd0e6",
+  "unchangedNonFenceParts": 80,
+  "unchangedNonFenceDigest": "be35c075b72c83c8234a31b36a280a00b7daecbcc7db812c00fdbba906e62dbf",
+  "removedFenceParts": 4,
+  "priorFenceTriangles": 9460,
+  "nearTriangles": 17796,
+  "farTriangles": 4068,
+  "sectionCount": 13,
+  "visualArtRow": true,
+  "collidersAdded": 0,
+  "roadOrExistingGroundOverlapM2": 0.0,
+  "spacingFromSportsFloorM": 0.9146658177888087,
+  "material": "SchoolFence existing shared",
+  "resources": {
+    "resource": "School36Sports_1_1.bytes",
+    "near-only-delta": {
+      "file": "FenceR2_NearOnly.bytes",
+      "sha256": "b9475161c6ea87da1f1f0c8931c434ab7ef7b9a2f8b3ce59935dbc9ed880dd11"
+    },
+    "far-only-delta": {
+      "file": "FenceR2_FarOnly.bytes",
+      "sha256": "ab6d24ca275d7b8019dfe72731670c683b4bbcef60e19b78f28dda8b19bd69de"
+    }
+  },
+  "integration": "replace same named resource exactly; contained only changed SchoolFence serialized parts. Far-only delta is optional for scoped LOD; not a new independent layer or a second visible fence. No access, gates, locks, perimeter or operational security model."
+}

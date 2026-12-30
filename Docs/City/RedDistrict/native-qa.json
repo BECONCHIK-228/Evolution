@@ -1,0 +1,51 @@
+{
+  "unity": "6000.3.31f1",
+  "platform": "macOS/Metal",
+  "base": "6d351aa",
+  "roadWitnesses": 8274,
+  "houses": 53,
+  "completeGates": 617,
+  "raysByType": {
+    "north": 85,
+    "toe": 94,
+    "north-toe": 119,
+    "north-r2": 2,
+    "south": 156,
+    "south-r4": 6,
+    "west-platform": 53,
+    "west-clear": 53,
+    "west-door": 49
+  },
+  "toeOnExistingTerrain": {
+    "north-toe": 14
+  },
+  "approved4KPlacements": 128,
+  "projectedGrass": {
+    "projectedNativeGrassOnlyM2": 47463.8,
+    "byResource": {
+      "RedNorthYards_0_1.bytes": 565.9,
+      "RedNorthYards_1_1.bytes": 9759.1,
+      "RedNorthYards_1_2.bytes": 21692.0,
+      "RedSouthYards_0_1.bytes": 1943.7,
+      "RedSouthYards_1_1.bytes": 13503.0
+    },
+    "basis": "Union of authored render triangles whose RDS4 material is Grass; excludes stock terrain and unmodified preexisting yard meshes."
+  },
+  "arch": [
+    40,
+    16,
+    10
+  ],
+  "routeTests": [
+    "ROUTE10_FINAL",
+    "ROUTE10_NATIVE_COUNTER_FINAL",
+    "ROUTE10_GAMEPLAY_FINAL"
+  ],
+  "limitations": "Toe samples show physical support, not necessarily paving. Aggregate forced synchronous nine-cell scene construction is not in-game FPS. No Windows run.",
+  "supplementalEntrancesLOD": {
+    "uniqueLODGroups": 4,
+    "visibleHighAndLow": 4,
+    "collidersPreserved": 4,
+    "geometryMaterialsMetaUnchanged": true
+  }
+}

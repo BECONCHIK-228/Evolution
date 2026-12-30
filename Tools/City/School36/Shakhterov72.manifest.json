@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "scope": "Only Shakhterov 72 and its immediate public yard, no school/kindergarten property.",
+  "kmcId": "89918301184",
+  "base": "Installed dirty RedDistrict; SHA compare before applying",
+  "files": [
+    {
+      "source": "models/Shakhterov72.blend",
+      "destination": "Art/Blender/Microdistrict1213/middle/Shakhterov72.blend",
+      "beforeSha256": "fc81b59332ad1d79446baf7afbbdaa765e6005328f1eaeccba6f7419bb55408b",
+      "afterSha256": "6b0bbedaa756bbd09dfb900f17e9288d0aa1ae605cbe881918e72f1480622627",
+      "bytes": 2220159
+    },
+    {
+      "source": "models/Shakhterov72.fbx",
+      "destination": "Game/Assets/City/Buildings/Middle12/Shakhterov72.fbx",
+      "beforeSha256": "a4c28a472136c2ce8069f16c9ea28e4f8b07b146b2f79d9ab11cc38d06fbb920",
+      "afterSha256": "27dd02e6d32ce03949b0dd2a2516236b71dd266202b8e98ecfa6e0740313c8ea",
+      "bytes": 807164
+    },
+    {
+      "source": "models/M12_Middle_Facades.png",
+      "destination": "Game/Assets/City/Buildings/Middle12/M12_Middle_Facades.png",
+      "beforeSha256": "5a22603c744a917fdd662aadc682b82be48ddf91c983d58d82522e07e51f7061",
+      "afterSha256": "50bd14cb872ee2dca44ece09986dd81fa863675a9ffbe0bab3974783e32c4c4f",
+      "bytes": 1311945
+    },
+    {
+      "source": "models/RedNorthYards_1_2.bytes",
+      "destination": "Game/Assets/Resources/Kemerovo/RedNorthYards_1_2.bytes",
+      "beforeSha256": "fb55e2d52a765b4106d3de082c45ef9fb350d427b9503c44d019162ec4d6abf6",
+      "afterSha256": "9d3ae03b501afef1a12151a04b99de871fcb7a48982b8c73e85d3270a4e6dbd7",
+      "bytes": 509193
+    }
+  ],
+  "guardUnchanged": {
+    "Game/Assets/City/Buildings/Middle12/Shakhterov72.fbx.meta": "e671d50f2ca963f484df02aa9ba2963d5f5224422feaa323b10e0302c5ab8963",
+    "Game/Assets/City/Buildings/Middle12/M12_Middle_Facades.png.meta": "d3e0b3971c4d7db738cdaf3ee09550ab3afcecf7d967051e40853c9b84717fd7",
+    "Game/Assets/Resources/Kemerovo/RedNorthYards_1_2.bytes.meta": "17bc4e9876a7bab263e5bd62b8e684a99defd77758c9a7f9f57918118c723233",
+    "Game/Assets/City/Buildings/Middle12/Shakhterov72.prefab": "36a24060599c6c9d9ec94a63ee39225571dfc61a88727009ec2c42bb6733482b",
+    "Game/Assets/City/Buildings/Middle12/Shakhterov72.prefab.meta": "ff9f91d618fd35a0af204f6c225ca34e839a11ad2828cb33f649fb6d30d4d501"
+  },
+  "plantsDelta": "plants_delta.json",
+  "entranceDelta": "entrance_delta.json",
+  "qa": "qa/probes.json",
+  "atlasChangedCells": [
+    [
+      2,
+      7
+    ]
+  ],
+  "heightAndScope": {
+    "baseBodyHeightM": 35.31,
+    "newVisualCrownHeightM": 36.16,
+    "originalGroundPivotPreserved": true,
+    "passageV2Preserved": true,
+    "collisionRoofRimUnchanged": true
+  },
+  "model": {
+    "newTriangleCounts": [
+      36033,
+      8455,
+      748
+    ],
+    "oldTriangleCounts": [
+      33140,
+      6836,
+      714
+    ],
+    "oneSharedMaterial": true,
+    "nativeQA": "pending"
+  },
+  "yard": {
+    "cell": [
+      1,
+      2
+    ],
+    "rdscurrent": "RedNorthYards_1_2",
+    "changedCourtWalkGroups": [
+      "NY_CourtWalk_1_1",
+      "NY_CourtWalk_1_0"
+    ],
+    "unchangedGroups": 90,
+    "newRearLawnM2": 267.0272,
+    "newBenchesWithBins": 4,
+    "newShared4KPlants": 7,
+    "noNewTexture": true,
+    "noAdjacentEducationalPropertyChanges": true
+  },
+  "refs": "REFERENCES.md",
+  "receiptFiles": [
+    "qa/roundtrip.json",
+    "qa/passage-rays.json",
+    "qa/platform-rays.json",
+    "qa/yard-receipt.json"
+  ]
+}

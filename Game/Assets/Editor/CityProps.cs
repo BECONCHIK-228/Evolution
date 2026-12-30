@@ -63,6 +63,7 @@ namespace Panos.CityEditor
             ("4K · Кусты/Смесь", new[] { "Park4K_Shrub","Park4K_Hedge" }),
             ("4K · Кусты/Куст", new[] { "Park4K_Shrub" }),
             ("4K · Кусты/Изгородь", new[] { "Park4K_Hedge" }),
+            ("4K · Кусты/Бордовая изгородь", new[] { "Park4K_HedgeBurgundy" }),
             ("Сосна/Смесь сосен", new[] { "PineForest", "PineWide", "PineOld" }),
             ("Сосна/Сосна лесная", new[] { "PineForest" }),
             ("Сосна/Сосна раскидистая", new[] { "PineWide" }),

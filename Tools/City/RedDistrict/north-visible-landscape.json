@@ -1,0 +1,158 @@
+{
+ "schema": "RedNorthGreenR2/1",
+ "patchOnly": true,
+ "frame": "RDS4 tile local; yaw0. Lawn visuals y=.025 and no colliders. Two small threshold corrections have shared material and separate PhysicsOnly. Existing terrain remains active. placements world XZ.",
+ "resources": [
+  {
+   "file": "RedNorthGreenR2_1_1.bytes",
+   "cell": [
+    1,
+    1
+   ],
+   "originWorldXZ": [
+    1024,
+    1024
+   ],
+   "sha256": "0b63c8b0393273166e5a01eccccf56a983ea25874f9ccb410b57bb67e6c17273",
+   "groups": [
+    {
+     "mat": "Grass",
+     "collisionOnly": false,
+     "triangles": 14
+    },
+    {
+     "mat": "Grass",
+     "collisionOnly": false,
+     "triangles": 61
+    },
+    {
+     "mat": "Grass",
+     "collisionOnly": false,
+     "triangles": 35
+    },
+    {
+     "mat": "Grass",
+     "collisionOnly": false,
+     "triangles": 95
+    },
+    {
+     "mat": "Grass",
+     "collisionOnly": false,
+     "triangles": 7
+    },
+    {
+     "mat": "Grass",
+     "collisionOnly": false,
+     "triangles": 42
+    }
+   ]
+  },
+  {
+   "file": "RedNorthGreenR2_1_2.bytes",
+   "cell": [
+    1,
+    2
+   ],
+   "originWorldXZ": [
+    1024,
+    2048
+   ],
+   "sha256": "65a585dc964e063c972d232ac52eb6278f6f86909a4f714e70c563f46d8e19f2",
+   "groups": [
+    {
+     "mat": "Grass",
+     "collisionOnly": false,
+     "triangles": 33
+    },
+    {
+     "mat": "Grass",
+     "collisionOnly": false,
+     "triangles": 24
+    },
+    {
+     "mat": "Grass",
+     "collisionOnly": false,
+     "triangles": 60
+    },
+    {
+     "mat": "Grass",
+     "collisionOnly": false,
+     "triangles": 5
+    },
+    {
+     "mat": "CourtWalk",
+     "collisionOnly": false,
+     "triangles": 2
+    },
+    {
+     "mat": "PhysicsOnly",
+     "collisionOnly": true,
+     "triangles": 2
+    },
+    {
+     "mat": "Entry",
+     "collisionOnly": false,
+     "triangles": 2
+    },
+    {
+     "mat": "PhysicsOnly",
+     "collisionOnly": true,
+     "triangles": 2
+    }
+   ]
+  }
+ ],
+ "materials": {
+  "Grass": "Grass",
+  "Entry": "Kemerovo/ApprovedWalks/Entry",
+  "CourtWalk": "Kemerovo/ApprovedWalks/CourtWalk",
+  "PhysicsOnly": "PhysicsOnly"
+ },
+ "toeCorrections": [
+  {
+   "kind": "north-toe-R2",
+   "label": "72/5: verified residential apron",
+   "worldXZ": [
+    1206.892,
+    2214.325
+   ],
+   "basePlusY": 0.077,
+   "cell": [
+    1,
+    2
+   ],
+   "formerGapM": 0.3778134262635814,
+   "surfaceM2": 1.5768960000004282,
+   "sameMaterialStitchM2": 0.0955480000001887,
+   "protectedOverlapM2": 0.0
+  },
+  {
+   "kind": "north-toe-R2",
+   "label": "74Б/SKYMAX: apron edge contact",
+   "worldXZ": [
+    1390.275,
+    2285.286
+   ],
+   "basePlusY": 0.078,
+   "cell": [
+    1,
+    2
+   ],
+   "formerGapM": 8.55044975965121e-05,
+   "surfaceM2": 0.8288440000001951,
+   "sameMaterialStitchM2": 0.0725500000001209,
+   "protectedOverlapM2": 0.0
+  }
+ ],
+ "surfaceAreaM2": {
+  "Grass": 5408.18
+ },
+ "numPark4K": 18,
+ "pairOverlapR1M2": 0.0,
+ "overlapExistingReservedM2": 0.0,
+ "maxTessellationAreaErrorM2": 0.0,
+ "candidateCount": 21,
+ "scopeDescription": "Broad public-facing green vegetation silhouette, incomplete where satellite displays open grass or source not certain; no building access or route detail.",
+ "placementsSHA256": "cf39f8a23566075c699cd4d724c279b8f79803e4afddc15f8694edc55654bbf8",
+ "probesSHA256": "c0a79acd50d060af4ef2da4367c3f8612c25ae86ae4d86e65c0aef5af6d546c0"
+}
