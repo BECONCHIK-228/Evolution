@@ -70,6 +70,7 @@ namespace Panos.City
         static bool TomIsActive() => LoadTomTerrain().Count>0;
         void BuildTerrainAndWater(BinaryReader reader, Material[] materials, PhysicsMaterial[] physics, bool collision)
         {
+            activeBankPassages=null;
             int waterTriangles=reader.ReadInt32();
             var terrain=LoadTomTerrain();
             bool active=terrain.TryGetValue(Cell,out var tile)&&tile.WaterCount==waterTriangles;
@@ -120,18 +121,41 @@ namespace Panos.City
                 vertices.Add(new Vector3(x,h,z));uv.Add(new Vector2(x*.2f,z*.2f));
                 return index;
             }
+            var passages=ActiveBankPassages();
             for(int i=0;i<tile.LeafCount;i++)
             {
                 int at=tile.LeafOffset+i*14;
                 int x=TomU16(at),z=TomU16(at+2),step=TomU16(at+4);
                 float y0=TomHeight(at+6),y1=TomHeight(at+8),y2=TomHeight(at+10),y3=TomHeight(at+12);
-                int a=Point(x,z,y0),b=Point(x,z+step,y1),c=Point(x+step,z+step,y2),d=Point(x+step,z,y3);
-                // The exposed slope becomes locally earthy, using the existing dirt material;
-                // dry city terrain retains its original grass and underwater terrain its solid collider.
-                var q=sand && (y0+y1+y2)/3f<-.45f?soil:grass;
-                q.Add(a);q.Add(b);q.Add(c);
-                q=sand && (y0+y2+y3)/3f<-.45f?soil:grass;
-                q.Add(a);q.Add(c);q.Add(d);
+                // Preserve the exact old triangulated leaf outside the local cut.
+                float Base(int px,int pz)
+                {
+                    if(px==x&&pz==z)return y0;
+                    if(px==x&&pz==z+step)return y1;
+                    if(px==x+step&&pz==z+step)return y2;
+                    if(px==x+step&&pz==z)return y3;
+                    float u=(float)(px-x)/step,v=(float)(pz-z)/step;
+                    return v>=u ? y0+(y2-y1)*u+(y1-y0)*v : y0+(y3-y0)*u+(y2-y3)*v;
+                }
+                void Part(int px,int pz,int n)
+                {
+                    if(n>1&&BankPassageNear(px,pz,n,passages))
+                    {
+                        int half=n/2;
+                        Part(px,pz,half);Part(px,pz+half,half);Part(px+half,pz+half,half);Part(px+half,pz,half);
+                        return;
+                    }
+                    float h0=BankPassageGround(px,pz,Base(px,pz),passages);
+                    float h1=BankPassageGround(px,pz+n,Base(px,pz+n),passages);
+                    float h2=BankPassageGround(px+n,pz+n,Base(px+n,pz+n),passages);
+                    float h3=BankPassageGround(px+n,pz,Base(px+n,pz),passages);
+                    int a=Point(px,pz,h0),b=Point(px,pz+n,h1),c=Point(px+n,pz+n,h2),d=Point(px+n,pz,h3);
+                    var q=sand && (h0+h1+h2)/3f<-.45f?soil:grass;
+                    q.Add(a);q.Add(b);q.Add(c);
+                    q=sand && (h0+h2+h3)/3f<-.45f?soil:grass;
+                    q.Add(a);q.Add(c);q.Add(d);
+                }
+                Part(x,z,step);
             }
             var mesh=new Mesh {name="Рельеф",indexFormat=vertices.Count>65535?IndexFormat.UInt32:IndexFormat.UInt16};
             mesh.SetVertices(vertices);mesh.SetUVs(0,uv);

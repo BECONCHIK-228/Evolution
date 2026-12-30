@@ -116,14 +116,31 @@ namespace Panos.City
                     Tube(columns,basePt+Vector3.up*.15f,tip-Vector3.up*.10f,.102f,8);
                     Tube(anchors,tip-Vector3.up*.13f,tip+Vector3.up*.04f,.092f,6);
                 }
+                // A manual rail can lie slightly outside an existing cross span. Join
+                // the vertical dropper back to the span rather than leaving its top
+                // suspended over the track or planting another pole in the road.
+                void Dropper(Vector3 contact, Vector3 spanEnd)
+                {
+                    var top = contact + Vector3.up * Mathf.Max(.12f, s.top-origin.y-contact.y);
+                    var v = spanEnd-topA;
+                    var joint = topA + v * Mathf.Clamp01(Vector3.Dot(top-topA,v)/Mathf.Max(.0001f,v.sqrMagnitude));
+                    if ((top-joint).sqrMagnitude > .000144f)
+                    {
+                        Tube(anchors,joint,top,.028f,5);
+                        var nearestPost = s.pair && (topB-joint).sqrMagnitude < (topA-joint).sqrMagnitude ? topB : topA;
+                        if ((top-joint).sqrMagnitude > .49f && (nearestPost-joint).sqrMagnitude < 4f)
+                            Tube(anchors,nearestPost-Vector3.up*.45f,Vector3.Lerp(joint,top,.72f),.021f,5);
+                    }
+                    Tube(anchors,contact,top,.016f,5);
+                }
                 Pole(a,topA);
                 if(s.pair)
                 {
                     Pole(b,topB);
                     // Span follows the post top, short droppers meet each actual track centre.
                     Tube(anchors,topA,topB,.021f,5);
-                    Tube(anchors,p,p+Vector3.up*Mathf.Max(.12f,s.top-origin.y-p.y),.016f,5);
-                    if(s.twotrack)Tube(anchors,q,q+Vector3.up*Mathf.Max(.12f,s.top-origin.y-q.y),.016f,5);
+                    Dropper(p,topB);
+                    if(s.twotrack)Dropper(q,topB);
                 }
                 else
                 {
@@ -131,8 +148,8 @@ namespace Panos.City
                     var tip=far+Vector3.up*Mathf.Max(.12f,s.top-origin.y-far.y);
                     Tube(anchors,topA,tip,.046f,6);
                     Tube(anchors,topA-Vector3.up*.72f,Vector3.Lerp(topA,tip,.72f),.027f,5);
-                    Tube(anchors,p,p+Vector3.up*Mathf.Max(.12f,s.top-origin.y-p.y),.016f,5);
-                    if(s.twotrack)Tube(anchors,q,q+Vector3.up*Mathf.Max(.12f,s.top-origin.y-q.y),.016f,5);
+                    Dropper(p,tip);
+                    if(s.twotrack)Dropper(q,tip);
                 }
                 if(s.hasDecorativeArm)
                 {

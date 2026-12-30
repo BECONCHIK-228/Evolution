@@ -122,7 +122,17 @@ namespace Panos.City
                 return 1.65f*Mathf.Clamp01(Mathf.Min((s-lo)/9,(hi-s)/9));
             }
             float Outer(Road r,float s)=>Width(r)+Bay(r,s);
-            Vector3 P(Road r,float s,float d,float h)=>At(r,s,Side(r)*(d-r.Width*.5f),h);
+            float MedianInset(Road r,float s)=>UpperAvenueInset(r,s,Side(r),Width(r),0,p.tramTracks);
+            Vector3 P(Road r,float s,float d,float h)
+            {
+                // The whole continuous avenue now uses one rail-frame centreline. Don't
+                // move the outside curb, bus bays, pavements or site entrances. Only the
+                // ordinary traffic lanes are distributed across the remaining width.
+                float w=Width(r),inset=MedianInset(r,s);
+                if(d<w)d+=inset*Mathf.Clamp01(1-d/w);
+                d=UpperAvenueLaneCoordinate(r,s,Side(r),w,inset,d,p.tramTracks);
+                return At(r,s,Side(r)*(d-r.Width*.5f),h);
+            }
             bool Own(float s)=>s>=a&&s<b;
             bool Crossing(float s)=>Mathf.Abs(s-SchoolCross)<4;
             Quaternion Heading(Road road,float s)=>Quaternion.LookRotation(Sample(road,s+.4f)-Sample(road,s-.4f));
@@ -149,8 +159,8 @@ namespace Panos.City
                 var group=RadugaGroup(root,outbound?"К северу · три полосы":"К центру · три полосы");
                 float w=Width(road);
 #if UNITY_EDITOR
-                AvenueEnd(road, a, w, outbound, true, 3, p);
-                AvenueEnd(road, b, w, outbound, false, 3, p);
+                AvenueEnd(road, a, w, outbound, true, 3, p, MedianInset(road,a));
+                AvenueEnd(road, b, w, outbound, false, 3, p, MedianInset(road,b));
 #endif
                 var surface=new MeshBuffer();Ribbon(surface,road,a,b,s=>0,s=>Outer(road,s),.075f,.075f);
                 AddMesh("Асфальт · продолжение три полосы",surface,m[3],collision,physics[2],asphalt,group);
@@ -195,7 +205,9 @@ namespace Panos.City
                 AddMesh("Стоп-линия",stop,m[4],false,null,white,group);
                 AddMesh("Разметка остановочного кармана",busLines,m[4],false,null,new Color(.85f,.69f,.22f),group);
 
-                float[] access=outbound?new[]{640f,859f,1158f,1393f}:new[]{690f,819f,1158f,1393f};
+                // Actual OSM side streets 154201056 (north at s1350.1) and 185967387
+                // (south at s858.9); retain all previously authored access openings.
+                float[] access=outbound?new[]{640f,859f,1158f,1350f,1393f}:new[]{690f,819f,859f,1158f,1393f};
                 bool Access(float s)=>access.Any(v=>Mathf.Abs(v-s)<(v==JunctionStation?9:4));
                 if(p.sidewalks)
                 {
@@ -316,8 +328,8 @@ namespace Panos.City
             var median=RadugaGroup(root,"Трамвайное полотно и контактная сеть");
             Vector3 T(float s,float u,float y)=>Vector3.Lerp(P(south,s,0,y),P(north,s,0,y),u);
 #if UNITY_EDITOR
-            TramEnd(T(a,0,0), T(a,1,0), true, Width(north), 6, p);
-            TramEnd(T(b,0,0), T(b,1,0), false, Width(north), 6, p);
+            TramEnd(T(a,0,0), T(a,1,0), true, Width(north)-(MedianInset(north,a)+MedianInset(south,a))*.5f, 6, p);
+            TramEnd(T(b,0,0), T(b,1,0), false, Width(north)-(MedianInset(north,b)+MedianInset(south,b))*.5f, 6, p);
 #endif
             var bed=new MeshBuffer();var rails=new MeshBuffer();var grooves=new MeshBuffer();var wires=new MeshBuffer();var junction=new MeshBuffer();
             for(float s=a;s<b;s+=1.5f)

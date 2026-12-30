@@ -1,0 +1,261 @@
+{
+  "revision": "cad6554e6f595b9496d74cfe90dad621",
+  "trackSHA256": "124d19e88ed0e31bbd2f262e31965f70fe41d0310ffe1825ac26ed0b7e2cb2cb",
+  "scope": "Kemdor + three proven conflicting bus signs. Original object IDs and branch parents retained. Tangents fitted to hand-placed native tracks. Slab and access ramps on the original public footway 982457797.",
+  "railBoardingFaceMinMaxM": [
+    2.1,
+    2.124
+  ],
+  "rampLengthM": 2.1,
+  "rampGrade": 0.0664,
+  "changes": {
+    "106655732d26580ea277d5b0822dfe14": {
+      "name": "Бор",
+      "osmPlatform": 12723959242,
+      "roadOSM": 85041826,
+      "roadEdge": 1.35,
+      "minPreservedLaneWidthM": 3.55,
+      "originalMarkerDeltaM": 3.357,
+      "access": "New outer shoulder joins mapped footway 1314429776 and existing zebra around station -20 m. No track moves.",
+      "fixture": "BusSign",
+      "nativeParent": "41abdf9fb47356918ddd671c482b6c92",
+      "pose": {
+        "position": [
+          -1291.5361,
+          0.18,
+          -1039.8847
+        ],
+        "yaw": 216.9992,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "stretch": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "minRailEnvelopeM": 2.28,
+      "minVehicleEdgeM": 1.0,
+      "before": [
+        -1288.855,
+        0.0,
+        -1041.905
+      ]
+    },
+    "e9e0f1627234543fb54bbb4a0e9763cf": {
+      "name": "Кемдор",
+      "osmPlatform": 3581373599,
+      "roadOSM": 1331175617,
+      "roadEdge": 0.55,
+      "rail": 2.465,
+      "sourceDelta": 5.162,
+      "fixture": "BusSign",
+      "nativeParent": "e73d0715bf4055d28568cf0a074cc44f",
+      "pose": {
+        "position": [
+          -2799.3147,
+          0.055,
+          -4321.5022
+        ],
+        "yaw": 359.0637,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "stretch": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "minRailEnvelopeM": 2.114,
+      "minVehicleEdgeM": 0.2,
+      "before": [
+        -2805.623,
+        0.055,
+        -4321.007
+      ]
+    },
+    "9e8e0bccd382584788572c0ec8dc651a": {
+      "name": "Торгово-экономический университет",
+      "osmPlatform": 3581373601,
+      "roadOSM": 289026103,
+      "roadEdge": 0.55,
+      "rail": 4.639,
+      "sourceDelta": 1.258,
+      "fixture": "BusSign",
+      "nativeParent": "e73d0715bf4055d28568cf0a074cc44f",
+      "pose": {
+        "position": [
+          -2660.7746,
+          0.055,
+          -3837.8835
+        ],
+        "yaw": 22.2212,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "stretch": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "minRailEnvelopeM": 4.288,
+      "minVehicleEdgeM": 0.2,
+      "before": [
+        -2669.246,
+        0.055,
+        -3833.398
+      ]
+    },
+    "70cdb42901db56b5bdcfe03ddac14215": {
+      "fixture": "TramPlatform",
+      "nativeParent": "b69dfca4646b559cb2fd0af5bfafbb77",
+      "pose": {
+        "position": [
+          -2807.8445,
+          0.012,
+          -4262.4344
+        ],
+        "yaw": 179.1798,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "stretch": [
+          1.36471,
+          0.71,
+          2.8
+        ]
+      },
+      "minRailEnvelopeM": 2.1,
+      "minVehicleEdgeM": 7.621,
+      "before": [
+        -2805.394,
+        0.012,
+        -4262.398
+      ]
+    },
+    "942a67458371561b91c40d9d5450634a": {
+      "fixture": "Curb",
+      "nativeParent": "cea56b8ea259524a9f65ef9c5c6e88fb",
+      "pose": {
+        "position": [
+          -2808.4999,
+          0.012,
+          -4262.4838
+        ],
+        "yaw": 179.1798,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "stretch": [
+          1.0,
+          1.0,
+          3.477
+        ]
+      },
+      "minRailEnvelopeM": 3.246,
+      "minVehicleEdgeM": 8.922,
+      "before": [
+        -2806.054,
+        0.012,
+        -4262.405
+      ]
+    },
+    "2c6250a740ea5c129be38bbba37ef780": {
+      "fixture": "Curb",
+      "nativeParent": "cea56b8ea259524a9f65ef9c5c6e88fb",
+      "pose": {
+        "position": [
+          -2808.4001,
+          0.012,
+          -4269.4491
+        ],
+        "yaw": 179.1798,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "stretch": [
+          1.0,
+          1.0,
+          3.477
+        ]
+      },
+      "minRailEnvelopeM": 3.246,
+      "minVehicleEdgeM": 8.768,
+      "before": [
+        -2805.908,
+        0.012,
+        -4275.191
+      ]
+    },
+    "97a56f90adb85ca689813cbfd7c48398": {
+      "fixture": "TramSign",
+      "nativeParent": "b69dfca4646b559cb2fd0af5bfafbb77",
+      "pose": {
+        "position": [
+          -2808.0898,
+          0.183,
+          -4275.3392
+        ],
+        "yaw": 359.1798,
+        "tilt": 0.0,
+        "roll": 0.0,
+        "stretch": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "minRailEnvelopeM": 2.771,
+      "minVehicleEdgeM": 8.303,
+      "before": [
+        -2805.436,
+        0.183,
+        -4275.299
+      ]
+    },
+    "5e165fb2fd2c5eaea821be832ec40ab7": {
+      "fixture": "AccessWalk",
+      "nativeParent": null,
+      "pose": {
+        "position": [
+          -2807.8445,
+          0.1024,
+          -4262.4344
+        ],
+        "yaw": 359.1798,
+        "tilt": 3.797777,
+        "roll": 0.0,
+        "stretch": [
+          0.362501,
+          1,
+          0.420924
+        ]
+      },
+      "minRailEnvelopeM": 2.09,
+      "minVehicleEdgeM": 7.932
+    },
+    "5637475978ce5a28a6a3fde32c9d961d": {
+      "fixture": "AccessWalk",
+      "nativeParent": "cea56b8ea259524a9f65ef9c5c6e88fb",
+      "pose": {
+        "position": [
+          -2807.6441,
+          0.1024,
+          -4276.433
+        ],
+        "yaw": 179.1798,
+        "tilt": 3.797777,
+        "roll": 0.0,
+        "stretch": [
+          0.362501,
+          1,
+          0.420924
+        ]
+      },
+      "minRailEnvelopeM": 2.079,
+      "minVehicleEdgeM": 7.575,
+      "before": [
+        -2805.777,
+        0.182,
+        -4274.403
+      ]
+    }
+  }
+}

@@ -10,13 +10,13 @@ namespace Panos.CityEditor
 {
     internal sealed partial class CityEditorWindow : EditorWindow
     {
-        private enum Mode { Navigate, House, Road, AddRoad, Brush, Rectangle, Objects, Plants, NewHouse, PaintArt, EnvironmentView, Inspect, Tram }
+        private enum Mode { Navigate, House, Road, AddRoad, Brush, Rectangle, Objects, Plants, NewHouse, PaintArt, EnvironmentView, Inspect, Tram, FloorClone }
         private static readonly (Mode mode, string label)[] CityTools =
         {
             (Mode.Navigate, "Обзор"), (Mode.House, "Дом"), (Mode.AddRoad, "Дорога"),
             (Mode.Brush, "Кисть"), (Mode.Rectangle, "Прямоугольник"), (Mode.Objects, "Объекты"),
             (Mode.Plants, "Зелень"), (Mode.NewHouse, "Новый дом"), (Mode.PaintArt, "Декали"),
-            (Mode.EnvironmentView, "Атмосфера"), (Mode.Inspect, "Проверка"), (Mode.Tram, "Трамвай")
+            (Mode.EnvironmentView, "Атмосфера"), (Mode.Inspect, "Проверка"), (Mode.Tram, "Трамвай"), (Mode.FloorClone, "Клон пола")
         };
         private static readonly string[] CityToolNames = CityTools.Select(tool => tool.label).ToArray();
         private static readonly string[] RoadTabs = { "Строительство", "Правка дорог" };
@@ -105,6 +105,7 @@ namespace Panos.CityEditor
 
         private void OnDisable()
         {
+            ReleaseFloorBrush();
             CancelRoadDrag();
             ResetSketch();
             RestoreAtmosphere();
@@ -149,6 +150,8 @@ namespace Panos.CityEditor
         {
             if (next != mode)
             {
+                CityGroundClearWindow.DisableCapture();
+                if (mode == Mode.FloorClone) EndFloorStroke();
                 CancelRoadDrag();
                 FinishHouseMove();
                 ResetPropTool();
@@ -256,6 +259,7 @@ namespace Panos.CityEditor
 
             if (mode is Mode.Road or Mode.AddRoad) DrawRoadNavigation();
             else DrawCityNavigation();
+            if(GUILayout.Button("Сброс поверхности · кисть")){SwitchCityMode(Mode.Navigate);CityGroundClearWindow.Open();}
             if (mode == Mode.Objects) DrawTransformToolbar();
             if (mode == Mode.Road) RoadToolbar();
             scroll = EditorGUILayout.BeginScrollView(scroll);
@@ -285,6 +289,7 @@ namespace Panos.CityEditor
                     NewRoadPanel();
                     break;
                 case Mode.PaintArt: DrawArt(); break;
+                case Mode.FloorClone: DrawFloorBrush(); break;
                 case Mode.EnvironmentView: DrawAtmosphere(); break;
                 case Mode.Inspect: DrawInspection(); break;
                 case Mode.Tram:
@@ -602,7 +607,9 @@ namespace Panos.CityEditor
                 {
                     var defaults = new CityOverrides.RoadProfile();
                     if (road.Kind == 1) { defaults.left = defaults.right = 0; defaults.lanes = 1; }
-                    profile = RoadSettings(profile ?? defaults, ref roadExtras, editing: true);
+                    var curbSelection=CurbSelection(road,node);
+                    profile = RoadSettings(profile ?? defaults, ref roadExtras, editing: true,
+                        curbLength:curbSelection.length,curbFrom:curbSelection.from,curbTo:curbSelection.to);
                 }
                 if (EditorGUI.EndChangeCheck()) ChangeRoad(road, width, road.Points, profile);
                 if (road.Kind != 0)
@@ -710,7 +717,9 @@ namespace Panos.CityEditor
 
         private void SceneGui(SceneView view)
         {
-            if (EditorApplication.isPlayingOrWillChangePlaymode || !world || !view.camera) return;
+            if (EditorApplication.isPlayingOrWillChangePlaymode || !view.camera) return;
+            if(!world)world=FindFirstObjectByType<CityWorld>();
+            if(!world)return;
             Event input = Event.current;
             if (input.rawType == EventType.MouseUp) FinishHouseMove();
             if (input.rawType == EventType.MouseDown || input.rawType == EventType.MouseUp) scaleGizmo = Vector3.one;
@@ -718,12 +727,15 @@ namespace Panos.CityEditor
             {
                 ReadRails();
                 trackPreview?.Draw(view.camera);
+                world.DiscardStaleGroundClearanceEditorChunks();
                 int previous = world.LoadedCount;
                 world.ShowArea(view.camera.transform.position, 2, 3);
                 if (world.LoadingArea || world.LoadedCount != previous) view.Repaint();
             }
+            if (mode == Mode.FloorClone && input.rawType == EventType.MouseUp) EndFloorStroke();
             if (input.rawType == EventType.MouseUp && propUndo >= 0) FinishProps();
             if (input.type==EventType.Repaint)ApplyLayers();
+            if(CityGroundClearWindow.CapturesScene)return;
             if(mode==Mode.EnvironmentView){AtmosphereScene(view);return;}
             if(mode==Mode.Inspect){InspectionScene();return;}
             if (mode == Mode.Navigate) { NavigateSelection(input); return; }
@@ -736,6 +748,7 @@ namespace Panos.CityEditor
                 finally { EndRailGesture(view, input); }
                 return;
             }
+            if (mode == Mode.FloorClone) { FloorScene(view, ray); return; }
             if(mode==Mode.PaintArt){ArtScene(view,ray);return;}
             if (mode is Mode.Objects or Mode.Plants) { PropsScene(view, ray); return; }
             if (mode == Mode.NewHouse) { HouseSketch(view, ray); return; }

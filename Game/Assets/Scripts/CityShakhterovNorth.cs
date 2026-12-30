@@ -39,17 +39,35 @@ namespace Panos.City
                 return 1.6f * Mathf.Min(Mathf.Clamp01((s-396)/10), Mathf.Clamp01((452-s)/10));
             }
             float Outer(Road r, float s) => Width(r,s) + BusBay(r,s);
-            // Pair-centred boarding bay on the west carriageway. Retain all
-            // three driving lanes and their outside curb; redistribute only
-            // the small extra width required by the actual boarding platform.
+            // Keep both boarding platforms beside the smoothed native pair, rather
+            // than adding an S-bend to make the rails dodge a boarding island.
+            // Reclaim the inner shoulder only; all outside curbs and three car lanes
+            // remain exactly where they were. Ease into the original crossing sockets.
             var route10=Resources.Load<TramNetwork>(TramNetwork.Resource);
             bool route10BoardingBay=route10&&route10.HasRoute(10)&&p.stopDetails;
             const float boardingInset=.90f;
-            float Inner(Road r,float s)=>r==joined&&route10BoardingBay
-                ? boardingInset*Mathf.SmoothStep(0,1,Mathf.Clamp01((s-386f)/12f))
-                    *Mathf.SmoothStep(0,1,Mathf.Clamp01((444f-s)/16f)) : 0f;
-            Vector3 P(Road r, float s, float d, float h) =>
-                At(r,s,Sign(r)*(d-r.Width*.5f),h);
+            float Taper(float s,float a,float b,float fade)=>Mathf.SmoothStep(0,1,Mathf.Clamp01((s-a)/fade))
+                *Mathf.SmoothStep(0,1,Mathf.Clamp01((b-s)/fade));
+            float Inner(Road r,float s)
+            {
+                // The east-side platform spans s308–338. The rails now have the
+                // same spacing past it as through the junction; keep a full safe edge.
+                float original;
+                if(r==north)original=route10BoardingBay ? .65f*Taper(s,290f,356f,18f):0f;
+                else
+                {
+                    float west=Mathf.Max(SchoolWestShoulder(p,s,r.Width),route10BoardingBay
+                        ? boardingInset*Mathf.SmoothStep(0,1,Mathf.Clamp01((s-386f)/12f))
+                            *Mathf.SmoothStep(0,1,Mathf.Clamp01((444f-s)/16f)) : 0f);
+                    original=west+(route10BoardingBay ? .20f*Taper(s,312f,372f,18f):0f);
+                }
+                return UpperAvenueInset(r,s,Sign(r),Width(r,s),original,p.tramTracks);
+            }
+            Vector3 P(Road r, float s, float d, float h)
+            {
+                d=UpperAvenueLaneCoordinate(r,s,Sign(r),Width(r,s),Inner(r,s),d,p.tramTracks);
+                return At(r,s,Sign(r)*(d-r.Width*.5f),h);
+            }
             // d is metres outwards from the inner road edge. Vary width and retain continuous UVs.
             void Ribbon(MeshBuffer mesh, Road r, float a, float b, Func<float,float> left, Func<float,float> right,
                 Func<float,float> y0, Func<float,float> y1, bool faceRoad = false)
@@ -78,13 +96,17 @@ namespace Panos.City
                 var group = RadugaGroup(root,outbound ? "01 · К школе · 2 → 3 полосы" : "02 · К центру · 3 → 2 полосы");
                 var surface = new MeshBuffer();
 #if UNITY_EDITOR
-                AvenueEnd(road, start, Width(road,start), outbound, true, 2, p);
-                AvenueEnd(road, end, Width(road,end), outbound, false, 3, p);
+                AvenueEnd(road, start, Width(road,start), outbound, true, 2, p, Inner(road,start));
+                AvenueEnd(road, end, Width(road,end), outbound, false, 3, p, Inner(road,end));
 #endif
                 Ribbon(surface,road,start,end,s=>Inner(road,s),s=>Outer(road,s),Flat,Flat);
                 AddMesh("Асфальт · расширение до трёх полос",surface,m[3],collision,physics[2],asphalt,group);
 
-                float FirstDivider(float s) => Mathf.Lerp(road.Width*.5f,Width(road,s)/3,Mathf.SmoothStep(0,1,Mathf.Clamp01((s-start)/WidenLength)))+Inner(road,s)*2/3;
+                float FirstDivider(float s)
+                {
+                    float blend=Mathf.SmoothStep(0,1,Mathf.Clamp01((s-start)/WidenLength));
+                    return Mathf.Lerp((road.Width+Inner(road,s))*.5f,Width(road,s)/3 + Inner(road,s)*2/3,blend);
+                }
                 float SecondDivider(float s) => Width(road,s)*2/3+Inner(road,s)/3;
                 var first = new MeshBuffer(); var second = new MeshBuffer(); var edge = new MeshBuffer();
                 var zebra = new MeshBuffer(); var stop = new MeshBuffer(); var arrows = new MeshBuffer();
@@ -212,10 +234,10 @@ namespace Panos.City
             }
 
             var median=RadugaGroup(root,"03 · Трамвай · перекрёсток и платформы");
-            Vector3 T(float s,float u,float y)=>Vector3.Lerp(P(joined,s,Inner(joined,s),y),P(north,s,0,y),u);
+            Vector3 T(float s,float u,float y)=>Vector3.Lerp(P(joined,s,Inner(joined,s),y),P(north,s,Inner(north,s),y),u);
 #if UNITY_EDITOR
             TramEnd(T(start,0,0), T(start,1,0), true, Width(north,start), 4, p);
-            TramEnd(T(end,0,0), T(end,1,0), false, Width(north,end), 6, p);
+            TramEnd(T(end,0,0), T(end,1,0), false, (Width(north,end)+Width(joined,end)-Inner(north,end)-Inner(joined,end))*.5f, 6, p);
 #endif
             var bed=new MeshBuffer();var rails=new MeshBuffer();var grooves=new MeshBuffer(); var junction=new MeshBuffer();
             for(float s=start;s<end;s+=1.5f)
@@ -241,7 +263,14 @@ namespace Panos.City
             {
                 // Junction aperture joins the four road legs: broad paved median, continuous tram rails.
                 float a=Intersection-10,b=Intersection+10;
-                junction.Quad(T(a,0,.079f),T(a,1,.079f),T(b,1,.079f),T(b,0,.079f),true);
+                // Join the same curved inner pavement boundaries at finer stations:
+                // one giant chord left a narrow triangular median lip inside the asphalt.
+                for(float s=a;s<b;s+=1f)
+                {
+                    float t=Mathf.Min(b,s+1f);
+                    Vector3 Edge(float station,float u)=>Vector3.LerpUnclamped(T(station,0,.079f),T(station,1,.079f),u);
+                    junction.Quad(Edge(s,-.004f),Edge(s,1.004f),Edge(t,1.004f),Edge(t,-.004f),true);
+                }
                 AddMesh("Асфальт между потоками перекрёстка",junction,m[3],collision,physics[2],asphalt,median);
             }
 
@@ -298,14 +327,14 @@ namespace Panos.City
                     var platform=new MeshBuffer();
                     Ribbon(platform,info.road,info.a,info.b,s=>Inner(info.road,s)-.95f,s=>Inner(info.road,s)-.10f,s=>.24f,s=>.24f);
                     Ribbon(platform,info.road,info.a,info.b,s=>Inner(info.road,s)-.10f,s=>Inner(info.road,s)-.10f,s=>.24f,s=>.075f);
-                    if(info.road==joined&&route10BoardingBay)
+                    if(route10BoardingBay)
                         Ribbon(platform,info.road,info.a,info.b,s=>Inner(info.road,s)-.95f,s=>Inner(info.road,s)-.95f,s=>.075f,s=>.24f);
                     AddMesh("Трамвайная посадочная платформа",platform,m[2],collision,physics[2],concrete,median);
                     for(float s=info.a+1;s<info.b-1;s+=2)
                         {
                             float d=Inner(info.road,s)-.15f;
                             Vector3 tangent=P(info.road,s+.7f,Inner(info.road,s+.7f)-.15f,.24f)-P(info.road,s-.7f,Inner(info.road,s-.7f)-.15f,.24f);
-                            Item(CityRoadKit.Kind.Guardrail,$"Ограждение платформы · {s:0} м",P(info.road,s,d,.24f),info.road==joined&&route10BoardingBay?Quaternion.LookRotation(tangent):facingNorth);
+                            Item(CityRoadKit.Kind.Guardrail,$"Ограждение платформы · {s:0} м",P(info.road,s,d,.24f),route10BoardingBay?Quaternion.LookRotation(tangent):facingNorth);
                         }
                     Item(CityRoadKit.Kind.TramSign,"Знак трамвайной остановки",P(info.road,info.a+2,Inner(info.road,info.a+2)-.55f,.24f),info.road==north?facingSouth:facingNorth);
                 }

@@ -75,6 +75,14 @@ namespace Panos.City
             bool widen=p.tramTracks&&route&&route.HasRoute(TramNetwork.KemerovoRoute)&&
                 Mathf.Abs(north.Width-9)<.05f&&Mathf.Abs(south.Width-9)<.05f&&
                 !edits.roads.Any(e=>e.id==RakitNorth||e.id==RakitSouth);
+            // The straight Rakitiyanskogo rail pair is already centred at +/-1.725 m
+            // on this shared, measured world axis. On the non-boarding stretch before
+            // Lineynaya, the mapped carriageways used to drift by up to .77m laterally.
+            // Reclaim that inner width symmetrically while keeping the outer curb intact.
+            var straightOrigin=new Vector3(1308.22099861f,0,3012.29684099f);
+            var straightNormal=new Vector3(.95453623f,0,.29809494f);
+            float RakitStraightBlend(float s)=>widen?Mathf.SmoothStep(0,1,(s-1618)/17f)*Mathf.SmoothStep(0,1,(1703-s)/15f):0;
+            const float StraightHalfMedian=3.50f;
             float StopStart(Road r)=>r==north?1725f:1768f;
             float StopEnd(Road r)=>r==north?1756f:1800f;
             // A short additional inner-side recess only for the two actual platform sites.
@@ -87,12 +95,48 @@ namespace Panos.City
                 return (r==north ? .35f : 1f)*Mathf.SmoothStep(0,1,Mathf.InverseLerp(lo-16,lo,s))*
                     Mathf.SmoothStep(1,0,Mathf.InverseLerp(hi,hi+16,s));
             }
-            float Inset(Road r,float s)=>(widen?1.5f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(1570,1600,s))*
-                Mathf.SmoothStep(1,0,Mathf.InverseLerp(2068,2088,s)):0)+BoardingInset(r,s);
+            float Inset(Road r,float s)
+            {
+                float inset=(widen?1.5f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(1570,1600,s))*
+                    Mathf.SmoothStep(1,0,Mathf.InverseLerp(2068,2088,s)):0)+BoardingInset(r,s);
+                // At the two staggered Lineynaya platforms only the opposite side can
+                // give back its extra median shoulder. The boarding lip and zebra 1761
+                // stay exactly fixed. Physical survey found >1.2m rail-bed clearance
+                // throughout each peak zone, so a modest 0.65m reduction is safe.
+                if(widen&&p.stopDetails)
+                {
+                    float lo=r==north?1768f:1703f,up=r==north?1780f:1727f;
+                    float down=r==north?1797f:1738f,hi=r==north?1820f:1750f;
+                    inset-=.65f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(lo,up,s))*
+                        Mathf.SmoothStep(1,0,Mathf.InverseLerp(down,hi,s));
+                }
+                float balance=RakitStraightBlend(s);
+                if(balance>0)
+                {
+                    float side=Side(r),projection=Vector3.Dot(Across(r,s),straightNormal);
+                    if(projection>.98f)
+                    {
+                        var edge=At(r,s,-side*r.Width*.5f,0)+CityData.Origin(ReferenceCell);
+                        float lateral=side*Vector3.Dot(edge-straightOrigin,straightNormal);
+                        float target=(StraightHalfMedian-lateral)/projection;
+                        // Both actual platforms and the crosswalk at 1761 stay untouched:
+                        // the correction has fully ended before either boarding taper.
+                        inset=Mathf.Lerp(inset,Mathf.Clamp(target,-.5f,r.Width-6.6f),balance);
+                    }
+                }
+                // Keep the new straight continuation seamlessly through s1450; the
+                // original north fork and its approach geometry are retained beyond 1478.
+                return UpperAvenueInset(r,s,Side(r),Mathf.Lerp(Mathf.Max(r.Width,3*p.threeLaneWidth),r.Width,Mix(s)),inset,p.tramTracks);
+            }
             float Width(Road r, float s) => Mathf.Lerp(Mathf.Max(r.Width,3*p.threeLaneWidth),r.Width,Mix(s))-Inset(r,s);
             // Bus bays are only built at measured stop approaches; the paired tram platforms
             // at Lineynaya are in the median, not fictitious curbside bus pockets.
-            Vector3 P(Road r,float s,float d,float h) => At(r,s,Side(r)*(d+Inset(r,s)-r.Width*.5f),h);
+            Vector3 P(Road r,float s,float d,float h)
+            {
+                float inset=Inset(r,s),width=Width(r,s)+inset;
+                d=UpperAvenueLaneCoordinate(r,s,Side(r),width,inset,d+inset,p.tramTracks);
+                return At(r,s,Side(r)*(d-r.Width*.5f),h);
+            }
             Vector3 T(float s,float u,float y) => Vector3.Lerp(P(south,s,0,y),P(north,s,0,y),u);
             Quaternion Heading(Road r,float s) => Quaternion.LookRotation(Sample(r,s+.5f)-Sample(r,s-.5f));
             bool Junction(float s) => s > RakitCrossSouth-7 && s < RakitCrossNorth+7;
@@ -124,7 +168,7 @@ namespace Panos.City
                     }
                 }
             }
-            const float BoardingRoadLip=.08f,BoardingRailClearance=1.56f;
+            const float BoardingRoadLip=.08f,BoardingRailClearance=1.62f;
             float BoardingDepth(Road r,float s)
             {
                 // The rail distance minus clearance is a conservative lower bound at every
@@ -165,8 +209,18 @@ namespace Panos.City
                 bool outbound=r==north;
                 var group=RadugaGroup(root,outbound?"К Нартова":"К Шахтёров");
                 float W(float s)=>Width(r,s);
-                float D1(float s)=>Mathf.Lerp(Mathf.Max(r.Width,3*p.threeLaneWidth)/3,r.Width/2,Mix(s))-Inset(r,s)*.5f;
-                float D2(float s)=>Mathf.Lerp(2*Mathf.Max(r.Width,3*p.threeLaneWidth)/3,r.Width,Mix(s))-Inset(r,s);
+                float D1(float s)
+                {
+                    float original=Mathf.Lerp(Mathf.Lerp(Mathf.Max(r.Width,3*p.threeLaneWidth)/3,r.Width/2,Mix(s))-Inset(r,s)*.5f,W(s)/3,UpperAvenueBlend(s));
+                    float balance=RakitStraightBlend(s);
+                    if(balance<=0)return original;
+                    // A truly straight inner divider, with stable, usable lane widths.
+                    // The edge of the outer lane may follow the preserved roadside shape.
+                    float projection=Mathf.Max(.98f,Vector3.Dot(Across(r,s),straightNormal));
+                    float target=(outbound?3.85f:3.60f)/projection;
+                    return Mathf.Lerp(original,Mathf.Clamp(target,3.3f,W(s)-3.3f),balance);
+                }
+                float D2(float s)=>Mathf.Lerp(Mathf.Lerp(2*Mathf.Max(r.Width,3*p.threeLaneWidth)/3,r.Width,Mix(s))-Inset(r,s),W(s)*2/3,UpperAvenueBlend(s));
 #if UNITY_EDITOR
                 void RakitAvenueEnd(float s,bool low)
                 {
@@ -287,13 +341,13 @@ namespace Panos.City
                     }
                 if(p.roadsideFences)
                 {
-                    // Independent reusable guardrail modules, with actual posts, on both approaches.
+                    // Boarding guardrails belong only to the actual diagonal pair of platforms.
                     for(float s=1670;s<1807;s+=2)
                     {
                         if(!Own(s)||LineCross(s)||LineCross(s+2)||s+2>b)continue;
-                        bool boarding=OnBoarding(r,s)&&OnBoarding(r,s+2);
-                        float offset=boarding?-BoardingRoadLip-.03f:-.2f;
-                        var guard=Item(furniture,CityRoadKit.Kind.Guardrail,"Барьер у остановки",P(r,s,offset,boarding?BoardingHeight(r,s):.02f),Heading(r,s));
+                        if(!OnBoarding(r,s)||!OnBoarding(r,s+2))continue;
+                        float offset=-BoardingRoadLip-.03f;
+                        var guard=Item(furniture,CityRoadKit.Kind.Guardrail,"Барьер у остановки",P(r,s,offset,BoardingHeight(r,s)),Heading(r,s));
                         guard.localScale=new Vector3(1,1,Vector3.Distance(P(r,s,offset,0),P(r,s+2,offset,0))/2);
                     }
                 }
@@ -309,7 +363,16 @@ namespace Panos.City
             for(float s=a;s<b;s+=1.2f)
             {
                 float t=Mathf.Min(b,s+1.2f),mid=(s+t)*.5f;
-                if(Paved(mid))junction.Quad(T(s,0,.076f),T(s,1,.076f),T(t,1,.076f),T(t,0,.076f),true);
+                if(Junction(mid)||s>2078)
+                    junction.Quad(T(s,0,.076f),T(s,1,.076f),T(t,1,.076f),T(t,0,.076f),true);
+                // Lineynaya is a real pedestrian connection. Its oblique reservation
+                // formerly painted a whole 1.2m interval whenever the midpoint hit
+                // the crossing, leaving asphalt spilling sideways into the approach.
+                // Clip to the actual ends; the 9.1m passage and the northern lip remain.
+                float lineLo=Mathf.Max(s,Lineynaya-4.1f),lineHi=Mathf.Min(t,Lineynaya+5f);
+                if(lineHi-lineLo>.001f)
+                    junction.Quad(T(lineLo,0,.076f),T(lineLo,1,.076f),
+                        T(lineHi,1,.076f),T(lineHi,0,.076f),true);
                 float sw=Vector3.Distance(T(s,0,0),T(s,1,0)),tw=Vector3.Distance(T(t,0,0),T(t,1,0));
                 if(Mathf.Min(sw,tw)<4.2f)continue;
                 if(s<1498 || Paved(mid))

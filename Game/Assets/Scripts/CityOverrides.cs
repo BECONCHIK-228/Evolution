@@ -56,6 +56,38 @@ namespace Panos.City
             [SerializeReference] public RoadProfile profile;
         }
 
+        // Value types and explicit enum values keep old saves compatible. Default (0)
+        // never changes the legacy road/stage renderer or generated city geometry.
+        public enum CurbStyle { Default=0, None=1, Concrete=2, Beveled=3, Low=4, Granite=5, RedStone=6 }
+        [Serializable]
+        public struct CurbSpec
+        {
+            public CurbStyle style;
+            public float width, height; // metres; height above the asphalt surface
+            public static CurbSpec Preset(CurbStyle style) => style switch
+            {
+                CurbStyle.Concrete=>new CurbSpec{style=style,width=.18f,height=.15f},
+                CurbStyle.Beveled=>new CurbSpec{style=style,width=.24f,height=.16f},
+                CurbStyle.Low=>new CurbSpec{style=style,width=.24f,height=.025f},
+                CurbStyle.Granite=>new CurbSpec{style=style,width=.20f,height=.15f},
+                CurbStyle.RedStone=>new CurbSpec{style=style,width=.18f,height=.12f},
+                _=>new CurbSpec{style=style}
+            };
+            public CurbSpec Safe()
+            {
+                if(style==CurbStyle.Default||style==CurbStyle.None)return new CurbSpec{style=style};
+                var p=Preset(style);
+                return new CurbSpec{style=style,width=float.IsFinite(width)&&width>0?Mathf.Clamp(width,.06f,.60f):p.width,
+                    height=float.IsFinite(height)?Mathf.Clamp(height,0,.35f):p.height};
+            }
+        }
+        [Serializable]
+        public struct CurbRange
+        {
+            [Range(0,1)] public float from, to; // normalized arc length, survives editing the axis
+            public CurbSpec left, right; // Default means inherit the base side on this interval
+        }
+
         [Serializable]
         public sealed class RoadProfile
         {
@@ -73,6 +105,26 @@ namespace Panos.City
             public bool oneWay;
             public bool curbs, lamps, fences, crossing, parking, stop, signal, sign, smooth;
             public float crossingAt = .5f;
+            public CurbSpec leftCurb, rightCurb;
+            public CurbRange[] curbRanges;
+            public bool CustomCurbs(int side)
+            {
+                if((side>0?leftCurb:rightCurb).style!=CurbStyle.Default)return true;
+                if(curbRanges!=null)foreach(var x in curbRanges)
+                    if((side>0?x.left:x.right).style!=CurbStyle.Default&&x.to>x.from)return true;
+                return false;
+            }
+            public bool HasCustomCurbs => CustomCurbs(1)||CustomCurbs(-1);
+            public CurbSpec CurbAt(int side,float t)
+            {
+                var value=side>0?leftCurb:rightCurb;
+                if(curbRanges!=null)foreach(var x in curbRanges)
+                {
+                    var v=side>0?x.left:x.right;
+                    if(v.style!=CurbStyle.Default&&t>=x.from&&t<=x.to)value=v;
+                }
+                return value.Safe();
+            }
         }
 
         [Serializable]
@@ -86,6 +138,9 @@ namespace Panos.City
             public float interval, sag, poleHeight;
             public int paintStyle;
             public float soft;
+            // Zero preserves the original one-image decal behavior and all old history.
+            public float floorTileMetres;
+            public Vector3 floorOrigin;
             public float elevation, tilt, roll;
             public Vector3 stretch = Vector3.one;
             public bool mirror;

@@ -448,9 +448,33 @@ namespace Panos.CityEditor
             }
 
             // Supported modern-shop ramp: exact local plane of the southern frontage.
-            const float ox=96.618728f, od=10.812849f, cos=.76868455f, sin=-.63962807f;
+            const float ox=95.99529706f, od=10.25441983f, cos=.6672078512f, sin=-.7448715885f;
             Vector3 Ramp(float u,float d,float y) =>
                 model.TransformPoint(ox + u*cos - d*sin, y, -(od + u*sin + d*cos));
+            // One storefront plane across the three former kinked facades:
+            // all frontal fascia hits must share its true outward distance.
+            for(int i=0;i<10;i++)
+            {
+                float u=Mathf.Lerp(-5.65f,12.85f,i/9f);
+                var from=Ramp(u,5.25f,3.49f);
+                var hit=Physics.RaycastAll(from,(Ramp(u,3.0f,3.49f)-from).normalized,2.25f)
+                    .Where(h=>IsHouse(h)&&h.collider.name=="S68_GalleryFascia").OrderBy(h=>h.distance).FirstOrDefault();
+                if(!hit.collider||Mathf.Abs(hit.distance-(5.25f-3.96409722f))>.035f)
+                    throw new InvalidDataException($"Фасад Бегемага не лежит на одной прямой, {u}, {hit.distance}.");
+            }
+            // The new gray return is one opaque wall on the gable axis, not
+            // a second shop face or wraparound red fascia. Preserve the cage.
+            foreach(float depth in new[]{.9f,1.9f,2.9f})
+                foreach(float y in new[]{.9f,2.0f,3.30f})
+                {
+                    float t=-depth/Vector2.Distance(southA,southB);
+                    var from=SouthAt(t,1.2f,y);
+                    var hit=Physics.RaycastAll(from,(SouthAt(t,0,y)-from).normalized,1.4f)
+                        .Where(IsHouse).OrderBy(h=>h.distance).FirstOrDefault();
+                    if(!hit.collider||hit.collider.name!="S68_BegemagEndCap")
+                        throw new InvalidDataException($"Боковая стена Бегемага должна быть глухой: {depth},{y}, {hit.collider?.name}.");
+                }
+            Debug.Log("SHAKHTEROV_68_BEGEMAG_LINE_PASS: 10 aligned fascia + 9 opaque end-wall rays.");
             float Elevation(float u) => Mathf.Lerp(.42f,.045f,Mathf.InverseLerp(-2.7f,2.7f,u));
             for (int i=0;i<9;i++)
             {

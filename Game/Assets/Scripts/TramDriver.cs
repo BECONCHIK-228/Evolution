@@ -165,7 +165,7 @@ namespace Panos.City
             }
             return best;
         }
-        static void SelectNativeRoute(TramNetwork map,int route)
+        public static void SelectNativeRoute(TramNetwork map,int route)
         {
             // Changes affect only the temporary driving clone. A native route edge
             // is preferred at a shared switch; editor/network asset is untouched.
@@ -176,6 +176,15 @@ namespace Panos.City
                 if(!first.TryGetValue(e.a,out int f)){first[e.a]=i;if(e.route==route)map.nodes[e.a].second=false;}
                 else if(e.route==route&&map.edges[f].route!=route)map.nodes[e.a].second=true;
             }
+        }
+        public static void RestoreConfiguredSwitchDefaults(TramNetwork map,TramNetwork authored)
+        {
+            // The picker chooses the directed track for initial placement, not the
+            // route at every upcoming junction. The two configured turnout defaults
+            // therefore survive boarding. A/D subsequently changes only the clone.
+            for(int i=0;i<map.nodes.Count&&i<authored.nodes.Count;i++)
+                if(authored.nodes[i].configuredSwitchDefault)
+                    map.nodes[i].second=authored.nodes[i].second;
         }
         public bool BoardStop(int index)
         {
@@ -205,7 +214,7 @@ namespace Panos.City
             try
             {
                 int route=source.edges[target>=0?target:index].route;
-                if((target>=0&&route==TramNetwork.KemerovoRoute)||route==TramNetwork.SouthernCounterLoop)SelectNativeRoute(map,route);
+                if(target>=0&&(route==TramNetwork.KemerovoRoute||route==TramNetwork.SouthernCounterLoop))SelectNativeRoute(map,route);
                 var journey=new TramJourney(map,index);
                 if(target>=0)
                 {
@@ -216,6 +225,7 @@ namespace Panos.City
                     float desired=dist+DistanceAtParameter(journey.curves[target],parameter)+TramJourney.Length*.5f;
                     journey.Advance(Mathf.Max(0,desired-TramJourney.Length));
                 }
+                RestoreConfiguredSwitchDefaults(map,source);
                 Journey=journey;
             }
             catch(ArgumentException error) { Destroy(map); Notice(error.Message); return false; }

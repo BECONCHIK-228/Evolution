@@ -501,7 +501,8 @@ def platform_barrier(s,a,b):
  # low curb sets actual platform boundary, not a 0.5m high platform.
  path=np.array([(curbX(t),t)for t in ts]);g=path_poly(path,.075).difference(road)
  geom('boarding_edge','CurbRose',g,.15,True)
-platform_barrier(-1,305.8,350.0);platform_barrier(1,305.8,360.5)
+# Stagger the two boarding edges without moving either track, sign or crossing.
+platform_barrier(-1,305.8,331.0);platform_barrier(1,334.0,360.5)
 # Directional obstacle panel and stop sign near median tip/rear.
 def obstacle(s,t,heading):
  x=inner(s,t)-s*.18;n='median_tip_sign'

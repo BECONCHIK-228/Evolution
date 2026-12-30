@@ -958,20 +958,93 @@ namespace Panos.City
         }
         // Fallback roads used to draw an unconditional continuous centreline and sidewalk ribbon through every junction.
         // Only explicit route-adjacent source IDs opt in; preserve their original asphalt and collision exactly.
+        // The narrow two-lane stadium road follows the tram pair on one side.
+        // Shift its entire 5.5m roadway and both walks away from the straight
+        // tracks; no asymmetric narrowing, no altered native graph. This only
+        // applies to the two unedited survey roads with their precise endpoints.
+        private static readonly Vector2 StadiumCrossOrigin=new(-2196.4f,-3328.6f);
+        private static readonly Vector2 StadiumAlong=new(-.92831637f,.37179122f);
+        private static readonly Vector2 StadiumOut=new(.37179122f,.92831637f);
+        private float StadiumStation(Vector3 p)
+        {
+            var w=p+CityData.Origin(Cell);
+            return Vector2.Dot(new Vector2(w.x,w.z)-StadiumCrossOrigin,StadiumAlong);
+        }
+        private bool StadiumRoad(Road road)
+        {
+            if(road.Profile!=null||road.Kind!=2||Mathf.Abs(road.Width-5.5f)>.05f||
+                road.Points.Length<2||LogovoeEdited(road.Id))return false;
+            bool Near(Vector3 point,float x,float z)
+            {
+                var q=point+CityData.Origin(Cell);
+                return (new Vector2(q.x-x,q.z-z)).sqrMagnitude<.015f;
+            }
+            if(road.Id=="156305986560"&&Cell==new Vector2Int(-2,-4))
+                return Near(road.Points[0],-1954.625f,-3423.034f)&&Near(road.Points[^1],-2048f,-3383.304f);
+            if(road.Id=="156305986560"&&Cell==new Vector2Int(-3,-4))
+                return Near(road.Points[0],-2048f,-3383.304f)&&Near(road.Points[^1],-2194.620f,-3324.583f);
+            if(road.Id=="156305987584"&&Cell==new Vector2Int(-3,-4))
+                return Near(road.Points[0],-2194.620f,-3324.583f)&&Near(road.Points[^1],-2403.094f,-3242.752f);
+            return false;
+        }
+        private Vector3[] StadiumShifted(Vector3[] path)
+        {
+            var result=new List<Vector3>();
+            Vector3 Shift(Vector3 p)
+            {
+                float s=StadiumStation(p);
+                float t=1.90f*Mathf.SmoothStep(0,1,(s+260f)/25f)*
+                    Mathf.SmoothStep(0,1,(112f-s)/35f);
+                return p+new Vector3(StadiumOut.x,0,StadiumOut.y)*t;
+            }
+            if(path.Length==0)return path;
+            result.Add(Shift(path[0]));
+            for(int i=1;i<path.Length;i++)
+            {
+                float d=Vector3.Distance(path[i-1],path[i]);int n=Mathf.Max(1,Mathf.CeilToInt(d/1.5f));
+                for(int j=1;j<=n;j++)result.Add(Shift(Vector3.Lerp(path[i-1],path[i],(float)j/n)));
+            }
+            return result.ToArray();
+        }
+        private float StadiumPathDistance(Vector3[] path,float worldStation)
+        {
+            float total=0;
+            for(int i=1;i<path.Length;i++)
+            {
+                float a=StadiumStation(path[i-1]),b=StadiumStation(path[i]);
+                float len=Vector3.Distance(path[i-1],path[i]);
+                if(worldStation<=b&&worldStation>=a)
+                    return total+len*Mathf.InverseLerp(a,b,worldStation);
+                total+=len;
+            }
+            return worldStation<=StadiumStation(path[0])?0:total;
+        }
         private bool TryRoute10StockApproach(Road road,MeshBuffer walks,MeshBuffer asphalt,MeshBuffer lines)
         {
             if(road.Kind<2 || road.Profile!=null)return false;
-            var path=road.Points;var geom=Route10Masks(road,path,0);var painted=Route10PaintGaps(road,path,geom);
+            var path=road.Points;bool stadium=StadiumRoad(road);
+            var geom=Route10Masks(road,path,0);var painted=Route10PaintGaps(road,path,geom);
             var positive=Route10Masks(road,path,3);var negative=Route10Masks(road,path,4);
             positive=Route10WithApproach(positive,Route10PairApproach(road,path,1));negative=Route10WithApproach(negative,Route10PairApproach(road,path,-1));
             painted=Route10WithApproach(painted,Route10PairApproach(road,path,0));
-            if(geom.Count==0 && painted.Count==0 && positive.Count==0 && negative.Count==0)return false;
+            if(!stadium&&geom.Count==0&&painted.Count==0&&positive.Count==0&&negative.Count==0)return false;
+            if(stadium)
+            {
+                road.alignedRoute=StadiumShifted(path);
+                // The first short entrance is too narrow for a safe 1.4m
+                // rail-side walk before the offset reaches its full width. Keep
+                // the opposite full sidewalk and every perpendicular crossing;
+                // start the inner footway where the measured reservation opens.
+                if(Cell==new Vector2Int(-2,-4))
+                    positive.Add((0,StadiumPathDistance(path,-239f)));
+            }
             positive.AddRange(geom);negative.AddRange(geom);positive.Sort((a,b)=>a.start.CompareTo(b.start));negative.Sort((a,b)=>a.start.CompareTo(b.start));
             geom.Sort((a,b)=>a.start.CompareTo(b.start));painted.Sort((a,b)=>a.start.CompareTo(b.start));
-            float half=road.Width*.5f;Strip(asphalt,path,half,.075f);
-            foreach(var span in OpenSpans(path,positive))Strip(walks,span,.7f,.035f,half+.7f);
-            foreach(var span in OpenSpans(path,negative))Strip(walks,span,.7f,.035f,-half-.7f);
-            foreach(var span in OpenSpans(path,painted))Strip(lines,span,.055f,.09f);
+            Vector3[] Aligned(Vector3[] span)=>stadium?StadiumShifted(span):span;
+            float half=road.Width*.5f;Strip(asphalt,stadium?road.alignedRoute:path,half,.075f);
+            foreach(var span in OpenSpans(path,positive))Strip(walks,Aligned(span),.7f,.035f,half+.7f);
+            foreach(var span in OpenSpans(path,negative))Strip(walks,Aligned(span),.7f,.035f,-half-.7f);
+            foreach(var span in OpenSpans(path,painted))Strip(lines,Aligned(span),.055f,.09f);
             Route10LeninaStopBars(road,lines);
             return true;
         }
@@ -1009,6 +1082,64 @@ namespace Panos.City
             if(!Has(road,1155.029f,3499.411f)||!Has(other,1157.957f,3499.845f))return;
             Vector3 P(Vector2 p)=>new(p.x-Cell.x*CityData.CellSize,.075f,p.y-Cell.y*CityData.CellSize);
             for(int i=1;i<route10GaugeInfill.Length-1;i++)asphalt.Triangle(P(route10GaugeInfill[0]),P(route10GaugeInfill[i]),P(route10GaugeInfill[i+1]),true);
+        }
+        // Actual native gauge rays identified two tiny missing asphalt regions after straightening
+        // the embedded tracks. Repair the unchanged source road geometry, not the rails or their
+        // crossing masks: a butt-end wedge between two matching carriageways and a smooth 30 cm
+        // edge flare across the narrow southern service-road crossing.
+        private void Route10CrossingEndRepairs(Road road,MeshBuffer asphalt)
+        {
+            if(road.Profile!=null||road.Points.Length<2||LogovoeEdited(road.Id))return;
+            var origin=CityData.Origin(Cell);
+            Vector3 Local(float x,float z)=>new Vector3(x,0,z)-origin;
+            Vector3 North(Vector3 d)=>new Vector3(d.z,0,-d.x).normalized;
+            bool Match(Vector3 a,Vector3 b)=>(a-b).sqrMagnitude<.015f;
+            if(Cell==new Vector2Int(-2,-4)&&road.Id=="1603400483840"&&Mathf.Abs(road.Width-8f)<.04f)
+            {
+                var other=Roads.Find(r=>r.Id=="840976343040");
+                if(other==null||other.Profile!=null||other.Points.Length<2||LogovoeEdited(other.Id)||Mathf.Abs(other.Width-8f)>.04f)return;
+                var v=road.Points[^1];
+                if(!Match(v,Local(-1977.326f,-4019.988f))||!Match(other.Points[0],v))return;
+                var a=(v-road.Points[^2]).normalized;var b=(other.Points[1]-v).normalized;
+                if(Vector3.Dot(a,new Vector3(-.93845f,0,.34541f))<.998f||Vector3.Dot(b,new Vector3(-.94805f,0,.31813f))<.998f)return;
+                // The two un-mitered strip ends leave a narrow uncovered triangle;
+                // the two edge points are taken directly from their native normals.
+                var y=Vector3.up*.076f;
+                asphalt.Triangle(v+y,v+North(a)*road.Width*.5f-a*.035f+y,
+                    v+North(b)*other.Width*.5f+b*.035f+y,true);
+                return;
+            }
+            if(Cell!=new Vector2Int(-3,-5)||road.Id!="250121772032"||Mathf.Abs(road.Width-3.5f)>.04f)return;
+            var path=road.Points;
+            for(int i=1;i<path.Length;i++)
+            {
+                var a=path[i-1];var b=path[i];
+                if(!Match(a,Local(-2798.952f,-4521.473f))||!Match(b,Local(-2807.116f,-4521.150f)))continue;
+                // Compute exactly the same endpoint miter as Strip(), on the south side.
+                Vector3 Side(Vector3 u,Vector3 v)=>new Vector3(u.z-v.z,0,v.x-u.x).normalized;
+                Vector3 Miter(int j)
+                {
+                    var prev=Side(path[Mathf.Max(0,j-1)],path[j]);var next=Side(path[j],path[Mathf.Min(path.Length-1,j+1)]);
+                    var n=(prev+next).normalized;
+                    return n/Mathf.Max(.45f,Mathf.Max(Vector3.Dot(n,prev),Vector3.Dot(n,next)));
+                }
+                var side=Side(a,b);if(side.z>-.95f)return;
+                var e0=a+Miter(i-1)*road.Width*.5f;var e1=b+Miter(i)*road.Width*.5f;
+                float len=Vector3.Distance(a,b);if(len<7.9f||len>8.5f)return;
+                int count=Mathf.CeilToInt(len/.35f);
+                Vector3 Edge(float t,bool outer)
+                {
+                    float s=t*len;float flare=.30f*Mathf.SmoothStep(0,1,Mathf.Clamp01(s/1.5f))
+                        *Mathf.SmoothStep(0,1,Mathf.Clamp01((len-s)/1.5f));
+                    return Vector3.Lerp(e0,e1,t)+side*(outer?flare:-.025f)+Vector3.up*.076f;
+                }
+                for(int j=0;j<count;j++)
+                {
+                    float u=(float)j/count,v=(float)(j+1)/count;
+                    asphalt.Quad(Edge(u,false),Edge(u,true),Edge(v,true),Edge(v,false),true);
+                }
+                return;
+            }
         }
         // Two independently measured curb hits on a cross-tile Logovoe junction. Leave every other authored segment untouched.
         private void Route10LegacyGaugeGap(Road road,Vector3[] path,List<(float start,float end)> gaps)
