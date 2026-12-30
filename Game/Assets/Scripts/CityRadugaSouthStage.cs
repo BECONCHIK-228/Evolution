@@ -208,7 +208,7 @@ namespace Panos.City
                     if(isVerge)label="Ручное покрытие";
                     var obj=new GameObject(label){hideFlags=HideFlags.DontSave|HideFlags.NotEditable};
                     obj.transform.SetParent(parent,false);
-                    obj.AddComponent<MeshFilter>().sharedMesh=mesh;
+                    AttachStageMesh(obj,mesh,p);
                     var renderer=obj.AddComponent<MeshRenderer>();
                     var (index,color)=StageMaterial(p.material);
                     renderer.sharedMaterial=palette[index];

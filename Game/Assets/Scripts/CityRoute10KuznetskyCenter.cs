@@ -12,9 +12,21 @@ namespace Panos.City
         private static readonly Vector2 KuzCenterForward=new Vector2(.463f,.886f).normalized;
         private static readonly Vector2 KuzCenterRight=new(KuzCenterForward.y,-KuzCenterForward.x);
         private static readonly Vector3[] KuzCenterKnots={
-            new(0,0,0),new(35,-2.61f,0),new(47,-1.47f,.095f),
-            new(58,-.55f,.055f),new(70,-.16f,.018f),new(84,0,0)
+            // Feather before the stop as well, so the two sides no longer
+            // turn back on themselves while catching the hand-authored tracks.
+            new(-22,0,0), new(0,-.240f,0), new(14,-1.060f,-.113f),
+            new(24,-2.180f,-.094f), new(31,-2.527f,-.011f),
+            new(35,-2.491f,.029f), new(47,-1.604f,.088f),
+            new(58,-.674f,.073f), new(78,-.007f,.0055f), new(90,0,0)
         };
+        // Local inward shoulder changes on the empty reservation only. The
+        // western mast at s198 limits the first reach to .72m; all station
+        // landings and intersection throats remain at their native coordinates.
+        static float KuzMedianNarrow(float s)
+        {
+            static float Ramp(float a,float b,float x)=>Mathf.SmoothStep(0,1,(x-a)/(b-a));
+            return (.72f*Ramp(68,112,s)+1.62f*Ramp(200,254,s))*Ramp(350,286,s);
+        }
         private static float KuzCenterShift(float s)
         {
             for(int i=1;i<KuzCenterKnots.Length;i++)
@@ -56,21 +68,24 @@ namespace Panos.City
                 pair[i]=r;
             }
             float Station(Vector3 p)=>Vector2.Dot(Flat(p)-KuzCenterOrigin,KuzCenterForward);
-            Vector3 Warp(Vector3 p)
+            Vector3 Warp(Vector3 p,float sign)
             {
-                float offset=KuzCenterShift(Station(p));
+                float st=Station(p),offset=KuzCenterShift(st)+sign*KuzMedianNarrow(st);
                 p.x+=KuzCenterRight.x*offset;p.z+=KuzCenterRight.y*offset;return p;
             }
             foreach(var r in pair)
             {
-                var result=new List<Vector3>(r.Points.Length+90);
+                // Stored order is west (against station) then east (along station).
+                // Inner symmetric movement preserves three real 3.25m lanes.
+                float sign=r==pair[0]?1f:-1f;
+                var result=new List<Vector3>(r.Points.Length+160);
                 for(int i=1;i<r.Points.Length;i++)
                 {
                     var a=r.Points[i-1];var b=r.Points[i];
                     float s=Station(a),t=Station(b);
-                    if(Mathf.Max(s,t)<=0||Mathf.Min(s,t)>=84){result.Add(a);continue;}
-                    int n=Mathf.Max(1,Mathf.CeilToInt(Vector3.Distance(a,b)/1.20f));
-                    for(int j=0;j<n;j++)result.Add(Warp(Vector3.Lerp(a,b,(float)j/n)));
+                    if(Mathf.Max(s,t)<=-22||Mathf.Min(s,t)>=350){result.Add(a);continue;}
+                    int n=Mathf.Max(1,Mathf.CeilToInt(Vector3.Distance(a,b)/(Mathf.Min(s,t)<84?1.20f:2.5f)));
+                    for(int j=0;j<n;j++)result.Add(Warp(Vector3.Lerp(a,b,(float)j/n),sign));
                 }
                 result.Add(r.Points[^1]);r.Points=result.ToArray();
             }

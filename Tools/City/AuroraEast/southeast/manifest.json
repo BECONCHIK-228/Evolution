@@ -1,0 +1,136 @@
+{
+  "buildings": [
+    {
+      "id": "89918306304",
+      "key": "107",
+      "address": "Кемерово, проспект Шахтёров, 107",
+      "fbx": "models/Shakhterov107.fbx",
+      "blend": "models/Shakhterov107.blend",
+      "lod0": "LOD0",
+      "lod1": "LOD1",
+      "collider": "COL_Shell",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "yaw": 0,
+      "worldOffset": [
+        0,
+        0,
+        0
+      ],
+      "originalPivotXZ": [
+        1102.3815231323242,
+        2301.7803344726562
+      ],
+      "qa": "qa/Shakhterov107.json",
+      "sha256": "6f5513ba576bdabecebdd3a36f4f0c39aff62c72a51c4d572f1809791dd16587",
+      "heightVisualM": 8.575,
+      "roofMaxYLocalM": 8.52,
+      "lowestYLocalM": -0.055,
+      "colliderRoofMaxYLocalM": 7.1
+    },
+    {
+      "id": "89918236672",
+      "key": "107A",
+      "address": "Кемерово, проспект Шахтёров, 107А",
+      "fbx": "models/Shakhterov107A.fbx",
+      "blend": "models/Shakhterov107A.blend",
+      "lod0": "LOD0",
+      "lod1": "LOD1",
+      "collider": "COL_Shell",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "yaw": 0,
+      "worldOffset": [
+        0,
+        0,
+        0
+      ],
+      "originalPivotXZ": [
+        1054.1757278442383,
+        2326.7327270507812
+      ],
+      "qa": "qa/Shakhterov107A.json",
+      "sha256": "695bd246eb46dfd62202a67456d589989584be2cfb8036daf40a0349609accbd",
+      "heightVisualM": 31.285,
+      "roofMaxYLocalM": 31.23,
+      "lowestYLocalM": -0.055,
+      "colliderRoofMaxYLocalM": 29.94
+    },
+    {
+      "id": "89918305280",
+      "key": "109",
+      "address": "Кемерово, проспект Шахтёров, 109",
+      "fbx": "models/Shakhterov109.fbx",
+      "blend": "models/Shakhterov109.blend",
+      "lod0": "LOD0",
+      "lod1": "LOD1",
+      "collider": "COL_Shell",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "yaw": 0,
+      "worldOffset": [
+        0,
+        0,
+        0
+      ],
+      "originalPivotXZ": [
+        1104.4745407104492,
+        2354.7463989257812
+      ],
+      "qa": "qa/Shakhterov109.json",
+      "sha256": "6fc9121b7e9a1e4e075784f25662fc37fa165dbc3732cfe5f24c184099b32d5d",
+      "heightVisualM": 45.815,
+      "roofMaxYLocalM": 45.76,
+      "lowestYLocalM": -0.055,
+      "colliderRoofMaxYLocalM": 44.33
+    },
+    {
+      "id": "259362342912",
+      "key": "111",
+      "address": "Кемерово, проспект Шахтёров, 111",
+      "fbx": "models/Shakhterov111.fbx",
+      "blend": "models/Shakhterov111.blend",
+      "lod0": "LOD0",
+      "lod1": "LOD1",
+      "collider": "COL_Shell",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "yaw": 0,
+      "worldOffset": [
+        0,
+        0,
+        0
+      ],
+      "originalPivotXZ": [
+        1128.9457702636719,
+        2411.3748779296875
+      ],
+      "qa": "qa/Shakhterov111.json",
+      "sha256": "e0864635e600689f427a57258ab4873bde444bd146b345e86c72a3dcb0a8a89d",
+      "heightVisualM": 10.64,
+      "roofMaxYLocalM": 10.585,
+      "lowestYLocalM": -0.055,
+      "colliderRoofMaxYLocalM": 10.55
+    }
+  ],
+  "sharedTexture": "models/AuroraSE_Facades.png",
+  "material": "AuroraSE_Facades",
+  "textureSettings": {
+    "sRGB": true,
+    "mipMaps": true,
+    "maxSize": 2048
+  },
+  "physics": "Static nonconvex COL_Shell as MeshCollider; no renderer; dry steps/sloping entries. LOD1 should not be active alongside LOD0. Keep standard Kemerovo negative X handedness by base-pivot loader, no rotation/scale edits."
+}

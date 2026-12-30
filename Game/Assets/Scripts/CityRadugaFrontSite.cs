@@ -100,7 +100,7 @@ namespace Panos.City
                     bool soil=p.material=="Grass";bool road=p.material=="Road"&&p.road;
                     string label=soil?"Ручное покрытие":road?"Дорожное полотно":p.name;
                     var obj=new GameObject(label){hideFlags=HideFlags.DontSave|HideFlags.NotEditable};obj.transform.SetParent(root.transform,false);
-                    obj.AddComponent<MeshFilter>().sharedMesh=mesh;var renderer=obj.AddComponent<MeshRenderer>();
+                    AttachStageMesh(obj,mesh,p);var renderer=obj.AddComponent<MeshRenderer>();
                     var(index,color)=FrontMaterial(p.material);renderer.sharedMaterial=palette[index];
                     if(p.material=="Glass")renderer.sharedMaterial=MinersTransparentGlass(palette[index]);
                     var block=MaterialProperties(renderer.sharedMaterial);if(p.material!="LegacyWalk")block.SetColor("_BaseColor",color);

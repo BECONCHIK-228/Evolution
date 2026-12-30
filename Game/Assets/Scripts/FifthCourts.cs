@@ -237,13 +237,13 @@ namespace Panos.City
             Fence(386,860,386,917);
             Fence(232,777,235,893);
 
-            AddMesh("Дворовые дорожки",paved,materials[2],false,tint:new Color(.74f,.72f,.68f));
-            AddMesh("Парковочные карманы",bays,materials[3],false,tint:new Color(.52f,.51f,.50f));
-            AddMesh("Грунтовые дорожки",gravel,materials[2],false,tint:new Color(.66f,.55f,.42f));
-            AddMesh("Спортивный газон",lawn,materials[2],false,tint:new Color(.32f,.46f,.23f));
-            AddMesh("Песчаные площадки",sport,materials[2],false,tint:new Color(.73f,.57f,.43f));
-            AddMesh("Покрытие площадок",rubber,materials[3],false,tint:new Color(.43f,.27f,.26f));
-            AddMesh("Линии площадок",paint,materials[4],false,tint:new Color(.87f,.84f,.77f));
+            AddMesh("Дворовые дорожки",paved,materials[2],false,tint:new Color(.74f,.72f,.68f),groundLayer:CityGroundClearance.Layer.Walks);
+            AddMesh("Парковочные карманы",bays,materials[3],false,tint:new Color(.52f,.51f,.50f),groundLayer:CityGroundClearance.Layer.Roads);
+            AddMesh("Грунтовые дорожки",gravel,materials[2],false,tint:new Color(.66f,.55f,.42f),groundLayer:CityGroundClearance.Layer.Walks);
+            AddMesh("Спортивный газон",lawn,materials[2],false,tint:new Color(.32f,.46f,.23f),groundLayer:CityGroundClearance.Layer.Paint);
+            AddMesh("Песчаные площадки",sport,materials[2],false,tint:new Color(.73f,.57f,.43f),groundLayer:CityGroundClearance.Layer.Paint);
+            AddMesh("Покрытие площадок",rubber,materials[3],false,tint:new Color(.43f,.27f,.26f),groundLayer:CityGroundClearance.Layer.Paint);
+            AddMesh("Линии площадок",paint,materials[4],false,tint:new Color(.87f,.84f,.77f),groundLayer:CityGroundClearance.Layer.Markings);
             AddMesh("Ограда школы №24",steel,materials[4],collision,tint:new Color(.21f,.25f,.28f));
             AddMesh("Прутья ограды",pickets,materials[4],false,tint:new Color(.24f,.28f,.30f));
             AddMesh("Стойки ограды",enamel,materials[2],collision,tint:new Color(.87f,.85f,.79f));

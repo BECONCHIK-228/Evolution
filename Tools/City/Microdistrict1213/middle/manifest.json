@@ -6,7 +6,7 @@
       "address": "Кемерово, проспект Шахтёров, 72",
       "fbx": "models/Shakhterov72.fbx",
       "blend": "models/Shakhterov72.blend",
-      "unityAssetPath": "Assets/Models/Kemerovo/Middle12/Shakhterov72.fbx",
+      "unityAssetPath": "Assets/City/Buildings/Middle12/Shakhterov72.fbx",
       "lod0": "LOD0",
       "lod1": "LOD1",
       "collider": "COL_Shell",
@@ -26,8 +26,10 @@
         1198.192398071289,
         2182.6234130859375
       ],
-      "qa": "qa/Shakhterov72.json",
-      "sha256": "142dc75763b32694195b2cce46dac407ebd1a0d08139fd82b5e77fd575c67603"
+      "qa": "revision72/receipt.json",
+      "sha256": "1f1aec1a6c5af0d58b9a58843a4787860437371f70abc9f629b097c6f7272396",
+      "texture": "Assets/City/Buildings/Middle12/S72_Facade.png",
+      "material": "S72_Facade"
     },
     {
       "id": "89918265344",

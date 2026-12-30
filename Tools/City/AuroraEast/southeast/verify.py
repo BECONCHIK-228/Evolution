@@ -1,0 +1,2 @@
+from pathlib import Path
+R=Path(__file__).parent.parent;src=(Path.home()/'Evolution-Git/Tools/City/Microdistrict1213/middle/source/verify.py').read_text();directions={'107':(.96,.54,.42),'107A':(.86,.78,.42),'109':(.98,.70,.38),'111':(.89,.82,.59)};start=src.index('direction=Vector({');end=src.index('[key]).normalized()',start);src=src[:start]+'direction=Vector('+repr(directions)+src[end:];src=src.replace('M12_Middle_Facades','AuroraSE_Facades').replace('scene.cycles.samples=8','scene.cycles.samples=6');exec(src)

@@ -1,0 +1,321 @@
+{
+  "parts": [
+    {
+      "cx": 0,
+      "material": "Road",
+      "solid": true,
+      "vertices": 290,
+      "triangles": 260,
+      "areaM2": 4007.491,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "Walk",
+      "solid": true,
+      "vertices": 278,
+      "triangles": 258,
+      "areaM2": 836.788,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "CourtWalk",
+      "solid": true,
+      "vertices": 466,
+      "triangles": 454,
+      "areaM2": 766.994,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "Sand",
+      "solid": true,
+      "vertices": 126,
+      "triangles": 106,
+      "areaM2": 479.765,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "FineGravel",
+      "solid": true,
+      "vertices": 50,
+      "triangles": 44,
+      "areaM2": 558.21,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "PavedEntry",
+      "solid": true,
+      "vertices": 140,
+      "triangles": 112,
+      "areaM2": 153.216,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "Paint",
+      "solid": false,
+      "vertices": 160,
+      "triangles": 80,
+      "areaM2": 14.188,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "Curb",
+      "solid": true,
+      "vertices": 168,
+      "triangles": 252,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "MetalGarden",
+      "solid": false,
+      "vertices": 8792,
+      "triangles": 13188,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "PhysicsOnly",
+      "solid": true,
+      "vertices": 232,
+      "triangles": 348,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "MetalOlive",
+      "solid": false,
+      "vertices": 176,
+      "triangles": 264,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "Deck",
+      "solid": false,
+      "vertices": 16,
+      "triangles": 24,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "GardenTimber",
+      "solid": false,
+      "vertices": 112,
+      "triangles": 168,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "BenchWood",
+      "solid": false,
+      "vertices": 72,
+      "triangles": 108,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "CherryRoof",
+      "solid": false,
+      "vertices": 12,
+      "triangles": 12,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 0,
+      "material": "BenchMetal",
+      "solid": false,
+      "vertices": 32,
+      "triangles": 48,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "Road",
+      "solid": true,
+      "vertices": 885,
+      "triangles": 833,
+      "areaM2": 14934.887,
+      "tiny": 1
+    },
+    {
+      "cx": 1,
+      "material": "Walk",
+      "solid": true,
+      "vertices": 1376,
+      "triangles": 1298,
+      "areaM2": 3709.528,
+      "tiny": 1
+    },
+    {
+      "cx": 1,
+      "material": "CourtWalk",
+      "solid": true,
+      "vertices": 186,
+      "triangles": 178,
+      "areaM2": 254.694,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "Sand",
+      "solid": true,
+      "vertices": 73,
+      "triangles": 59,
+      "areaM2": 403.265,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "FineGravel",
+      "solid": true,
+      "vertices": 10,
+      "triangles": 8,
+      "areaM2": 126.303,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "RubberDark",
+      "solid": true,
+      "vertices": 11,
+      "triangles": 9,
+      "areaM2": 1277.474,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "PavedEntry",
+      "solid": true,
+      "vertices": 287,
+      "triangles": 237,
+      "areaM2": 324.756,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "Paint",
+      "solid": false,
+      "vertices": 466,
+      "triangles": 264,
+      "areaM2": 30.415,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "Curb",
+      "solid": true,
+      "vertices": 248,
+      "triangles": 372,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "MetalGarden",
+      "solid": false,
+      "vertices": 2720,
+      "triangles": 4080,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "PhysicsOnly",
+      "solid": true,
+      "vertices": 384,
+      "triangles": 576,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "MetalOlive",
+      "solid": false,
+      "vertices": 8616,
+      "triangles": 12924,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "Deck",
+      "solid": false,
+      "vertices": 16,
+      "triangles": 24,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "GardenTimber",
+      "solid": false,
+      "vertices": 112,
+      "triangles": 168,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "BenchWood",
+      "solid": false,
+      "vertices": 408,
+      "triangles": 612,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "CherryRoof",
+      "solid": false,
+      "vertices": 12,
+      "triangles": 12,
+      "areaM2": 0,
+      "tiny": 0
+    },
+    {
+      "cx": 1,
+      "material": "BenchMetal",
+      "solid": false,
+      "vertices": 224,
+      "triangles": 336,
+      "areaM2": 0,
+      "tiny": 0
+    }
+  ],
+  "sums": {
+    "Road": 18942.377,
+    "Walk": 4546.316,
+    "CourtWalk": 1021.688,
+    "Sand": 883.03,
+    "FineGravel": 684.513,
+    "PavedEntry": 477.972,
+    "Paint": 44.603,
+    "RubberDark": 1277.474
+  },
+  "files": {
+    "AuroraEastSite_0_2.bytes": "144869357ebe9387ef48c202bf41edb7ed0e2af13623877bf96c86c4c3004c6d",
+    "AuroraEastSite_1_2.bytes": "09e91f971cb1032f2990e713e53b6443895bc6d61ec330648cf90df7091745cb"
+  },
+  "plants": {
+    "Park4K_Leafy": 32,
+    "Park4K_LeafyWide": 61,
+    "Park4K_Shrub": 30
+  },
+  "triangles": 37716
+}

@@ -60,7 +60,7 @@ namespace Panos.City {
           mesh.vertices=p.vertices;mesh.uv=p.uv;mesh.triangles=p.triangles;mesh.RecalculateBounds();if(!phys)mesh.RecalculateNormals();
           var o=new GameObject(p.name){hideFlags=HideFlags.DontSave|HideFlags.NotEditable};o.transform.SetParent(root.transform,false);
           if(!phys) {
-            o.AddComponent<MeshFilter>().sharedMesh=mesh;var ren=o.AddComponent<MeshRenderer>();
+            AttachStageMesh(o,mesh,p);var ren=o.AddComponent<MeshRenderer>();
             if(p.material=="MeshWire"){ren.sharedMaterial=wire;ren.shadowCastingMode=ShadowCastingMode.Off;}
             else if((p.material=="Walk" && approvedWalk)||(p.material=="CourtWalk" && approvedCourt)||(p.material=="Entry" && approvedEntry))
             {

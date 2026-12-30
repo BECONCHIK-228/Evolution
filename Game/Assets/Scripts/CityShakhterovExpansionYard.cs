@@ -106,7 +106,7 @@ namespace Panos.City
                     mesh.vertices=p.vertices;mesh.uv=p.uv;mesh.triangles=p.triangles;mesh.RecalculateNormals();mesh.RecalculateBounds();
                     bool soil=p.material=="Grass"||p.material=="GrassWorn",road=p.road&&p.material=="Road";
                     var obj=new GameObject(soil?"Ручное покрытие":road?"Дорожное полотно":p.name){hideFlags=HideFlags.DontSave|HideFlags.NotEditable};obj.transform.SetParent(root.transform,false);
-                    obj.AddComponent<MeshFilter>().sharedMesh=mesh;var renderer=obj.AddComponent<MeshRenderer>();var(index,color)=ExpansionYardMaterial(p.material);renderer.sharedMaterial=palette[index];
+                    AttachStageMesh(obj,mesh,p);var renderer=obj.AddComponent<MeshRenderer>();var(index,color)=ExpansionYardMaterial(p.material);renderer.sharedMaterial=palette[index];
                     var block=MaterialProperties(renderer.sharedMaterial);block.SetColor("_BaseColor",color);
                     if(p.material=="Pavers"||p.material=="RetailPavers"){block.SetTexture("_BaseMap",pavers);block.SetVector("_BaseMap_ST",new Vector4(1,1,0,0));}
                     CityStageMaterialCache.Apply(root, renderer, block, palette);if(p.material=="Paint")renderer.shadowCastingMode=ShadowCastingMode.Off;

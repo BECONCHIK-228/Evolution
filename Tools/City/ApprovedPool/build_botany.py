@@ -23,6 +23,19 @@ src=partcode.read_text();boundary='# Plant only mapped park lawns, not private a
 assert src.count(boundary)==1
 exec(compile(src.split(boundary)[0],str(partcode),'exec'))
 settings=[('Park4K_PineYoung',pine_tree,4.0,1.53,560107),('Park4K_PineTall',pine_tree,6.1,1.92,560108),('Park4K_Leafy',leafy_tree,4.5,1.72,560109),('Park4K_LeafyWide',leafy_tree,5.0,2.0,560110),('Park4K_Shrub',shrub,.82,.69,560111),('Park4K_Hedge',shrub,.54,.67,560112)]
+import sys
+yard='--yard-variants' in sys.argv
+if yard:
+    settings=[
+        ('Park4K_PineSlim',pine_tree,5.1,1.24,60101),
+        ('Park4K_PineBroad',pine_tree,5.6,2.13,60102),
+        ('Park4K_PineSmall',pine_tree,2.8,1.05,60103),
+        ('Park4K_LeafyHigh',leafy_tree,6.4,2.12,60104),
+        ('Park4K_LeafySmall',leafy_tree,3.2,1.21,60105),
+        ('Park4K_LeafyRound',leafy_tree,4.2,2.22,60106),
+        ('Park4K_ShrubWide',shrub,.74,1.07,60107),
+        ('Park4K_ShrubTall',shrub,1.44,.88,60108),
+        ('Park4K_ShrubLow',shrub,.45,.51,60109)]
 receipt={}
 for name,fn,height,radius,seed in settings:
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
@@ -52,4 +65,4 @@ for name,fn,height,radius,seed in settings:
     bpy.ops.export_scene.fbx(filepath=str(out/(name+'.fbx')),use_selection=True,object_types={'MESH'},axis_forward='-Z',axis_up='Y',bake_anim=False,apply_unit_scale=True,apply_scale_options='FBX_SCALE_UNITS',bake_space_transform=False,mesh_smooth_type='OFF',embed_textures=False,add_leaf_bones=False)
     receipt[name]={'height':height,'radius':radius,'seed':seed,'parts':parts}
 print(json.dumps(receipt,indent=2))
-(root/'Tools/City/ApprovedPool/botany-inventory.json').write_text(json.dumps(receipt,indent=2)+'\n')
+(root/'Tools/City/ApprovedPool'/('yard-inventory.json' if yard else 'botany-inventory.json')).write_text(json.dumps(receipt,indent=2)+'\n')

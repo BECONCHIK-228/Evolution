@@ -31,6 +31,7 @@ namespace Panos.City
             foreach (var renderer in site.GetComponentsInChildren<MeshRenderer>())
             {
                 var slots = renderer.sharedMaterials;
+                if(renderer.name is "Surface" or "Kerbs" or "Paint") RegisterSiteGround(renderer,slots);
                 var names = System.Array.ConvertAll(slots, m => m.name);
                 for (int i = 0; i < slots.Length; ++i)
                     slots[i] = names[i] switch

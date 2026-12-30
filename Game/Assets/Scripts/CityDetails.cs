@@ -39,6 +39,7 @@ namespace Panos.City
             Props[prop.id] = root;
             root.localRotation = prop.Rotation;
             root.localScale = prop.Size;
+            CityRoadSurfaceMaterials.ScaleKitSurface(root,prop);
             CityFinish.ApplyModel(root, prop.finishes);
             if (!string.IsNullOrEmpty(prop.caption))
             {
@@ -110,6 +111,10 @@ namespace Panos.City
             // including deliberately non-solid paint and overhead wires.
             if (CityRoadKit.IsProp(kind) && string.IsNullOrEmpty(variant))
             {
+                var layer=CityRoadKit.SurfaceLayer(kind);
+                if(layer!=0&&groundClearProtectedMeshes!=null)
+                    foreach(var part in visual.GetComponentsInChildren<MeshFilter>())
+                        RegisterGround(part,part.name.StartsWith("Разметка",System.StringComparison.Ordinal)?CityGroundClearance.Layer.Markings:layer);
                 if (CityRoadKit.IsDeck(kind))
                     visual.transform.localPosition += Vector3.up * .08f;
                 else if (kind is "RoadKit/Gutter" or "RoadKit/RailGroove")
@@ -121,6 +126,8 @@ namespace Panos.City
             // Do not add a competing LODGroup, re-align their pivot or create a crown collider.
             if (string.IsNullOrEmpty(variant) && CityApprovedPool.TryEntry(kind,out var approved))
             {
+                if (approved.Step>0 && visual.TryGetComponent<MeshFilter>(out var slab))
+                    RegisterGround(slab,CityGroundClearance.Layer.Walks);
                 if (approved.Plant)
                 {
                     // In game shrubs do not block movement. In Edit mode preserve picking.
@@ -770,6 +777,7 @@ namespace Panos.City
         }
         private bool Route10Continuation(Road a,Road b,Vector3 position)
         {
+            if(BridgeSouthContinuation(a,b,position))return true;
             foreach(var j in route10Joins)
             {
                 if (Cell!=j.cell || (new Vector2(position.x+Cell.x*CityData.CellSize,position.z+Cell.y*CityData.CellSize)-j.xz).sqrMagnitude>.015f) continue;

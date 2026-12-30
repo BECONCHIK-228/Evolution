@@ -208,7 +208,7 @@ namespace Panos.City
                     bool soil=p.material=="Turf",road=p.road&&p.material=="Road";
                     string label=soil?"Ручное покрытие":road?"Дорожное полотно":p.material=="Curb"?"Бордюры":p.material=="Pavers"?"Тротуары и дорожки":p.material=="A91Connector"?"Тротуары · локальные подходы 91":p.material=="Paint"?"Разметка":p.name;
                     var go=new GameObject(label){hideFlags=HideFlags.DontSave|HideFlags.NotEditable};go.transform.SetParent(root.transform,false);
-                    go.AddComponent<MeshFilter>().sharedMesh=mesh;var renderer=go.AddComponent<MeshRenderer>();var(index,color)=AuroraMaterial(p.material);renderer.sharedMaterial=palette[index];
+                    AttachStageMesh(go,mesh,p);var renderer=go.AddComponent<MeshRenderer>();var(index,color)=AuroraMaterial(p.material);renderer.sharedMaterial=palette[index];
                     var block=MaterialProperties(renderer.sharedMaterial);if(p.material!="A91Connector")block.SetColor("_BaseColor",color);
                     if(p.material=="Turf"){block.SetTexture("_BaseMap",turf);block.SetVector("_BaseMap_ST",new Vector4(1,1,0,0));block.SetFloat("_Smoothness",.05f);}
                     if(p.material=="Pavers"){block.SetTexture("_BaseMap",pavers);block.SetVector("_BaseMap_ST",new Vector4(1,1,0,0));}

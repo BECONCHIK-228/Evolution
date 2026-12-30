@@ -25,6 +25,7 @@ namespace Panos.City
             foreach (var renderer in site.GetComponentsInChildren<MeshRenderer>())
             {
                 var slots = renderer.sharedMaterials;
+                if(renderer.name is "Yard5864_Kerbs" or "Yard5864_Paving") RegisterSiteGround(renderer,slots);
                 for (int i = 0; i < slots.Length; ++i)
                 {
                     var mat = slots[i];

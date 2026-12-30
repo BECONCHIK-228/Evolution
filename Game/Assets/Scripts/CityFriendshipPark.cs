@@ -133,6 +133,7 @@ namespace Panos.City
                         lod[key]=(old.hi,renderer);
                     }
                 }
+                RegisterParkGround(site);
                 if(surfaceCount!=1 || collisionCount<5 || lod.Count<10 || lod.Values.Any(x=>!x.hi || !x.lo))
                     throw new InvalidOperationException("Не хватает проверенных физических или растительных секций.");
                 foreach(var pair in lod)
