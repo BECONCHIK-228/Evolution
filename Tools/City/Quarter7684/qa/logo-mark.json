@@ -1,0 +1,39 @@
+{
+  "address": "Шахтёров, 76",
+  "description": "Рукописная монограмма «Ра» на центре объёмного фирменного солнышка; фото сверено по галерее магазина.",
+  "beforeFBX": "db38210088890fe5779435052410b73e954fefc08c56c92431ebb29198ecd148",
+  "installedFBX": "161058aa018f8d46287ae30d0e265aca1a6a1ec4e6cb01b3a2c8ef95d59e6228",
+  "source": "cb26cef68a32b7e03a88fd90b32da99a2bf75f8ac5d43defbfbee3aad5436ea4",
+  "unity": "6000.3.31f1",
+  "renderer": "Metal on Mac",
+  "meshFingerprintsBefore": [
+    "Shakhterov76West_Collision|9d58ec21ccc5047d9b88596f1fe71a38|-7288580654759974778|192|96|1|08ebb662e834605d63da29e8e81d355b81f37f8cc9147b7d4300308cffae8be7",
+    "Shakhterov76West_LOD0|9d58ec21ccc5047d9b88596f1fe71a38|3323222511455009107|22152|11882|1|889a1dd644122914ef1855f26e58ba880dbf6e98de29b28467ab3d5310e90b96",
+    "Shakhterov76West_LOD1|9d58ec21ccc5047d9b88596f1fe71a38|3373135142801733564|7012|3506|1|94f639643a9a33cd6dbae0157e5f75ceae9b9a3af89aa3ee8698374ef13b8fd6"
+  ],
+  "meshFingerprintsAfter": [
+    "Shakhterov76West_Collision|9d58ec21ccc5047d9b88596f1fe71a38|-7288580654759974778|192|96|1|08ebb662e834605d63da29e8e81d355b81f37f8cc9147b7d4300308cffae8be7",
+    "Shakhterov76West_LOD0|9d58ec21ccc5047d9b88596f1fe71a38|3323222511455009107|22206|11994|1|bf1c16bea2c49f329c05d0bb99eab6fb084419d6244e4d84edc55f8a3afac04b",
+    "Shakhterov76West_LOD1|9d58ec21ccc5047d9b88596f1fe71a38|3373135142801733564|7012|3506|1|94f639643a9a33cd6dbae0157e5f75ceae9b9a3af89aa3ee8698374ef13b8fd6"
+  ],
+  "scope": "Near graphic only; all imported collision/index bytes, LOD1 bytes, material, texture, prior model scale and GUID/local file references unchanged.",
+  "validation": "Native 8 buildings, 213 construction/entry checks, 162 garage probes. No additional bridge/tram changes. The previous gameplay runs were not repeated solely for the sign.",
+  "performanceInventoryIncrement": {
+    "raduga-r2.total.residentTriangles": 112,
+    "raduga-r2.total.nearTriangles": 112,
+    "raduga-r2.buildings.residentTriangles": 112,
+    "raduga-r2.buildings.nearTriangles": 112,
+    "raduga-r2.buildings.nearVertices": 54,
+    "park-r1.total.residentTriangles": 112,
+    "park-r1.total.nearTriangles": 112,
+    "park-r1.buildings.residentTriangles": 112,
+    "park-r1.buildings.nearTriangles": 112,
+    "park-r1.buildings.nearVertices": 54
+  },
+  "screenCaptures": [
+    "76-sun-close.png",
+    "76-retail-signs.png",
+    "76-hall-facade.png"
+  ],
+  "measurements": "User-visible test copy matches installed file hash; Unity editor for live project was not opened automatically."
+}

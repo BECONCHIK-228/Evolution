@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "unity": "6000.3.31f1, native Mac, isolated tested checkout",
+  "scope": "Cell(1,2), 13 exact-ID existing KMC structures; 12 addresses + separate existing Mag annex",
+  "menuDispatched": true,
+  "buildings": 13,
+  "entries": 38,
+  "nativeProbes": 330,
+  "nativeGeometryRays": 0,
+  "oldRoadWitnesses": 4470,
+  "sourceRoadAxes": 128,
+  "unchangedManualProps": 4,
+  "approvedPlants": 51,
+  "sharedBranchAtlas": "4096x2048 original FriendshipPark, no new foliage texture",
+  "sourceCellCount": 924,
+  "sixOldStarts": "PASS",
+  "routeBeforeCosmeticRefinement": {
+    "Run": true,
+    "RunNativeCounter": true,
+    "CheckGameplayOnly": true
+  },
+  "lastChanges": "R1.3 local surroundings and №27 geometry certified; final retail texture replaces only non-collidable grout geometry; physical probes and visual final rechecked",
+  "bridgeAndTramInventoryDelta": 0,
+  "inventoryLocalDelta": {
+    "residentTriangles": 387329,
+    "nearTriangles": 354131,
+    "farTriangles": 99179,
+    "uniqueMaterials": 6,
+    "materialSlots": 292,
+    "meshColliders": 34,
+    "textureImporterCount": 2
+  },
+  "benchmark": {
+    "samples": "12 per series; nearest-rank p95 is maximum sample",
+    "scope": "native Mac editor one streamed cell; main CPU+wall and managed bytes only if sentinel passes (null means no reliable Mono measurement), no FPS/GPU/RSS",
+    "series": {
+      "A1": {
+        "medianMs": 172.11,
+        "p95Ms": 262.3321,
+        "mainThreadAllocatedMedianBytes": null,
+        "mainThreadAllocatedP95Bytes": null,
+        "n": 12
+      },
+      "B1": {
+        "medianMs": 187.59,
+        "p95Ms": 235.3146,
+        "mainThreadAllocatedMedianBytes": null,
+        "mainThreadAllocatedP95Bytes": null,
+        "n": 12
+      },
+      "B2": {
+        "medianMs": 181.45,
+        "p95Ms": 305.6255,
+        "mainThreadAllocatedMedianBytes": null,
+        "mainThreadAllocatedP95Bytes": null,
+        "n": 12
+      },
+      "A2": {
+        "medianMs": 174.82,
+        "p95Ms": 184.3708,
+        "mainThreadAllocatedMedianBytes": null,
+        "mainThreadAllocatedP95Bytes": null,
+        "n": 12
+      }
+    },
+    "finalCosmeticCandidateB3": {
+      "medianMs": 184.32,
+      "p95Ms": 242.6,
+      "mainThreadAllocatedMedianBytes": null,
+      "n": 12,
+      "note": "Only renderer-only grout replaced by mipmapped square texture, 21 physical meshes unchanged; quick candidate against original R1.3 paired A/B."
+    }
+  },
+  "review": "Independent native reference comparison accepted after storefront plazas, detached courtyard equipment and north facade №27 corrections. Retail grout final texture rechecked.",
+  "yardRuntimeSHA256": {
+    "Game/Assets/Resources/Kemerovo/SilverBorRetailSquarePavers.png": "cb3ec5f0898e46cdc1c0ddde47df3a1d75318d7076f7581aa018a0d3dbe6f1ec",
+    "Game/Assets/Resources/Kemerovo/SilverBorRetailSquarePavers.png.meta": "ec25751943c1c0576ed0bb7fa204ba16f12bab53d17020f64f3b869e829ce7ca",
+    "Game/Assets/Resources/Kemerovo/SilverBorYard.bytes.meta": "c26d4b5f6495b1a59297dbd79f84931e33d80a950802758e955aed7dd4316ab5",
+    "Game/Assets/Resources/Kemerovo/SilverBorYard.bytes": "c057b3e07f898b41d1a4e2325239f0585df3102f8f7972707e198d0935f2e590",
+    "Game/Assets/Scripts/CitySilverBorYard.cs.meta": "1bb91f940d0ae1e1b38ebac3b553dd72a2a37202d734578132df8454da3a5978",
+    "Game/Assets/Scripts/CitySilverBorYard.cs": "dc63c5ad65d9f7bf066e175e368f185c555b5280309c31aaa05e1eebb24bb0ce"
+  },
+  "views": {
+    "01-full-territory.png": "109e0cef4bf8dd6cefa121fe4dca6a580a5825e05d3ad00d91a9253ab00a0e2b",
+    "02-west-courtyards.png": "d65b6d0179831e28554137ed0b541a1c476bccef20e5d6782f21e2a2ba24b519",
+    "03-east-towers.png": "12fab7ef056143ba01b3613c2685c9b2c9430ac5614494931166974a3d7cbc79",
+    "04-central-courts.png": "d35d442838c6d789b253457b84cf1c3a9f99264a98d94852f73c501f026ae170",
+    "05-kindergarten.png": "ab1b5987ca397c5fd9744e5174c8ae78609daefd38d34238be5d8366e3d17ff2",
+    "06-24k4-5.png": "3339cbcfe3a6ef498703967583015820d4de1973dcb409f3d9a0230edea5d637",
+    "B24к1.png": "b64f67f0cfe8bb002277eb2acab2f2b6afdd5664631e684c141d9d8491803ef9",
+    "B24к2.png": "909f7a061e236ac819f8ff10c76e313c55ee0d8bc133d743e4c9405874889324",
+    "B24к3.png": "d0b32eb50f2c7300ab8f27d06f0a901d7eabd006a2252205a44f9237c5a03c56",
+    "B24к4.png": "b2192c581457c9d4610eb50139c0b9afd11e007d0e32f3067ef97613e02897e1",
+    "B24к5.png": "ec8be3dbaf4b954d8f16b0cdf0e2c6fd7c04d5f2cf07cd4b0127255fb89a5faa",
+    "B25.png": "8ebe4678ceeef11e6ddb8ce63f63226cf44ead3b90bd561a3bc56c47b016ffd6",
+    "B27.png": "4964aa57ffb322dadbc34a8369f7c8022de5a533c60cede96bfc48eee2cabd04",
+    "S86.png": "12617bd10e7cd0adfadc5de445360d6f89e0909c4ea1c2623a36124d0d628d33",
+    "S86А.png": "345a20b90af10e7bb15d7545819ac72fa61da8a5d51af9aef16bddb7661aae6b",
+    "S88.png": "bb0e349ce6f3d1651ae352ce413da1dae8dce1c1515809beb1162a1e4adc19f9",
+    "S90.png": "6227a765a8b481e9458ce8404ea763cfb32389578033eaaa9a584100623507a1",
+    "S92.png": "49537a59ae8d775adbde6ce059d6a13cea81d9dd2b6d83756abce8258a3b37a4",
+    "ref-24k1-and-eastern.png": "0e403431a1b5e7fcbc163299618f240246eba9127fa48c5e8076db61af5530c6",
+    "ref-24k2-k3-leaves.png": "7d92f1b47a154317e562d14d54305539604db324e578f4ec45107298d4b993fb",
+    "ref-24k4-court.png": "e35f9c0301f4cc1691fd35a45c4046807159b0d3a8158683313940937a9cb882",
+    "ref-24k5-entry.png": "8d2dbf507c91f9e4ad1885c17f5b0d3e733c190c8533606b9da77376a99847df",
+    "ref-25-front.png": "50414aab5cd33fde4db2367413a196aff7b0ad3f9f4b0a7246e11e5565cb83dc",
+    "ref-27-north.png": "fe15cb71cd6e2b2d26ec9d883ede2a69c7c2da8508e786eb0bc0006ea337b19f",
+    "ref-27-west.png": "b484c88b86d25d455dbb6138ab43025df5ba593edcc3cf0c24459b85c15facfc",
+    "ref-86-avenue.png": "cdae7badfd24dc1aa3564f27f1316d4f66118ea5cf0b477e1915b7b68e72058a",
+    "ref-88-north.png": "4589356a47107992d570738a851f2d6516aba96842664b9b246aed71a5983600",
+    "ref-90-92-osinovskaya.png": "8cd33d74e2411987915fa087691393fa2db2c5c0d4caafd0154aed6bb7d71d31",
+    "ref-92-east.png": "e103bbee98982e01769f2c322287a6c4502192a68f8f77f450641db548e25a1e",
+    "ref-kindergarten-86A.png": "fdb24c762f98f7b2f4ccf2177e6b644f05d35319cb2fd77b3f5ea8e0c6467d8e",
+    "store-1494122104832-1.png": "fe6dcd8827b8fb4f1e14eb22c9c6b4a6d62f64c0f7e316442ac0937258b87729",
+    "store-1494122104832-2.png": "f591ca30cb6bc5f451cf64683b944a23f1c580a054a608ca8f64cf0954e58f9b",
+    "store-326935139328-2.png": "2ba80e96df9a2b6db1fca16aa5359733017beff5cb402f2998ba8f4de3d36aa2",
+    "store-326935139328-3.png": "617568ef68b47ff82f2fd393eb029e477073b5b2dba357bcf248322d3bfe116e"
+  },
+  "limitations": [
+    "Not an instrument survey; source perspective and observations, 2016–2026. Unknown details no invented logos or areas.",
+    "No interiors or extra people/cars.",
+    "Live files byte-matched isolated Unity QA, not an interactive live game run.",
+    "Windows x64, player FPS/GPU, thermals and managed allocation bytes not measured; Mono GC counter failed positivity sentinel.",
+    "Distant 13cm parking markings are subpixel; a diagnostic +25mm visual lift did not fix the effect, so left alone."
+  ]
+}

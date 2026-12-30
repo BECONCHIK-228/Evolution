@@ -1,0 +1,41 @@
+{
+  "samples": "12 per series; nearest-rank p95 is maximum sample",
+  "scope": "native Mac editor one streamed cell; main CPU+wall and managed bytes only if sentinel passes (null means no reliable Mono measurement), no FPS/GPU/RSS",
+  "series": {
+    "A1": {
+      "medianMs": 172.11,
+      "p95Ms": 262.3321,
+      "mainThreadAllocatedMedianBytes": null,
+      "mainThreadAllocatedP95Bytes": null,
+      "n": 12
+    },
+    "B1": {
+      "medianMs": 187.59,
+      "p95Ms": 235.3146,
+      "mainThreadAllocatedMedianBytes": null,
+      "mainThreadAllocatedP95Bytes": null,
+      "n": 12
+    },
+    "B2": {
+      "medianMs": 181.45,
+      "p95Ms": 305.6255,
+      "mainThreadAllocatedMedianBytes": null,
+      "mainThreadAllocatedP95Bytes": null,
+      "n": 12
+    },
+    "A2": {
+      "medianMs": 174.82,
+      "p95Ms": 184.3708,
+      "mainThreadAllocatedMedianBytes": null,
+      "mainThreadAllocatedP95Bytes": null,
+      "n": 12
+    }
+  },
+  "finalCosmeticCandidateB3": {
+    "medianMs": 184.32,
+    "p95Ms": 242.6,
+    "mainThreadAllocatedMedianBytes": null,
+    "n": 12,
+    "note": "Only renderer-only grout replaced by mipmapped square texture, 21 physical meshes unchanged; quick candidate against original R1.3 paired A/B."
+  }
+}

@@ -9,7 +9,7 @@ namespace Panos.CityEditor
     internal sealed partial class CityEditorWindow
     {
         private int plantTool, plantSurface;
-        private string singleKind = "Linden";
+        private string singleKind = "Park4K_Leafy";
         private float plantYaw, plantScale = 1, plantLift;
 
         private readonly Dictionary<GameObject, Texture2D> catalogIcons = new();
@@ -52,7 +52,7 @@ namespace Panos.CityEditor
 
         private Texture2D RenderCatalogModel(GameObject model, Quaternion rotation, int resolution)
         {
-            var filters = model.GetComponentsInChildren<MeshFilter>();
+            var filters = CatalogVisibleFilters(model);
             var view = Matrix4x4.Rotate(Quaternion.Inverse(rotation));
             var bounds = MeshBounds(filters, view);
             if (bounds.size == Vector3.zero) return null;
@@ -83,6 +83,33 @@ namespace Panos.CityEditor
             return icon;
         }
 
+        private static MeshFilter[] CatalogVisibleFilters(GameObject model)
+        {
+            var filters=model.GetComponentsInChildren<MeshFilter>();
+            if(!CityApprovedPool.Plant(model.name))return filters;
+            var near=model.GetComponentInChildren<LODGroup>();
+            if(!near)return filters;
+            var first=new HashSet<Renderer>(near.GetLODs()[0].renderers);
+            return filters.Where(f=>f.TryGetComponent<Renderer>(out var r)&&first.Contains(r)).ToArray();
+        }
+        [MenuItem("pAnos/Кемерово/Объекты/Утверждённый пул")]
+        public static void OpenApprovedPool()
+        {
+            var window=GetWindow<CityEditorWindow>("Кемерово");
+            window.FinishProps();
+            window.world=FindFirstObjectByType<CityWorld>();
+            window.SwitchCityMode(Mode.Objects);
+            window.category=ApprovedCategory;
+            window.query="";window.onlyStars=false;window.scroll=Vector2.zero;
+            window.Repaint();SceneView.RepaintAll();
+        }
+        [MenuItem("pAnos/Кемерово/Зелень/4K · Парк/Сосны")]
+        private static void BrushApprovedPine()=>OpenBrush("4K · Сосны/Смесь");
+        [MenuItem("pAnos/Кемерово/Зелень/4K · Парк/Лиственные")]
+        private static void BrushApprovedLeafy()=>OpenBrush("4K · Лиственные/Смесь");
+        [MenuItem("pAnos/Кемерово/Зелень/4K · Парк/Кусты")]
+        private static void BrushApprovedBush()=>OpenBrush("4K · Кусты/Смесь");
+
         private static void OpenPlantTool(string selection, bool brush)
         {
             var window = GetWindow<CityEditorWindow>("Кемерово");
@@ -101,7 +128,7 @@ namespace Panos.CityEditor
             SceneView.RepaintAll();
         }
 
-        private const string BrushMenu = "pAnos/Кемерово/Зелень/Кисти/";
+        private const string BrushMenu = "pAnos/Кемерово/Зелень/Архив · прежние кисти/";
         private static void OpenBrush(string path) => OpenPlantTool(path, true);
 
         [MenuItem(BrushMenu + "Сосна/Смесь сосен", false, 0)]
@@ -179,23 +206,23 @@ namespace Panos.CityEditor
         [MenuItem(BrushMenu + "Наборы/Обочина", false, 4)]
         private static void BrushVerge() => OpenBrush("Наборы/Обочина");
 
-        [MenuItem("pAnos/Кемерово/Зелень/По одному/Поле/Овсяница")]
+        [MenuItem("pAnos/Кемерово/Зелень/Архив · прежние виды/Поле/Овсяница")]
         private static void SelectFieldFescue() => OpenPlantTool("FieldFescue", false);
-        [MenuItem("pAnos/Кемерово/Зелень/По одному/Поле/Тимофеевка")]
+        [MenuItem("pAnos/Кемерово/Зелень/Архив · прежние виды/Поле/Тимофеевка")]
         private static void SelectFieldTimothy() => OpenPlantTool("FieldTimothy", false);
-        [MenuItem("pAnos/Кемерово/Зелень/По одному/Поле/Вейник")]
+        [MenuItem("pAnos/Кемерово/Зелень/Архив · прежние виды/Поле/Вейник")]
         private static void SelectFieldReed() => OpenPlantTool("FieldReed", false);
-        [MenuItem("pAnos/Кемерово/Зелень/По одному/Газон/Мятлик")]
+        [MenuItem("pAnos/Кемерово/Зелень/Архив · прежние виды/Газон/Мятлик")]
         private static void SelectLawnBlue() => OpenPlantTool("LawnBlue", false);
-        [MenuItem("pAnos/Кемерово/Зелень/По одному/Газон/Тонкий")]
+        [MenuItem("pAnos/Кемерово/Зелень/Архив · прежние виды/Газон/Тонкий")]
         private static void SelectLawnFine() => OpenPlantTool("LawnFine", false);
-        [MenuItem("pAnos/Кемерово/Зелень/По одному/Газон/Сочный")]
+        [MenuItem("pAnos/Кемерово/Зелень/Архив · прежние виды/Газон/Сочный")]
         private static void SelectLawnFresh() => OpenPlantTool("LawnFresh", false);
-        [MenuItem("pAnos/Кемерово/Зелень/По одному/Сосны/Лесная")]
+        [MenuItem("pAnos/Кемерово/Зелень/Архив · прежние виды/Сосны/Лесная")]
         private static void SelectPineForest() => OpenPlantTool("PineForest", false);
-        [MenuItem("pAnos/Кемерово/Зелень/По одному/Сосны/Раскидистая")]
+        [MenuItem("pAnos/Кемерово/Зелень/Архив · прежние виды/Сосны/Раскидистая")]
         private static void SelectPineWide() => OpenPlantTool("PineWide", false);
-        [MenuItem("pAnos/Кемерово/Зелень/По одному/Сосны/Старая")]
+        [MenuItem("pAnos/Кемерово/Зелень/Архив · прежние виды/Сосны/Старая")]
         private static void SelectPineOld() => OpenPlantTool("PineOld", false);
 
         private void SinglePlantPanel()
@@ -243,7 +270,7 @@ namespace Panos.CityEditor
             }
             // Draw only into this camera. No scene objects or colliders to save or pick.
             var pose = Matrix4x4.TRS(world.transform.TransformPoint(point), Quaternion.Euler(0, plantYaw, 0), Vector3.one * plantScale);
-            var filters = model.GetComponentsInChildren<MeshFilter>();
+            var filters = CatalogVisibleFilters(model);
             float bottom = float.PositiveInfinity;
             foreach (var f in filters)
                 if (f.sharedMesh && f.TryGetComponent<MeshRenderer>(out var r))

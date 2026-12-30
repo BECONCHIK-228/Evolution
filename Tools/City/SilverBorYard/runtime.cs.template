@@ -1,0 +1,152 @@
+// Generated from reviewed local Silver Bor yard plans; source geometry in Tools/City/SilverBorYard.
+// Exact stock roads, legacy quarter, terrain and building placement remain independent.
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+namespace Panos.City {
+  public sealed partial class CityChunk {
+    public const string SilverBorYardPreference="Panos.SilverBor.YardEnabled";
+    public bool SilverBorYardActive {get;private set;}
+    private static StageReadCacheEntry silverBorYardCache;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetSilverBorYardCache()=>silverBorYardCache=null;
+    private static readonly HashSet<string> SilverBorTargetBuildings=new(){__HOUSES__};
+    // Width, source counts and three distributed source points guard against silent stock changes.
+    private readonly struct SilverBorRoadSig {
+      public readonly string id; public readonly int n,kind; public readonly float width;
+      public readonly Vector2 a,m,b;
+      public SilverBorRoadSig(string id,int n,int kind,float width,Vector2 a,Vector2 m,Vector2 b)
+      {this.id=id;this.n=n;this.kind=kind;this.width=width;this.a=a;this.m=m;this.b=b;}
+    }
+    private static readonly SilverBorRoadSig[] SilverBorRoadSigs={
+__ROADS__
+    };
+    private static bool SilverBorPlanBounds(Vector3 v,float extra=0)=>
+      v.x+extra>__MINX__&&v.x-extra<__MAXX__&&v.z+extra>__MINZ__&&v.z-extra<__MAXZ__;
+    private static bool SilverBorSegmentBounds(Vector3 a,Vector3 b) {
+      float lo=0,hi=1;
+      bool Slab(float x,float d,float min,float max){if(Mathf.Abs(d)<.00001f)return x>=min&&x<=max;float t0=(min-x)/d,t1=(max-x)/d;if(t0>t1)(t0,t1)=(t1,t0);lo=Mathf.Max(lo,t0);hi=Mathf.Min(hi,t1);return lo<=hi;}
+      return Slab(a.x,b.x-a.x,__MINX__,__MAXX__)&&Slab(a.z,b.z-a.z,__MINZ__,__MAXZ__);
+    }
+    private bool SilverBorEligible(CityOverrides edits) {
+      if(Cell!=new Vector2Int(1,2)||!edits)return false;
+#if UNITY_EDITOR
+      if(!UnityEditor.EditorPrefs.GetBool(SilverBorYardPreference,true))return false;
+#endif
+      foreach(var h in edits.buildings)if(SilverBorTargetBuildings.Contains(h.id)&&
+       (h.deleted||h.copy!=null||h.offset.sqrMagnitude>.0003f||Mathf.Abs(h.rotationY)>.035f||
+       (h.outline!=null&&h.outline.Length>0)||(h.modelScale.x>0&&Mathf.Abs(h.modelScale.x-1)>.001f)||
+       (h.modelScale.y>0&&Mathf.Abs(h.modelScale.y-1)>.001f)))return false;
+      foreach(var s in SilverBorRoadSigs){
+        var r=Roads.Find(x=>x.Id==s.id);
+        if(r==null||r.Profile!=null||r.Points.Length!=s.n||r.Kind!=s.kind||Mathf.Abs(r.Width-s.width)>.015f)return false;
+        Vector2 XZ(Vector3 v)=>new(v.x,v.z);
+        if((XZ(r.Points[0])-s.a).sqrMagnitude>.012f||(XZ(r.Points[r.Points.Length/2])-s.m).sqrMagnitude>.012f||(XZ(r.Points[^1])-s.b).sqrMagnitude>.012f)return false;
+      }
+      foreach(var r in edits.roads)if(r.cell==Cell){
+        foreach(var s in SilverBorRoadSigs)if(r.id==s.id)return false;
+        if(r.points!=null){for(int j=1;j<r.points.Length;j++)if(SilverBorSegmentBounds(r.points[j-1],r.points[j]))return false;}
+      }
+      foreach(var s in edits.surfaces)if(s.cell==Cell){
+        var size=.75f*(Mathf.Abs(s.size.x)+Mathf.Abs(s.size.y));
+        if(SilverBorPlanBounds(new Vector3(s.center.x,0,s.center.y),size))return false;
+      }
+      return true;
+    }
+    private static readonly (string kind,float x,float z,float yaw,float scale)[] SilverBorPlants={
+__PLANTS__
+    };
+    private void PrepareSilverBorYard(CityOverrides edits, Material[] palette,PhysicsMaterial[] physics,bool collision) {
+      SilverBorYardActive=false;if(!SilverBorEligible(edits))return;
+      var asset=Resources.Load<TextAsset>("Kemerovo/SilverBorYard");
+      var grain=Resources.Load<Texture2D>("Kemerovo/Q7684GroundGrain");
+      var pavers=Resources.Load<Texture2D>("Kemerovo/Quarter8183ComfortPavers");
+      var retailSquares=Resources.Load<Texture2D>("Kemerovo/SilverBorRetailSquarePavers");
+      var approvedWalk=Resources.Load<Material>("Kemerovo/ApprovedWalks/Walk");
+      var approvedCourt=Resources.Load<Material>("Kemerovo/ApprovedWalks/CourtWalk");
+      var approvedEntry=Resources.Load<Material>("Kemerovo/ApprovedWalks/Entry");
+      if(!asset||!grain||!pavers||!retailSquares||!approvedWalk||!approvedCourt||!approvedEntry)return;
+      StagePart[] parts;try{parts=ReadHeavyStage(asset,ref silverBorYardCache);}
+      catch(Exception e){Debug.LogError($"Серебряный бор · дворы: {e.Message}. Исходный двор сохранён.");return;}
+      var root=new GameObject("Серебряный бор · дворы"){hideFlags=HideFlags.DontSave};root.transform.SetParent(transform,false);
+      var made=new List<Mesh>();var regs=new List<Collider>();
+#if UNITY_EDITOR
+      var segments=new List<(Vector3 a,Vector3 b,Road r)>();
+      foreach(var s in SilverBorRoadSigs){
+        var r=Roads.Find(x=>x.Id==s.id);
+        if(r!=null)for(int j=1;j<r.Points.Length;j++)segments.Add((r.Points[j-1],r.Points[j],r));
+      }
+      Road Owner(Vector3 p){Road best=null;float dd=float.PositiveInfinity;foreach(var(a,b,r) in segments){var delta=b-a;float k=Mathf.Clamp01(Vector3.Dot(p-a,delta)/Mathf.Max(.000001f,delta.sqrMagnitude));float d=(a+k*delta-p).sqrMagnitude;if(d<dd){dd=d;best=r;}}return best;}
+#endif
+      try {
+        foreach(var p in parts) {
+          bool phys=p.material=="PhysicsOnly";if(phys&&!collision)continue;
+          var mesh=new Mesh{name=p.name,indexFormat=p.vertices.Length>65535?IndexFormat.UInt32:IndexFormat.UInt16};made.Add(mesh);
+          mesh.vertices=p.vertices;mesh.uv=p.uv;mesh.triangles=p.triangles;mesh.RecalculateBounds();if(!phys)mesh.RecalculateNormals();
+          var o=new GameObject(p.name){hideFlags=HideFlags.DontSave|HideFlags.NotEditable};o.transform.SetParent(root.transform,false);
+          if(!phys) {
+            o.AddComponent<MeshFilter>().sharedMesh=mesh;var ren=o.AddComponent<MeshRenderer>();
+            if(p.material=="Walk"||p.material=="CourtWalk"||p.material=="Entry") {
+              ren.sharedMaterial=p.material=="Walk"?approvedWalk:p.material=="CourtWalk"?approvedCourt:approvedEntry;
+              if(p.road)ren.shadowCastingMode=ShadowCastingMode.Off;
+            }else{
+              var (idx,tint)=p.material switch{
+               "RubberDark"=>(3,new Color(.245f,.224f,.205f)),"RubberRed"=>(3,new Color(.45f,.23f,.22f)),
+               "RubberGreen"=>(3,new Color(.16f,.37f,.29f)),"RubberPatternRed"=>(3,new Color(.36f,.25f,.23f)),
+               "RubberPatternGreen"=>(3,new Color(.22f,.30f,.24f)),
+               "PavedEntry"=>(2,new Color(.91f,.92f,.90f)),"RetailTile"=>(2,new Color(.85f,.85f,.85f)),"RetailAsphalt"=>(3,CityRoadKit.Tint(CityRoadKit.Style.Asphalt)),"Sand"=>(2,new Color(.72f,.62f,.44f)),
+               "FineGravel"=>(2,new Color(.49f,.45f,.39f)),"GravelWear"=>(2,new Color(.49f,.45f,.39f)),
+               "Curb"=>(2,new Color(.57f,.55f,.52f)),"CurbRose"=>(2,new Color(.53f,.36f,.33f)),
+               "FenceGreen"=>(4,new Color(.16f,.35f,.26f)),"FenceBlue"=>(4,new Color(.13f,.31f,.43f)),
+               "FenceGold"=>(4,new Color(.72f,.64f,.38f)),
+               "Board"=>(4,new Color(.84f,.83f,.77f)),"PlayBlue"=>(4,new Color(.12f,.41f,.68f)),
+               "PlayGreen"=>(4,new Color(.18f,.45f,.20f)),"PlayRed"=>(4,new Color(.67f,.14f,.12f)),
+               "PlayGold"=>(4,new Color(.86f,.65f,.14f)),"Deck"=>(4,new Color(.48f,.34f,.23f)),
+               "Paint"=>(4,new Color(.88f,.88f,.83f)),_=>StageMaterial(p.material)};
+              ren.sharedMaterial=palette[idx];var props=MaterialProperties(ren.sharedMaterial);props.SetColor("_BaseColor",tint);
+              if(p.material=="RetailTile"){props.SetTexture("_BaseMap",retailSquares);props.SetVector("_BaseMap_ST",new Vector4(4f/3.6f,4f/3.6f,0,0));}
+              if(p.material=="PavedEntry"){props.SetTexture("_BaseMap",pavers);props.SetVector("_BaseMap_ST",new Vector4(1,1,0,0));}
+              if(p.material=="Sand"||p.material=="FineGravel"||p.material=="GravelWear"){
+                props.SetTexture("_BaseMap",grain);props.SetVector("_BaseMap_ST",new Vector4(1.35f,1.35f,0,0));
+              }
+              CityStageMaterialCache.Apply(root,ren,props,palette);
+              if(p.road||p.material=="Paint"||p.material=="GravelWear"||p.material=="RubberPatternRed"||p.material=="RubberPatternGreen")ren.shadowCastingMode=ShadowCastingMode.Off;
+            }
+          }
+          if(collision&&p.solid){
+            var c=o.AddComponent<MeshCollider>();c.sharedMesh=mesh;
+            c.sharedMaterial=physics[p.material=="Sand"||p.material=="FineGravel"?1:2];regs.Add(c);
+            if(p.material=="Sand"||p.material=="FineGravel")Soil.Add(c);
+#if UNITY_EDITOR
+            if(!Application.isPlaying&&p.road)RegisterStageFaces(c,p,Vector3.zero,Quaternion.identity,Owner);
+#endif
+          }
+        }
+        // Only actual canopy groups observed in the scoped site, exact approved models/LOD/atlas.
+        // Never duplicate a subsequent user's recorded planting or manufacture an extra variant.
+        var prefabs=new Dictionary<string,GameObject>();
+        foreach(var t in SilverBorPlants) {
+          if(!CityApprovedPool.Plant(t.kind))continue;
+          var local=new Vector3(t.x,0,t.z);var world=transform.position+local;bool duplicate=false;
+          if(overrides)foreach(var prop in overrides.props)
+            if(Vegetation(prop.kind)&&new Vector2(prop.position.x-world.x,prop.position.z-world.z).sqrMagnitude<9){duplicate=true;break;}
+          if(duplicate)continue;
+          if(!prefabs.TryGetValue(t.kind,out var prefab)){prefab=Resources.Load<GameObject>("Street/"+t.kind);prefabs[t.kind]=prefab;}
+          if(!prefab)throw new InvalidOperationException("Отсутствует утверждённая растительность: "+t.kind);
+          var item=Instantiate(prefab,root.transform,false);item.name=t.kind;
+          item.transform.SetLocalPositionAndRotation(local,Quaternion.Euler(0,t.yaw,0));item.transform.localScale=Vector3.one*t.scale;
+          if(!collision)foreach(var col in item.GetComponentsInChildren<Collider>(true))col.enabled=false;
+        }
+        ownedMeshes.AddRange(made);SilverBorYardActive=true;
+      }catch(Exception e){
+#if UNITY_EDITOR
+        foreach(var c in regs){roadFaces.Remove(c);stageFaces.Remove(c);}
+#endif
+        foreach(var c in regs)Soil.Remove(c);if(Application.isPlaying)Destroy(root);else DestroyImmediate(root);
+        foreach(var m in made)if(Application.isPlaying)Destroy(m);else DestroyImmediate(m);
+        Debug.LogError($"Серебряный бор · дворы: {e.Message}. Исходный двор сохранён.");
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "Unity": "6000.3.31f1",
+  "base": "18f89bc56efb4d49db8483096dc91a1b0c33d051",
+  "branch": "feature/ilya-foot-roll",
+  "scope": "Native Mac: menu, real editor stamping paths, isolated scratch placement only. Original park assets, quarter RDS, manual street network and tram unchanged.",
+  "catalog": [
+    "Park4K_PineYoung near=2428 far=238 collider=1",
+    "Park4K_PineTall near=2428 far=238 collider=1",
+    "Park4K_Leafy near=1040 far=100 collider=1",
+    "Park4K_LeafyWide near=1040 far=100 collider=1",
+    "Park4K_Shrub near=776 far=52 collider=1",
+    "Park4K_Hedge near=776 far=52 collider=1",
+    "ParkWalkGravel near=0 far=0 collider=1",
+    "ParkWalkPaving near=0 far=0 collider=1",
+    "ParkWalkPavingPale near=0 far=0 collider=1"
+  ],
+  "quarter": [
+    "8 buildings",
+    "213 probes",
+    "162 garage probes"
+  ],
+  "texture": "FriendshipBranches.png 4096×2048 native, 2 original 2048×2048 motifs, no duplicated texture; mips + alpha cutout",
+  "inventoryChanges": [
+    {
+      "metric": "raduga-r2.total.uniqueMaterials",
+      "baseline": 1216,
+      "candidate": 1219,
+      "delta": 3,
+      "approval": "Три явных shared материала для серых дорожек вместо трёх переопределений material property block; общий парковой материал/текстура, геометрия и настройки прежние."
+    },
+    {
+      "metric": "raduga-r2.other.propertyBlockRenderers",
+      "baseline": 487,
+      "candidate": 484,
+      "delta": -3,
+      "approval": ""
+    },
+    {
+      "metric": "park-r1.total.uniqueMaterials",
+      "baseline": 1215,
+      "candidate": 1218,
+      "delta": 3,
+      "approval": "Три явных shared материала для серых дорожек вместо трёх переопределений material property block; общий парковой материал/текстура, геометрия и настройки прежние."
+    },
+    {
+      "metric": "park-r1.other.propertyBlockRenderers",
+      "baseline": 483,
+      "candidate": 480,
+      "delta": -3,
+      "approval": ""
+    }
+  ],
+  "knownLimitations": "Not a Windows player/FPS/long-running traffic benchmark; no new vegetation has been placed on the city map. Manual mouse dragging in live GUI not executed."
+}

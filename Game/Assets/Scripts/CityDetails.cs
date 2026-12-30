@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Panos.City
@@ -16,9 +17,9 @@ namespace Panos.City
         public static bool Lawn(string kind) => kind is "LawnBlue" or "LawnFine" or "LawnFresh";
         public static bool FieldGrass(string kind) => kind is "FieldFescue" or "FieldTimothy" or "FieldReed";
         public static bool TallPine(string kind) => kind is "PineForest" or "PineWide" or "PineOld";
-        private static bool Tree(string kind) => TallPine(kind) ||
+        private static bool Tree(string kind) => CityApprovedPool.Tree(kind) || TallPine(kind) ||
             kind is "Oak" or "Birch" or "Spruce" or "Pine" or "Linden" or "Poplar" or "Rowan" or "Willow";
-        public static bool Vegetation(string kind) => Lawn(kind) || FieldGrass(kind) || Tree(kind) ||
+        public static bool Vegetation(string kind) => CityApprovedPool.Plant(kind) || Lawn(kind) || FieldGrass(kind) || Tree(kind) ||
             kind is "Grass" or "Bush" or "Lilac" or "Hedge" or "Meadow" or "Daisy" or "Fireweed";
 
         private CityOverrides overrides;
@@ -111,6 +112,29 @@ namespace Panos.City
                     visual.transform.localPosition += Vector3.up * .08f;
                 else if (kind is "RoadKit/Gutter" or "RoadKit/RailGroove")
                     visual.transform.localPosition += Vector3.up * .004f;
+                return root;
+            }
+            // The approved templates have an exact ground pivot, authored near/far LOD,
+            // a lightweight trunk (tree) and/or a walkable box (surface).
+            // Do not add a competing LODGroup, re-align their pivot or create a crown collider.
+            if (string.IsNullOrEmpty(variant) && CityApprovedPool.TryEntry(kind,out var approved))
+            {
+                if (approved.Plant)
+                {
+                    // In game shrubs do not block movement. In Edit mode preserve picking.
+                    if (!Application.isPlaying && !approved.Tree)
+                    {
+                        var pick=root.gameObject.AddComponent<BoxCollider>();
+                        pick.center=Vector3.up*(approved.Height*.5f);
+                        pick.size=new Vector3(approved.Radius,approved.Height,approved.Radius);
+                    }
+                    if (SystemInfo.supportsInstancing)
+                    {
+                        if (plantInstance == null) {plantInstance=new MaterialPropertyBlock();plantInstance.SetFloat("_PlantInstance",1f);}
+                        foreach(var r in visual.GetComponentsInChildren<Renderer>())
+                            if(r.sharedMaterials.All(m=>m&&m.enableInstancing))r.SetPropertyBlock(plantInstance);
+                    }
+                }
                 return root;
             }
             var renderers = visual.GetComponentsInChildren<Renderer>();

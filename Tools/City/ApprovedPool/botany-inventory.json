@@ -1,0 +1,144 @@
+{
+  "Park4K_PineYoung": {
+    "height": 4.0,
+    "radius": 1.53,
+    "seed": 560107,
+    "parts": {
+      "LOD0": {
+        "triangles": 2428,
+        "vertices": 3542,
+        "materials": [
+          "pineBark",
+          "Branches"
+        ]
+      },
+      "LOD1": {
+        "triangles": 238,
+        "vertices": 392,
+        "materials": [
+          "pineBark",
+          "Branches"
+        ]
+      }
+    }
+  },
+  "Park4K_PineTall": {
+    "height": 6.1,
+    "radius": 1.92,
+    "seed": 560108,
+    "parts": {
+      "LOD0": {
+        "triangles": 2428,
+        "vertices": 3542,
+        "materials": [
+          "pineBark",
+          "Branches"
+        ]
+      },
+      "LOD1": {
+        "triangles": 238,
+        "vertices": 392,
+        "materials": [
+          "pineBark",
+          "Branches"
+        ]
+      }
+    }
+  },
+  "Park4K_Leafy": {
+    "height": 4.5,
+    "radius": 1.72,
+    "seed": 560109,
+    "parts": {
+      "LOD0": {
+        "triangles": 1040,
+        "vertices": 1026,
+        "materials": [
+          "bark",
+          "Branches"
+        ]
+      },
+      "LOD1": {
+        "triangles": 100,
+        "vertices": 172,
+        "materials": [
+          "bark",
+          "Branches"
+        ]
+      }
+    }
+  },
+  "Park4K_LeafyWide": {
+    "height": 5.0,
+    "radius": 2.0,
+    "seed": 560110,
+    "parts": {
+      "LOD0": {
+        "triangles": 1040,
+        "vertices": 1026,
+        "materials": [
+          "bark",
+          "Branches"
+        ]
+      },
+      "LOD1": {
+        "triangles": 100,
+        "vertices": 172,
+        "materials": [
+          "bark",
+          "Branches"
+        ]
+      }
+    }
+  },
+  "Park4K_Shrub": {
+    "height": 0.82,
+    "radius": 0.69,
+    "seed": 560111,
+    "parts": {
+      "LOD0": {
+        "triangles": 776,
+        "vertices": 1234,
+        "materials": [
+          "bark",
+          "Branches",
+          "leafLight",
+          "leafDark",
+          "foliage"
+        ]
+      },
+      "LOD1": {
+        "triangles": 52,
+        "vertices": 104,
+        "materials": [
+          "Branches"
+        ]
+      }
+    }
+  },
+  "Park4K_Hedge": {
+    "height": 0.54,
+    "radius": 0.67,
+    "seed": 560112,
+    "parts": {
+      "LOD0": {
+        "triangles": 776,
+        "vertices": 1234,
+        "materials": [
+          "bark",
+          "Branches",
+          "foliage",
+          "leafDark",
+          "leafLight"
+        ]
+      },
+      "LOD1": {
+        "triangles": 52,
+        "vertices": 104,
+        "materials": [
+          "Branches"
+        ]
+      }
+    }
+  }
+}

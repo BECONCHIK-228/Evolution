@@ -530,6 +530,7 @@ namespace Panos.CityEditor
             Require(roof.y - ground.y > 35, "крыша и земля");
             plantYaw = 23.75f;
             plantScale = 1.35f;
+            singleKind = "Linden"; // explicitly exercise the previous model; default is now approved 4K.
             PlaceSinglePlant(roof);
             var tree = edits.props.Last();
             Require(edits.props.Count == 7 && tree.kind == "Linden" && tree.position == roof &&

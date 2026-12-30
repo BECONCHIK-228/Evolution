@@ -1,0 +1,4326 @@
+{
+  "buildings": [
+    {
+      "id": "247203755008",
+      "address": "Шахтёров 86",
+      "x": 1395.8086547851562,
+      "z": 2612.0514526367188,
+      "prefab": "Assets/City/Buildings/SilverBor/Prefabs/House_247203755008.prefab",
+      "blenderModel": true,
+      "minHeight": 29.689999999999998,
+      "maxHeight": 33.39,
+      "roofHeight": 29.939999999999998
+    },
+    {
+      "id": "326935139328",
+      "address": "Шахтёров 88",
+      "x": 1450.5906982421875,
+      "z": 2646.243408203125,
+      "prefab": "Assets/City/Buildings/SilverBor/Prefabs/House_326935139328.prefab",
+      "blenderModel": true,
+      "minHeight": 46.97,
+      "maxHeight": 50.67,
+      "roofHeight": 47.22
+    },
+    {
+      "id": "326935141376",
+      "address": "Шахтёров 90",
+      "x": 1464.2427368164062,
+      "z": 2701.0072631835938,
+      "prefab": "Assets/City/Buildings/SilverBor/Prefabs/House_326935141376.prefab",
+      "blenderModel": true,
+      "minHeight": 46.97,
+      "maxHeight": 50.67,
+      "roofHeight": 47.22
+    },
+    {
+      "id": "326935138304",
+      "address": "Шахтёров 92",
+      "x": 1515.5184936523438,
+      "z": 2705.1038208007812,
+      "prefab": "Assets/City/Buildings/SilverBor/Prefabs/House_326935138304.prefab",
+      "blenderModel": true,
+      "minHeight": 46.97,
+      "maxHeight": 50.67,
+      "roofHeight": 47.22
+    },
+    {
+      "id": "505042349056",
+      "address": "Шахтёров 86А — детсад №239, корп. 2",
+      "x": 1524.1371765136719,
+      "z": 2585.573974609375,
+      "prefab": "Assets/City/Buildings/SilverBor/Prefabs/House_505042349056.prefab",
+      "blenderModel": true,
+      "minHeight": 10.61,
+      "maxHeight": 14.309999999999999,
+      "roofHeight": 10.86
+    },
+    {
+      "id": "326935140352",
+      "address": "Серебряный бор 25",
+      "x": 1712.4423828125,
+      "z": 2645.575439453125,
+      "prefab": "Assets/City/Buildings/SilverBor/Prefabs/House_326935140352.prefab",
+      "blenderModel": true,
+      "minHeight": 29.689999999999998,
+      "maxHeight": 33.39,
+      "roofHeight": 29.939999999999998
+    },
+    {
+      "id": "380873851904",
+      "address": "Серебряный бор 27",
+      "x": 1632.0255737304688,
+      "z": 2732.1990966796875,
+      "prefab": "Assets/City/Buildings/SilverBor/Prefabs/House_380873851904.prefab",
+      "blenderModel": true,
+      "minHeight": 35.45,
+      "maxHeight": 39.150000000000006,
+      "roofHeight": 35.7
+    },
+    {
+      "id": "846162293760",
+      "address": "Серебряный бор 24к1",
+      "x": 1749.22509765625,
+      "z": 2775.4691772460938,
+      "prefab": "Assets/City/Buildings/SilverBor/Prefabs/House_846162293760.prefab",
+      "blenderModel": true,
+      "minHeight": 46.4373,
+      "maxHeight": 55.6227
+    },
+    {
+      "id": "1240244360192",
+      "address": "Серебряный бор 24к2",
+      "x": 1842.775390625,
+      "z": 2757.6301879882812,
+      "prefab": "Assets/City/Buildings/SilverBor/Prefabs/House_1240244360192.prefab",
+      "blenderModel": true,
+      "minHeight": 38.5749,
+      "maxHeight": 46.2051
+    },
+    {
+      "id": "846162292736",
+      "address": "Серебряный бор 24к3",
+      "x": 1807.8010864257812,
+      "z": 2696.3707885742188,
+      "prefab": "Assets/City/Buildings/SilverBor/Prefabs/House_846162292736.prefab",
+      "blenderModel": true,
+      "minHeight": 31.440499999999997,
+      "maxHeight": 37.659499999999994
+    },
+    {
+      "id": "1240244361216",
+      "address": "Серебряный бор 24к4",
+      "x": 1806.6945190429688,
+      "z": 2811.5869750976562,
+      "prefab": "Assets/City/Buildings/SilverBor/Prefabs/House_1240244361216.prefab",
+      "blenderModel": true,
+      "minHeight": 46.4373,
+      "maxHeight": 55.6227
+    },
+    {
+      "id": "1371541043200",
+      "address": "Серебряный бор 24к5",
+      "x": 1868.6061401367188,
+      "z": 2833.8064575195312,
+      "prefab": "Assets/City/Buildings/SilverBor/Prefabs/House_1371541043200.prefab",
+      "blenderModel": true,
+      "minHeight": 46.4373,
+      "maxHeight": 55.6227
+    },
+    {
+      "id": "1494122104832",
+      "address": "Шахтёров 90 — Магнит, пристройка",
+      "x": 1441.8487243652344,
+      "z": 2697.767822265625,
+      "prefab": "Assets/City/Buildings/SilverBor/Prefabs/House_1494122104832.prefab",
+      "blenderModel": true,
+      "minHeight": 4.72,
+      "maxHeight": 8.42,
+      "roofHeight": 4.97
+    }
+  ],
+  "views": [
+    {
+      "name": "01-full-territory",
+      "eye": [
+        1470,
+        118,
+        2497
+      ],
+      "target": [
+        1684,
+        10,
+        2740
+      ],
+      "fov": 58
+    },
+    {
+      "name": "02-west-courtyards",
+      "eye": [
+        1604,
+        64,
+        2568
+      ],
+      "target": [
+        1467,
+        6,
+        2670
+      ],
+      "fov": 59
+    },
+    {
+      "name": "03-east-towers",
+      "eye": [
+        1934,
+        97,
+        2780
+      ],
+      "target": [
+        1792,
+        17,
+        2742
+      ],
+      "fov": 55
+    },
+    {
+      "name": "04-central-courts",
+      "eye": [
+        1660,
+        24,
+        2802
+      ],
+      "target": [
+        1596,
+        4,
+        2702
+      ],
+      "fov": 64
+    },
+    {
+      "name": "05-kindergarten",
+      "eye": [
+        1490,
+        8,
+        2554
+      ],
+      "target": [
+        1524,
+        2.7,
+        2589
+      ],
+      "fov": 65
+    },
+    {
+      "name": "06-24k4-5",
+      "eye": [
+        1908,
+        44,
+        2870
+      ],
+      "target": [
+        1828,
+        16,
+        2804
+      ],
+      "fov": 59
+    },
+    {
+      "name": "S86",
+      "eye": [
+        1437.3589413132356,
+        3.1,
+        2662.920992783759
+      ],
+      "target": [
+        1395.8086547851562,
+        11,
+        2612.0514526367188
+      ],
+      "fov": 61
+    },
+    {
+      "name": "S88",
+      "eye": [
+        1453.01577319279,
+        3.1,
+        2689.4117816926932
+      ],
+      "target": [
+        1450.5906982421875,
+        11,
+        2646.243408203125
+      ],
+      "fov": 61
+    },
+    {
+      "name": "S90",
+      "eye": [
+        1468.0212708547024,
+        3.1,
+        2743.514815011755
+      ],
+      "target": [
+        1464.2427368164062,
+        11,
+        2701.0072631835938
+      ],
+      "fov": 61
+    },
+    {
+      "name": "S92",
+      "eye": [
+        1519.3973279720883,
+        3.1,
+        2747.561795303112
+      ],
+      "target": [
+        1515.5184936523438,
+        11,
+        2705.1038208007812
+      ],
+      "fov": 61
+    },
+    {
+      "name": "S86А",
+      "eye": [
+        1528.4090113018,
+        3.1,
+        2641.491265272448
+      ],
+      "target": [
+        1524.1371765136719,
+        2.8,
+        2585.573974609375
+      ],
+      "fov": 61
+    },
+    {
+      "name": "B25",
+      "eye": [
+        1704.4708122642467,
+        3.1,
+        2711.9597704702446
+      ],
+      "target": [
+        1712.4423828125,
+        11,
+        2645.575439453125
+      ],
+      "fov": 61
+    },
+    {
+      "name": "B27",
+      "eye": [
+        1694.9374334125098,
+        3.1,
+        2801.974274788541
+      ],
+      "target": [
+        1632.0255737304688,
+        11,
+        2732.1990966796875
+      ],
+      "fov": 61
+    },
+    {
+      "name": "B24к1",
+      "eye": [
+        1746.0602046207573,
+        3.1,
+        2834.2642697178035
+      ],
+      "target": [
+        1749.22509765625,
+        11,
+        2775.4691772460938
+      ],
+      "fov": 61
+    },
+    {
+      "name": "B24к2",
+      "eye": [
+        1841.4199273172644,
+        3.1,
+        2807.483208251945
+      ],
+      "target": [
+        1842.775390625,
+        11,
+        2757.6301879882812
+      ],
+      "fov": 61
+    },
+    {
+      "name": "B24к3",
+      "eye": [
+        1806.4456231180457,
+        3.1,
+        2746.2238088378826
+      ],
+      "target": [
+        1807.8010864257812,
+        11,
+        2696.3707885742188
+      ],
+      "fov": 61
+    },
+    {
+      "name": "B24к4",
+      "eye": [
+        1810.218061863776,
+        3.1,
+        2852.815575735184
+      ],
+      "target": [
+        1806.6945190429688,
+        11,
+        2811.5869750976562
+      ],
+      "fov": 61
+    },
+    {
+      "name": "B24к5",
+      "eye": [
+        1872.129682957526,
+        3.1,
+        2875.035058157059
+      ],
+      "target": [
+        1868.6061401367188,
+        11,
+        2833.8064575195312
+      ],
+      "fov": 61
+    },
+    {
+      "name": "ref-92-east",
+      "eye": [
+        1547.3785264394148,
+        2.7,
+        2751.385119999773
+      ],
+      "target": [
+        1531.864618591532,
+        8.342463382670879,
+        2723.397289371312
+      ],
+      "fov": 68,
+      "reference": "Yandex 2025 panorama 86.130471,55.411716 az209 pitch10"
+    },
+    {
+      "name": "ref-27-west",
+      "eye": [
+        1547.3785264394148,
+        2.7,
+        2751.385119999773
+      ],
+      "target": [
+        1574.5160655164204,
+        8.342463382670879,
+        2734.4277035443106
+      ],
+      "fov": 68,
+      "reference": "Yandex 2025 panorama 86.130471,55.411716 az122 pitch10"
+    },
+    {
+      "name": "ref-90-92-osinovskaya",
+      "eye": [
+        1481.299879872608,
+        2.7,
+        2767.081239999693
+      ],
+      "target": [
+        1482.9746304723822,
+        8.342463382670879,
+        2735.1250948875468
+      ],
+      "fov": 68,
+      "reference": "Yandex 2025 panorama 86.129426,55.411857 az177 pitch10"
+    },
+    {
+      "name": "ref-88-north",
+      "eye": [
+        1405.0406954142802,
+        2.7,
+        2672.125279999768
+      ],
+      "target": [
+        1434.7105787604173,
+        8.342463382670879,
+        2660.1378690104584
+      ],
+      "fov": 68,
+      "reference": "Yandex 2025 panorama 86.12822,55.411004 az112 pitch10"
+    },
+    {
+      "name": "ref-kindergarten-86A",
+      "eye": [
+        1484.1453718300218,
+        2.7,
+        2540.211079999818
+      ],
+      "target": [
+        1503.4034525708873,
+        5.499637232829568,
+        2565.7674163213314
+      ],
+      "fov": 68,
+      "reference": "Yandex 2025 panorama 86.129471,55.409819 az37 pitch5"
+    },
+    {
+      "name": "ref-24k1-and-eastern",
+      "eye": [
+        1747.3217613135644,
+        2.7,
+        2650.3065600002774
+      ],
+      "target": [
+        1749.5539684733765,
+        8.342463382670879,
+        2682.228609608592
+      ],
+      "fov": 68,
+      "reference": "Yandex 2025 panorama 86.133633,55.410808 az4 pitch10"
+    },
+    {
+      "name": "ref-24k2-k3-leaves",
+      "eye": [
+        1848.4948086878746,
+        2.7,
+        2659.3234799996594
+      ],
+      "target": [
+        1827.0826292843913,
+        14.347047496518474,
+        2683.1041144149362
+      ],
+      "fov": 68,
+      "reference": "Yandex 2025 panorama 86.135233,55.410889 az318 pitch20"
+    },
+    {
+      "name": "ref-25-front",
+      "eye": [
+        1747.3217613135644,
+        2.7,
+        2650.3065600002774
+      ],
+      "target": [
+        1715.3412548489532,
+        11.875852344281853,
+        2649.189776105797
+      ],
+      "fov": 68,
+      "reference": "Yandex 2025 panorama 86.133633,55.410808 az268 pitch16"
+    },
+    {
+      "name": "ref-24k4-court",
+      "eye": [
+        1857.979781879553,
+        2.7,
+        2804.0394799997175
+      ],
+      "target": [
+        1830.266968958451,
+        11.875852344281853,
+        2820.0394799997175
+      ],
+      "fov": 68,
+      "reference": "Yandex 2025 panorama 86.135383,55.412189 az300 pitch16"
+    },
+    {
+      "name": "ref-24k5-entry",
+      "eye": [
+        1857.979781879553,
+        2.7,
+        2804.0394799997175
+      ],
+      "target": [
+        1874.9371983350156,
+        10.087782116018019,
+        2831.1770190767234
+      ],
+      "fov": 68,
+      "reference": "Yandex 2025 panorama 86.135383,55.412189 az32 pitch13"
+    },
+    {
+      "name": "ref-86-avenue",
+      "eye": [
+        1390.4970698540658,
+        2.7,
+        2645.4084799999882
+      ],
+      "target": [
+        1413.1244868520353,
+        7.768302090385161,
+        2622.7810630020185
+      ],
+      "fov": 68,
+      "reference": "Yandex 2025 panorama 86.12799,55.410764 az135 pitch9"
+    },
+    {
+      "name": "ref-27-north",
+      "eye": [
+        1618.3893590658583,
+        2.7,
+        2803.2602400001033
+      ],
+      "target": [
+        1623.9461007512002,
+        16.947317929873158,
+        2771.7463919037127
+      ],
+      "fov": 68,
+      "reference": "Yandex 2025 panorama 86.131594,55.412182 az170 pitch24"
+    },
+    {
+      "name": "store-326935139328-2",
+      "eye": [
+        1428.2281315179675,
+        2.6,
+        2644.6639908390734
+      ],
+      "target": [
+        1440.5696903321477,
+        2.7,
+        2648.7488318440737
+      ],
+      "fov": 60,
+      "reference": "Exterior entrance coordinates from verified source package"
+    },
+    {
+      "name": "store-326935139328-3",
+      "eye": [
+        1432.2850276075455,
+        2.6,
+        2632.5659871145594
+      ],
+      "target": [
+        1444.6265864217257,
+        2.7,
+        2636.6508281195597
+      ],
+      "fov": 60,
+      "reference": "Exterior entrance coordinates from verified source package"
+    },
+    {
+      "name": "store-1494122104832-1",
+      "eye": [
+        1438.0469812576048,
+        2.6,
+        2727.716425614472
+      ],
+      "target": [
+        1439.7306476143835,
+        2.7,
+        2714.8259148565908
+      ],
+      "fov": 60,
+      "reference": "Exterior entrance coordinates from verified source package"
+    },
+    {
+      "name": "store-1494122104832-2",
+      "eye": [
+        1426.089703998362,
+        2.6,
+        2719.9698971601556
+      ],
+      "target": [
+        1436.9620709365727,
+        2.7,
+        2712.84307197913
+      ],
+      "fov": 60,
+      "reference": "Exterior entrance coordinates from verified source package"
+    }
+  ],
+  "probes": [
+    {
+      "name": "yard 1 RetailTile",
+      "x": 1432.035,
+      "z": 2708.017,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RetailTile",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 2 RetailTile",
+      "x": 1440.5472,
+      "z": 2642.29,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RetailTile",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 3 RetailAsphalt",
+      "x": 1499.5487,
+      "z": 2544.3514,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RetailAsphalt",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 4 RetailAsphalt",
+      "x": 1432.0678,
+      "z": 2712.1218,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RetailAsphalt",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 5 RetailAsphalt",
+      "x": 1438.3286,
+      "z": 2641.4397,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RetailAsphalt",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 6 PavedEntry",
+      "x": 1501.8223,
+      "z": 2578.7843,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_PavedEntry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 7 PavedEntry",
+      "x": 1545.7514,
+      "z": 2592.1435,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_PavedEntry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 8 PavedEntry",
+      "x": 1547.8686,
+      "z": 2582.1485,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_PavedEntry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 9 PavedEntry",
+      "x": 1505.7083,
+      "z": 2569.5233,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_PavedEntry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 10 PavedEntry",
+      "x": 1511.9344,
+      "z": 2551.6436,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_PavedEntry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 11 Entry",
+      "x": 1479.7168,
+      "z": 2708.002,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 12 Entry",
+      "x": 1586.0182,
+      "z": 2736.0736,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 13 Entry",
+      "x": 1587.4231,
+      "z": 2768.6327,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 14 Entry",
+      "x": 1795.7759,
+      "z": 2808.7942,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 15 Entry",
+      "x": 1606.1637,
+      "z": 2774.336,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 16 Entry",
+      "x": 1855.8201,
+      "z": 2828.4875,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 17 Entry",
+      "x": 1625.6506,
+      "z": 2780.0431,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 18 Entry",
+      "x": 1770.1453,
+      "z": 2756.6392,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 19 Entry",
+      "x": 1763.3701,
+      "z": 2778.8284,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 20 Entry",
+      "x": 1756.595,
+      "z": 2801.0176,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 21 Entry",
+      "x": 1644.4532,
+      "z": 2785.5498,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 22 Entry",
+      "x": 1527.9439,
+      "z": 2711.272,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 23 Entry",
+      "x": 1462.5842,
+      "z": 2652.6096,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 24 Entry",
+      "x": 1596.8909,
+      "z": 2703.9214,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 25 Entry",
+      "x": 1837.2045,
+      "z": 2745.6293,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 26 Entry",
+      "x": 1662.7723,
+      "z": 2764.3955,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 27 Entry",
+      "x": 1710.2094,
+      "z": 2615.0278,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 28 Entry",
+      "x": 1703.894,
+      "z": 2636.2274,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 29 Entry",
+      "x": 1418.34,
+      "z": 2629.8369,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 30 Entry",
+      "x": 1393.8298,
+      "z": 2585.2504,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 31 RubberDark",
+      "x": 1868.7741,
+      "z": 2782.6877,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 32 RubberDark",
+      "x": 1805.8842,
+      "z": 2740.6669,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 33 RubberDark",
+      "x": 1799.6538,
+      "z": 2771.7447,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 34 RubberDark",
+      "x": 1838.569,
+      "z": 2702.4474,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 35 RubberDark",
+      "x": 1844.7649,
+      "z": 2814.5626,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 36 RubberDark",
+      "x": 1471.8245,
+      "z": 2593.0938,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 37 RubberDark",
+      "x": 1483.3894,
+      "z": 2613.1257,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 38 RubberDark",
+      "x": 1477.8236,
+      "z": 2577.3483,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 39 RubberDark",
+      "x": 1466.6353,
+      "z": 2607.5435,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 40 RubberDark",
+      "x": 1494.9408,
+      "z": 2583.8947,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 41 RubberDark",
+      "x": 1575.6242,
+      "z": 2557.1375,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 42 RubberDark",
+      "x": 1565.666,
+      "z": 2585.4439,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 43 RubberDark",
+      "x": 1570.644,
+      "z": 2571.5683,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 44 RubberDark",
+      "x": 1555.8382,
+      "z": 2613.3202,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberDark",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 45 RubberRed",
+      "x": 1535.8014,
+      "z": 2537.2245,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberRed",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 46 RubberGreen",
+      "x": 1636.7574,
+      "z": 2703.9716,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RubberGreen",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 47 CourtWalk",
+      "x": 1554.6015,
+      "z": 2579.9678,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_CourtWalk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 48 CourtWalk",
+      "x": 1508.9584,
+      "z": 2546.5836,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_CourtWalk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 49 CourtWalk",
+      "x": 1484.7724,
+      "z": 2560.895,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_CourtWalk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 50 CourtWalk",
+      "x": 1499.4243,
+      "z": 2560.7437,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_CourtWalk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 51 CourtWalk",
+      "x": 1491.2615,
+      "z": 2598.9333,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_CourtWalk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 52 CourtWalk",
+      "x": 1476.3371,
+      "z": 2585.5499,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_CourtWalk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 53 CourtWalk",
+      "x": 1471.125,
+      "z": 2601.1242,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_CourtWalk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 54 Walk",
+      "x": 1438.2641,
+      "z": 2619.7727,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 55 Walk",
+      "x": 1877.0304,
+      "z": 2771.1314,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 56 Walk",
+      "x": 1391.3426,
+      "z": 2632.8968,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 57 Walk",
+      "x": 1823.6056,
+      "z": 2709.6705,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 58 Walk",
+      "x": 1724.348,
+      "z": 2649.1181,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 59 Walk",
+      "x": 1729.6965,
+      "z": 2773.0486,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 60 Walk",
+      "x": 1656.7109,
+      "z": 2725.5521,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 61 Walk",
+      "x": 1655.2117,
+      "z": 2671.403,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 62 Walk",
+      "x": 1761.129,
+      "z": 2776.8202,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 63 Walk",
+      "x": 1825.4871,
+      "z": 2825.6707,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 64 Walk",
+      "x": 1885.0889,
+      "z": 2837.5267,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 65 Walk",
+      "x": 1455.411,
+      "z": 2563.0837,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 66 Walk",
+      "x": 1485.4936,
+      "z": 2714.7161,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 67 Walk",
+      "x": 1505.2118,
+      "z": 2732.3009,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 68 Walk",
+      "x": 1833.2231,
+      "z": 2671.3053,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 69 Walk",
+      "x": 1850.2307,
+      "z": 2788.0752,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 70 Walk",
+      "x": 1676.1524,
+      "z": 2638.6816,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 71 Walk",
+      "x": 1819.8073,
+      "z": 2746.7229,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 72 Walk",
+      "x": 1641.2033,
+      "z": 2694.6633,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 73 Walk",
+      "x": 1426.465,
+      "z": 2637.1304,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Walk",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 74 FineGravel",
+      "x": 1753.0661,
+      "z": 2646.5673,
+      "minY": 0.016,
+      "maxY": 0.066,
+      "owner": "",
+      "colliderContains": "SBY_FineGravel",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 75 FineGravel",
+      "x": 1741.9917,
+      "z": 2636.2346,
+      "minY": 0.016,
+      "maxY": 0.066,
+      "owner": "",
+      "colliderContains": "SBY_FineGravel",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 76 FineGravel",
+      "x": 1592.78,
+      "z": 2618.9443,
+      "minY": 0.016,
+      "maxY": 0.066,
+      "owner": "",
+      "colliderContains": "SBY_FineGravel",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 77 FineGravel",
+      "x": 1492.038,
+      "z": 2655.7029,
+      "minY": 0.016,
+      "maxY": 0.066,
+      "owner": "",
+      "colliderContains": "SBY_FineGravel",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 78 FineGravel",
+      "x": 1751.7643,
+      "z": 2598.2029,
+      "minY": 0.016,
+      "maxY": 0.066,
+      "owner": "",
+      "colliderContains": "SBY_FineGravel",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 79 FineGravel",
+      "x": 1488.0996,
+      "z": 2671.3602,
+      "minY": 0.016,
+      "maxY": 0.066,
+      "owner": "",
+      "colliderContains": "SBY_FineGravel",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 80 Sand",
+      "x": 1630.8053,
+      "z": 2725.3478,
+      "minY": 0.014,
+      "maxY": 0.064,
+      "owner": "",
+      "colliderContains": "SBY_Sand",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 81 Sand",
+      "x": 1506.2257,
+      "z": 2654.0738,
+      "minY": 0.014,
+      "maxY": 0.064,
+      "owner": "",
+      "colliderContains": "SBY_Sand",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 82 Sand",
+      "x": 1580.9603,
+      "z": 2543.5055,
+      "minY": 0.014,
+      "maxY": 0.064,
+      "owner": "",
+      "colliderContains": "SBY_Sand",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 83 Sand",
+      "x": 1561.1955,
+      "z": 2599.366,
+      "minY": 0.014,
+      "maxY": 0.064,
+      "owner": "",
+      "colliderContains": "SBY_Sand",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 84 Sand",
+      "x": 1681.2985,
+      "z": 2638.2904,
+      "minY": 0.014,
+      "maxY": 0.064,
+      "owner": "",
+      "colliderContains": "SBY_Sand",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 85 Sand",
+      "x": 1485.7061,
+      "z": 2596.4429,
+      "minY": 0.014,
+      "maxY": 0.064,
+      "owner": "",
+      "colliderContains": "SBY_Sand",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 86 Sand",
+      "x": 1494.2845,
+      "z": 2600.7121,
+      "minY": 0.014,
+      "maxY": 0.064,
+      "owner": "",
+      "colliderContains": "SBY_Sand",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 87 Road",
+      "x": 1786.7388,
+      "z": 2740.1307,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 88 Road",
+      "x": 1507.1892,
+      "z": 2681.0662,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 89 Road",
+      "x": 1825.9914,
+      "z": 2772.8622,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 90 Road",
+      "x": 1777.5074,
+      "z": 2841.99,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 91 Road",
+      "x": 1666.5492,
+      "z": 2720.0343,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 92 Road",
+      "x": 1390.0959,
+      "z": 2652.7734,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 93 Road",
+      "x": 1542.366,
+      "z": 2707.8983,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 94 Road",
+      "x": 1692.2899,
+      "z": 2757.4911,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 95 Road",
+      "x": 1477.3748,
+      "z": 2744.1484,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 96 Road",
+      "x": 1695.9003,
+      "z": 2655.7481,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 97 Road",
+      "x": 1610.6435,
+      "z": 2787.4448,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 98 Road",
+      "x": 1826.0193,
+      "z": 2746.094,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 99 Road",
+      "x": 1718.5083,
+      "z": 2760.1457,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 100 Road",
+      "x": 1591.3678,
+      "z": 2726.5504,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 101 Road",
+      "x": 1750.9167,
+      "z": 2732.3252,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 102 Road",
+      "x": 1695.8614,
+      "z": 2629.5501,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 103 Road",
+      "x": 1895.0849,
+      "z": 2848.0995,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 104 Road",
+      "x": 1406.0256,
+      "z": 2604.165,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 105 Road",
+      "x": 1624.4623,
+      "z": 2675.982,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 106 Road",
+      "x": 1376.1503,
+      "z": 2608.4393,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 107 CurbRose",
+      "x": 1462.6563,
+      "z": 2751.5442,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_CurbRose",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 108 CurbRose",
+      "x": 1387.0281,
+      "z": 2654.0761,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_CurbRose",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 109 CurbRose",
+      "x": 1614.6612,
+      "z": 2792.0194,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_CurbRose",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 110 CurbRose",
+      "x": 1713.4673,
+      "z": 2759.9212,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_CurbRose",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 111 CurbRose",
+      "x": 1694.6053,
+      "z": 2620.6287,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_CurbRose",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 112 CurbRose",
+      "x": 1544.4126,
+      "z": 2718.4248,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_CurbRose",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 113 CurbRose",
+      "x": 1597.037,
+      "z": 2732.4753,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_CurbRose",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 114 CurbRose",
+      "x": 1605.1746,
+      "z": 2714.2868,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_CurbRose",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 115 CurbRose",
+      "x": 1638.8636,
+      "z": 2679.1472,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_CurbRose",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 116 CurbRose",
+      "x": 1694.7321,
+      "z": 2763.3029,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_CurbRose",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 117 Curb",
+      "x": 1901.9323,
+      "z": 2840.7697,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_Curb",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 118 Curb",
+      "x": 1820.6498,
+      "z": 2753.9522,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_Curb",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 119 Curb",
+      "x": 1789.1541,
+      "z": 2692.7703,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_Curb",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 120 Curb",
+      "x": 1895.0889,
+      "z": 2803.6675,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_Curb",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 121 Curb",
+      "x": 1759.8985,
+      "z": 2722.0671,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_Curb",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 122 Curb",
+      "x": 1817.5663,
+      "z": 2792.6759,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_Curb",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 123 Curb",
+      "x": 1840.5865,
+      "z": 2840.3164,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_Curb",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 124 Curb",
+      "x": 1827.1451,
+      "z": 2774.2804,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_Curb",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 125 Curb",
+      "x": 1834.4088,
+      "z": 2832.7667,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_Curb",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 126 Curb",
+      "x": 1777.5907,
+      "z": 2822.4842,
+      "minY": 0.133,
+      "maxY": 0.173,
+      "owner": "",
+      "colliderContains": "SBY_Curb",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 127 247203755008 toe 1 +0.14",
+      "x": 1393.1506,
+      "z": 2585.6237,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 128 247203755008 toe 2 +0.14",
+      "x": 1405.0455,
+      "z": 2607.2617,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 129 247203755008 toe 3 +0.14",
+      "x": 1417.6608,
+      "z": 2630.2103,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 130 326935138304 toe 1 +0.14",
+      "x": 1525.7988,
+      "z": 2710.613,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 131 326935139328 toe 1 +0.14",
+      "x": 1460.7005,
+      "z": 2652.0418,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 132 326935139328 toe  +0.14",
+      "x": 1437.8973,
+      "z": 2647.8643,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_RetailTile",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 133 326935139328 toe  +0.14",
+      "x": 1441.8782,
+      "z": 2635.7412,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_RetailTile",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 134 326935140352 toe 1 +0.14",
+      "x": 1693.7479,
+      "z": 2673.0002,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 135 326935140352 toe 2 +0.14",
+      "x": 1699.1923,
+      "z": 2654.7245,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 136 326935140352 toe 3 +0.14",
+      "x": 1704.6367,
+      "z": 2636.4486,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 137 326935140352 toe 4 +0.14",
+      "x": 1710.9521,
+      "z": 2615.2491,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 138 326935141376 toe 1 +0.14",
+      "x": 1474.404,
+      "z": 2706.4115,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 139 380873851904 toe 1 +0.14",
+      "x": 1595.8063,
+      "z": 2703.5788,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 140 380873851904 toe 10 +0.14",
+      "x": 1674.9903,
+      "z": 2727.2786,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 141 380873851904 toe 2 +0.14",
+      "x": 1587.7326,
+      "z": 2729.1417,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 142 380873851904 toe 3 +0.14",
+      "x": 1584.5459,
+      "z": 2740.7394,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 143 380873851904 toe 4 +0.14",
+      "x": 1588.66,
+      "z": 2764.7109,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 144 380873851904 toe 5 +0.14",
+      "x": 1607.3411,
+      "z": 2770.6028,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 145 380873851904 toe 6 +0.14",
+      "x": 1626.7021,
+      "z": 2776.7092,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 146 380873851904 toe 7 +0.14",
+      "x": 1645.3832,
+      "z": 2782.6011,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 147 380873851904 toe 8 +0.14",
+      "x": 1662.4958,
+      "z": 2765.3354,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 148 380873851904 toe 9 +0.14",
+      "x": 1667.0818,
+      "z": 2752.3246,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 149 505042349056 toe  +0.14",
+      "x": 1543.0163,
+      "z": 2580.6238,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_PavedEntry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 150 505042349056 toe  +0.14",
+      "x": 1539.2615,
+      "z": 2590.1042,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_PavedEntry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 151 505042349056 toe  +0.14",
+      "x": 1509.0128,
+      "z": 2581.0437,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_PavedEntry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 152 505042349056 toe  +0.14",
+      "x": 1518.1701,
+      "z": 2553.603,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_PavedEntry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 153 505042349056 toe  +0.14",
+      "x": 1513.9568,
+      "z": 2572.1152,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_PavedEntry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 154 1494122104832 toe  +0.14",
+      "x": 1439.4632,
+      "z": 2716.8735,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_RetailTile",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 155 1494122104832 toe  +0.14",
+      "x": 1435.235,
+      "z": 2713.9751,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_RetailTile",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 156 846162293760 toe 1 +0.14",
+      "x": 1766.9606,
+      "z": 2755.6893,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 157 846162293760 toe 2 +0.14",
+      "x": 1760.3294,
+      "z": 2777.9215,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 158 846162293760 toe 3 +0.14",
+      "x": 1753.6982,
+      "z": 2800.1536,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 159 1240244360192 toe 1 +0.60",
+      "x": 1832.4917,
+      "z": 2765.4302,
+      "minY": 0.0315,
+      "maxY": 0.0815,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 160 1240244360192 toe 2 +0.60",
+      "x": 1838.6184,
+      "z": 2746.0769,
+      "minY": 0.0315,
+      "maxY": 0.0815,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 161 846162292736 toe 1 +0.14",
+      "x": 1794.3254,
+      "z": 2706.2357,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 162 846162292736 toe 2 +0.14",
+      "x": 1802.112,
+      "z": 2681.6388,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 163 1240244361216 toe 1 +1.02",
+      "x": 1799.3495,
+      "z": 2809.967,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 164 1371541043200 toe 1 +0.14",
+      "x": 1859.2445,
+      "z": 2829.6113,
+      "minY": -0.0026,
+      "maxY": 0.0474,
+      "owner": "",
+      "colliderContains": "SBY_Entry",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 165 Magnit90 plaza 0",
+      "x": 1446.1,
+      "z": 2719.1,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RetailAsphalt",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 166 Magnit90 plaza 1",
+      "x": 1441.0,
+      "z": 2719.6,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RetailAsphalt",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 167 Magnit90 plaza 2",
+      "x": 1437.9,
+      "z": 2717.8,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RetailAsphalt",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 168 Magnit90 plaza 3",
+      "x": 1433.6,
+      "z": 2714.9,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RetailAsphalt",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 169 Magnit90 plaza 4",
+      "x": 1432,
+      "z": 2708.8,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RetailTile",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 170 Shakhterov88 plaza 0",
+      "x": 1441.8,
+      "z": 2636.4,
+      "minY": -0.0125,
+      "maxY": 0.0375,
+      "owner": "",
+      "colliderContains": "SBY_RetailTile",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 171 Shakhterov88 plaza 1",
+      "x": 1440.0,
+      "z": 2643.7,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RetailTile",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 172 Shakhterov88 plaza 2",
+      "x": 1436.2,
+      "z": 2649.5,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_RetailAsphalt",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 173 School gate approach",
+      "x": 1499.0,
+      "z": 2542.2,
+      "minY": 0.053,
+      "maxY": 0.097,
+      "owner": "",
+      "colliderContains": "SBY_RetailAsphalt",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 174 School gate apron",
+      "x": 1501.3,
+      "z": 2548.65,
+      "minY": 0.053,
+      "maxY": 0.097,
+      "owner": "",
+      "colliderContains": "SBY_RetailAsphalt",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 175 School courtyard link",
+      "x": 1505.5,
+      "z": 2554.1,
+      "minY": 0.053,
+      "maxY": 0.097,
+      "owner": "",
+      "colliderContains": "SBY_RetailAsphalt",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 176 socket 157901881344",
+      "x": 1354.0227,
+      "z": 2572.2792,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 177 socket 157901881344",
+      "x": 1352.8918,
+      "z": 2578.2023,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 178 socket 247203783680",
+      "x": 1402.0051,
+      "z": 2591.1687,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 179 socket 247203783680",
+      "x": 1395.4788,
+      "z": 2571.6726,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 180 socket 326935321600",
+      "x": 1488.2585,
+      "z": 2541.7524,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 181 socket 326935321600",
+      "x": 1499.8946,
+      "z": 2535.4674,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 182 socket 380873928704",
+      "x": 1626.1395,
+      "z": 2752.8906,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 183 socket 380873928704",
+      "x": 1626.6084,
+      "z": 2749.0339,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 184 socket 401970771968",
+      "x": 1395.5543,
+      "z": 2656.3631,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 185 socket 401970771968",
+      "x": 1369.4596,
+      "z": 2600.5907,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 186 socket 401970772992",
+      "x": 1466.9702,
+      "z": 2737.9385,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 187 socket 401970772992",
+      "x": 1459.6278,
+      "z": 2731.3367,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 188 socket 470549500928",
+      "x": 1614.4865,
+      "z": 2784.7238,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 189 socket 470549500928",
+      "x": 1630.3946,
+      "z": 2786.0612,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 190 socket 470549501952",
+      "x": 1501.2458,
+      "z": 2684.8743,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 191 socket 470549501952",
+      "x": 1451.7316,
+      "z": 2674.2068,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 192 socket 470549502976",
+      "x": 1429.3336,
+      "z": 2662.696,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 193 socket 470549504000",
+      "x": 1539.043,
+      "z": 2704.3894,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 194 socket 470549504000",
+      "x": 1536.7813,
+      "z": 2698.4901,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 195 socket 715628866560",
+      "x": 1832.5935,
+      "z": 2649.3978,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 196 socket 715628866560",
+      "x": 1864.6952,
+      "z": 2709.4258,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 197 socket 826666718208",
+      "x": 1645.5088,
+      "z": 2684.9526,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 198 socket 826666718208",
+      "x": 1645.1676,
+      "z": 2688.8681,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 199 socket 852434311168",
+      "x": 1793.9227,
+      "z": 2690.6815,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 200 socket 852434311168",
+      "x": 1809.961,
+      "z": 2658.3012,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 201 socket 1124304785408",
+      "x": 1758.125,
+      "z": 2729.1514,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 202 socket 1124304785408",
+      "x": 1742.2139,
+      "z": 2720.0068,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 203 socket 1240244362240",
+      "x": 1830.8505,
+      "z": 2742.0257,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 204 socket 1240244362240",
+      "x": 1826.9662,
+      "z": 2765.4609,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 205 socket 1240244363264",
+      "x": 1805.6523,
+      "z": 2846.3059,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 206 socket 1240244363264",
+      "x": 1836.1205,
+      "z": 2856.0176,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 207 socket 1240244365312",
+      "x": 1470.0896,
+      "z": 2647.7299,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 208 socket 1240244365312",
+      "x": 1463.6668,
+      "z": 2669.1233,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 209 socket 1371541041152",
+      "x": 1881.3085,
+      "z": 2809.6812,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 210 socket 1371541041152",
+      "x": 1875.6668,
+      "z": 2868.9687,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 211 socket 1468684208128",
+      "x": 1714.7449,
+      "z": 2711.0919,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 212 socket 1468684208128",
+      "x": 1700.1318,
+      "z": 2710.3171,
+      "minY": 0.05,
+      "maxY": 0.1,
+      "owner": "",
+      "colliderContains": "SBY_Road",
+      "allowedGround": []
+    },
+    {
+      "name": "yard 213 grass unchanged",
+      "x": 1448.6256,
+      "z": 2580.387,
+      "minY": -0.025,
+      "maxY": 0.025,
+      "owner": "",
+      "colliderContains": "",
+      "allowedGround": [
+        "Рельеф"
+      ]
+    },
+    {
+      "name": "yard 214 grass unchanged",
+      "x": 1632.9735,
+      "z": 2649.8376,
+      "minY": -0.025,
+      "maxY": 0.025,
+      "owner": "",
+      "colliderContains": "",
+      "allowedGround": [
+        "Рельеф"
+      ]
+    },
+    {
+      "name": "yard 215 grass unchanged",
+      "x": 1740.0444,
+      "z": 2710.9863,
+      "minY": -0.025,
+      "maxY": 0.025,
+      "owner": "",
+      "colliderContains": "",
+      "allowedGround": [
+        "Рельеф"
+      ]
+    },
+    {
+      "name": "yard 216 grass unchanged",
+      "x": 1895.0962,
+      "z": 2784.2401,
+      "minY": -0.025,
+      "maxY": 0.025,
+      "owner": "",
+      "colliderContains": "",
+      "allowedGround": [
+        "Рельеф"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к1 1 residential threshold 0.3",
+      "x": 1766.1988,
+      "z": 2755.462,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "846162293760",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к1 1 residential threshold 0.69",
+      "x": 1765.4139,
+      "z": 2755.228,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "846162293760",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к1 1 residential threshold 0.92",
+      "x": 1764.9511,
+      "z": 2755.0899,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "846162293760",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к1 2 residential threshold 0.3",
+      "x": 1759.5676,
+      "z": 2777.6942,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "846162293760",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к1 2 residential threshold 0.69",
+      "x": 1758.7827,
+      "z": 2777.4601,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "846162293760",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к1 2 residential threshold 0.92",
+      "x": 1758.3199,
+      "z": 2777.322,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "846162293760",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к1 3 residential threshold 0.3",
+      "x": 1752.9364,
+      "z": 2799.9263,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "846162293760",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к1 3 residential threshold 0.69",
+      "x": 1752.1515,
+      "z": 2799.6922,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "846162293760",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к1 3 residential threshold 0.92",
+      "x": 1751.6887,
+      "z": 2799.5541,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "846162293760",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к2 1 residential threshold 0.3",
+      "x": 1833.8169,
+      "z": 2765.8497,
+      "minY": -0.035,
+      "maxY": 0.33,
+      "owner": "1240244360192",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к2 1 residential threshold 0.69",
+      "x": 1834.7651,
+      "z": 2766.1499,
+      "minY": -0.035,
+      "maxY": 0.33,
+      "owner": "1240244360192",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к2 1 residential threshold 0.92",
+      "x": 1835.3242,
+      "z": 2766.3269,
+      "minY": 0.0024,
+      "maxY": 0.33,
+      "owner": "1240244360192",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к2 2 residential threshold 0.3",
+      "x": 1839.9436,
+      "z": 2746.4964,
+      "minY": -0.035,
+      "maxY": 0.33,
+      "owner": "1240244360192",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к2 2 residential threshold 0.69",
+      "x": 1840.8918,
+      "z": 2746.7965,
+      "minY": -0.035,
+      "maxY": 0.33,
+      "owner": "1240244360192",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к2 2 residential threshold 0.92",
+      "x": 1841.4509,
+      "z": 2746.9735,
+      "minY": 0.0024,
+      "maxY": 0.33,
+      "owner": "1240244360192",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к3 1 residential threshold 0.3",
+      "x": 1795.5695,
+      "z": 2706.6296,
+      "minY": -0.035,
+      "maxY": 0.44,
+      "owner": "846162292736",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к3 1 residential threshold 0.69",
+      "x": 1796.9824,
+      "z": 2707.0769,
+      "minY": 0.0277,
+      "maxY": 0.44,
+      "owner": "846162292736",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к3 1 residential threshold 0.92",
+      "x": 1797.8157,
+      "z": 2707.3406,
+      "minY": 0.1036,
+      "maxY": 0.44,
+      "owner": "846162292736",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к3 2 residential threshold 0.3",
+      "x": 1803.3561,
+      "z": 2682.0327,
+      "minY": -0.035,
+      "maxY": 0.44,
+      "owner": "846162292736",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к3 2 residential threshold 0.69",
+      "x": 1804.769,
+      "z": 2682.48,
+      "minY": 0.0277,
+      "maxY": 0.44,
+      "owner": "846162292736",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к3 2 residential threshold 0.92",
+      "x": 1805.6023,
+      "z": 2682.7437,
+      "minY": 0.1036,
+      "maxY": 0.44,
+      "owner": "846162292736",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к4 1 residential threshold 0.3",
+      "x": 1800.941,
+      "z": 2810.4892,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "1240244361216",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к4 1 residential threshold 0.69",
+      "x": 1801.7192,
+      "z": 2810.7446,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "1240244361216",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к4 1 residential threshold 0.92",
+      "x": 1802.1781,
+      "z": 2810.8952,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "1240244361216",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к5 1 residential threshold 0.3",
+      "x": 1859.9999,
+      "z": 2829.8591,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "1371541043200",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к5 1 residential threshold 0.69",
+      "x": 1860.7781,
+      "z": 2830.1145,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "1371541043200",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "Кемерово, улица Серебряный Бор, 24к5 1 residential threshold 0.92",
+      "x": 1861.237,
+      "z": 2830.2651,
+      "minY": -0.035,
+      "maxY": 0.2,
+      "owner": "1371541043200",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 86 1 residential threshold 0.3",
+      "x": 1392.3488,
+      "z": 2586.0645,
+      "minY": -0.035,
+      "maxY": 0.56,
+      "owner": "247203755008",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 86 1 residential threshold 0.69",
+      "x": 1391.4944,
+      "z": 2586.5342,
+      "minY": 0.1105,
+      "maxY": 0.56,
+      "owner": "247203755008",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86 1 residential threshold 0.92",
+      "x": 1390.9905,
+      "z": 2586.8112,
+      "minY": 0.214,
+      "maxY": 0.56,
+      "owner": "247203755008",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86 2 residential threshold 0.3",
+      "x": 1404.2436,
+      "z": 2607.7024,
+      "minY": -0.035,
+      "maxY": 0.56,
+      "owner": "247203755008",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 86 2 residential threshold 0.69",
+      "x": 1403.3892,
+      "z": 2608.1721,
+      "minY": 0.1105,
+      "maxY": 0.56,
+      "owner": "247203755008",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86 2 residential threshold 0.92",
+      "x": 1402.8853,
+      "z": 2608.4491,
+      "minY": 0.214,
+      "maxY": 0.56,
+      "owner": "247203755008",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86 3 residential threshold 0.3",
+      "x": 1416.8589,
+      "z": 2630.651,
+      "minY": -0.035,
+      "maxY": 0.56,
+      "owner": "247203755008",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 86 3 residential threshold 0.69",
+      "x": 1416.0045,
+      "z": 2631.1207,
+      "minY": 0.1105,
+      "maxY": 0.56,
+      "owner": "247203755008",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86 3 residential threshold 0.92",
+      "x": 1415.5007,
+      "z": 2631.3977,
+      "minY": 0.214,
+      "maxY": 0.56,
+      "owner": "247203755008",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 92 1 residential threshold 0.3",
+      "x": 1524.5427,
+      "z": 2710.2271,
+      "minY": -0.035,
+      "maxY": 1.16,
+      "owner": "326935138304",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 92 1 residential threshold 0.69",
+      "x": 1523.1149,
+      "z": 2709.7884,
+      "minY": 0.5245,
+      "maxY": 1.16,
+      "owner": "326935138304",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 92 1 residential threshold 0.92",
+      "x": 1522.2728,
+      "z": 2709.5297,
+      "minY": 0.766,
+      "maxY": 1.16,
+      "owner": "326935138304",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 88 1 residential threshold 0.3",
+      "x": 1459.453,
+      "z": 2651.6291,
+      "minY": -0.035,
+      "maxY": 1.16,
+      "owner": "326935139328",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 88 1 residential threshold 0.69",
+      "x": 1458.0349,
+      "z": 2651.1598,
+      "minY": 0.5245,
+      "maxY": 1.16,
+      "owner": "326935139328",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 88 1 residential threshold 0.92",
+      "x": 1457.1986,
+      "z": 2650.8831,
+      "minY": 0.766,
+      "maxY": 1.16,
+      "owner": "326935139328",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 88  Синяя птица / Фармакопейка threshold 0.3",
+      "x": 1438.8086,
+      "z": 2648.166,
+      "minY": -0.035,
+      "maxY": 0.86,
+      "owner": "326935139328",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 88  Синяя птица / Фармакопейка threshold 0.69",
+      "x": 1439.7898,
+      "z": 2648.4907,
+      "minY": 0.3175,
+      "maxY": 0.86,
+      "owner": "326935139328",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 88  Синяя птица / Фармакопейка threshold 0.92",
+      "x": 1440.3684,
+      "z": 2648.6822,
+      "minY": 0.49,
+      "maxY": 0.86,
+      "owner": "326935139328",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 88  Ozon / Парикмахерская / Хмеллер threshold 0.3",
+      "x": 1442.8124,
+      "z": 2636.0504,
+      "minY": -0.035,
+      "maxY": 0.86,
+      "owner": "326935139328",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 88  Ozon / Парикмахерская / Хмеллер threshold 0.69",
+      "x": 1443.8232,
+      "z": 2636.3849,
+      "minY": 0.3175,
+      "maxY": 0.86,
+      "owner": "326935139328",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 88  Ozon / Парикмахерская / Хмеллер threshold 0.92",
+      "x": 1444.4192,
+      "z": 2636.5822,
+      "minY": 0.49,
+      "maxY": 0.86,
+      "owner": "326935139328",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 25 1 residential threshold 0.3",
+      "x": 1694.6248,
+      "z": 2673.2615,
+      "minY": -0.035,
+      "maxY": 0.56,
+      "owner": "326935140352",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 25 1 residential threshold 0.69",
+      "x": 1695.5592,
+      "z": 2673.5399,
+      "minY": 0.1105,
+      "maxY": 0.56,
+      "owner": "326935140352",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 25 1 residential threshold 0.92",
+      "x": 1696.1103,
+      "z": 2673.704,
+      "minY": 0.214,
+      "maxY": 0.56,
+      "owner": "326935140352",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 25 2 residential threshold 0.3",
+      "x": 1700.0692,
+      "z": 2654.9857,
+      "minY": -0.035,
+      "maxY": 0.56,
+      "owner": "326935140352",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 25 2 residential threshold 0.69",
+      "x": 1701.0036,
+      "z": 2655.2641,
+      "minY": 0.1105,
+      "maxY": 0.56,
+      "owner": "326935140352",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 25 2 residential threshold 0.92",
+      "x": 1701.5547,
+      "z": 2655.4282,
+      "minY": 0.214,
+      "maxY": 0.56,
+      "owner": "326935140352",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 25 3 residential threshold 0.3",
+      "x": 1705.5137,
+      "z": 2636.7098,
+      "minY": -0.035,
+      "maxY": 0.56,
+      "owner": "326935140352",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 25 3 residential threshold 0.69",
+      "x": 1706.4481,
+      "z": 2636.9882,
+      "minY": 0.1105,
+      "maxY": 0.56,
+      "owner": "326935140352",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 25 3 residential threshold 0.92",
+      "x": 1706.9991,
+      "z": 2637.1524,
+      "minY": 0.214,
+      "maxY": 0.56,
+      "owner": "326935140352",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 25 4 residential threshold 0.3",
+      "x": 1711.8291,
+      "z": 2615.5103,
+      "minY": -0.035,
+      "maxY": 0.56,
+      "owner": "326935140352",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 25 4 residential threshold 0.69",
+      "x": 1712.7635,
+      "z": 2615.7887,
+      "minY": 0.1105,
+      "maxY": 0.56,
+      "owner": "326935140352",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 25 4 residential threshold 0.92",
+      "x": 1713.3145,
+      "z": 2615.9528,
+      "minY": 0.214,
+      "maxY": 0.56,
+      "owner": "326935140352",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 90 1 residential threshold 0.3",
+      "x": 1473.1452,
+      "z": 2706.0347,
+      "minY": -0.035,
+      "maxY": 1.16,
+      "owner": "326935141376",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 90 1 residential threshold 0.69",
+      "x": 1471.7143,
+      "z": 2705.6063,
+      "minY": 0.5245,
+      "maxY": 1.16,
+      "owner": "326935141376",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 90 1 residential threshold 0.92",
+      "x": 1470.8704,
+      "z": 2705.3537,
+      "minY": 0.766,
+      "maxY": 1.16,
+      "owner": "326935141376",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 1 residential threshold 0.3",
+      "x": 1594.8394,
+      "z": 2703.2734,
+      "minY": -0.035,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 27 1 residential threshold 0.69",
+      "x": 1593.7869,
+      "z": 2702.941,
+      "minY": 0.214,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 1 residential threshold 0.92",
+      "x": 1593.1662,
+      "z": 2702.745,
+      "minY": 0.352,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 10 residential threshold 0.3",
+      "x": 1675.9573,
+      "z": 2727.5839,
+      "minY": -0.035,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 27 10 residential threshold 0.69",
+      "x": 1677.0097,
+      "z": 2727.9162,
+      "minY": 0.214,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 10 residential threshold 0.92",
+      "x": 1677.6304,
+      "z": 2728.1122,
+      "minY": 0.352,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 2 residential threshold 0.3",
+      "x": 1586.7657,
+      "z": 2728.8363,
+      "minY": -0.035,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 27 2 residential threshold 0.69",
+      "x": 1585.7132,
+      "z": 2728.5039,
+      "minY": 0.214,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 2 residential threshold 0.92",
+      "x": 1585.0925,
+      "z": 2728.3079,
+      "minY": 0.352,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 3 residential threshold 0.3",
+      "x": 1584.2408,
+      "z": 2741.7064,
+      "minY": -0.035,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 27 3 residential threshold 0.69",
+      "x": 1583.9087,
+      "z": 2742.7589,
+      "minY": 0.214,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 3 residential threshold 0.92",
+      "x": 1583.7128,
+      "z": 2743.3797,
+      "minY": 0.352,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 4 residential threshold 0.3",
+      "x": 1588.965,
+      "z": 2763.7438,
+      "minY": -0.035,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 27 4 residential threshold 0.69",
+      "x": 1589.297,
+      "z": 2762.6912,
+      "minY": 0.214,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 4 residential threshold 0.92",
+      "x": 1589.4928,
+      "z": 2762.0705,
+      "minY": 0.352,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 5 residential threshold 0.3",
+      "x": 1607.6461,
+      "z": 2769.6358,
+      "minY": -0.035,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 27 5 residential threshold 0.69",
+      "x": 1607.9781,
+      "z": 2768.5832,
+      "minY": 0.214,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 5 residential threshold 0.92",
+      "x": 1608.1739,
+      "z": 2767.9624,
+      "minY": 0.352,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 6 residential threshold 0.3",
+      "x": 1627.0071,
+      "z": 2775.7422,
+      "minY": -0.035,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 27 6 residential threshold 0.69",
+      "x": 1627.339,
+      "z": 2774.6896,
+      "minY": 0.214,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 6 residential threshold 0.92",
+      "x": 1627.5348,
+      "z": 2774.0688,
+      "minY": 0.352,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 7 residential threshold 0.3",
+      "x": 1645.6882,
+      "z": 2781.6341,
+      "minY": -0.035,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 27 7 residential threshold 0.69",
+      "x": 1646.0202,
+      "z": 2780.5815,
+      "minY": 0.214,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 7 residential threshold 0.92",
+      "x": 1646.2159,
+      "z": 2779.9608,
+      "minY": 0.352,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 8 residential threshold 0.3",
+      "x": 1662.1907,
+      "z": 2766.3024,
+      "minY": -0.035,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 27 8 residential threshold 0.69",
+      "x": 1661.8586,
+      "z": 2767.3549,
+      "minY": 0.214,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 8 residential threshold 0.92",
+      "x": 1661.6627,
+      "z": 2767.9756,
+      "minY": 0.352,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 9 residential threshold 0.3",
+      "x": 1668.0488,
+      "z": 2752.6299,
+      "minY": -0.035,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "улица Серебряный бор 27 9 residential threshold 0.69",
+      "x": 1669.1013,
+      "z": 2752.9622,
+      "minY": 0.214,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "улица Серебряный бор 27 9 residential threshold 0.92",
+      "x": 1669.7219,
+      "z": 2753.1582,
+      "minY": 0.352,
+      "maxY": 0.71,
+      "owner": "380873851904",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86А  Город мастеров threshold 0.3",
+      "x": 1542.338,
+      "z": 2580.4107,
+      "minY": -0.035,
+      "maxY": 0.41,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 86А  Город мастеров threshold 0.69",
+      "x": 1541.6608,
+      "z": 2580.1979,
+      "minY": 0.007,
+      "maxY": 0.41,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86А  Город мастеров threshold 0.92",
+      "x": 1541.2615,
+      "z": 2580.0724,
+      "minY": 0.076,
+      "maxY": 0.41,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86А  детсад threshold 0.3",
+      "x": 1538.3371,
+      "z": 2589.8138,
+      "minY": -0.035,
+      "maxY": 0.86,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 86А  детсад threshold 0.69",
+      "x": 1537.34,
+      "z": 2589.5004,
+      "minY": 0.3175,
+      "maxY": 0.86,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86А  детсад threshold 0.92",
+      "x": 1536.7519,
+      "z": 2589.3156,
+      "minY": 0.49,
+      "maxY": 0.86,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86А  детсад threshold 0.3",
+      "x": 1509.9372,
+      "z": 2581.3342,
+      "minY": -0.035,
+      "maxY": 0.86,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 86А  детсад threshold 0.69",
+      "x": 1510.9344,
+      "z": 2581.6475,
+      "minY": 0.3175,
+      "maxY": 0.86,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86А  детсад threshold 0.92",
+      "x": 1511.5224,
+      "z": 2581.8323,
+      "minY": 0.49,
+      "maxY": 0.86,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86А  детсад threshold 0.3",
+      "x": 1518.7768,
+      "z": 2553.7937,
+      "minY": -0.035,
+      "maxY": 0.41,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 86А  детсад threshold 0.69",
+      "x": 1519.361,
+      "z": 2553.9773,
+      "minY": 0.007,
+      "maxY": 0.41,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86А  детсад threshold 0.92",
+      "x": 1519.7054,
+      "z": 2554.0855,
+      "minY": 0.076,
+      "maxY": 0.41,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": []
+    },
+    {
+      "name": "проспект Шахтёров 86А  детсад threshold 0.3",
+      "x": 1514.4834,
+      "z": 2572.2806,
+      "minY": -0.035,
+      "maxY": 0.26,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 86А  детсад threshold 0.69",
+      "x": 1514.9633,
+      "z": 2572.4315,
+      "minY": -0.035,
+      "maxY": 0.26,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 86А  детсад threshold 0.92",
+      "x": 1515.2464,
+      "z": 2572.5204,
+      "minY": -0.035,
+      "maxY": 0.26,
+      "owner": "505042349056",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 90 — торговая пристройка  Магнит threshold 0.3",
+      "x": 1439.5584,
+      "z": 2716.1447,
+      "minY": -0.035,
+      "maxY": 0.155,
+      "owner": "1494122104832",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 90 — торговая пристройка  Магнит threshold 0.69",
+      "x": 1439.6544,
+      "z": 2715.41,
+      "minY": -0.035,
+      "maxY": 0.155,
+      "owner": "1494122104832",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 90 — торговая пристройка  Магнит threshold 0.92",
+      "x": 1439.711,
+      "z": 2714.9766,
+      "minY": -0.035,
+      "maxY": 0.155,
+      "owner": "1494122104832",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 90 — торговая пристройка  М.Косметик / Магнит Аптека threshold 0.3",
+      "x": 1435.8497,
+      "z": 2713.5722,
+      "minY": -0.035,
+      "maxY": 0.155,
+      "owner": "1494122104832",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 90 — торговая пристройка  М.Косметик / Магнит Аптека threshold 0.69",
+      "x": 1436.4695,
+      "z": 2713.166,
+      "minY": -0.035,
+      "maxY": 0.155,
+      "owner": "1494122104832",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров 90 — торговая пристройка  М.Косметик / Магнит Аптека threshold 0.92",
+      "x": 1436.8349,
+      "z": 2712.9264,
+      "minY": -0.035,
+      "maxY": 0.155,
+      "owner": "1494122104832",
+      "colliderContains": "",
+      "allowedGround": [
+        "SBY_Entry",
+        "SBY_PavedEntry",
+        "SBY_Walk",
+        "SBY_CourtWalk",
+        "Дорожное полотно",
+        "Тротуары и дорожки"
+      ]
+    }
+  ],
+  "rays": [],
+  "requireYard": true
+}

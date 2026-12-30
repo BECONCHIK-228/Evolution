@@ -158,7 +158,7 @@ namespace Panos.CityEditor
             float y = 0;
             foreach (var hit in Physics.RaycastAll(p + Vector3.up * 1000, Vector3.down, 1100))
                 if (world.IsSoil(hit.collider)) { y = hit.point.y; break; }
-            var player = new GameObject("Персонаж 1,75 м");
+            var player = new GameObject("Илья · главный герой");
             player.transform.position = new Vector3(p.x, y + .06f, p.z);
             var controller = player.AddComponent<CityThirdPerson>();
             controller.Initialize(camera, SessionState.GetFloat(HeadingKey, 0));

@@ -131,6 +131,7 @@ namespace Panos.CityEditor
             using (new EditorGUILayout.HorizontalScope())
             {
                 GUILayout.Label("Перетащи карточку в Scene или нажми «В сцену».", EditorStyles.miniLabel);
+                if(GUILayout.Button("Пул · 4K и парк",GUILayout.Width(126)))CityEditorWindow.OpenApprovedPool();
                 GUILayout.FlexibleSpace();
                 GUILayout.Label("Размер", EditorStyles.miniLabel, GUILayout.Width(44));
                 float size = GUILayout.HorizontalSlider(cardSize, 144, 256, GUILayout.Width(86));

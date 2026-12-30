@@ -38,18 +38,31 @@ namespace Panos.CityEditor
         private static readonly CityRoadKit.Kind[] RoadKinds = (CityRoadKit.Kind[])Enum.GetValues(typeof(CityRoadKit.Kind));
         private static readonly string[] RoadSections = RoadKinds.Select(CityRoadLibrary.Section).Distinct().Prepend("Все дорожные элементы").ToArray();
         private const int RoadCategory = 6;
-        private string[] Categories => new[] { "Все", "Двор", "Улица", "Зелень", "Машины", "Фасады" }.Concat(RoadSections).Concat(world.Street.library.Where(x => x.model).Select(x => x.category)).Distinct().ToArray();
+        private static int ApprovedCategory=>RoadCategory+RoadSections.Length;
+        private static int LegacyCategory=>ApprovedCategory+1;
+        private string[] Categories => new[] { "Все", "Двор", "Улица", "Зелень", "Машины", "Фасады" }.Concat(RoadSections).Concat(new[]{ CityApprovedPool.Section, CityApprovedPool.LegacySection }).Concat(world.Street.library.Where(x => x.model).Select(x => x.category)).Distinct().ToArray();
         private IEnumerable<(string kind, string title, int category)> Catalog
         {
             get
             {
                 var names = Categories;
-                return Defaults.Concat(RoadKinds.Select(k => (CityRoadKit.PropPrefix + k, CityRoadKit.Label(k),
+                return CityApprovedPool.Entries.Select(e=>(e.Kind,e.Title,e.Plant?3:ApprovedCategory))
+                    .Concat(Defaults.Select(d=>CityChunk.Vegetation(d.kind)?(d.kind,"Архив · "+d.title,LegacyCategory):d))
+                    .Concat(RoadKinds.Select(k => (CityRoadKit.PropPrefix + k, CityRoadKit.Label(k),
                     Array.IndexOf(names, CityRoadLibrary.Section(k))))).Concat(world.Street.library.Where(x => x.model).Select(x => (x.kind, x.title, Array.IndexOf(names, x.category))));
             }
         }
         private static readonly (string path, string[] kinds)[] PlantBrushes =
         {
+            ("4K · Сосны/Смесь", new[] { "Park4K_PineYoung","Park4K_PineTall" }),
+            ("4K · Сосны/4 м", new[] { "Park4K_PineYoung" }),
+            ("4K · Сосны/6 м", new[] { "Park4K_PineTall" }),
+            ("4K · Лиственные/Смесь", new[] { "Park4K_Leafy","Park4K_LeafyWide" }),
+            ("4K · Лиственные/4,5 м", new[] { "Park4K_Leafy" }),
+            ("4K · Лиственные/5 м", new[] { "Park4K_LeafyWide" }),
+            ("4K · Кусты/Смесь", new[] { "Park4K_Shrub","Park4K_Hedge" }),
+            ("4K · Кусты/Куст", new[] { "Park4K_Shrub" }),
+            ("4K · Кусты/Изгородь", new[] { "Park4K_Hedge" }),
             ("Сосна/Смесь сосен", new[] { "PineForest", "PineWide", "PineOld" }),
             ("Сосна/Сосна лесная", new[] { "PineForest" }),
             ("Сосна/Сосна раскидистая", new[] { "PineWide" }),
@@ -96,7 +109,7 @@ namespace Panos.CityEditor
         private string query = "";
         [NonSerialized] private string propKind;
         private int category, propTool;
-        private int plant = Array.IndexOf(PlantNames, "Наборы/Двор");
+        private int plant = Array.IndexOf(PlantNames, "4K · Сосны/Смесь");
         private bool erasePlants, snapProps, snapNeighbors, randomKind, lineProps, propPaste;
         private float spacing = 2, vegetationRadius = 9, density = .05f;
         private Vector3? lineStart, lastPlant;
@@ -301,7 +314,7 @@ namespace Panos.CityEditor
                     }
                     else ModelButton(item, content, rect);
                     if (Event.current.type != EventType.Repaint) continue;
-                    bool kit = CityRoadKit.IsProp(item.kind);
+                    bool kit = CityRoadKit.IsProp(item.kind) || CityApprovedPool.Contains(item.kind);
                     var preview = CatalogIcon(model) ?? AssetPreview.GetAssetPreview(model);
                     if (!preview && AssetPreview.IsLoadingAssetPreview(model.GetInstanceID())) Repaint();
                     GUI.DrawTexture(new Rect(rect.x + 4, rect.y + 3, rect.width - 8, height - (kit ? 38 : 24)),
@@ -318,7 +331,9 @@ namespace Panos.CityEditor
         }
 
         private bool Matches((string kind, string title, int category) item) =>
-            (category == 0 || category == item.category || category == RoadCategory && CityRoadKit.IsProp(item.kind)) && (item.title + " " + item.kind + " " + world.Street.library.Find(m => m.kind == item.kind)?.tags).Replace('ё', 'е').Contains((query ?? "").Trim().Replace('ё', 'е'), StringComparison.OrdinalIgnoreCase);
+            ((category == 0 && item.category != LegacyCategory) || category == item.category ||
+            category == ApprovedCategory && CityApprovedPool.Contains(item.kind) ||
+            category == RoadCategory && CityRoadKit.IsProp(item.kind)) && (item.title + " " + item.kind + " " + world.Street.library.Find(m => m.kind == item.kind)?.tags).Replace('ё', 'е').Contains((query ?? "").Trim().Replace('ё', 'е'), StringComparison.OrdinalIgnoreCase);
 
         private void DrawLayouts(List<Prop> selection)
         {
@@ -367,7 +382,7 @@ namespace Panos.CityEditor
             if (plantTool == 0) { SinglePlantPanel(); return; }
             if (!erasePlants)
             {
-                int next = EditorGUILayout.Popup("Кисть", plant, PlantNames);
+                int next = EditorGUILayout.Popup("Кисть", plant, PlantNames.Select(n=>n.StartsWith("4K")?n:"Архив · "+n).ToArray());
                 if (next != plant)
                 {
                     plant = next;

@@ -1,0 +1,46 @@
+{
+  "models": [
+    {
+      "id": "505042350080",
+      "fbx": "Assets/City/Buildings/Quarter7684/Models/Shakhterov76West.fbx",
+      "materials": [
+        {
+          "name": "Q7684_WestAtlas",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Assets/City/Buildings/Quarter7684/Textures/west/WestStreetAtlas.png",
+          "metallic": 0.11,
+          "smoothness": 0.32
+        }
+      ],
+      "lod": 0.052,
+      "bakeAxis": false,
+      "modelReadable": false
+    },
+    {
+      "id": "155832279040",
+      "fbx": "Assets/City/Buildings/Quarter7684/Models/Shakhterov78West.fbx",
+      "materials": [
+        {
+          "name": "Q7684_WestAtlas",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "albedoPath": "Assets/City/Buildings/Quarter7684/Textures/west/WestStreetAtlas.png",
+          "metallic": 0.11,
+          "smoothness": 0.32
+        }
+      ],
+      "lod": 0.052,
+      "bakeAxis": false,
+      "modelReadable": false
+    }
+  ]
+}

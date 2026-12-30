@@ -1,0 +1,773 @@
+{
+  "scope": "SilverBor R1 final only; do not use as global baseline",
+  "metrics": {
+    "raduga-r2.total.residentTriangles": {
+      "baseline": 5786556,
+      "testedValue": 6173885,
+      "exactGrowth": 387329,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "raduga-r2.total.nearTriangles": {
+      "baseline": 5730978,
+      "testedValue": 6085109,
+      "exactGrowth": 354131,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "raduga-r2.total.farTriangles": {
+      "baseline": 5147722,
+      "testedValue": 5246901,
+      "exactGrowth": 99179,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "raduga-r2.total.uniqueMaterials": {
+      "baseline": 1219,
+      "testedValue": 1225,
+      "exactGrowth": 6,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "raduga-r2.total.materialSlots": {
+      "baseline": 7811,
+      "testedValue": 8103,
+      "exactGrowth": 292,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "raduga-r2.total.meshColliders": {
+      "baseline": 1019,
+      "testedValue": 1053,
+      "exactGrowth": 34,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "raduga-r2.total.textureImporterCount": {
+      "baseline": 142,
+      "testedValue": 144,
+      "exactGrowth": 2,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "raduga-r2.buildings.residentTriangles": {
+      "baseline": 3230281,
+      "testedValue": 3487213,
+      "exactGrowth": 256932,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "raduga-r2.buildings.nearTriangles": {
+      "baseline": 3219733,
+      "testedValue": 3449119,
+      "exactGrowth": 229386,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "raduga-r2.buildings.farTriangles": {
+      "baseline": 3113883,
+      "testedValue": 3141257,
+      "exactGrowth": 27374,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "raduga-r2.buildings.nearVertices": {
+      "baseline": 5743481,
+      "testedValue": 6207121,
+      "exactGrowth": 463640,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "raduga-r2.buildings.farVertices": {
+      "baseline": 5545715,
+      "testedValue": 5600510,
+      "exactGrowth": 54795,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "raduga-r2.buildings.renderers": {
+      "baseline": 973,
+      "testedValue": 999,
+      "exactGrowth": 26,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "raduga-r2.buildings.nearRenderers": {
+      "baseline": 965,
+      "testedValue": 978,
+      "exactGrowth": 13,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "raduga-r2.buildings.farRenderers": {
+      "baseline": 954,
+      "testedValue": 967,
+      "exactGrowth": 13,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "raduga-r2.buildings.shadowRenderers": {
+      "baseline": 971,
+      "testedValue": 997,
+      "exactGrowth": 26,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "raduga-r2.buildings.meshColliders": {
+      "baseline": 586,
+      "testedValue": 599,
+      "exactGrowth": 13,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "raduga-r2.buildings.collisionTriangles": {
+      "baseline": 1461293,
+      "testedValue": 1465129,
+      "exactGrowth": 3836,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "raduga-r2.other.residentTriangles": {
+      "baseline": 1021342,
+      "testedValue": 1076652,
+      "exactGrowth": 55310,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "raduga-r2.other.nearTriangles": {
+      "baseline": 1021342,
+      "testedValue": 1076652,
+      "exactGrowth": 55310,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "raduga-r2.other.farTriangles": {
+      "baseline": 1021342,
+      "testedValue": 1076652,
+      "exactGrowth": 55310,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "raduga-r2.other.nearVertices": {
+      "baseline": 1347355,
+      "testedValue": 1382274,
+      "exactGrowth": 34919,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "raduga-r2.other.farVertices": {
+      "baseline": 1347355,
+      "testedValue": 1382274,
+      "exactGrowth": 34919,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "raduga-r2.other.renderers": {
+      "baseline": 3264,
+      "testedValue": 3313,
+      "exactGrowth": 49,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "raduga-r2.other.nearRenderers": {
+      "baseline": 3264,
+      "testedValue": 3313,
+      "exactGrowth": 49,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "raduga-r2.other.farRenderers": {
+      "baseline": 3264,
+      "testedValue": 3313,
+      "exactGrowth": 49,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "raduga-r2.other.shadowRenderers": {
+      "baseline": 3188,
+      "testedValue": 3225,
+      "exactGrowth": 37,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "raduga-r2.other.propertyBlockRenderers": {
+      "baseline": 484,
+      "testedValue": 530,
+      "exactGrowth": 46,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "raduga-r2.other.meshColliders": {
+      "baseline": 205,
+      "testedValue": 223,
+      "exactGrowth": 18,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "raduga-r2.other.collisionTriangles": {
+      "baseline": 278248,
+      "testedValue": 284945,
+      "exactGrowth": 6697,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "raduga-r2.roads.residentTriangles": {
+      "baseline": 146968,
+      "testedValue": 147035,
+      "exactGrowth": 67,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "raduga-r2.roads.nearTriangles": {
+      "baseline": 146968,
+      "testedValue": 147035,
+      "exactGrowth": 67,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "raduga-r2.roads.farTriangles": {
+      "baseline": 146968,
+      "testedValue": 147035,
+      "exactGrowth": 67,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "raduga-r2.roads.nearVertices": {
+      "baseline": 148666,
+      "testedValue": 148739,
+      "exactGrowth": 73,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "raduga-r2.roads.farVertices": {
+      "baseline": 148666,
+      "testedValue": 148739,
+      "exactGrowth": 73,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "raduga-r2.roads.renderers": {
+      "baseline": 215,
+      "testedValue": 216,
+      "exactGrowth": 1,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "raduga-r2.roads.nearRenderers": {
+      "baseline": 215,
+      "testedValue": 216,
+      "exactGrowth": 1,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "raduga-r2.roads.farRenderers": {
+      "baseline": 215,
+      "testedValue": 216,
+      "exactGrowth": 1,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "raduga-r2.roads.shadowRenderers": {
+      "baseline": 214,
+      "testedValue": 215,
+      "exactGrowth": 1,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "raduga-r2.roads.propertyBlockRenderers": {
+      "baseline": 86,
+      "testedValue": 87,
+      "exactGrowth": 1,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "raduga-r2.roads.meshColliders": {
+      "baseline": 46,
+      "testedValue": 47,
+      "exactGrowth": 1,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "raduga-r2.roads.collisionTriangles": {
+      "baseline": 111317,
+      "testedValue": 111384,
+      "exactGrowth": 67,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "raduga-r2.vegetation.residentTriangles": {
+      "baseline": 570470,
+      "testedValue": 634714,
+      "exactGrowth": 64244,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "raduga-r2.vegetation.nearTriangles": {
+      "baseline": 525440,
+      "testedValue": 584032,
+      "exactGrowth": 58592,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "raduga-r2.vegetation.farTriangles": {
+      "baseline": 48034,
+      "testedValue": 53686,
+      "exactGrowth": 5652,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "raduga-r2.vegetation.nearVertices": {
+      "baseline": 1050168,
+      "testedValue": 1143464,
+      "exactGrowth": 93296,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "raduga-r2.vegetation.farVertices": {
+      "baseline": 90840,
+      "testedValue": 101420,
+      "exactGrowth": 10580,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "raduga-r2.vegetation.renderers": {
+      "baseline": 77,
+      "testedValue": 179,
+      "exactGrowth": 102,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "raduga-r2.vegetation.nearRenderers": {
+      "baseline": 44,
+      "testedValue": 95,
+      "exactGrowth": 51,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "raduga-r2.vegetation.farRenderers": {
+      "baseline": 44,
+      "testedValue": 95,
+      "exactGrowth": 51,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "raduga-r2.vegetation.shadowRenderers": {
+      "baseline": 76,
+      "testedValue": 178,
+      "exactGrowth": 102,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "raduga-r2.vegetation.capsuleColliders": {
+      "baseline": 0,
+      "testedValue": 51,
+      "exactGrowth": 51,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "raduga-r2.walkways.residentTriangles": {
+      "baseline": 422515,
+      "testedValue": 433291,
+      "exactGrowth": 10776,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "raduga-r2.walkways.nearTriangles": {
+      "baseline": 422515,
+      "testedValue": 433291,
+      "exactGrowth": 10776,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "raduga-r2.walkways.farTriangles": {
+      "baseline": 422515,
+      "testedValue": 433291,
+      "exactGrowth": 10776,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "raduga-r2.walkways.nearVertices": {
+      "baseline": 665787,
+      "testedValue": 673181,
+      "exactGrowth": 7394,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "raduga-r2.walkways.farVertices": {
+      "baseline": 665787,
+      "testedValue": 673181,
+      "exactGrowth": 7394,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "raduga-r2.walkways.renderers": {
+      "baseline": 181,
+      "testedValue": 183,
+      "exactGrowth": 2,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "raduga-r2.walkways.nearRenderers": {
+      "baseline": 181,
+      "testedValue": 183,
+      "exactGrowth": 2,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "raduga-r2.walkways.farRenderers": {
+      "baseline": 181,
+      "testedValue": 183,
+      "exactGrowth": 2,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "raduga-r2.walkways.shadowRenderers": {
+      "baseline": 174,
+      "testedValue": 176,
+      "exactGrowth": 2,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "raduga-r2.walkways.propertyBlockRenderers": {
+      "baseline": 104,
+      "testedValue": 106,
+      "exactGrowth": 2,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "raduga-r2.walkways.meshColliders": {
+      "baseline": 113,
+      "testedValue": 115,
+      "exactGrowth": 2,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "raduga-r2.walkways.collisionTriangles": {
+      "baseline": 239115,
+      "testedValue": 249891,
+      "exactGrowth": 10776,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "park-r1.total.residentTriangles": {
+      "baseline": 5496857,
+      "testedValue": 5884186,
+      "exactGrowth": 387329,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "park-r1.total.nearTriangles": {
+      "baseline": 5441279,
+      "testedValue": 5795410,
+      "exactGrowth": 354131,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "park-r1.total.farTriangles": {
+      "baseline": 4858023,
+      "testedValue": 4957202,
+      "exactGrowth": 99179,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "park-r1.total.uniqueMaterials": {
+      "baseline": 1218,
+      "testedValue": 1224,
+      "exactGrowth": 6,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "park-r1.total.materialSlots": {
+      "baseline": 6156,
+      "testedValue": 6448,
+      "exactGrowth": 292,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "park-r1.total.meshColliders": {
+      "baseline": 926,
+      "testedValue": 960,
+      "exactGrowth": 34,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "park-r1.total.textureImporterCount": {
+      "baseline": 142,
+      "testedValue": 144,
+      "exactGrowth": 2,
+      "reason": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    "park-r1.buildings.residentTriangles": {
+      "baseline": 3203779,
+      "testedValue": 3460711,
+      "exactGrowth": 256932,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "park-r1.buildings.nearTriangles": {
+      "baseline": 3193231,
+      "testedValue": 3422617,
+      "exactGrowth": 229386,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "park-r1.buildings.farTriangles": {
+      "baseline": 3087381,
+      "testedValue": 3114755,
+      "exactGrowth": 27374,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "park-r1.buildings.nearVertices": {
+      "baseline": 5690812,
+      "testedValue": 6154452,
+      "exactGrowth": 463640,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "park-r1.buildings.farVertices": {
+      "baseline": 5493046,
+      "testedValue": 5547841,
+      "exactGrowth": 54795,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "park-r1.buildings.renderers": {
+      "baseline": 943,
+      "testedValue": 969,
+      "exactGrowth": 26,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "park-r1.buildings.nearRenderers": {
+      "baseline": 935,
+      "testedValue": 948,
+      "exactGrowth": 13,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "park-r1.buildings.farRenderers": {
+      "baseline": 924,
+      "testedValue": 937,
+      "exactGrowth": 13,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "park-r1.buildings.shadowRenderers": {
+      "baseline": 941,
+      "testedValue": 967,
+      "exactGrowth": 26,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "park-r1.buildings.meshColliders": {
+      "baseline": 556,
+      "testedValue": 569,
+      "exactGrowth": 13,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "park-r1.buildings.collisionTriangles": {
+      "baseline": 1434791,
+      "testedValue": 1438627,
+      "exactGrowth": 3836,
+      "reason": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    "park-r1.other.residentTriangles": {
+      "baseline": 997718,
+      "testedValue": 1053028,
+      "exactGrowth": 55310,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "park-r1.other.nearTriangles": {
+      "baseline": 997718,
+      "testedValue": 1053028,
+      "exactGrowth": 55310,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "park-r1.other.farTriangles": {
+      "baseline": 997718,
+      "testedValue": 1053028,
+      "exactGrowth": 55310,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "park-r1.other.nearVertices": {
+      "baseline": 1318419,
+      "testedValue": 1353338,
+      "exactGrowth": 34919,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "park-r1.other.farVertices": {
+      "baseline": 1318419,
+      "testedValue": 1353338,
+      "exactGrowth": 34919,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "park-r1.other.renderers": {
+      "baseline": 2903,
+      "testedValue": 2952,
+      "exactGrowth": 49,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "park-r1.other.nearRenderers": {
+      "baseline": 2903,
+      "testedValue": 2952,
+      "exactGrowth": 49,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "park-r1.other.farRenderers": {
+      "baseline": 2903,
+      "testedValue": 2952,
+      "exactGrowth": 49,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "park-r1.other.shadowRenderers": {
+      "baseline": 2827,
+      "testedValue": 2864,
+      "exactGrowth": 37,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "park-r1.other.propertyBlockRenderers": {
+      "baseline": 480,
+      "testedValue": 526,
+      "exactGrowth": 46,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "park-r1.other.meshColliders": {
+      "baseline": 201,
+      "testedValue": 219,
+      "exactGrowth": 18,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "park-r1.other.collisionTriangles": {
+      "baseline": 276224,
+      "testedValue": 282921,
+      "exactGrowth": 6697,
+      "reason": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    "park-r1.roads.residentTriangles": {
+      "baseline": 99255,
+      "testedValue": 99322,
+      "exactGrowth": 67,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "park-r1.roads.nearTriangles": {
+      "baseline": 99255,
+      "testedValue": 99322,
+      "exactGrowth": 67,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "park-r1.roads.farTriangles": {
+      "baseline": 99255,
+      "testedValue": 99322,
+      "exactGrowth": 67,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "park-r1.roads.nearVertices": {
+      "baseline": 97195,
+      "testedValue": 97268,
+      "exactGrowth": 73,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "park-r1.roads.farVertices": {
+      "baseline": 97195,
+      "testedValue": 97268,
+      "exactGrowth": 73,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "park-r1.roads.renderers": {
+      "baseline": 125,
+      "testedValue": 126,
+      "exactGrowth": 1,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "park-r1.roads.nearRenderers": {
+      "baseline": 125,
+      "testedValue": 126,
+      "exactGrowth": 1,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "park-r1.roads.farRenderers": {
+      "baseline": 125,
+      "testedValue": 126,
+      "exactGrowth": 1,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "park-r1.roads.shadowRenderers": {
+      "baseline": 124,
+      "testedValue": 125,
+      "exactGrowth": 1,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "park-r1.roads.propertyBlockRenderers": {
+      "baseline": 51,
+      "testedValue": 52,
+      "exactGrowth": 1,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "park-r1.roads.meshColliders": {
+      "baseline": 30,
+      "testedValue": 31,
+      "exactGrowth": 1,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "park-r1.roads.collisionTriangles": {
+      "baseline": 82190,
+      "testedValue": 82257,
+      "exactGrowth": 67,
+      "reason": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    "park-r1.vegetation.residentTriangles": {
+      "baseline": 570470,
+      "testedValue": 634714,
+      "exactGrowth": 64244,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "park-r1.vegetation.nearTriangles": {
+      "baseline": 525440,
+      "testedValue": 584032,
+      "exactGrowth": 58592,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "park-r1.vegetation.farTriangles": {
+      "baseline": 48034,
+      "testedValue": 53686,
+      "exactGrowth": 5652,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "park-r1.vegetation.nearVertices": {
+      "baseline": 1050168,
+      "testedValue": 1143464,
+      "exactGrowth": 93296,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "park-r1.vegetation.farVertices": {
+      "baseline": 90840,
+      "testedValue": 101420,
+      "exactGrowth": 10580,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "park-r1.vegetation.renderers": {
+      "baseline": 77,
+      "testedValue": 179,
+      "exactGrowth": 102,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "park-r1.vegetation.nearRenderers": {
+      "baseline": 44,
+      "testedValue": 95,
+      "exactGrowth": 51,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "park-r1.vegetation.farRenderers": {
+      "baseline": 44,
+      "testedValue": 95,
+      "exactGrowth": 51,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "park-r1.vegetation.shadowRenderers": {
+      "baseline": 76,
+      "testedValue": 178,
+      "exactGrowth": 102,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "park-r1.vegetation.capsuleColliders": {
+      "baseline": 0,
+      "testedValue": 51,
+      "exactGrowth": 51,
+      "reason": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    "park-r1.walkways.residentTriangles": {
+      "baseline": 399508,
+      "testedValue": 410284,
+      "exactGrowth": 10776,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "park-r1.walkways.nearTriangles": {
+      "baseline": 399508,
+      "testedValue": 410284,
+      "exactGrowth": 10776,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "park-r1.walkways.farTriangles": {
+      "baseline": 399508,
+      "testedValue": 410284,
+      "exactGrowth": 10776,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "park-r1.walkways.nearVertices": {
+      "baseline": 639703,
+      "testedValue": 647097,
+      "exactGrowth": 7394,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "park-r1.walkways.farVertices": {
+      "baseline": 639703,
+      "testedValue": 647097,
+      "exactGrowth": 7394,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "park-r1.walkways.renderers": {
+      "baseline": 152,
+      "testedValue": 154,
+      "exactGrowth": 2,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "park-r1.walkways.nearRenderers": {
+      "baseline": 152,
+      "testedValue": 154,
+      "exactGrowth": 2,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "park-r1.walkways.farRenderers": {
+      "baseline": 152,
+      "testedValue": 154,
+      "exactGrowth": 2,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "park-r1.walkways.shadowRenderers": {
+      "baseline": 145,
+      "testedValue": 147,
+      "exactGrowth": 2,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "park-r1.walkways.propertyBlockRenderers": {
+      "baseline": 96,
+      "testedValue": 98,
+      "exactGrowth": 2,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "park-r1.walkways.meshColliders": {
+      "baseline": 90,
+      "testedValue": 92,
+      "exactGrowth": 2,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    "park-r1.walkways.collisionTriangles": {
+      "baseline": 216180,
+      "testedValue": 226956,
+      "exactGrowth": 10776,
+      "reason": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    }
+  }
+}

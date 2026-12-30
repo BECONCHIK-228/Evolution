@@ -222,6 +222,8 @@ namespace Panos.City
             PrepareFriendshipPark(edits, materials, physics, collision);
             PrepareQuarter8183Stage(edits, materials, physics, collision);
             PrepareExpansionYardStage(edits, materials, physics, collision);
+            PrepareQuarter7684Yard(edits, materials, physics, collision);
+            PrepareSilverBorYard(edits, materials, physics, collision);
             var yard = YardPrefab();
             // Intersections need the complete list, including roads drawn after this one.
             foreach (var road in Roads)

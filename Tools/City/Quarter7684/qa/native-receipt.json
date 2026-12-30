@@ -1,0 +1,69 @@
+{
+  "result": "Mac Unity native PASS",
+  "unity": "6000.3.31f1",
+  "base": "18f89bc56efb4d49db8483096dc91a1b0c33d051",
+  "checkedAddresses": [
+    "76",
+    "78",
+    "80",
+    "82",
+    "82А",
+    "82Б",
+    "84",
+    "84А"
+  ],
+  "verifiedState": {
+    "src/Game/Assets/Scripts/CityChunk.cs": "f4cb2bf66dfc21276ac8fc29becfde7340cf93f685186ec0b20da0a971e1d491",
+    "src/Game/Assets/City/ManualEdits.asset": "5612a07304a3a32fdc6f2ec23a1bdc8f1d55628446d3c96a610d3093a86991bf",
+    "src/Game/Assets/Scripts/CityQuarter7684Yard.cs": "8cde8ff247bb1fdb86413ffbd4ab8bffa5b604fc604b93b20ac0170e2264de37"
+  },
+  "models": {
+    "Shakhterov82.fbx": "971c42f6351ae2fcac82b7ab8020449ef4d9a7d84185f356b9f341a765b50023",
+    "Shakhterov80.fbx": "8bf68167b29f70911f755c238b61c6cdda41c6ec76b91334125fe9fa08e89849",
+    "Shakhterov84.fbx": "47df1901a0ac051405deab58218860a42161d7ec0d12dba4749248eb89e4b784",
+    "Shakhterov78West.fbx": "a165d11f2e268e92eee8cfdbd7a262c3352b2f4b9424653fa0ece4058b7017bd",
+    "Shakhterov84A.fbx": "a759c16e2a88a122127901db87d3cc1567cce7ac7716a47faa026bd988b4c290",
+    "Shakhterov76West.fbx": "db38210088890fe5779435052410b73e954fefc08c56c92431ebb29198ecd148",
+    "Shakhterov82B.fbx": "44051f090a5c36d7deaab3653f2b9d1d2dbce7fd3add5f9a203b6bc0dd44e494",
+    "Shakhterov82A.fbx": "e3a0e23554f234c7f3a9057b946a80fc69d183b6801e63370bd94b508a48f13c"
+  },
+  "surfaceProbes": 213,
+  "garageRays": 162,
+  "sixSpawns": true,
+  "riversAndRoutes": "Route10QA.Run, RunNativeCounter, CheckGameplayOnly PASS",
+  "views": [
+    "01-quarter-overview",
+    "02-north-yard",
+    "03-south-yard",
+    "04-retail-76",
+    "05-parking-78",
+    "06-visible-spaces",
+    "07-east-wing",
+    "08-centre-graph",
+    "ref-76",
+    "ref-78",
+    "ref-80",
+    "ref-82",
+    "ref-82A",
+    "ref-82B-sushisell",
+    "ref-84A-ozon",
+    "ref-84A-studio",
+    "ref-82-salon",
+    "76-hall-facade",
+    "76-retail-signs",
+    "78-SE-retail",
+    "78-NW-ramp-pair",
+    "78-ramp-internal",
+    "centre-basketball-and-paths",
+    "82B-sill-and-sign",
+    "ref-78-both-drums"
+  ],
+  "rawInventoryBeforeSHA256": "ddb529e05ac1ed2e0138dd4f4c986b5fe6b22dae78f1fbac5fbb72f185d808eb",
+  "rawInventoryAfterSHA256": "2b578fcb43a447f08a820b6a8792da62acebfd26a8b30e46f47924b7b29e8726",
+  "notValidated": [
+    "Windows build/player",
+    "human/NPC traffic",
+    "survey accuracy",
+    "undocumented private interiors"
+  ]
+}

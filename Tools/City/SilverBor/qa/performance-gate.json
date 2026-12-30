@@ -1,0 +1,933 @@
+{
+  "status": "PASS",
+  "violations": [],
+  "inventoryChanges": [
+    {
+      "metric": "raduga-r2.total.residentTriangles",
+      "baseline": 5786556,
+      "candidate": 6173885,
+      "delta": 387329,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "raduga-r2.total.nearTriangles",
+      "baseline": 5730978,
+      "candidate": 6085109,
+      "delta": 354131,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "raduga-r2.total.farTriangles",
+      "baseline": 5147722,
+      "candidate": 5246901,
+      "delta": 99179,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "raduga-r2.total.uniqueMaterials",
+      "baseline": 1219,
+      "candidate": 1225,
+      "delta": 6,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "raduga-r2.total.materialSlots",
+      "baseline": 7811,
+      "candidate": 8103,
+      "delta": 292,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "raduga-r2.total.meshColliders",
+      "baseline": 1019,
+      "candidate": 1053,
+      "delta": 34,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "raduga-r2.total.textureImporterCount",
+      "baseline": 142,
+      "candidate": 144,
+      "delta": 2,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "raduga-r2.buildings.residentTriangles",
+      "baseline": 3230281,
+      "candidate": 3487213,
+      "delta": 256932,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "raduga-r2.buildings.nearTriangles",
+      "baseline": 3219733,
+      "candidate": 3449119,
+      "delta": 229386,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "raduga-r2.buildings.farTriangles",
+      "baseline": 3113883,
+      "candidate": 3141257,
+      "delta": 27374,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "raduga-r2.buildings.nearVertices",
+      "baseline": 5743481,
+      "candidate": 6207121,
+      "delta": 463640,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "raduga-r2.buildings.farVertices",
+      "baseline": 5545715,
+      "candidate": 5600510,
+      "delta": 54795,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "raduga-r2.buildings.renderers",
+      "baseline": 973,
+      "candidate": 999,
+      "delta": 26,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "raduga-r2.buildings.nearRenderers",
+      "baseline": 965,
+      "candidate": 978,
+      "delta": 13,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "raduga-r2.buildings.farRenderers",
+      "baseline": 954,
+      "candidate": 967,
+      "delta": 13,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "raduga-r2.buildings.shadowRenderers",
+      "baseline": 971,
+      "candidate": 997,
+      "delta": 26,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "raduga-r2.buildings.meshColliders",
+      "baseline": 586,
+      "candidate": 599,
+      "delta": 13,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "raduga-r2.buildings.collisionTriangles",
+      "baseline": 1461293,
+      "candidate": 1465129,
+      "delta": 3836,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "raduga-r2.other.residentTriangles",
+      "baseline": 1021342,
+      "candidate": 1076652,
+      "delta": 55310,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "raduga-r2.other.nearTriangles",
+      "baseline": 1021342,
+      "candidate": 1076652,
+      "delta": 55310,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "raduga-r2.other.farTriangles",
+      "baseline": 1021342,
+      "candidate": 1076652,
+      "delta": 55310,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "raduga-r2.other.nearVertices",
+      "baseline": 1347355,
+      "candidate": 1382274,
+      "delta": 34919,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "raduga-r2.other.farVertices",
+      "baseline": 1347355,
+      "candidate": 1382274,
+      "delta": 34919,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "raduga-r2.other.renderers",
+      "baseline": 3264,
+      "candidate": 3313,
+      "delta": 49,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "raduga-r2.other.nearRenderers",
+      "baseline": 3264,
+      "candidate": 3313,
+      "delta": 49,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "raduga-r2.other.farRenderers",
+      "baseline": 3264,
+      "candidate": 3313,
+      "delta": 49,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "raduga-r2.other.shadowRenderers",
+      "baseline": 3188,
+      "candidate": 3225,
+      "delta": 37,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "raduga-r2.other.propertyBlockRenderers",
+      "baseline": 484,
+      "candidate": 530,
+      "delta": 46,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "raduga-r2.other.meshColliders",
+      "baseline": 205,
+      "candidate": 223,
+      "delta": 18,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "raduga-r2.other.collisionTriangles",
+      "baseline": 278248,
+      "candidate": 284945,
+      "delta": 6697,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "raduga-r2.roads.residentTriangles",
+      "baseline": 146968,
+      "candidate": 147035,
+      "delta": 67,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "raduga-r2.roads.nearTriangles",
+      "baseline": 146968,
+      "candidate": 147035,
+      "delta": 67,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "raduga-r2.roads.farTriangles",
+      "baseline": 146968,
+      "candidate": 147035,
+      "delta": 67,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "raduga-r2.roads.nearVertices",
+      "baseline": 148666,
+      "candidate": 148739,
+      "delta": 73,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "raduga-r2.roads.farVertices",
+      "baseline": 148666,
+      "candidate": 148739,
+      "delta": 73,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "raduga-r2.roads.renderers",
+      "baseline": 215,
+      "candidate": 216,
+      "delta": 1,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "raduga-r2.roads.nearRenderers",
+      "baseline": 215,
+      "candidate": 216,
+      "delta": 1,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "raduga-r2.roads.farRenderers",
+      "baseline": 215,
+      "candidate": 216,
+      "delta": 1,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "raduga-r2.roads.shadowRenderers",
+      "baseline": 214,
+      "candidate": 215,
+      "delta": 1,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "raduga-r2.roads.propertyBlockRenderers",
+      "baseline": 86,
+      "candidate": 87,
+      "delta": 1,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "raduga-r2.roads.meshColliders",
+      "baseline": 46,
+      "candidate": 47,
+      "delta": 1,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "raduga-r2.roads.collisionTriangles",
+      "baseline": 111317,
+      "candidate": 111384,
+      "delta": 67,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "raduga-r2.vegetation.residentTriangles",
+      "baseline": 570470,
+      "candidate": 634714,
+      "delta": 64244,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "raduga-r2.vegetation.nearTriangles",
+      "baseline": 525440,
+      "candidate": 584032,
+      "delta": 58592,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "raduga-r2.vegetation.farTriangles",
+      "baseline": 48034,
+      "candidate": 53686,
+      "delta": 5652,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "raduga-r2.vegetation.nearVertices",
+      "baseline": 1050168,
+      "candidate": 1143464,
+      "delta": 93296,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "raduga-r2.vegetation.farVertices",
+      "baseline": 90840,
+      "candidate": 101420,
+      "delta": 10580,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "raduga-r2.vegetation.renderers",
+      "baseline": 77,
+      "candidate": 179,
+      "delta": 102,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "raduga-r2.vegetation.nearRenderers",
+      "baseline": 44,
+      "candidate": 95,
+      "delta": 51,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "raduga-r2.vegetation.farRenderers",
+      "baseline": 44,
+      "candidate": 95,
+      "delta": 51,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "raduga-r2.vegetation.shadowRenderers",
+      "baseline": 76,
+      "candidate": 178,
+      "delta": 102,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "raduga-r2.vegetation.capsuleColliders",
+      "baseline": 0,
+      "candidate": 51,
+      "delta": 51,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "raduga-r2.walkways.residentTriangles",
+      "baseline": 422515,
+      "candidate": 433291,
+      "delta": 10776,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "raduga-r2.walkways.nearTriangles",
+      "baseline": 422515,
+      "candidate": 433291,
+      "delta": 10776,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "raduga-r2.walkways.farTriangles",
+      "baseline": 422515,
+      "candidate": 433291,
+      "delta": 10776,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "raduga-r2.walkways.nearVertices",
+      "baseline": 665787,
+      "candidate": 673181,
+      "delta": 7394,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "raduga-r2.walkways.farVertices",
+      "baseline": 665787,
+      "candidate": 673181,
+      "delta": 7394,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "raduga-r2.walkways.renderers",
+      "baseline": 181,
+      "candidate": 183,
+      "delta": 2,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "raduga-r2.walkways.nearRenderers",
+      "baseline": 181,
+      "candidate": 183,
+      "delta": 2,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "raduga-r2.walkways.farRenderers",
+      "baseline": 181,
+      "candidate": 183,
+      "delta": 2,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "raduga-r2.walkways.shadowRenderers",
+      "baseline": 174,
+      "candidate": 176,
+      "delta": 2,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "raduga-r2.walkways.propertyBlockRenderers",
+      "baseline": 104,
+      "candidate": 106,
+      "delta": 2,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "raduga-r2.walkways.meshColliders",
+      "baseline": 113,
+      "candidate": 115,
+      "delta": 2,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "raduga-r2.walkways.collisionTriangles",
+      "baseline": 239115,
+      "candidate": 249891,
+      "delta": 10776,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "raduga-r2.informational.textureMemoryEstimate",
+      "baseline": 378105738,
+      "candidate": 400477455
+    },
+    {
+      "metric": "raduga-r2.informational.instancingEnabledSlots",
+      "baseline": 645,
+      "candidate": 849
+    },
+    {
+      "metric": "raduga-r2.informational.duplicateInstanceKeySlots",
+      "baseline": 40,
+      "candidate": 244
+    },
+    {
+      "metric": "park-r1.total.residentTriangles",
+      "baseline": 5496857,
+      "candidate": 5884186,
+      "delta": 387329,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "park-r1.total.nearTriangles",
+      "baseline": 5441279,
+      "candidate": 5795410,
+      "delta": 354131,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "park-r1.total.farTriangles",
+      "baseline": 4858023,
+      "candidate": 4957202,
+      "delta": 99179,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "park-r1.total.uniqueMaterials",
+      "baseline": 1218,
+      "candidate": 1224,
+      "delta": 6,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "park-r1.total.materialSlots",
+      "baseline": 6156,
+      "candidate": 6448,
+      "delta": 292,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "park-r1.total.meshColliders",
+      "baseline": 926,
+      "candidate": 960,
+      "delta": 34,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "park-r1.total.textureImporterCount",
+      "baseline": 142,
+      "candidate": 144,
+      "delta": 2,
+      "approval": "Сумма деталей одного квартала Cell(1,2), две общие 2048² фасадные текстуры, одна 1024² текстура квадратной плитки; не глобальная настройка/другие районы."
+    },
+    {
+      "metric": "park-r1.buildings.residentTriangles",
+      "baseline": 3203779,
+      "candidate": 3460711,
+      "delta": 256932,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "park-r1.buildings.nearTriangles",
+      "baseline": 3193231,
+      "candidate": 3422617,
+      "delta": 229386,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "park-r1.buildings.farTriangles",
+      "baseline": 3087381,
+      "candidate": 3114755,
+      "delta": 27374,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "park-r1.buildings.nearVertices",
+      "baseline": 5690812,
+      "candidate": 6154452,
+      "delta": 463640,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "park-r1.buildings.farVertices",
+      "baseline": 5493046,
+      "candidate": 5547841,
+      "delta": 54795,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "park-r1.buildings.renderers",
+      "baseline": 943,
+      "candidate": 969,
+      "delta": 26,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "park-r1.buildings.nearRenderers",
+      "baseline": 935,
+      "candidate": 948,
+      "delta": 13,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "park-r1.buildings.farRenderers",
+      "baseline": 924,
+      "candidate": 937,
+      "delta": 13,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "park-r1.buildings.shadowRenderers",
+      "baseline": 941,
+      "candidate": 967,
+      "delta": 26,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "park-r1.buildings.meshColliders",
+      "baseline": 556,
+      "candidate": 569,
+      "delta": 13,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "park-r1.buildings.collisionTriangles",
+      "baseline": 1434791,
+      "candidate": 1438627,
+      "delta": 3836,
+      "approval": "13 адресных фасадов в Cell(1,2), включая отдельный существующий магазин; ближний/дальний LOD, по одной простой физической форме."
+    },
+    {
+      "metric": "park-r1.other.residentTriangles",
+      "baseline": 997718,
+      "candidate": 1053028,
+      "delta": 55310,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "park-r1.other.nearTriangles",
+      "baseline": 997718,
+      "candidate": 1053028,
+      "delta": 55310,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "park-r1.other.farTriangles",
+      "baseline": 997718,
+      "candidate": 1053028,
+      "delta": 55310,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "park-r1.other.nearVertices",
+      "baseline": 1318419,
+      "candidate": 1353338,
+      "delta": 34919,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "park-r1.other.farVertices",
+      "baseline": 1318419,
+      "candidate": 1353338,
+      "delta": 34919,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "park-r1.other.renderers",
+      "baseline": 2903,
+      "candidate": 2952,
+      "delta": 49,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "park-r1.other.nearRenderers",
+      "baseline": 2903,
+      "candidate": 2952,
+      "delta": 49,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "park-r1.other.farRenderers",
+      "baseline": 2903,
+      "candidate": 2952,
+      "delta": 49,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "park-r1.other.shadowRenderers",
+      "baseline": 2827,
+      "candidate": 2864,
+      "delta": 37,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "park-r1.other.propertyBlockRenderers",
+      "baseline": 480,
+      "candidate": 526,
+      "delta": 46,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "park-r1.other.meshColliders",
+      "baseline": 201,
+      "candidate": 219,
+      "delta": 18,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "park-r1.other.collisionTriangles",
+      "baseline": 276224,
+      "candidate": 282921,
+      "delta": 6697,
+      "approval": "Локально подтвержденные дворы, ограждения, навесы, игровые объекты, парковочные/дорожные покрытия; source axes и физические дорожные свидетели неизменны."
+    },
+    {
+      "metric": "park-r1.roads.residentTriangles",
+      "baseline": 99255,
+      "candidate": 99322,
+      "delta": 67,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "park-r1.roads.nearTriangles",
+      "baseline": 99255,
+      "candidate": 99322,
+      "delta": 67,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "park-r1.roads.farTriangles",
+      "baseline": 99255,
+      "candidate": 99322,
+      "delta": 67,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "park-r1.roads.nearVertices",
+      "baseline": 97195,
+      "candidate": 97268,
+      "delta": 73,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "park-r1.roads.farVertices",
+      "baseline": 97195,
+      "candidate": 97268,
+      "delta": 73,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "park-r1.roads.renderers",
+      "baseline": 125,
+      "candidate": 126,
+      "delta": 1,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "park-r1.roads.nearRenderers",
+      "baseline": 125,
+      "candidate": 126,
+      "delta": 1,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "park-r1.roads.farRenderers",
+      "baseline": 125,
+      "candidate": 126,
+      "delta": 1,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "park-r1.roads.shadowRenderers",
+      "baseline": 124,
+      "candidate": 125,
+      "delta": 1,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "park-r1.roads.propertyBlockRenderers",
+      "baseline": 51,
+      "candidate": 52,
+      "delta": 1,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "park-r1.roads.meshColliders",
+      "baseline": 30,
+      "candidate": 31,
+      "delta": 1,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "park-r1.roads.collisionTriangles",
+      "baseline": 82190,
+      "candidate": 82257,
+      "delta": 67,
+      "approval": "Только новая площадка у реальных витрин/входов RetailAsphalt; 67 треугольников, один локальный коллайдер, все 4470 прежних физических свидетелей и 128 осей без изменений."
+    },
+    {
+      "metric": "park-r1.vegetation.residentTriangles",
+      "baseline": 570470,
+      "candidate": 634714,
+      "delta": 64244,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "park-r1.vegetation.nearTriangles",
+      "baseline": 525440,
+      "candidate": 584032,
+      "delta": 58592,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "park-r1.vegetation.farTriangles",
+      "baseline": 48034,
+      "candidate": 53686,
+      "delta": 5652,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "park-r1.vegetation.nearVertices",
+      "baseline": 1050168,
+      "candidate": 1143464,
+      "delta": 93296,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "park-r1.vegetation.farVertices",
+      "baseline": 90840,
+      "candidate": 101420,
+      "delta": 10580,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "park-r1.vegetation.renderers",
+      "baseline": 77,
+      "candidate": 179,
+      "delta": 102,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "park-r1.vegetation.nearRenderers",
+      "baseline": 44,
+      "candidate": 95,
+      "delta": 51,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "park-r1.vegetation.farRenderers",
+      "baseline": 44,
+      "candidate": 95,
+      "delta": 51,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "park-r1.vegetation.shadowRenderers",
+      "baseline": 76,
+      "candidate": 178,
+      "delta": 102,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "park-r1.vegetation.capsuleColliders",
+      "baseline": 0,
+      "candidate": 51,
+      "delta": 51,
+      "approval": "Фотоподтвержденные кроны из утвержденного паркового пула в Cell(1,2); общий 4096×2048 атлас, две LOD и простые капсулы только стволов."
+    },
+    {
+      "metric": "park-r1.walkways.residentTriangles",
+      "baseline": 399508,
+      "candidate": 410284,
+      "delta": 10776,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "park-r1.walkways.nearTriangles",
+      "baseline": 399508,
+      "candidate": 410284,
+      "delta": 10776,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "park-r1.walkways.farTriangles",
+      "baseline": 399508,
+      "candidate": 410284,
+      "delta": 10776,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "park-r1.walkways.nearVertices",
+      "baseline": 639703,
+      "candidate": 647097,
+      "delta": 7394,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "park-r1.walkways.farVertices",
+      "baseline": 639703,
+      "candidate": 647097,
+      "delta": 7394,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "park-r1.walkways.renderers",
+      "baseline": 152,
+      "candidate": 154,
+      "delta": 2,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "park-r1.walkways.nearRenderers",
+      "baseline": 152,
+      "candidate": 154,
+      "delta": 2,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "park-r1.walkways.farRenderers",
+      "baseline": 152,
+      "candidate": 154,
+      "delta": 2,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "park-r1.walkways.shadowRenderers",
+      "baseline": 145,
+      "candidate": 147,
+      "delta": 2,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "park-r1.walkways.propertyBlockRenderers",
+      "baseline": 96,
+      "candidate": 98,
+      "delta": 2,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "park-r1.walkways.meshColliders",
+      "baseline": 90,
+      "candidate": 92,
+      "delta": 2,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "park-r1.walkways.collisionTriangles",
+      "baseline": 216180,
+      "candidate": 226956,
+      "delta": 10776,
+      "approval": "Локальные тротуары и доступные площадки у входов; существующее полотно, рельсы и соседние зоны неизменны."
+    },
+    {
+      "metric": "park-r1.informational.textureMemoryEstimate",
+      "baseline": 378105738,
+      "candidate": 400477455
+    },
+    {
+      "metric": "park-r1.informational.instancingEnabledSlots",
+      "baseline": 645,
+      "candidate": 849
+    },
+    {
+      "metric": "park-r1.informational.duplicateInstanceKeySlots",
+      "baseline": 40,
+      "candidate": 244
+    }
+  ],
+  "note": "Exact local approved-content inventory; no bridge or tram deltas. A/B one-cell CPU separate; not FPS/GPU, no Windows or thermals."
+}

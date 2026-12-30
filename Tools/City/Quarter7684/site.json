@@ -1,0 +1,5293 @@
+{
+  "buildings": [
+    {
+      "id": "505042350080",
+      "address": "76",
+      "prefab": "Assets/City/Buildings/Quarter7684/Prefabs/House_505042350080.prefab",
+      "x": 1315.0124816894531,
+      "z": 2411.2357177734375,
+      "blenderModel": true
+    },
+    {
+      "id": "155832279040",
+      "address": "78",
+      "prefab": "Assets/City/Buildings/Quarter7684/Prefabs/House_155832279040.prefab",
+      "x": 1405.3315734863281,
+      "z": 2360.9803161621094,
+      "blenderModel": true
+    },
+    {
+      "id": "157899694080",
+      "address": "80",
+      "prefab": "Assets/City/Buildings/Quarter7684/Prefabs/House_157899694080.prefab",
+      "x": 1348.6430358886719,
+      "z": 2524.609588623047,
+      "blenderModel": true
+    },
+    {
+      "id": "157900721152",
+      "address": "82",
+      "prefab": "Assets/City/Buildings/Quarter7684/Prefabs/House_157900721152.prefab",
+      "x": 1385.1222534179688,
+      "z": 2464.3464965820312,
+      "blenderModel": true
+    },
+    {
+      "id": "157423711232",
+      "address": "82А",
+      "prefab": "Assets/City/Buildings/Quarter7684/Prefabs/House_157423711232.prefab",
+      "x": 1453.3065490722656,
+      "z": 2466.0218811035156,
+      "blenderModel": true
+    },
+    {
+      "id": "247203751936",
+      "address": "82Б",
+      "prefab": "Assets/City/Buildings/Quarter7684/Prefabs/House_247203751936.prefab",
+      "x": 1524.386962890625,
+      "z": 2410.8294067382812,
+      "blenderModel": true
+    },
+    {
+      "id": "157900722176",
+      "address": "84",
+      "prefab": "Assets/City/Buildings/Quarter7684/Prefabs/House_157900722176.prefab",
+      "x": 1441.3049011230469,
+      "z": 2544.7752075195312,
+      "blenderModel": true
+    },
+    {
+      "id": "247203753984",
+      "address": "84А",
+      "prefab": "Assets/City/Buildings/Quarter7684/Prefabs/House_247203753984.prefab",
+      "x": 1546.32568359375,
+      "z": 2489.5883178710938,
+      "blenderModel": true
+    }
+  ],
+  "views": [
+    {
+      "name": "01-quarter-overview",
+      "eye": [
+        1535,
+        139,
+        2205
+      ],
+      "target": [
+        1426,
+        5,
+        2460
+      ],
+      "fov": 56
+    },
+    {
+      "name": "02-north-yard",
+      "eye": [
+        1418,
+        2.1,
+        2517
+      ],
+      "target": [
+        1434,
+        3.8,
+        2477
+      ],
+      "fov": 74
+    },
+    {
+      "name": "03-south-yard",
+      "eye": [
+        1517,
+        1.9,
+        2454
+      ],
+      "target": [
+        1518,
+        5.2,
+        2405
+      ],
+      "fov": 73
+    },
+    {
+      "name": "04-retail-76",
+      "eye": [
+        1281,
+        2.5,
+        2383
+      ],
+      "target": [
+        1319,
+        3,
+        2408
+      ],
+      "fov": 65
+    },
+    {
+      "name": "05-parking-78",
+      "eye": [
+        1398,
+        2,
+        2304
+      ],
+      "target": [
+        1415,
+        7.5,
+        2365
+      ],
+      "fov": 71
+    },
+    {
+      "name": "06-visible-spaces",
+      "eye": [
+        1293,
+        65,
+        2572
+      ],
+      "target": [
+        1441,
+        2,
+        2467
+      ],
+      "fov": 62
+    },
+    {
+      "name": "07-east-wing",
+      "eye": [
+        1592,
+        17,
+        2434
+      ],
+      "target": [
+        1508,
+        8,
+        2477
+      ],
+      "fov": 70
+    },
+    {
+      "name": "08-centre-graph",
+      "eye": [
+        1421,
+        87,
+        2476
+      ],
+      "target": [
+        1421.1,
+        0,
+        2476.1
+      ],
+      "fov": 77
+    },
+    {
+      "name": "ref-76",
+      "eye": [
+        1310.317,
+        2.6,
+        2368.444
+      ],
+      "target": [
+        1315.007,
+        8.771,
+        2403.129
+      ],
+      "fov": 64,
+      "reference": "1587507732_676863005_23_1749463602"
+    },
+    {
+      "name": "ref-78",
+      "eye": [
+        1394.67,
+        2.6,
+        2321.69
+      ],
+      "target": [
+        1404.552,
+        8.771,
+        2355.266
+      ],
+      "fov": 64,
+      "reference": "1587515689_676867408_23_1749463613"
+    },
+    {
+      "name": "ref-80",
+      "eye": [
+        1332.702,
+        2.6,
+        2547.113
+      ],
+      "target": [
+        1352.324,
+        8.771,
+        2518.131
+      ],
+      "fov": 64,
+      "reference": "1587509843_676846177_23_1750671109"
+    },
+    {
+      "name": "ref-82",
+      "eye": [
+        1364.571,
+        2.6,
+        2450.821
+      ],
+      "target": [
+        1392.189,
+        8.771,
+        2472.321
+      ],
+      "fov": 64,
+      "reference": "1587512850_676855246_23_1749463866"
+    },
+    {
+      "name": "ref-82A",
+      "eye": [
+        1418.446,
+        2.6,
+        2421.321
+      ],
+      "target": [
+        1439.363,
+        8.771,
+        2449.383
+      ],
+      "fov": 64,
+      "reference": "1587517932_676858025_23_1749463858"
+    },
+    {
+      "name": "ref-82B-sushisell",
+      "eye": [
+        1483.243006529388,
+        1.78,
+        2391.3304378120956
+      ],
+      "target": [
+        1488.8544654846191,
+        2.65,
+        2401.9375829696655
+      ],
+      "fov": 62
+    },
+    {
+      "name": "ref-84A-ozon",
+      "eye": [
+        1521.6676433652297,
+        1.78,
+        2524.702271198312
+      ],
+      "target": [
+        1515.9757194519043,
+        2.65,
+        2514.1380863189697
+      ],
+      "fov": 62
+    },
+    {
+      "name": "ref-84A-studio",
+      "eye": [
+        1509.3363491539537,
+        1.78,
+        2487.67990061459
+      ],
+      "target": [
+        1515.0270519256592,
+        2.65,
+        2498.244743347168
+      ],
+      "fov": 62
+    },
+    {
+      "name": "ref-82-salon",
+      "eye": [
+        1411.6,
+        1.72,
+        2436.4
+      ],
+      "target": [
+        1405.1998,
+        2.1,
+        2445.0038
+      ],
+      "fov": 59
+    },
+    {
+      "name": "76-hall-facade",
+      "eye": [
+        1262.7185269399079,
+        3.7,
+        2435.691032703684
+      ],
+      "target": [
+        1289.859,
+        3.8,
+        2422.832
+      ],
+      "fov": 58
+    },
+    {
+      "name": "76-retail-signs",
+      "eye": [
+        1276.5335978286057,
+        1.68,
+        2431.8499630167016
+      ],
+      "target": [
+        1289.859,
+        2.7,
+        2422.832
+      ],
+      "fov": 58
+    },
+    {
+      "name": "78-SE-retail",
+      "eye": [
+        1470.066791983695,
+        4.6,
+        2320.2713383847845
+      ],
+      "target": [
+        1442.594,
+        6.1,
+        2330.383
+      ],
+      "fov": 58
+    },
+    {
+      "name": "78-NW-ramp-pair",
+      "eye": [
+        1322,
+        10,
+        2404
+      ],
+      "target": [
+        1369,
+        6.4,
+        2378
+      ],
+      "fov": 62
+    },
+    {
+      "name": "78-ramp-internal",
+      "eye": [
+        1363,
+        2.0,
+        2367.8
+      ],
+      "target": [
+        1355,
+        1.95,
+        2370.2
+      ],
+      "fov": 72
+    },
+    {
+      "name": "centre-basketball-and-paths",
+      "eye": [
+        1413,
+        3.3,
+        2475
+      ],
+      "target": [
+        1428,
+        1,
+        2504
+      ],
+      "fov": 70
+    },
+    {
+      "name": "82B-sill-and-sign",
+      "eye": [
+        1483.0,
+        1.55,
+        2390.8
+      ],
+      "target": [
+        1488.5,
+        1.45,
+        2401.0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "ref-78-both-drums",
+      "eye": [
+        1364.5714764641968,
+        2.7,
+        2450.8211200000783
+      ],
+      "target": [
+        1375.4579617661818,
+        3.0,
+        2407.157812317658
+      ],
+      "fov": 58,
+      "reference": "Yandex panorama 2025 86.127580,55.409016, heading 166°"
+    }
+  ],
+  "probes": [
+    {
+      "name": "площадка [Entry/0]",
+      "x": 1484.3344,
+      "z": 2393.3935,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Entry"
+    },
+    {
+      "name": "площадка [Entry/1]",
+      "x": 1288.9094,
+      "z": 2423.3371,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Entry"
+    },
+    {
+      "name": "площадка [Entry/2]",
+      "x": 1512.4898,
+      "z": 2493.5342,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Entry"
+    },
+    {
+      "name": "площадка [Entry/3]",
+      "x": 1440.7544,
+      "z": 2322.3556,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Entry"
+    },
+    {
+      "name": "площадка [Entry/4]",
+      "x": 1444.4417,
+      "z": 2329.3981,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Entry"
+    },
+    {
+      "name": "площадка [Entry/5]",
+      "x": 1448.1903,
+      "z": 2336.6117,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Entry"
+    },
+    {
+      "name": "площадка [Entry/6]",
+      "x": 1518.5383,
+      "z": 2518.8943,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Entry"
+    },
+    {
+      "name": "площадка [Entry/7]",
+      "x": 1294.0535,
+      "z": 2432.6977,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Entry"
+    },
+    {
+      "name": "площадка [Entry/8]",
+      "x": 1283.7851,
+      "z": 2413.502,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Entry"
+    },
+    {
+      "name": "площадка [Entry/9]",
+      "x": 1426.7787,
+      "z": 2438.2,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Entry"
+    },
+    {
+      "name": "площадка [Entry/10]",
+      "x": 1540.1636,
+      "z": 2503.4628,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Entry"
+    },
+    {
+      "name": "площадка [Entry/11]",
+      "x": 1446.0753,
+      "z": 2553.3247,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Entry"
+    },
+    {
+      "name": "площадка [Rubber/12]",
+      "x": 1391.9894,
+      "z": 2517.7078,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Rubber"
+    },
+    {
+      "name": "площадка [CourtEdge/13]",
+      "x": 1381.9381,
+      "z": 2517.7078,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_CourtEdge"
+    },
+    {
+      "name": "площадка [RosePavers/14]",
+      "x": 1440.9645,
+      "z": 2424.6133,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_RosePavers"
+    },
+    {
+      "name": "площадка [CourtWalk/15]",
+      "x": 1418.9643,
+      "z": 2502.5318,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_CourtWalk"
+    },
+    {
+      "name": "площадка [CourtWalk/16]",
+      "x": 1520.1332,
+      "z": 2450.1794,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_CourtWalk"
+    },
+    {
+      "name": "площадка [CourtWalk/17]",
+      "x": 1391.9865,
+      "z": 2536.4128,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_CourtWalk"
+    },
+    {
+      "name": "площадка [CourtWalk/18]",
+      "x": 1385.8067,
+      "z": 2549.1127,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_CourtWalk"
+    },
+    {
+      "name": "площадка [CourtWalk/19]",
+      "x": 1376.3255,
+      "z": 2506.4583,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_CourtWalk"
+    },
+    {
+      "name": "площадка [CourtWalk/20]",
+      "x": 1359.9442,
+      "z": 2502.9262,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_CourtWalk"
+    },
+    {
+      "name": "площадка [Bed/21]",
+      "x": 1282.8283,
+      "z": 2410.3649,
+      "minY": 0.062,
+      "maxY": 0.098,
+      "owner": "",
+      "colliderContains": "Q76_Bed"
+    },
+    {
+      "name": "площадка [Bed/22]",
+      "x": 1337.7561,
+      "z": 2520.8535,
+      "minY": 0.062,
+      "maxY": 0.098,
+      "owner": "",
+      "colliderContains": "Q76_Bed"
+    },
+    {
+      "name": "площадка [Bed/23]",
+      "x": 1555.1398,
+      "z": 2418.4904,
+      "minY": 0.062,
+      "maxY": 0.098,
+      "owner": "",
+      "colliderContains": "Q76_Bed"
+    },
+    {
+      "name": "площадка [Bed/24]",
+      "x": 1461.9444,
+      "z": 2466.2178,
+      "minY": 0.062,
+      "maxY": 0.098,
+      "owner": "",
+      "colliderContains": "Q76_Bed"
+    },
+    {
+      "name": "площадка [Bed/25]",
+      "x": 1380.5312,
+      "z": 2458.3095,
+      "minY": 0.062,
+      "maxY": 0.098,
+      "owner": "",
+      "colliderContains": "Q76_Bed"
+    },
+    {
+      "name": "площадка [Bed/26]",
+      "x": 1586.5146,
+      "z": 2473.9971,
+      "minY": 0.062,
+      "maxY": 0.098,
+      "owner": "",
+      "colliderContains": "Q76_Bed"
+    },
+    {
+      "name": "площадка [Bed/27]",
+      "x": 1409.7307,
+      "z": 2459.4757,
+      "minY": 0.062,
+      "maxY": 0.098,
+      "owner": "",
+      "colliderContains": "Q76_Bed"
+    },
+    {
+      "name": "площадка [Bed/28]",
+      "x": 1468.4571,
+      "z": 2533.1225,
+      "minY": 0.062,
+      "maxY": 0.098,
+      "owner": "",
+      "colliderContains": "Q76_Bed"
+    },
+    {
+      "name": "площадка [Bed/29]",
+      "x": 1415.7215,
+      "z": 2559.2645,
+      "minY": 0.062,
+      "maxY": 0.098,
+      "owner": "",
+      "colliderContains": "Q76_Bed"
+    },
+    {
+      "name": "площадка [Bed/30]",
+      "x": 1508.2169,
+      "z": 2509.0278,
+      "minY": 0.062,
+      "maxY": 0.098,
+      "owner": "",
+      "colliderContains": "Q76_Bed"
+    },
+    {
+      "name": "площадка [Bed/31]",
+      "x": 1486.7701,
+      "z": 2409.2699,
+      "minY": 0.062,
+      "maxY": 0.098,
+      "owner": "",
+      "colliderContains": "Q76_Bed"
+    },
+    {
+      "name": "площадка [Bed/32]",
+      "x": 1348.933,
+      "z": 2508.9076,
+      "minY": 0.062,
+      "maxY": 0.098,
+      "owner": "",
+      "colliderContains": "Q76_Bed"
+    },
+    {
+      "name": "площадка [Walk/33]",
+      "x": 1454.6237,
+      "z": 2346.146,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Walk"
+    },
+    {
+      "name": "площадка [Walk/34]",
+      "x": 1537.8549,
+      "z": 2451.1616,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Walk"
+    },
+    {
+      "name": "площадка [Walk/35]",
+      "x": 1300.6525,
+      "z": 2395.5644,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Walk"
+    },
+    {
+      "name": "площадка [Walk/36]",
+      "x": 1360.3325,
+      "z": 2521.9493,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Walk"
+    },
+    {
+      "name": "площадка [Walk/37]",
+      "x": 1557.3217,
+      "z": 2416.2765,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Walk"
+    },
+    {
+      "name": "площадка [Walk/38]",
+      "x": 1552.1303,
+      "z": 2475.592,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Walk"
+    },
+    {
+      "name": "площадка [Walk/39]",
+      "x": 1499.9243,
+      "z": 2340.1173,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Walk"
+    },
+    {
+      "name": "площадка [Walk/40]",
+      "x": 1510.1527,
+      "z": 2352.5561,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Walk"
+    },
+    {
+      "name": "площадка [Walk/41]",
+      "x": 1417.1222,
+      "z": 2387.9444,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Walk"
+    },
+    {
+      "name": "площадка [Walk/42]",
+      "x": 1422.8926,
+      "z": 2396.6952,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Walk"
+    },
+    {
+      "name": "площадка [Walk/43]",
+      "x": 1539.8196,
+      "z": 2427.62,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Walk"
+    },
+    {
+      "name": "площадка [Walk/44]",
+      "x": 1443.1058,
+      "z": 2532.2964,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Walk"
+    },
+    {
+      "name": "площадка [Road/45]",
+      "x": 1368.6365,
+      "z": 2507.1047,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Road"
+    },
+    {
+      "name": "площадка [Road/46]",
+      "x": 1272.9901,
+      "z": 2410.128,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Road"
+    },
+    {
+      "name": "площадка [Road/47]",
+      "x": 1352.8416,
+      "z": 2384.2812,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Road"
+    },
+    {
+      "name": "площадка [Road/48]",
+      "x": 1466.1988,
+      "z": 2457.1233,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Road"
+    },
+    {
+      "name": "площадка [Road/49]",
+      "x": 1363.0263,
+      "z": 2521.4067,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Road"
+    },
+    {
+      "name": "площадка [Road/50]",
+      "x": 1474.3262,
+      "z": 2454.8154,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Road"
+    },
+    {
+      "name": "площадка [Road/51]",
+      "x": 1571.5285,
+      "z": 2428.3615,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Road"
+    },
+    {
+      "name": "площадка [Road/52]",
+      "x": 1456.366,
+      "z": 2332.276,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Road"
+    },
+    {
+      "name": "площадка [Road/53]",
+      "x": 1375.2016,
+      "z": 2447.8317,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Road"
+    },
+    {
+      "name": "площадка [Road/54]",
+      "x": 1476.9138,
+      "z": 2531.8657,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Road"
+    },
+    {
+      "name": "площадка [Road/55]",
+      "x": 1359.5506,
+      "z": 2426.7451,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Road"
+    },
+    {
+      "name": "площадка [Road/56]",
+      "x": 1464.2134,
+      "z": 2391.3797,
+      "minY": 0.057,
+      "maxY": 0.093,
+      "owner": "",
+      "colliderContains": "Q76_Road"
+    },
+    {
+      "name": "площадка [Sand/57]",
+      "x": 1513.7512,
+      "z": 2439.3606,
+      "minY": 0.021,
+      "maxY": 0.057,
+      "owner": "",
+      "colliderContains": "Q76_Sand"
+    },
+    {
+      "name": "площадка [Sand/58]",
+      "x": 1526.3428,
+      "z": 2457.9053,
+      "minY": 0.021,
+      "maxY": 0.057,
+      "owner": "",
+      "colliderContains": "Q76_Sand"
+    },
+    {
+      "name": "площадка [Sand/59]",
+      "x": 1403.0317,
+      "z": 2493.163,
+      "minY": 0.021,
+      "maxY": 0.057,
+      "owner": "",
+      "colliderContains": "Q76_Sand"
+    },
+    {
+      "name": "площадка [Sand/60]",
+      "x": 1422.0548,
+      "z": 2481.5316,
+      "minY": 0.021,
+      "maxY": 0.057,
+      "owner": "",
+      "colliderContains": "Q76_Sand"
+    },
+    {
+      "name": "площадка [Sand/61]",
+      "x": 1427.8639,
+      "z": 2487.3711,
+      "minY": 0.021,
+      "maxY": 0.057,
+      "owner": "",
+      "colliderContains": "Q76_Sand"
+    },
+    {
+      "name": "площадка [Sand/62]",
+      "x": 1403.9159,
+      "z": 2500.13,
+      "minY": 0.021,
+      "maxY": 0.057,
+      "owner": "",
+      "colliderContains": "Q76_Sand"
+    },
+    {
+      "name": "площадка [Sand/63]",
+      "x": 1422.5275,
+      "z": 2490.0389,
+      "minY": 0.021,
+      "maxY": 0.057,
+      "owner": "",
+      "colliderContains": "Q76_Sand"
+    },
+    {
+      "name": "площадка [Sand/64]",
+      "x": 1424.3865,
+      "z": 2492.0428,
+      "minY": 0.021,
+      "maxY": 0.057,
+      "owner": "",
+      "colliderContains": "Q76_Sand"
+    },
+    {
+      "name": "площадка [FineGravel/65]",
+      "x": 1491.7454,
+      "z": 2450.9861,
+      "minY": 0.023,
+      "maxY": 0.059,
+      "owner": "",
+      "colliderContains": "Q76_FineGravel"
+    },
+    {
+      "name": "площадка [FineGravel/66]",
+      "x": 1505.189,
+      "z": 2470.7464,
+      "minY": 0.023,
+      "maxY": 0.059,
+      "owner": "",
+      "colliderContains": "Q76_FineGravel"
+    },
+    {
+      "name": "площадка [FineGravel/67]",
+      "x": 1431.3051,
+      "z": 2514.5305,
+      "minY": 0.023,
+      "maxY": 0.059,
+      "owner": "",
+      "colliderContains": "Q76_FineGravel"
+    },
+    {
+      "name": "площадка [FineGravel/68]",
+      "x": 1419.5735,
+      "z": 2517.0469,
+      "minY": 0.023,
+      "maxY": 0.059,
+      "owner": "",
+      "colliderContains": "Q76_FineGravel"
+    },
+    {
+      "name": "площадка [FineGravel/69]",
+      "x": 1432.385,
+      "z": 2492.5588,
+      "minY": 0.023,
+      "maxY": 0.059,
+      "owner": "",
+      "colliderContains": "Q76_FineGravel"
+    },
+    {
+      "name": "площадка [FineGravel/70]",
+      "x": 1514.2989,
+      "z": 2459.0701,
+      "minY": 0.023,
+      "maxY": 0.059,
+      "owner": "",
+      "colliderContains": "Q76_FineGravel"
+    },
+    {
+      "name": "площадка [FineGravel/71]",
+      "x": 1402.2312,
+      "z": 2509.2924,
+      "minY": 0.023,
+      "maxY": 0.059,
+      "owner": "",
+      "colliderContains": "Q76_FineGravel"
+    },
+    {
+      "name": "площадка [FineGravel/72]",
+      "x": 1408.9487,
+      "z": 2509.3264,
+      "minY": 0.023,
+      "maxY": 0.059,
+      "owner": "",
+      "colliderContains": "Q76_FineGravel"
+    },
+    {
+      "name": "площадка [FineGravel/73]",
+      "x": 1424.6627,
+      "z": 2497.8868,
+      "minY": 0.023,
+      "maxY": 0.059,
+      "owner": "",
+      "colliderContains": "Q76_FineGravel"
+    },
+    {
+      "name": "площадка [FineGravel/74]",
+      "x": 1417.6026,
+      "z": 2495.1026,
+      "minY": 0.023,
+      "maxY": 0.059,
+      "owner": "",
+      "colliderContains": "Q76_FineGravel"
+    },
+    {
+      "name": "площадка [FineGravel/75]",
+      "x": 1416.3044,
+      "z": 2508.9217,
+      "minY": 0.023,
+      "maxY": 0.059,
+      "owner": "",
+      "colliderContains": "Q76_FineGravel"
+    },
+    {
+      "name": "площадка [FineGravel/76]",
+      "x": 1523.1522,
+      "z": 2434.8862,
+      "minY": 0.023,
+      "maxY": 0.059,
+      "owner": "",
+      "colliderContains": "Q76_FineGravel"
+    },
+    {
+      "name": "проспект Шахтёров, 84/0 residential: 0.25",
+      "x": 1462.1437,
+      "z": 2543.4895,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/0 residential: 0.65",
+      "x": 1461.8245,
+      "z": 2542.9118,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/0 residential: 0.9",
+      "x": 1461.625,
+      "z": 2542.5507,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/1 residential: 0.25",
+      "x": 1445.6703,
+      "z": 2552.5917,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/1 residential: 0.65",
+      "x": 1445.3511,
+      "z": 2552.014,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/1 residential: 0.9",
+      "x": 1445.1516,
+      "z": 2551.653,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/2 residential: 0.25",
+      "x": 1428.5209,
+      "z": 2562.0674,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/2 residential: 0.65",
+      "x": 1428.2017,
+      "z": 2561.4897,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/2 residential: 0.9",
+      "x": 1428.0022,
+      "z": 2561.1287,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/3 residential: 0.25",
+      "x": 1452.6436,
+      "z": 2528.2816,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/3 residential: 0.65",
+      "x": 1452.9627,
+      "z": 2528.8593,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/3 residential: 0.9",
+      "x": 1453.1622,
+      "z": 2529.2203,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/4 residential: 0.25",
+      "x": 1435.735,
+      "z": 2537.6243,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/4 residential: 0.65",
+      "x": 1436.0542,
+      "z": 2538.202,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/4 residential: 0.9",
+      "x": 1436.2537,
+      "z": 2538.563,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/5 residential: 0.25",
+      "x": 1419.2616,
+      "z": 2546.7265,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/5 residential: 0.65",
+      "x": 1419.5808,
+      "z": 2547.3042,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84/5 residential: 0.9",
+      "x": 1419.7803,
+      "z": 2547.6652,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "157900722176",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/0 sushisell: 0.25",
+      "x": 1487.4586,
+      "z": 2399.2991,
+      "minY": 0.04,
+      "maxY": 1.74,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/0 sushisell: 0.65",
+      "x": 1488.2031,
+      "z": 2400.7063,
+      "minY": 0.04,
+      "maxY": 1.74,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/0 sushisell: 0.9",
+      "x": 1488.6684,
+      "z": 2401.5858,
+      "minY": 0.04,
+      "maxY": 1.74,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/1 residential: 0.25",
+      "x": 1545.6715,
+      "z": 2435.2764,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/1 residential: 0.65",
+      "x": 1546.2547,
+      "z": 2434.9675,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/1 residential: 0.9",
+      "x": 1546.6192,
+      "z": 2434.7744,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/2 residential: 0.25",
+      "x": 1537.0913,
+      "z": 2419.0764,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/2 residential: 0.65",
+      "x": 1537.6746,
+      "z": 2418.7675,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/2 residential: 0.9",
+      "x": 1538.0391,
+      "z": 2418.5745,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/3 residential: 0.25",
+      "x": 1527.5581,
+      "z": 2401.077,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/3 residential: 0.65",
+      "x": 1528.1414,
+      "z": 2400.7681,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/3 residential: 0.9",
+      "x": 1528.5059,
+      "z": 2400.575,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/4 residential: 0.25",
+      "x": 1515.3084,
+      "z": 2406.0158,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/4 residential: 0.65",
+      "x": 1514.9998,
+      "z": 2405.4325,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/4 residential: 0.9",
+      "x": 1514.8069,
+      "z": 2405.0678,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/5 residential: 0.25",
+      "x": 1498.6751,
+      "z": 2414.816,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/5 residential: 0.65",
+      "x": 1498.3664,
+      "z": 2414.2326,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 82Б/5 residential: 0.9",
+      "x": 1498.1735,
+      "z": 2413.868,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203751936",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/0 residential: 0.25",
+      "x": 1565.4681,
+      "z": 2469.6693,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/0 residential: 0.65",
+      "x": 1565.7811,
+      "z": 2470.2504,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/0 residential: 0.9",
+      "x": 1565.9767,
+      "z": 2470.6135,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/1 residential: 0.25",
+      "x": 1548.4588,
+      "z": 2478.8313,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/1 residential: 0.65",
+      "x": 1548.7718,
+      "z": 2479.4124,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/1 residential: 0.9",
+      "x": 1548.9674,
+      "z": 2479.7755,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/2 residential: 0.25",
+      "x": 1531.8898,
+      "z": 2487.7561,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/2 residential: 0.65",
+      "x": 1532.2028,
+      "z": 2488.3372,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/2 residential: 0.9",
+      "x": 1532.3984,
+      "z": 2488.7003,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/3 lash_studio_shared_address: 0.25",
+      "x": 1513.736,
+      "z": 2495.8478,
+      "minY": 0.04,
+      "maxY": 1.55,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/3 lash_studio_shared_address: 0.65",
+      "x": 1514.4245,
+      "z": 2497.1262,
+      "minY": 0.04,
+      "maxY": 1.55,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/3 lash_studio_shared_address: 0.9",
+      "x": 1514.8549,
+      "z": 2497.9252,
+      "minY": 0.04,
+      "maxY": 1.55,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/4 residential: 0.25",
+      "x": 1573.7828,
+      "z": 2484.3977,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/4 residential: 0.65",
+      "x": 1573.4697,
+      "z": 2483.8166,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/4 residential: 0.9",
+      "x": 1573.274,
+      "z": 2483.4535,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/5 residential: 0.25",
+      "x": 1556.7745,
+      "z": 2493.5616,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/5 residential: 0.65",
+      "x": 1556.4615,
+      "z": 2492.9806,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/5 residential: 0.9",
+      "x": 1556.2658,
+      "z": 2492.6174,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/6 residential: 0.25",
+      "x": 1539.7663,
+      "z": 2502.7255,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/6 residential: 0.65",
+      "x": 1539.4532,
+      "z": 2502.1445,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/6 residential: 0.9",
+      "x": 1539.2576,
+      "z": 2501.7814,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/7 residential: 0.25",
+      "x": 1522.7581,
+      "z": 2511.8895,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/7 residential: 0.65",
+      "x": 1522.445,
+      "z": 2511.3084,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/7 residential: 0.9",
+      "x": 1522.2494,
+      "z": 2510.9453,
+      "minY": 0.04,
+      "maxY": 0.4,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/8 ozon_avito: 0.25",
+      "x": 1517.477,
+      "z": 2516.9244,
+      "minY": 0.04,
+      "maxY": 1.76,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/8 ozon_avito: 0.65",
+      "x": 1516.6763,
+      "z": 2515.4384,
+      "minY": 0.04,
+      "maxY": 1.76,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 84А/8 ozon_avito: 0.9",
+      "x": 1516.1759,
+      "z": 2514.5096,
+      "minY": 0.04,
+      "maxY": 1.76,
+      "owner": "247203753984",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 80/0 residential: 0.25",
+      "x": 1344.0702,
+      "z": 2498.3094,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157899694080",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 80/0 residential: 0.65",
+      "x": 1343.5363,
+      "z": 2498.6002,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157899694080",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 80/0 residential: 0.9",
+      "x": 1343.2026,
+      "z": 2498.782,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157899694080",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 80/1 residential: 0.25",
+      "x": 1356.3609,
+      "z": 2520.8698,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157899694080",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 80/1 residential: 0.65",
+      "x": 1355.827,
+      "z": 2521.1607,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157899694080",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 80/1 residential: 0.9",
+      "x": 1355.4933,
+      "z": 2521.3425,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157899694080",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 80/2 residential: 0.25",
+      "x": 1368.5426,
+      "z": 2543.23,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157899694080",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 80/2 residential: 0.65",
+      "x": 1368.0087,
+      "z": 2543.5209,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157899694080",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 80/2 residential: 0.9",
+      "x": 1367.6751,
+      "z": 2543.7027,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157899694080",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82/0 residential: 0.25",
+      "x": 1404.5978,
+      "z": 2463.1838,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82/0 residential: 0.65",
+      "x": 1404.3069,
+      "z": 2462.6499,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82/0 residential: 0.9",
+      "x": 1404.125,
+      "z": 2462.3163,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82/1 residential: 0.25",
+      "x": 1387.1956,
+      "z": 2472.6665,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82/1 residential: 0.65",
+      "x": 1386.9047,
+      "z": 2472.1326,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82/1 residential: 0.9",
+      "x": 1386.7228,
+      "z": 2471.799,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82/2 residential: 0.25",
+      "x": 1371.1073,
+      "z": 2481.4333,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82/2 residential: 0.65",
+      "x": 1370.8164,
+      "z": 2480.8994,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82/2 residential: 0.9",
+      "x": 1370.6345,
+      "z": 2480.5658,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 1",
+      "x": 1408.0893,
+      "z": 2442.0512,
+      "minY": -0.01,
+      "maxY": 0.08,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 2",
+      "x": 1407.8259,
+      "z": 2442.1948,
+      "minY": 0.1418,
+      "maxY": 0.2318,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 3",
+      "x": 1407.5625,
+      "z": 2442.3383,
+      "minY": 0.2936,
+      "maxY": 0.3836,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 4",
+      "x": 1407.299,
+      "z": 2442.4819,
+      "minY": 0.4455,
+      "maxY": 0.5355,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 5",
+      "x": 1407.0356,
+      "z": 2442.6254,
+      "minY": 0.5973,
+      "maxY": 0.6873,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 6",
+      "x": 1406.7722,
+      "z": 2442.769,
+      "minY": 0.7491,
+      "maxY": 0.8391,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 7",
+      "x": 1406.5088,
+      "z": 2442.9125,
+      "minY": 0.9009,
+      "maxY": 0.9909,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 8",
+      "x": 1406.2453,
+      "z": 2443.0561,
+      "minY": 1.0527,
+      "maxY": 1.1427,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 9",
+      "x": 1405.9819,
+      "z": 2443.1996,
+      "minY": 1.2045,
+      "maxY": 1.2945,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 10",
+      "x": 1405.7185,
+      "z": 2443.3431,
+      "minY": 1.3564,
+      "maxY": 1.4464,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 11",
+      "x": 1405.4551,
+      "z": 2443.4867,
+      "minY": 1.5082,
+      "maxY": 1.5982,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 12",
+      "x": 1405.2355,
+      "z": 2443.6063,
+      "minY": 1.635,
+      "maxY": 1.725,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 13",
+      "x": 1404.6384,
+      "z": 2443.9317,
+      "minY": 1.635,
+      "maxY": 1.725,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 14",
+      "x": 1404.9112,
+      "z": 2444.4322,
+      "minY": 1.635,
+      "maxY": 1.725,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "82 salon lateral stair: 15",
+      "x": 1405.1998,
+      "z": 2445.0038,
+      "minY": 1.635,
+      "maxY": 1.725,
+      "owner": "157900721152",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/0 residential: 0.25",
+      "x": 1460.3125,
+      "z": 2495.9358,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/0 residential: 0.65",
+      "x": 1460.8452,
+      "z": 2495.6428,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/0 residential: 0.9",
+      "x": 1461.1782,
+      "z": 2495.4597,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/1 residential: 0.25",
+      "x": 1450.0115,
+      "z": 2477.2026,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/1 residential: 0.65",
+      "x": 1450.5442,
+      "z": 2476.9096,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/1 residential: 0.9",
+      "x": 1450.8772,
+      "z": 2476.7265,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/2 residential: 0.25",
+      "x": 1440.4546,
+      "z": 2459.8227,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/2 residential: 0.65",
+      "x": 1440.9873,
+      "z": 2459.5297,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/2 residential: 0.9",
+      "x": 1441.3203,
+      "z": 2459.3466,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/3 residential: 0.25",
+      "x": 1431.138,
+      "z": 2442.8797,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/3 residential: 0.65",
+      "x": 1431.6707,
+      "z": 2442.5867,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/3 residential: 0.9",
+      "x": 1432.0037,
+      "z": 2442.4036,
+      "minY": 0.04,
+      "maxY": 0.52,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/4 annex: 0.25",
+      "x": 1427.6506,
+      "z": 2437.7206,
+      "minY": 0.04,
+      "maxY": 0.37,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/4 annex: 0.65",
+      "x": 1428.4497,
+      "z": 2437.2811,
+      "minY": 0.04,
+      "maxY": 0.37,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров 82А/4 annex: 0.9",
+      "x": 1428.9492,
+      "z": 2437.0065,
+      "minY": 0.04,
+      "maxY": 0.37,
+      "owner": "157423711232",
+      "colliderContains": ""
+    },
+    {
+      "name": "проспект Шахтёров, 76/0 Мария-Ра / общий вход: 0.25",
+      "x": 1288.998,
+      "z": 2423.2903,
+      "minY": 0.02,
+      "maxY": 0.272,
+      "owner": "505042350080",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 76/0 Мария-Ра / общий вход: 0.65",
+      "x": 1289.4572,
+      "z": 2423.0458,
+      "minY": 0.02,
+      "maxY": 0.272,
+      "owner": "505042350080",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 76/0 Мария-Ра / общий вход: 0.9",
+      "x": 1289.7442,
+      "z": 2422.8931,
+      "minY": 0.02,
+      "maxY": 0.272,
+      "owner": "505042350080",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 76/1 Безумно — отдельный вход: 0.25",
+      "x": 1283.9207,
+      "z": 2413.4298,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "505042350080",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 76/1 Безумно — отдельный вход: 0.65",
+      "x": 1284.3092,
+      "z": 2413.2229,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "505042350080",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 76/1 Безумно — отдельный вход: 0.9",
+      "x": 1284.5519,
+      "z": 2413.0937,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "505042350080",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 76/2 витрина и боковой вход слева: 0.25",
+      "x": 1294.201,
+      "z": 2432.6193,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "505042350080",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 76/2 витрина и боковой вход слева: 0.65",
+      "x": 1294.561,
+      "z": 2432.4277,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "505042350080",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 76/2 витрина и боковой вход слева: 0.9",
+      "x": 1294.786,
+      "z": 2432.3079,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "505042350080",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 78/0 Wildberries — отдельная дверь: 0.25",
+      "x": 1439.5793,
+      "z": 2322.9812,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "155832279040",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 78/0 Wildberries — отдельная дверь: 0.65",
+      "x": 1439.1908,
+      "z": 2323.1881,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "155832279040",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 78/0 Wildberries — отдельная дверь: 0.9",
+      "x": 1438.9481,
+      "z": 2323.3173,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "155832279040",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 78/1 Пивточка №1 — отдельная дверь: 0.25",
+      "x": 1443.3088,
+      "z": 2330.002,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "155832279040",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 78/1 Пивточка №1 — отдельная дверь: 0.65",
+      "x": 1442.9276,
+      "z": 2330.2052,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "155832279040",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 78/1 Пивточка №1 — отдельная дверь: 0.9",
+      "x": 1442.6893,
+      "z": 2330.3322,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "155832279040",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 78/2 Витрина соседней секции — бренд не доказан: 0.25",
+      "x": 1447.0835,
+      "z": 2337.2027,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "155832279040",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 78/2 Витрина соседней секции — бренд не доказан: 0.65",
+      "x": 1446.7307,
+      "z": 2337.3911,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "155832279040",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 78/2 Витрина соседней секции — бренд не доказан: 0.9",
+      "x": 1446.5102,
+      "z": 2337.5089,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "155832279040",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 78/3 Автомобильные ворота / сервис, северо-восточная сторона: 0.25",
+      "x": 1446.1895,
+      "z": 2362.6075,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "155832279040",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 78/3 Автомобильные ворота / сервис, северо-восточная сторона: 0.65",
+      "x": 1445.9727,
+      "z": 2362.2019,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "155832279040",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "проспект Шахтёров, 78/3 Автомобильные ворота / сервис, северо-восточная сторона: 0.9",
+      "x": 1445.8372,
+      "z": 2361.9484,
+      "minY": 0.02,
+      "maxY": 0.26,
+      "owner": "155832279040",
+      "colliderContains": "",
+      "allowedGround": [
+        "Q76_Entry",
+        "Q76_Road",
+        "Q76_Walk",
+        "Q76_CourtWalk",
+        "Q76_RosePavers",
+        "Q76_ServiceDrive"
+      ]
+    },
+    {
+      "name": "central_blue_tower",
+      "x": 1432.912,
+      "z": 2495.685,
+      "minY": 1.64,
+      "maxY": 2.83,
+      "colliderContains": "Q76_PlayBlue"
+    },
+    {
+      "name": "central_low_red_tower",
+      "x": 1432.357,
+      "z": 2498.339,
+      "minY": 1.64,
+      "maxY": 2.39,
+      "colliderContains": "Q76_PlayRed"
+    },
+    {
+      "name": "central_blue_frame",
+      "x": 1428.695,
+      "z": 2487.019,
+      "minY": 1.64,
+      "maxY": 2.23,
+      "colliderContains": "Q76_play_PlayBlue_solid"
+    },
+    {
+      "name": "southern_green_tower",
+      "x": 1495.337,
+      "z": 2450.991,
+      "minY": 1.64,
+      "maxY": 2.73,
+      "colliderContains": "Q76_PlayGreen"
+    }
+  ],
+  "rays": [
+    {
+      "label": "tower -1 concrete foundation 0",
+      "origin": [
+        1363.9681,
+        0.7,
+        2371.962
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 concrete foundation 1",
+      "origin": [
+        1364.1916,
+        0.7,
+        2374.2472
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 concrete foundation 2",
+      "origin": [
+        1362.7338,
+        0.7,
+        2376.0212
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 concrete foundation 3",
+      "origin": [
+        1360.4486,
+        0.7,
+        2376.2447
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 concrete foundation 4",
+      "origin": [
+        1358.6747,
+        0.7,
+        2374.7869
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 concrete foundation 5",
+      "origin": [
+        1358.4511,
+        0.7,
+        2372.5017
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 concrete foundation 6",
+      "origin": [
+        1359.9089,
+        0.7,
+        2370.7278
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 concrete foundation 7",
+      "origin": [
+        1362.1941,
+        0.7,
+        2370.5042
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 1 support",
+      "origin": [
+        1365.9734,
+        1.06,
+        2367.7136
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 0.26,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 1 clearance2.14",
+      "origin": [
+        1365.9734,
+        0.37,
+        2367.7136
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 2 support",
+      "origin": [
+        1360.608,
+        1.45,
+        2366.0821
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 0.65,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 2 clearance2.14",
+      "origin": [
+        1360.608,
+        0.76,
+        2366.0821
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 3 support",
+      "origin": [
+        1355.6605,
+        1.84,
+        2368.7224
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 1.04,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 3 clearance2.14",
+      "origin": [
+        1355.6605,
+        1.15,
+        2368.7224
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 4 support",
+      "origin": [
+        1354.029,
+        2.23,
+        2374.0878
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 1.43,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 4 clearance2.14",
+      "origin": [
+        1354.029,
+        1.54,
+        2374.0878
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 5 support",
+      "origin": [
+        1356.6693,
+        2.62,
+        2379.0354
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 1.82,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 5 clearance2.14",
+      "origin": [
+        1356.6693,
+        1.93,
+        2379.0354
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 6 support",
+      "origin": [
+        1362.0347,
+        3.01,
+        2380.6668
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 2.21,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 6 clearance2.14",
+      "origin": [
+        1362.0347,
+        2.32,
+        2380.6668
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 7 support",
+      "origin": [
+        1366.9823,
+        3.4,
+        2378.0265
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 2.6,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 7 clearance2.14",
+      "origin": [
+        1366.9823,
+        2.71,
+        2378.0265
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 8 support",
+      "origin": [
+        1368.6137,
+        3.79,
+        2372.6611
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 2.99,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 1 sample 8 clearance2.14",
+      "origin": [
+        1368.6137,
+        3.1,
+        2372.6611
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 1 support",
+      "origin": [
+        1365.9734,
+        4.18,
+        2367.7136
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 3.38,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 1 clearance2.14",
+      "origin": [
+        1365.9734,
+        3.49,
+        2367.7136
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 2 support",
+      "origin": [
+        1360.608,
+        4.57,
+        2366.0821
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 3.77,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 2 clearance2.14",
+      "origin": [
+        1360.608,
+        3.88,
+        2366.0821
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 3 support",
+      "origin": [
+        1355.6605,
+        4.96,
+        2368.7224
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 4.16,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 3 clearance2.14",
+      "origin": [
+        1355.6605,
+        4.27,
+        2368.7224
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 4 support",
+      "origin": [
+        1354.029,
+        5.35,
+        2374.0878
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 4.55,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 4 clearance2.14",
+      "origin": [
+        1354.029,
+        4.66,
+        2374.0878
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 5 support",
+      "origin": [
+        1356.6693,
+        5.74,
+        2379.0354
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 4.94,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 5 clearance2.14",
+      "origin": [
+        1356.6693,
+        5.05,
+        2379.0354
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 6 support",
+      "origin": [
+        1362.0347,
+        6.13,
+        2380.6668
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 5.33,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 6 clearance2.14",
+      "origin": [
+        1362.0347,
+        5.44,
+        2380.6668
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 7 support",
+      "origin": [
+        1366.9823,
+        6.52,
+        2378.0265
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 5.72,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 7 clearance2.14",
+      "origin": [
+        1366.9823,
+        5.83,
+        2378.0265
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 8 support",
+      "origin": [
+        1368.6137,
+        6.91,
+        2372.6611
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 6.11,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 2 sample 8 clearance2.14",
+      "origin": [
+        1368.6137,
+        6.22,
+        2372.6611
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 1 support",
+      "origin": [
+        1365.9734,
+        7.3,
+        2367.7136
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 6.5,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 1 clearance2.14",
+      "origin": [
+        1365.9734,
+        6.61,
+        2367.7136
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 2 support",
+      "origin": [
+        1360.608,
+        7.69,
+        2366.0821
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 6.89,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 2 clearance2.14",
+      "origin": [
+        1360.608,
+        7.0,
+        2366.0821
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 3 support",
+      "origin": [
+        1355.6605,
+        8.08,
+        2368.7224
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 7.28,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 3 clearance2.14",
+      "origin": [
+        1355.6605,
+        7.39,
+        2368.7224
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 4 support",
+      "origin": [
+        1354.029,
+        8.47,
+        2374.0878
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 7.67,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 4 clearance2.14",
+      "origin": [
+        1354.029,
+        7.78,
+        2374.0878
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 5 support",
+      "origin": [
+        1356.6693,
+        8.86,
+        2379.0354
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 8.06,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 5 clearance2.14",
+      "origin": [
+        1356.6693,
+        8.17,
+        2379.0354
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 6 support",
+      "origin": [
+        1362.0347,
+        9.25,
+        2380.6668
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 8.45,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 6 clearance2.14",
+      "origin": [
+        1362.0347,
+        8.56,
+        2380.6668
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 7 support",
+      "origin": [
+        1366.9823,
+        9.64,
+        2378.0265
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 8.84,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 7 clearance2.14",
+      "origin": [
+        1366.9823,
+        8.95,
+        2378.0265
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 8 support",
+      "origin": [
+        1368.6137,
+        10.03,
+        2372.6611
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 9.23,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 3 sample 8 clearance2.14",
+      "origin": [
+        1368.6137,
+        9.34,
+        2372.6611
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 1 support",
+      "origin": [
+        1365.9734,
+        10.42,
+        2367.7136
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 9.62,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 1 clearance2.14",
+      "origin": [
+        1365.9734,
+        9.73,
+        2367.7136
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 2 support",
+      "origin": [
+        1360.608,
+        10.81,
+        2366.0821
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 10.01,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 2 clearance2.14",
+      "origin": [
+        1360.608,
+        10.12,
+        2366.0821
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 3 support",
+      "origin": [
+        1355.6605,
+        11.2,
+        2368.7224
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 10.4,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 3 clearance2.14",
+      "origin": [
+        1355.6605,
+        10.51,
+        2368.7224
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 4 support",
+      "origin": [
+        1354.029,
+        11.59,
+        2374.0878
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 10.79,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 4 clearance2.14",
+      "origin": [
+        1354.029,
+        10.9,
+        2374.0878
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 5 support",
+      "origin": [
+        1356.6693,
+        11.98,
+        2379.0354
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 11.18,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 5 clearance2.14",
+      "origin": [
+        1356.6693,
+        11.29,
+        2379.0354
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 6 support",
+      "origin": [
+        1362.0347,
+        12.37,
+        2380.6668
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 11.57,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 6 clearance2.14",
+      "origin": [
+        1362.0347,
+        11.68,
+        2380.6668
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 7 support",
+      "origin": [
+        1366.9823,
+        12.76,
+        2378.0265
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 11.96,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 7 clearance2.14",
+      "origin": [
+        1366.9823,
+        12.07,
+        2378.0265
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 8 support",
+      "origin": [
+        1368.6137,
+        13.15,
+        2372.6611
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 12.35,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 turn 4 sample 8 clearance2.14",
+      "origin": [
+        1368.6137,
+        12.46,
+        2372.6611
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 deck spur 0",
+      "origin": [
+        1369.3497,
+        2.065,
+        2369.0901
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.4,
+      "hit": true,
+      "expectedY": 0.065,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 deck spur 1",
+      "origin": [
+        1369.3497,
+        5.185,
+        2369.0901
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.4,
+      "hit": true,
+      "expectedY": 3.185,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 deck spur 2",
+      "origin": [
+        1369.3497,
+        8.305,
+        2369.0901
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.4,
+      "hit": true,
+      "expectedY": 6.305,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 deck spur 3",
+      "origin": [
+        1369.3497,
+        11.425,
+        2369.0901
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.4,
+      "hit": true,
+      "expectedY": 9.425,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower -1 deck spur 4",
+      "origin": [
+        1369.3497,
+        14.545,
+        2369.0901
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.4,
+      "hit": true,
+      "expectedY": 12.545,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 concrete foundation 0",
+      "origin": [
+        1373.1828,
+        0.7,
+        2389.2292
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 concrete foundation 1",
+      "origin": [
+        1373.4064,
+        0.7,
+        2391.5144
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 concrete foundation 2",
+      "origin": [
+        1371.9486,
+        0.7,
+        2393.2883
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 concrete foundation 3",
+      "origin": [
+        1369.6634,
+        0.7,
+        2393.5118
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 concrete foundation 4",
+      "origin": [
+        1367.8894,
+        0.7,
+        2392.054
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 concrete foundation 5",
+      "origin": [
+        1367.6659,
+        0.7,
+        2389.7689
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 concrete foundation 6",
+      "origin": [
+        1369.1237,
+        0.7,
+        2387.9949
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 concrete foundation 7",
+      "origin": [
+        1371.4089,
+        0.7,
+        2387.7714
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.8,
+      "hit": true,
+      "expectedY": 0.045,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 1 support",
+      "origin": [
+        1377.8285,
+        1.06,
+        2389.9282
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 0.26,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 1 clearance2.14",
+      "origin": [
+        1377.8285,
+        0.37,
+        2389.9282
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 2 support",
+      "origin": [
+        1376.197,
+        1.45,
+        2395.2937
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 0.65,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 2 clearance2.14",
+      "origin": [
+        1376.197,
+        0.76,
+        2395.2937
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 3 support",
+      "origin": [
+        1371.2495,
+        1.84,
+        2397.934
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 1.04,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 3 clearance2.14",
+      "origin": [
+        1371.2495,
+        1.15,
+        2397.934
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 4 support",
+      "origin": [
+        1365.8841,
+        2.23,
+        2396.3025
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 1.43,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 4 clearance2.14",
+      "origin": [
+        1365.8841,
+        1.54,
+        2396.3025
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 5 support",
+      "origin": [
+        1363.2438,
+        2.62,
+        2391.355
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 1.82,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 5 clearance2.14",
+      "origin": [
+        1363.2438,
+        1.93,
+        2391.355
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 6 support",
+      "origin": [
+        1364.8752,
+        3.01,
+        2385.9895
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 2.21,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 6 clearance2.14",
+      "origin": [
+        1364.8752,
+        2.32,
+        2385.9895
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 7 support",
+      "origin": [
+        1369.8228,
+        3.4,
+        2383.3492
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 2.6,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 7 clearance2.14",
+      "origin": [
+        1369.8228,
+        2.71,
+        2383.3492
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 8 support",
+      "origin": [
+        1375.1882,
+        3.79,
+        2384.9807
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 2.99,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 1 sample 8 clearance2.14",
+      "origin": [
+        1375.1882,
+        3.1,
+        2384.9807
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 1 support",
+      "origin": [
+        1377.8285,
+        4.18,
+        2389.9282
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 3.38,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 1 clearance2.14",
+      "origin": [
+        1377.8285,
+        3.49,
+        2389.9282
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 2 support",
+      "origin": [
+        1376.197,
+        4.57,
+        2395.2937
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 3.77,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 2 clearance2.14",
+      "origin": [
+        1376.197,
+        3.88,
+        2395.2937
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 3 support",
+      "origin": [
+        1371.2495,
+        4.96,
+        2397.934
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 4.16,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 3 clearance2.14",
+      "origin": [
+        1371.2495,
+        4.27,
+        2397.934
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 4 support",
+      "origin": [
+        1365.8841,
+        5.35,
+        2396.3025
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 4.55,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 4 clearance2.14",
+      "origin": [
+        1365.8841,
+        4.66,
+        2396.3025
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 5 support",
+      "origin": [
+        1363.2438,
+        5.74,
+        2391.355
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 4.94,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 5 clearance2.14",
+      "origin": [
+        1363.2438,
+        5.05,
+        2391.355
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 6 support",
+      "origin": [
+        1364.8752,
+        6.13,
+        2385.9895
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 5.33,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 6 clearance2.14",
+      "origin": [
+        1364.8752,
+        5.44,
+        2385.9895
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 7 support",
+      "origin": [
+        1369.8228,
+        6.52,
+        2383.3492
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 5.72,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 7 clearance2.14",
+      "origin": [
+        1369.8228,
+        5.83,
+        2383.3492
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 8 support",
+      "origin": [
+        1375.1882,
+        6.91,
+        2384.9807
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 6.11,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 2 sample 8 clearance2.14",
+      "origin": [
+        1375.1882,
+        6.22,
+        2384.9807
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 1 support",
+      "origin": [
+        1377.8285,
+        7.3,
+        2389.9282
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 6.5,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 1 clearance2.14",
+      "origin": [
+        1377.8285,
+        6.61,
+        2389.9282
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 2 support",
+      "origin": [
+        1376.197,
+        7.69,
+        2395.2937
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 6.89,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 2 clearance2.14",
+      "origin": [
+        1376.197,
+        7.0,
+        2395.2937
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 3 support",
+      "origin": [
+        1371.2495,
+        8.08,
+        2397.934
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 7.28,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 3 clearance2.14",
+      "origin": [
+        1371.2495,
+        7.39,
+        2397.934
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 4 support",
+      "origin": [
+        1365.8841,
+        8.47,
+        2396.3025
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 7.67,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 4 clearance2.14",
+      "origin": [
+        1365.8841,
+        7.78,
+        2396.3025
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 5 support",
+      "origin": [
+        1363.2438,
+        8.86,
+        2391.355
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 8.06,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 5 clearance2.14",
+      "origin": [
+        1363.2438,
+        8.17,
+        2391.355
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 6 support",
+      "origin": [
+        1364.8752,
+        9.25,
+        2385.9895
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 8.45,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 6 clearance2.14",
+      "origin": [
+        1364.8752,
+        8.56,
+        2385.9895
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 7 support",
+      "origin": [
+        1369.8228,
+        9.64,
+        2383.3492
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 8.84,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 7 clearance2.14",
+      "origin": [
+        1369.8228,
+        8.95,
+        2383.3492
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 8 support",
+      "origin": [
+        1375.1882,
+        10.03,
+        2384.9807
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 9.23,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 3 sample 8 clearance2.14",
+      "origin": [
+        1375.1882,
+        9.34,
+        2384.9807
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 1 support",
+      "origin": [
+        1377.8285,
+        10.42,
+        2389.9282
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 9.62,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 1 clearance2.14",
+      "origin": [
+        1377.8285,
+        9.73,
+        2389.9282
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 2 support",
+      "origin": [
+        1376.197,
+        10.81,
+        2395.2937
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 10.01,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 2 clearance2.14",
+      "origin": [
+        1376.197,
+        10.12,
+        2395.2937
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 3 support",
+      "origin": [
+        1371.2495,
+        11.2,
+        2397.934
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 10.4,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 3 clearance2.14",
+      "origin": [
+        1371.2495,
+        10.51,
+        2397.934
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 4 support",
+      "origin": [
+        1365.8841,
+        11.59,
+        2396.3025
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 10.79,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 4 clearance2.14",
+      "origin": [
+        1365.8841,
+        10.9,
+        2396.3025
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 5 support",
+      "origin": [
+        1363.2438,
+        11.98,
+        2391.355
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 11.18,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 5 clearance2.14",
+      "origin": [
+        1363.2438,
+        11.29,
+        2391.355
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 6 support",
+      "origin": [
+        1364.8752,
+        12.37,
+        2385.9895
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 11.57,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 6 clearance2.14",
+      "origin": [
+        1364.8752,
+        11.68,
+        2385.9895
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 7 support",
+      "origin": [
+        1369.8228,
+        12.76,
+        2383.3492
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 11.96,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 7 clearance2.14",
+      "origin": [
+        1369.8228,
+        12.07,
+        2383.3492
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 8 support",
+      "origin": [
+        1375.1882,
+        13.15,
+        2384.9807
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 1.3,
+      "hit": true,
+      "expectedY": 12.35,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 turn 4 sample 8 clearance2.14",
+      "origin": [
+        1375.1882,
+        12.46,
+        2384.9807
+      ],
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "distance": 2.14,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 deck spur 0",
+      "origin": [
+        1378.5645,
+        2.065,
+        2386.3572
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.4,
+      "hit": true,
+      "expectedY": 0.065,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 deck spur 1",
+      "origin": [
+        1378.5645,
+        5.185,
+        2386.3572
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.4,
+      "hit": true,
+      "expectedY": 3.185,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 deck spur 2",
+      "origin": [
+        1378.5645,
+        8.305,
+        2386.3572
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.4,
+      "hit": true,
+      "expectedY": 6.305,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 deck spur 3",
+      "origin": [
+        1378.5645,
+        11.425,
+        2386.3572
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.4,
+      "hit": true,
+      "expectedY": 9.425,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "tower 1 deck spur 4",
+      "origin": [
+        1378.5645,
+        14.545,
+        2386.3572
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.4,
+      "hit": true,
+      "expectedY": 12.545,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "interior deck 0",
+      "origin": [
+        1395.6609,
+        2.265,
+        2369.5417
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.7,
+      "hit": true,
+      "expectedY": 0.065,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "interior deck 1",
+      "origin": [
+        1395.6609,
+        5.385,
+        2369.5417
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.7,
+      "hit": true,
+      "expectedY": 3.185,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "interior deck 2",
+      "origin": [
+        1395.6609,
+        8.505,
+        2369.5417
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.7,
+      "hit": true,
+      "expectedY": 6.305,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "interior deck 3",
+      "origin": [
+        1395.6609,
+        11.625,
+        2369.5417
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.7,
+      "hit": true,
+      "expectedY": 9.425,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "interior deck 4",
+      "origin": [
+        1395.6609,
+        14.745,
+        2369.5417
+      ],
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 2.7,
+      "hit": true,
+      "expectedY": 12.545,
+      "toleranceY": 0.06,
+      "owner": "155832279040"
+    },
+    {
+      "label": "Drive portal chest clear",
+      "origin": [
+        1446.3013,
+        1.4,
+        2362.8173
+      ],
+      "direction": [
+        -0.4708129032990347,
+        0,
+        -0.8822330814966836
+      ],
+      "distance": 2.1,
+      "hit": false,
+      "owner": "155832279040"
+    },
+    {
+      "label": "Drive portal left jamb rejects crossing",
+      "origin": [
+        1438.3613,
+        1.4,
+        2367.0547
+      ],
+      "direction": [
+        -0.4708129032990347,
+        0,
+        -0.8822330814966836
+      ],
+      "distance": 2.1,
+      "hit": true,
+      "owner": "155832279040"
+    },
+    {
+      "label": "Drive portal overheight rejects crossing",
+      "origin": [
+        1446.3013,
+        2.95,
+        2362.8173
+      ],
+      "direction": [
+        -0.4708129032990347,
+        0,
+        -0.8822330814966836
+      ],
+      "distance": 2.1,
+      "hit": true,
+      "owner": "155832279040"
+    }
+  ]
+}

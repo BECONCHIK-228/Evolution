@@ -56,6 +56,8 @@ namespace Panos.CityEditor
                     tool = previous;
             }
             propKind = key;
+            if(CityApprovedPool.TryEntry(key,out var panel)&&!panel.Plant)
+                spacing=panel.Step*stampScale;
             selectedProps.Clear();
             selectedFixture = null;
             SceneView.RepaintAll();
@@ -181,7 +183,13 @@ namespace Panos.CityEditor
             if (propKind != null)
             {
                 stampYaw = EditorGUILayout.FloatField("Поворот, °", stampYaw);
+                var previousScale=stampScale;
                 stampScale = EditorGUILayout.Slider("Масштаб", stampScale, .1f, 10);
+                if(CityApprovedPool.TryEntry(propKind,out var approvedPanel)&&!approvedPanel.Plant)
+                {
+                    if(!Mathf.Approximately(previousScale,stampScale))spacing=approvedPanel.Step*stampScale;
+                    GUILayout.Label($"Шов в прямом ряду: шаг {approvedPanel.Step*stampScale:F2} м · поворот 0°",EditorStyles.wordWrappedMiniLabel);
+                }
                 wallMount = EditorGUILayout.Toggle("К стене или крыше", wallMount);
                 GUILayout.Label("Колесо — поворот, Shift + колесо — размер.", EditorStyles.miniLabel);
                 if (propKind == "Board")
