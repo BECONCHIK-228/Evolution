@@ -1,0 +1,391 @@
+[
+  {
+    "id": "155832279040",
+    "address": "Шахтёров, 78",
+    "meshes": {
+      "COL_Shell": {
+        "tris": 132,
+        "bounds": [
+          [
+            -51.345,
+            -38.154,
+            -0.0
+          ],
+          [
+            54.886,
+            41.843,
+            16.6
+          ]
+        ]
+      },
+      "LOD0": {
+        "tris": 3916,
+        "bounds": [
+          [
+            -51.366,
+            -38.175,
+            -0.0
+          ],
+          [
+            54.895,
+            41.852,
+            16.72
+          ]
+        ]
+      },
+      "LOD1": {
+        "tris": 488,
+        "bounds": [
+          [
+            -51.365,
+            -38.175,
+            -0.0
+          ],
+          [
+            54.895,
+            41.852,
+            16.72
+          ]
+        ]
+      }
+    },
+    "entrance_rays": [],
+    "md5_fbx": "61f9022ef77529e49dccb1aeabc01970"
+  },
+  {
+    "id": "326933772288",
+    "address": "Шахтёров, 74А",
+    "meshes": {
+      "COL_Shell": {
+        "tris": 44,
+        "bounds": [
+          [
+            -13.956,
+            -17.872,
+            -0.0
+          ],
+          [
+            13.956,
+            17.872,
+            53.96
+          ]
+        ]
+      },
+      "LOD0": {
+        "tris": 11702,
+        "bounds": [
+          [
+            -14.219,
+            -17.888,
+            -0.0
+          ],
+          [
+            14.218,
+            17.888,
+            56.25
+          ]
+        ]
+      },
+      "LOD1": {
+        "tris": 1666,
+        "bounds": [
+          [
+            -14.219,
+            -17.888,
+            -0.0
+          ],
+          [
+            14.218,
+            17.888,
+            56.25
+          ]
+        ]
+      }
+    },
+    "entrance_rays": [
+      {
+        "point": "1",
+        "actual_landing_y": 0.32,
+        "cover_height": 53.96,
+        "offset_card_to_native": 0.23
+      }
+    ],
+    "md5_fbx": "947cecccc0a6fc51a34f9bbf6cddecb8"
+  },
+  {
+    "id": "326933774336",
+    "address": "Шахтёров, 74",
+    "meshes": {
+      "COL_Shell": {
+        "tris": 44,
+        "bounds": [
+          [
+            -17.44,
+            -19.737,
+            -0.0
+          ],
+          [
+            17.44,
+            19.737,
+            48.36
+          ]
+        ]
+      },
+      "LOD0": {
+        "tris": 11070,
+        "bounds": [
+          [
+            -17.599,
+            -19.751,
+            -0.0
+          ],
+          [
+            17.599,
+            19.751,
+            50.65
+          ]
+        ]
+      },
+      "LOD1": {
+        "tris": 1570,
+        "bounds": [
+          [
+            -17.599,
+            -19.751,
+            -0.0
+          ],
+          [
+            17.599,
+            19.751,
+            50.65
+          ]
+        ]
+      }
+    },
+    "entrance_rays": [
+      {
+        "point": "1",
+        "actual_landing_y": 0.32,
+        "cover_height": 48.36,
+        "offset_card_to_native": 1.59
+      }
+    ],
+    "md5_fbx": "6adb9142a43d09026136c275391afb6b"
+  },
+  {
+    "id": "505042339840",
+    "address": "Шахтёров, 74Б",
+    "meshes": {
+      "COL_Shell": {
+        "tris": 272,
+        "bounds": [
+          [
+            -42.97,
+            -30.461,
+            -0.0
+          ],
+          [
+            42.97,
+            30.279,
+            47.24
+          ]
+        ]
+      },
+      "LOD0": {
+        "tris": 30728,
+        "bounds": [
+          [
+            -43.296,
+            -30.603,
+            -0.0
+          ],
+          [
+            42.984,
+            30.293,
+            47.48
+          ]
+        ]
+      },
+      "LOD1": {
+        "tris": 4014,
+        "bounds": [
+          [
+            -42.984,
+            -30.461,
+            -0.0
+          ],
+          [
+            42.984,
+            30.293,
+            47.48
+          ]
+        ]
+      }
+    },
+    "entrance_rays": [
+      {
+        "point": "1",
+        "actual_landing_y": 0.32,
+        "cover_height": 35.6,
+        "offset_card_to_native": 0.94
+      },
+      {
+        "point": "2",
+        "actual_landing_y": 0.32,
+        "cover_height": 38.51,
+        "offset_card_to_native": 0.44
+      },
+      {
+        "point": "3",
+        "actual_landing_y": 0.32,
+        "cover_height": 44.33,
+        "offset_card_to_native": 1.26
+      },
+      {
+        "point": "4",
+        "actual_landing_y": 0.32,
+        "cover_height": 47.24,
+        "offset_card_to_native": 2.17
+      }
+    ],
+    "md5_fbx": "ad1ee5afaaa90c40fcdbe5bb7bd37439"
+  },
+  {
+    "id": "505042347008",
+    "address": "Шахтёров, 74В",
+    "meshes": {
+      "COL_Shell": {
+        "tris": 152,
+        "bounds": [
+          [
+            -40.703,
+            -31.526,
+            -0.0
+          ],
+          [
+            40.703,
+            31.526,
+            26.33
+          ]
+        ]
+      },
+      "LOD0": {
+        "tris": 16947,
+        "bounds": [
+          [
+            -40.719,
+            -31.541,
+            -0.0
+          ],
+          [
+            40.718,
+            31.541,
+            28.12
+          ]
+        ]
+      },
+      "LOD1": {
+        "tris": 2287,
+        "bounds": [
+          [
+            -40.719,
+            -31.541,
+            -0.0
+          ],
+          [
+            40.718,
+            31.541,
+            28.12
+          ]
+        ]
+      }
+    },
+    "entrance_rays": [
+      {
+        "point": "1",
+        "actual_landing_y": 0.32,
+        "cover_height": 26.33,
+        "offset_card_to_native": 2.08
+      },
+      {
+        "point": "2",
+        "actual_landing_y": 0.32,
+        "cover_height": 26.33,
+        "offset_card_to_native": 1.18
+      },
+      {
+        "point": "3",
+        "actual_landing_y": 0.32,
+        "cover_height": 26.33,
+        "offset_card_to_native": 0.79
+      },
+      {
+        "point": "4",
+        "actual_landing_y": 0.32,
+        "cover_height": 26.33,
+        "offset_card_to_native": 0.51
+      }
+    ],
+    "md5_fbx": "122deb0169518585bb29d5f15389bb18"
+  },
+  {
+    "id": "505042350080",
+    "address": "Шахтёров, 76",
+    "meshes": {
+      "COL_Shell": {
+        "tris": 36,
+        "bounds": [
+          [
+            -32.865,
+            -28.854,
+            -0.0
+          ],
+          [
+            32.865,
+            28.854,
+            5.8
+          ]
+        ]
+      },
+      "LOD0": {
+        "tris": 1038,
+        "bounds": [
+          [
+            -32.892,
+            -28.881,
+            -0.0
+          ],
+          [
+            32.892,
+            28.881,
+            7.15
+          ]
+        ]
+      },
+      "LOD1": {
+        "tris": 428,
+        "bounds": [
+          [
+            -32.892,
+            -28.881,
+            -0.0
+          ],
+          [
+            32.892,
+            28.881,
+            7.15
+          ]
+        ]
+      }
+    },
+    "entrance_rays": [
+      {
+        "point": "main",
+        "actual_landing_y": 0.145,
+        "cover_height": 5.8,
+        "offset_card_to_native": 0.53
+      }
+    ],
+    "md5_fbx": "a656e749eeb5190417e192d711302d9b"
+  }
+]

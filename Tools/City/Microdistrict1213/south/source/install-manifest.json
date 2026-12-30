@@ -1,0 +1,984 @@
+[
+  {
+    "id": "250541007872",
+    "address": "проспект Шахтёров, 58А",
+    "name": "58А",
+    "cell": [
+      0,
+      1
+    ],
+    "pivot": [
+      984.9290771484375,
+      0,
+      1701.4761352539062
+    ],
+    "pivotXZ": [
+      984.9290771484375,
+      1701.4761352539062
+    ],
+    "sourceRingXZ": [
+      [
+        -20.414823532104492,
+        19.887317657470703
+      ],
+      [
+        -27.528553009033203,
+        7.374949932098389
+      ],
+      [
+        20.414823532104492,
+        -19.887317657470703
+      ],
+      [
+        27.528553009033203,
+        -7.386082172393799
+      ]
+    ],
+    "sourceRawHeight": 7.5,
+    "floors": 12,
+    "height": 36.48,
+    "roofHeight": 35.12,
+    "blenderModel": true,
+    "model": "Assets/City/Buildings/South12/House_250541007872.fbx",
+    "prefabSuggested": "Assets/City/Buildings/South12/Prefabs/House_250541007872.prefab",
+    "LOD0": "South12_250541007872_LOD0",
+    "LOD1": "South12_250541007872_LOD1",
+    "collider": "COL_250541007872",
+    "material": "South12_Atlas",
+    "unityMaterial": "Assets/City/Buildings/South12/South12_Atlas.mat",
+    "texture": "Assets/City/Buildings/South12/South12_Atlas.png",
+    "triangles": {
+      "South12_250541007872_LOD0": 10104,
+      "South12_250541007872_LOD1": 1468,
+      "COL_250541007872": 132
+    },
+    "reference": "https://yandex.com/maps/64/kemerovo/house/prospekt_shakhtyorov_58a/bE8YdwVhTE0CQFtvfXhxc39gYw==/",
+    "entryAnchors": [
+      {
+        "number": "1",
+        "edge": 3,
+        "s": 11.1991,
+        "mapToWallMeters": 4.2168
+      },
+      {
+        "number": "2",
+        "edge": 3,
+        "s": 29.2442,
+        "mapToWallMeters": 3.7716
+      },
+      {
+        "number": "3",
+        "edge": 3,
+        "s": 47.2894,
+        "mapToWallMeters": 3.3265
+      }
+    ],
+    "doors": [
+      {
+        "kind": "торговый вход",
+        "foot": [
+          966.925,
+          1701.054
+        ],
+        "front": [
+          967.493,
+          1702.054
+        ],
+        "width": 2.16
+      },
+      {
+        "kind": "торговый вход",
+        "foot": [
+          990.897,
+          1687.423
+        ],
+        "front": [
+          991.465,
+          1688.423
+        ],
+        "width": 2.16
+      },
+      {
+        "kind": "подъезд 1",
+        "foot": [
+          1003.707,
+          1701.357
+        ],
+        "front": [
+          1003.287,
+          1700.618
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 2",
+        "foot": [
+          988.022,
+          1710.28
+        ],
+        "front": [
+          987.602,
+          1709.541
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 3",
+        "foot": [
+          972.338,
+          1719.202
+        ],
+        "front": [
+          971.917,
+          1718.464
+        ],
+        "width": 1.96
+      }
+    ],
+    "FBXGuid": "a5b34228be425081bf66cab713481b94",
+    "materialGuid": "6a5ec3250a5720237c73f23239ac985d",
+    "textureGuid": "430640407044f553420c76fef77df03a",
+    "function": "жилой многоквартирный дом",
+    "fbxSha256": "2a1d4ce817a6c1113e8c9b8e603f5f141457f23a7510c87b68f6c40febea2b4b",
+    "textureSha256": "ebb322f193985a4a590aa48dafed289ad3e8f6f1731303ba6845074a39186969",
+    "textOrientation": "CityChunk mirrored Blender model: sign rectangles mirrored in atlas, readable in game"
+  },
+  {
+    "id": "191090316288",
+    "address": "проспект Шахтёров, 60А",
+    "name": "60А",
+    "cell": [
+      1,
+      1
+    ],
+    "pivot": [
+      1054.1409511566162,
+      0,
+      1704.1533813476562
+    ],
+    "pivotXZ": [
+      1054.1409511566162,
+      1704.1533813476562
+    ],
+    "sourceRingXZ": [
+      [
+        -10.591553688049316,
+        -46.57628631591797
+      ],
+      [
+        -3.9900121688842773,
+        -33.71882629394531
+      ],
+      [
+        -11.217561721801758,
+        -30.04526710510254
+      ],
+      [
+        29.92192840576172,
+        40.24217987060547
+      ],
+      [
+        18.666427612304688,
+        46.57628631591797
+      ],
+      [
+        -29.92192840576172,
+        -36.23466110229492
+      ]
+    ],
+    "sourceRawHeight": 35.29999923706055,
+    "floors": 12,
+    "height": 35.75,
+    "roofHeight": 34.39,
+    "blenderModel": true,
+    "model": "Assets/City/Buildings/South12/House_191090316288.fbx",
+    "prefabSuggested": "Assets/City/Buildings/South12/Prefabs/House_191090316288.prefab",
+    "LOD0": "South12_191090316288_LOD0",
+    "LOD1": "South12_191090316288_LOD1",
+    "collider": "COL_191090316288",
+    "material": "South12_Atlas",
+    "unityMaterial": "Assets/City/Buildings/South12/South12_Atlas.mat",
+    "texture": "Assets/City/Buildings/South12/South12_Atlas.png",
+    "triangles": {
+      "South12_191090316288_LOD0": 22738,
+      "South12_191090316288_LOD1": 3012,
+      "COL_191090316288": 128
+    },
+    "reference": "https://yandex.com/maps/64/kemerovo/house/prospekt_shakhtyorov_60a/bE8YdwViT0MEQFtvfXhxc39mYw==/",
+    "entryAnchors": [
+      {
+        "number": "1",
+        "edge": 2,
+        "s": 2.976,
+        "mapToWallMeters": 3.1241
+      },
+      {
+        "number": "2",
+        "edge": 2,
+        "s": 18.0018,
+        "mapToWallMeters": 3.3623
+      },
+      {
+        "number": "3",
+        "edge": 2,
+        "s": 37.0832,
+        "mapToWallMeters": 0.0508
+      },
+      {
+        "number": "4",
+        "edge": 2,
+        "s": 54.3602,
+        "mapToWallMeters": 0.9486
+      },
+      {
+        "number": "5",
+        "edge": 2,
+        "s": 71.6372,
+        "mapToWallMeters": 1.8464
+      }
+    ],
+    "doors": [
+      {
+        "kind": "подъезд 1",
+        "foot": [
+          1046.144,
+          1675.671
+        ],
+        "front": [
+          1045.411,
+          1676.101
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 2",
+        "foot": [
+          1053.734,
+          1688.639
+        ],
+        "front": [
+          1053.001,
+          1689.068
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 3",
+        "foot": [
+          1063.373,
+          1705.107
+        ],
+        "front": [
+          1062.639,
+          1705.536
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 4",
+        "foot": [
+          1072.1,
+          1720.018
+        ],
+        "front": [
+          1071.367,
+          1720.447
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 5",
+        "foot": [
+          1080.828,
+          1734.928
+        ],
+        "front": [
+          1080.094,
+          1735.358
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "боковой торговый вход",
+        "foot": [
+          1034.148,
+          1660.917
+        ],
+        "front": [
+          1034.69,
+          1661.931
+        ],
+        "width": 5.26
+      }
+    ],
+    "FBXGuid": "c9c5be4ab99c746b3fb0dcddd764177d",
+    "materialGuid": "6a5ec3250a5720237c73f23239ac985d",
+    "textureGuid": "430640407044f553420c76fef77df03a",
+    "function": "жилой многоквартирный дом",
+    "fbxSha256": "f17a8a0bce8ae6ac4bcda9950101fd5c371945463783f40d0f01b9aa2b8426d3",
+    "textureSha256": "ebb322f193985a4a590aa48dafed289ad3e8f6f1731303ba6845074a39186969",
+    "textOrientation": "CityChunk mirrored Blender model: sign rectangles mirrored in atlas, readable in game"
+  },
+  {
+    "id": "326905340928",
+    "address": "проспект Шахтёров, 60Б",
+    "name": "60Б",
+    "cell": [
+      1,
+      1
+    ],
+    "pivot": [
+      1086.996898651123,
+      0,
+      1634.87890625
+    ],
+    "pivotXZ": [
+      1086.996898651123,
+      1634.87890625
+    ],
+    "sourceRingXZ": [
+      [
+        -37.16212463378906,
+        9.595784187316895
+      ],
+      [
+        -22.479387283325195,
+        1.7811199426651
+      ],
+      [
+        -24.30682373046875,
+        -1.647536039352417
+      ],
+      [
+        27.13966941833496,
+        -29.0211238861084
+      ],
+      [
+        37.16212463378906,
+        -10.185779571533203
+      ],
+      [
+        27.531715393066406,
+        -5.065060138702393
+      ],
+      [
+        23.756696701049805,
+        -12.156144142150879
+      ],
+      [
+        -22.213808059692383,
+        12.300860404968262
+      ],
+      [
+        -16.295183181762695,
+        23.421728134155273
+      ],
+      [
+        -26.817180633544922,
+        29.0211238861084
+      ]
+    ],
+    "sourceRawHeight": 35.29999923706055,
+    "floors": 12,
+    "height": 35.76,
+    "roofHeight": 34.4,
+    "blenderModel": true,
+    "model": "Assets/City/Buildings/South12/House_326905340928.fbx",
+    "prefabSuggested": "Assets/City/Buildings/South12/Prefabs/House_326905340928.prefab",
+    "LOD0": "South12_326905340928_LOD0",
+    "LOD1": "South12_326905340928_LOD1",
+    "collider": "COL_326905340928",
+    "material": "South12_Atlas",
+    "unityMaterial": "Assets/City/Buildings/South12/South12_Atlas.mat",
+    "texture": "Assets/City/Buildings/South12/South12_Atlas.png",
+    "triangles": {
+      "South12_326905340928_LOD0": 19734,
+      "South12_326905340928_LOD1": 2738,
+      "COL_326905340928": 124
+    },
+    "reference": "https://yandex.com/maps/64/kemerovo/house/prospekt_shakhtyorov_60b/bE8YdwVjSUIBQFtvfXhxcHpkYw==/",
+    "entryAnchors": [
+      {
+        "number": "1",
+        "edge": 5,
+        "s": 6.4033,
+        "mapToWallMeters": 0.5419
+      },
+      {
+        "number": "2",
+        "edge": 6,
+        "s": 16.4583,
+        "mapToWallMeters": 1.2905
+      },
+      {
+        "number": "3",
+        "edge": 6,
+        "s": 37.8181,
+        "mapToWallMeters": 1.5292
+      },
+      {
+        "number": "4",
+        "edge": 7,
+        "s": 1.8923,
+        "mapToWallMeters": 2.0258
+      }
+    ],
+    "doors": [
+      {
+        "kind": "боковой торговый вход",
+        "foot": [
+          1057.21,
+          1638.861
+        ],
+        "front": [
+          1057.751,
+          1639.876
+        ],
+        "width": 3.99
+      },
+      {
+        "kind": "подъезд 1",
+        "foot": [
+          1109.763,
+          1625.097
+        ],
+        "front": [
+          1110.513,
+          1624.697
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 2",
+        "foot": [
+          1097.158,
+          1632.21
+        ],
+        "front": [
+          1096.759,
+          1631.459
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 3",
+        "foot": [
+          1078.301,
+          1642.242
+        ],
+        "front": [
+          1077.902,
+          1641.492
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 4",
+        "foot": [
+          1067.429,
+          1647.915
+        ],
+        "front": [
+          1066.678,
+          1648.315
+        ],
+        "width": 1.96
+      }
+    ],
+    "FBXGuid": "b5ed5d0096441043167a12d3595e04f6",
+    "materialGuid": "6a5ec3250a5720237c73f23239ac985d",
+    "textureGuid": "430640407044f553420c76fef77df03a",
+    "function": "жилой многоквартирный дом",
+    "fbxSha256": "ca1ba4dce19a1a72610f55a9da7228e9c2ba60aa36b331986c219cb1564380f9",
+    "textureSha256": "ebb322f193985a4a590aa48dafed289ad3e8f6f1731303ba6845074a39186969",
+    "textOrientation": "CityChunk mirrored Blender model: sign rectangles mirrored in atlas, readable in game"
+  },
+  {
+    "id": "234748896256",
+    "address": "проспект Шахтёров, 62А",
+    "name": "62А",
+    "cell": [
+      1,
+      1
+    ],
+    "pivot": [
+      1151.6275024414062,
+      0,
+      1807.49169921875
+    ],
+    "pivotXZ": [
+      1151.6275024414062,
+      1807.49169921875
+    ],
+    "sourceRingXZ": [
+      [
+        -12.071208953857422,
+        -13.447456359863281
+      ],
+      [
+        17.515583038330078,
+        -4.463932037353516
+      ],
+      [
+        12.077532768249512,
+        13.447456359863281
+      ],
+      [
+        -17.515583038330078,
+        4.475063800811768
+      ]
+    ],
+    "sourceRawHeight": 7.5,
+    "floors": 16,
+    "height": 47.58,
+    "roofHeight": 46.22,
+    "blenderModel": true,
+    "model": "Assets/City/Buildings/South12/House_234748896256.fbx",
+    "prefabSuggested": "Assets/City/Buildings/South12/Prefabs/House_234748896256.prefab",
+    "LOD0": "South12_234748896256_LOD0",
+    "LOD1": "South12_234748896256_LOD1",
+    "collider": "COL_234748896256",
+    "material": "South12_Atlas",
+    "unityMaterial": "Assets/City/Buildings/South12/South12_Atlas.mat",
+    "texture": "Assets/City/Buildings/South12/South12_Atlas.png",
+    "triangles": {
+      "South12_234748896256_LOD0": 14080,
+      "South12_234748896256_LOD1": 1692,
+      "COL_234748896256": 32
+    },
+    "reference": "https://yandex.com/maps/64/kemerovo/house/prospekt_shakhtyorov_62a/bE8YdwVkS0cBQFtvfXhxcn5mYw==/",
+    "entryAnchors": [
+      {
+        "number": "1",
+        "edge": 2,
+        "s": 14.6059,
+        "mapToWallMeters": 2.2012
+      }
+    ],
+    "doors": [
+      {
+        "kind": "подъезд 1",
+        "foot": [
+          1149.15,
+          1818.606
+        ],
+        "front": [
+          1149.397,
+          1817.792
+        ],
+        "width": 1.96
+      }
+    ],
+    "FBXGuid": "d8e6f1ffa352a150ef9eacbd21ddec46",
+    "materialGuid": "6a5ec3250a5720237c73f23239ac985d",
+    "textureGuid": "430640407044f553420c76fef77df03a",
+    "function": "жилой многоквартирный дом",
+    "fbxSha256": "32beb7d6c8130aeafa8d04cddd0794063c3e9e697beab17d00fb0588d9cb65a4",
+    "textureSha256": "ebb322f193985a4a590aa48dafed289ad3e8f6f1731303ba6845074a39186969",
+    "textOrientation": "CityChunk mirrored Blender model: sign rectangles mirrored in atlas, readable in game"
+  },
+  {
+    "id": "191090310144",
+    "address": "проспект Шахтёров, 62Б",
+    "name": "62Б",
+    "cell": [
+      1,
+      1
+    ],
+    "pivot": [
+      1186.0706024169922,
+      0,
+      1729.1390991210938
+    ],
+    "pivotXZ": [
+      1186.0706024169922,
+      1729.1390991210938
+    ],
+    "sourceRingXZ": [
+      [
+        -28.220956802368164,
+        7.775701999664307
+      ],
+      [
+        1.7009718418121338,
+        16.458662033081055
+      ],
+      [
+        18.097328186035156,
+        -37.2755012512207
+      ],
+      [
+        34.329280853271484,
+        -32.39968490600586
+      ],
+      [
+        14.85979175567627,
+        32.86722946166992
+      ],
+      [
+        7.056819915771484,
+        37.2755012512207
+      ],
+      [
+        -34.329280853271484,
+        26.08784294128418
+      ]
+    ],
+    "sourceRawHeight": 7.5,
+    "floors": 15,
+    "height": 44.19,
+    "roofHeight": 42.83,
+    "blenderModel": true,
+    "model": "Assets/City/Buildings/South12/House_191090310144.fbx",
+    "prefabSuggested": "Assets/City/Buildings/South12/Prefabs/House_191090310144.prefab",
+    "LOD0": "South12_191090310144_LOD0",
+    "LOD1": "South12_191090310144_LOD1",
+    "collider": "COL_191090310144",
+    "material": "South12_Atlas",
+    "unityMaterial": "Assets/City/Buildings/South12/South12_Atlas.mat",
+    "texture": "Assets/City/Buildings/South12/South12_Atlas.png",
+    "triangles": {
+      "South12_191090310144_LOD0": 25019,
+      "South12_191090310144_LOD1": 3161,
+      "COL_191090310144": 104
+    },
+    "reference": "https://yandex.com/maps/64/kemerovo/house/prospekt_shakhtyorov_62b/bE8YdwVkQEwHQFtvfXhxc3llZg==/",
+    "entryAnchors": [
+      {
+        "number": "1",
+        "edge": 0,
+        "s": 9.5245,
+        "mapToWallMeters": 3.1109
+      },
+      {
+        "number": "2",
+        "edge": 1,
+        "s": 1.63,
+        "mapToWallMeters": 4.7777
+      },
+      {
+        "number": "3",
+        "edge": 1,
+        "s": 21.9665,
+        "mapToWallMeters": 0.823
+      },
+      {
+        "number": "4",
+        "edge": 1,
+        "s": 43.3838,
+        "mapToWallMeters": 0.8255
+      }
+    ],
+    "doors": [
+      {
+        "kind": "подъезд 1",
+        "foot": [
+          1167.551,
+          1737.658
+        ],
+        "front": [
+          1167.314,
+          1738.474
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 2",
+        "foot": [
+          1186.344,
+          1743.458
+        ],
+        "front": [
+          1187.157,
+          1743.706
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 3",
+        "foot": [
+          1192.279,
+          1724.007
+        ],
+        "front": [
+          1193.092,
+          1724.255
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 4",
+        "foot": [
+          1198.53,
+          1703.522
+        ],
+        "front": [
+          1199.343,
+          1703.77
+        ],
+        "width": 1.96
+      }
+    ],
+    "FBXGuid": "848200786408b1666f8f3ea8c90d64cc",
+    "materialGuid": "6a5ec3250a5720237c73f23239ac985d",
+    "textureGuid": "430640407044f553420c76fef77df03a",
+    "function": "жилой многоквартирный дом",
+    "fbxSha256": "4ff4fd8a78ad03eee62dfefeff05c3790bc8f9f5f24dd75333028ad8fded4399",
+    "textureSha256": "ebb322f193985a4a590aa48dafed289ad3e8f6f1731303ba6845074a39186969",
+    "textOrientation": "CityChunk mirrored Blender model: sign rectangles mirrored in atlas, readable in game"
+  },
+  {
+    "id": "191090312192",
+    "address": "проспект Шахтёров, 66",
+    "name": "66",
+    "cell": [
+      1,
+      1
+    ],
+    "pivot": [
+      1165.6210021972656,
+      0,
+      1863.2407836914062
+    ],
+    "pivotXZ": [
+      1165.6210021972656,
+      1863.2407836914062
+    ],
+    "sourceRingXZ": [
+      [
+        -15.858875274658203,
+        26.950571060180664
+      ],
+      [
+        1.6820019483566284,
+        -31.214128494262695
+      ],
+      [
+        15.858875274658203,
+        -26.93943977355957
+      ],
+      [
+        -1.6756786108016968,
+        31.214128494262695
+      ]
+    ],
+    "sourceRawHeight": 7.5,
+    "floors": 8,
+    "height": 24.52,
+    "roofHeight": 23.16,
+    "blenderModel": true,
+    "model": "Assets/City/Buildings/South12/House_191090312192.fbx",
+    "prefabSuggested": "Assets/City/Buildings/South12/Prefabs/House_191090312192.prefab",
+    "LOD0": "South12_191090312192_LOD0",
+    "LOD1": "South12_191090312192_LOD1",
+    "collider": "COL_191090312192",
+    "material": "South12_Atlas",
+    "unityMaterial": "Assets/City/Buildings/South12/South12_Atlas.mat",
+    "texture": "Assets/City/Buildings/South12/South12_Atlas.png",
+    "triangles": {
+      "South12_191090312192_LOD0": 7452,
+      "South12_191090312192_LOD1": 1052,
+      "COL_191090312192": 52
+    },
+    "reference": "https://yandex.com/maps/64/kemerovo/house/prospekt_shakhtyorov_66/bE8YdwVkSkEEQFtvfXhxcntlZw==/",
+    "entryAnchors": [
+      {
+        "number": "1",
+        "edge": 0,
+        "s": 10.2368,
+        "mapToWallMeters": 4.3838
+      },
+      {
+        "number": "2",
+        "edge": 0,
+        "s": 41.8989,
+        "mapToWallMeters": 3.8461
+      }
+    ],
+    "doors": [
+      {
+        "kind": "подъезд 1",
+        "foot": [
+          1150.813,
+          1879.816
+        ],
+        "front": [
+          1151.626,
+          1880.061
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 2",
+        "foot": [
+          1159.954,
+          1849.502
+        ],
+        "front": [
+          1160.768,
+          1849.748
+        ],
+        "width": 1.96
+      }
+    ],
+    "FBXGuid": "a7a4f56ff9b3c6f6e991c6d2fc42a52b",
+    "materialGuid": "6a5ec3250a5720237c73f23239ac985d",
+    "textureGuid": "430640407044f553420c76fef77df03a",
+    "function": "жилой многоквартирный дом",
+    "fbxSha256": "9198579728bc601311723d243e539748498a9a8926e8615bb6a2372dbbef100b",
+    "textureSha256": "ebb322f193985a4a590aa48dafed289ad3e8f6f1731303ba6845074a39186969",
+    "textOrientation": "CityChunk mirrored Blender model: sign rectangles mirrored in atlas, readable in game"
+  },
+  {
+    "id": "505042345984",
+    "address": "проспект Шахтёров, 66А",
+    "name": "66А",
+    "cell": [
+      1,
+      1
+    ],
+    "pivot": [
+      1228.5696105957031,
+      0,
+      1886.4954833984375
+    ],
+    "pivotXZ": [
+      1228.5696105957031,
+      1886.4954833984375
+    ],
+    "sourceRingXZ": [
+      [
+        -28.07552146911621,
+        -17.933652877807617
+      ],
+      [
+        -8.51118278503418,
+        -11.766524314880371
+      ],
+      [
+        -2.7316722869873047,
+        -30.078664779663086
+      ],
+      [
+        16.465913772583008,
+        -24.03398895263672
+      ],
+      [
+        10.755959510803223,
+        -5.922224044799805
+      ],
+      [
+        33.72224044799805,
+        1.3135759830474854
+      ],
+      [
+        28.081844329833984,
+        19.19156837463379
+      ],
+      [
+        5.387465000152588,
+        12.033692359924316
+      ],
+      [
+        -0.3035191297531128,
+        30.078664779663086
+      ],
+      [
+        -20.006969451904297,
+        23.867008209228516
+      ],
+      [
+        -14.391865730285645,
+        6.066939830780029
+      ],
+      [
+        -33.72224044799805,
+        -0.03339599817991257
+      ]
+    ],
+    "sourceRawHeight": 7.5,
+    "floors": 2,
+    "height": 8.22,
+    "roofHeight": 6.89,
+    "blenderModel": true,
+    "model": "Assets/City/Buildings/South12/House_505042345984.fbx",
+    "prefabSuggested": "Assets/City/Buildings/South12/Prefabs/House_505042345984.prefab",
+    "LOD0": "South12_505042345984_LOD0",
+    "LOD1": "South12_505042345984_LOD1",
+    "collider": "COL_505042345984",
+    "material": "South12_Atlas",
+    "unityMaterial": "Assets/City/Buildings/South12/South12_Atlas.mat",
+    "texture": "Assets/City/Buildings/South12/South12_Atlas.png",
+    "triangles": {
+      "South12_505042345984_LOD0": 3481,
+      "South12_505042345984_LOD1": 845,
+      "COL_505042345984": 104
+    },
+    "reference": "https://yandex.com/maps/64/kemerovo/house/prospekt_shakhtyorov_66a/bE8YdwVlSkwDQFtvfXhxcnVkZg==/",
+    "entryAnchors": [
+      {
+        "number": "1",
+        "edge": 11,
+        "s": 9.3849,
+        "mapToWallMeters": 0
+      },
+      {
+        "number": "2",
+        "edge": 5,
+        "s": 9.3733,
+        "mapToWallMeters": 0
+      },
+      {
+        "number": "3",
+        "edge": 2,
+        "s": 10.0634,
+        "mapToWallMeters": 0
+      }
+    ],
+    "doors": [
+      {
+        "kind": "подъезд 3",
+        "foot": [
+          1236.034,
+          1857.541
+        ],
+        "front": [
+          1235.779,
+          1858.352
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 2",
+        "foot": [
+          1261.369,
+          1897.347
+        ],
+        "front": [
+          1260.559,
+          1897.091
+        ],
+        "width": 1.96
+      },
+      {
+        "kind": "подъезд 1",
+        "foot": [
+          1195.773,
+          1876.913
+        ],
+        "front": [
+          1196.584,
+          1877.169
+        ],
+        "width": 1.96
+      }
+    ],
+    "FBXGuid": "1e9b1f947a34a2e1c02c8d305b20dfd4",
+    "materialGuid": "6a5ec3250a5720237c73f23239ac985d",
+    "textureGuid": "430640407044f553420c76fef77df03a",
+    "function": "детский сад №91 «Антошка», корпус №2",
+    "fbxSha256": "aa6fd4bb052a910679764219219cd5fe0c81ac02153dfddd562d1eae6e201d7d",
+    "textureSha256": "ebb322f193985a4a590aa48dafed289ad3e8f6f1731303ba6845074a39186969",
+    "textOrientation": "CityChunk mirrored Blender model: sign rectangles mirrored in atlas, readable in game"
+  }
+]

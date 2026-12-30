@@ -1,0 +1,742 @@
+[
+  {
+    "key": "13",
+    "id": "326907297792",
+    "address": "Кемерово, улица Серебряный Бор 13",
+    "pivot": [
+      1588.0880126953125,
+      246.9807586669922,
+      2053.998715877533
+    ],
+    "tile": [
+      1,
+      2
+    ],
+    "footprintArea": 1522.63,
+    "height": 29.22,
+    "modelPath": "models/SBor13.fbx",
+    "blendPath": "models/SBor13.blend",
+    "assetPath": "Assets/City/Models/District1213/SilverNorth/SBor13.fbx",
+    "texture": "textures/SBor_Facades.png",
+    "material": "SBor_Facades",
+    "near": "SBor13_LOD0",
+    "far": "SBor13_LOD1",
+    "colliders": [
+      "COL_SBor13_Shell",
+      "COL_SBor13_Entrances"
+    ],
+    "triangles": [
+      9922,
+      1690,
+      52,
+      84
+    ],
+    "entrances": [
+      {
+        "number": "1",
+        "edge": 12,
+        "u": 25.091,
+        "mapProjectionError": 3.077
+      },
+      {
+        "number": "2",
+        "edge": 0,
+        "u": 32.672,
+        "mapProjectionError": 0.675
+      },
+      {
+        "number": "3",
+        "edge": 1,
+        "u": 14.398,
+        "mapProjectionError": 1.914
+      },
+      {
+        "number": "4",
+        "edge": 1,
+        "u": 35.777,
+        "mapProjectionError": 2.157
+      },
+      {
+        "number": "5",
+        "edge": 1,
+        "u": 56.66,
+        "mapProjectionError": 2.123
+      }
+    ],
+    "additional": [
+      {
+        "type": "Алиса",
+        "edge": 2,
+        "u": 10.29635454067886,
+        "error": 2.29
+      }
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "blenderLocalOrigin": "native centroid X,-Z; rootY=0",
+    "fbxSHA256": "aa2b5b6551a21c3a60e09e8acccdac2e399a8b8fe9b513cbd9cc1af1a25f2e4f"
+  },
+  {
+    "key": "13A1",
+    "id": "326907305984",
+    "address": "Кемерово, улица Серебряный Бор 13А",
+    "pivot": [
+      1490.6235961914062,
+      248.13780212402344,
+      2034.8015747070312
+    ],
+    "tile": [
+      1,
+      1
+    ],
+    "footprintArea": 908.68,
+    "height": 29.22,
+    "modelPath": "models/SBor13A1.fbx",
+    "blendPath": "models/SBor13A1.blend",
+    "assetPath": "Assets/City/Models/District1213/SilverNorth/SBor13A1.fbx",
+    "texture": "textures/SBor_Facades.png",
+    "material": "SBor_Facades",
+    "near": "SBor13A1_LOD0",
+    "far": "SBor13A1_LOD1",
+    "colliders": [
+      "COL_SBor13A1_Shell",
+      "COL_SBor13A1_Entrances"
+    ],
+    "triangles": [
+      5052,
+      820,
+      12,
+      36
+    ],
+    "entrances": [
+      {
+        "number": "1",
+        "edge": 1,
+        "u": 8.329,
+        "mapProjectionError": 3.102
+      },
+      {
+        "number": "2",
+        "edge": 1,
+        "u": 29.703,
+        "mapProjectionError": 3.28
+      },
+      {
+        "number": "3",
+        "edge": 1,
+        "u": 51.076,
+        "mapProjectionError": 3.459
+      }
+    ],
+    "additional": [],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "blenderLocalOrigin": "native centroid X,-Z; rootY=0",
+    "fbxSHA256": "d896a82c00d4a19ab3a7f367459dc1657ee4bc5cd4312122705007ba23ebd473"
+  },
+  {
+    "key": "13A2",
+    "id": "326907300864",
+    "address": "Кемерово, улица Серебряный Бор 13А",
+    "pivot": [
+      1505.4549560546875,
+      248.88568115234375,
+      2104.209602355957
+    ],
+    "tile": [
+      1,
+      2
+    ],
+    "footprintArea": 1257.09,
+    "height": 29.22,
+    "modelPath": "models/SBor13A2.fbx",
+    "blendPath": "models/SBor13A2.blend",
+    "assetPath": "Assets/City/Models/District1213/SilverNorth/SBor13A2.fbx",
+    "texture": "textures/SBor_Facades.png",
+    "material": "SBor_Facades",
+    "near": "SBor13A2_LOD0",
+    "far": "SBor13A2_LOD1",
+    "colliders": [
+      "COL_SBor13A2_Shell",
+      "COL_SBor13A2_Entrances"
+    ],
+    "triangles": [
+      8478,
+      1370,
+      68,
+      48
+    ],
+    "entrances": [
+      {
+        "number": "4",
+        "edge": 0,
+        "u": 9.093,
+        "mapProjectionError": 3.26
+      },
+      {
+        "number": "5",
+        "edge": 4,
+        "u": 16.193,
+        "mapProjectionError": 3.425
+      },
+      {
+        "number": "6",
+        "edge": 4,
+        "u": 37.631,
+        "mapProjectionError": 2.425
+      },
+      {
+        "number": "7",
+        "edge": 5,
+        "u": 7.667,
+        "mapProjectionError": 0.485
+      }
+    ],
+    "additional": [],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "blenderLocalOrigin": "native centroid X,-Z; rootY=0",
+    "fbxSHA256": "fd2cf69f7a720516a8250c07340ea023d02ac3d1dbb386e51122130944f68c6e"
+  },
+  {
+    "key": "15",
+    "id": "1618177750016",
+    "address": "Кемерово, улица Серебряный Бор 15",
+    "pivot": [
+      1579.18798828125,
+      246.78501892089844,
+      2151.398147583008
+    ],
+    "tile": [
+      1,
+      2
+    ],
+    "footprintArea": 1750.89,
+    "height": 31.72,
+    "modelPath": "models/SBor15.fbx",
+    "blendPath": "models/SBor15.blend",
+    "assetPath": "Assets/City/Models/District1213/SilverNorth/SBor15.fbx",
+    "texture": "textures/SBor_Facades.png",
+    "material": "SBor_Facades",
+    "near": "SBor15_LOD0",
+    "far": "SBor15_LOD1",
+    "colliders": [
+      "COL_SBor15_Shell",
+      "COL_SBor15_Entrances"
+    ],
+    "triangles": [
+      13265,
+      2291,
+      264,
+      60
+    ],
+    "entrances": [
+      {
+        "number": "1",
+        "edge": 25,
+        "u": 6.135,
+        "mapProjectionError": 2.99
+      },
+      {
+        "number": "2",
+        "edge": 43,
+        "u": 2.071,
+        "mapProjectionError": 0.351
+      },
+      {
+        "number": "3",
+        "edge": 50,
+        "u": 1.192,
+        "mapProjectionError": 0.711
+      },
+      {
+        "number": "4",
+        "edge": 55,
+        "u": 0.684,
+        "mapProjectionError": 1.053
+      },
+      {
+        "number": "5",
+        "edge": 60,
+        "u": 1.527,
+        "mapProjectionError": 0.415
+      }
+    ],
+    "additional": [],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "blenderLocalOrigin": "native centroid X,-Z; rootY=0",
+    "fbxSHA256": "f27f75c57a37366e690a993c3c0668af87ea93fd08a63014003b3478e33631ed"
+  },
+  {
+    "key": "15A1",
+    "id": "326907312128",
+    "address": "Кемерово, улица Серебряный Бор 15А",
+    "pivot": [
+      1468.6121520996094,
+      248.78562927246094,
+      2167.3725662231445
+    ],
+    "tile": [
+      1,
+      2
+    ],
+    "footprintArea": 607.39,
+    "height": 29.22,
+    "modelPath": "models/SBor15A1.fbx",
+    "blendPath": "models/SBor15A1.blend",
+    "assetPath": "Assets/City/Models/District1213/SilverNorth/SBor15A1.fbx",
+    "texture": "textures/SBor_Facades.png",
+    "material": "SBor_Facades",
+    "near": "SBor15A1_LOD0",
+    "far": "SBor15A1_LOD1",
+    "colliders": [
+      "COL_SBor15A1_Shell",
+      "COL_SBor15A1_Entrances"
+    ],
+    "triangles": [
+      4220,
+      688,
+      28,
+      24
+    ],
+    "entrances": [
+      {
+        "number": "6",
+        "edge": 5,
+        "u": 9.835,
+        "mapProjectionError": 3.328
+      },
+      {
+        "number": "7",
+        "edge": 6,
+        "u": 12.115,
+        "mapProjectionError": 0.579
+      }
+    ],
+    "additional": [],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "blenderLocalOrigin": "native centroid X,-Z; rootY=0",
+    "fbxSHA256": "02428ab18a1479dba9a86a7a30a8528c5f0441aeffeae4bf2459d1deed7084d4"
+  },
+  {
+    "key": "15A2",
+    "id": "326907295744",
+    "address": "Кемерово, улица Серебряный Бор 15А",
+    "pivot": [
+      1470.347900390625,
+      249.26121520996094,
+      2218.273635864258
+    ],
+    "tile": [
+      1,
+      2
+    ],
+    "footprintArea": 1487.36,
+    "height": 29.22,
+    "modelPath": "models/SBor15A2.fbx",
+    "blendPath": "models/SBor15A2.blend",
+    "assetPath": "Assets/City/Models/District1213/SilverNorth/SBor15A2.fbx",
+    "texture": "textures/SBor_Facades.png",
+    "material": "SBor_Facades",
+    "near": "SBor15A2_LOD0",
+    "far": "SBor15A2_LOD1",
+    "colliders": [
+      "COL_SBor15A2_Shell",
+      "COL_SBor15A2_Entrances"
+    ],
+    "triangles": [
+      9665,
+      1589,
+      72,
+      60
+    ],
+    "entrances": [
+      {
+        "number": "1",
+        "edge": 0,
+        "u": 6.205,
+        "mapProjectionError": 0.507
+      },
+      {
+        "number": "2",
+        "edge": 2,
+        "u": 7.14,
+        "mapProjectionError": 0.925
+      },
+      {
+        "number": "3",
+        "edge": 2,
+        "u": 28.501,
+        "mapProjectionError": 0.943
+      },
+      {
+        "number": "4",
+        "edge": 2,
+        "u": 53.67,
+        "mapProjectionError": 0.828
+      },
+      {
+        "number": "5",
+        "edge": 3,
+        "u": 15.627,
+        "mapProjectionError": 3.029
+      }
+    ],
+    "additional": [],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "blenderLocalOrigin": "native centroid X,-Z; rootY=0",
+    "fbxSHA256": "4302cbd479fbd1002055293924e221ddbf4ec5b07b5503dd304850724c9a4b3b"
+  },
+  {
+    "key": "19",
+    "id": "326907303936",
+    "address": "Кемерово, улица Серебряный Бор 19",
+    "pivot": [
+      1682.8998413085938,
+      247.17710876464844,
+      2337.6253662109375
+    ],
+    "tile": [
+      1,
+      2
+    ],
+    "footprintArea": 1081.56,
+    "height": 31.42,
+    "modelPath": "models/SBor19.fbx",
+    "blendPath": "models/SBor19.blend",
+    "assetPath": "Assets/City/Models/District1213/SilverNorth/SBor19.fbx",
+    "texture": "textures/SBor_Facades.png",
+    "material": "SBor_Facades",
+    "near": "SBor19_LOD0",
+    "far": "SBor19_LOD1",
+    "colliders": [
+      "COL_SBor19_Shell",
+      "COL_SBor19_Entrances"
+    ],
+    "triangles": [
+      7122,
+      1174,
+      12,
+      36
+    ],
+    "entrances": [
+      {
+        "number": "1",
+        "edge": 3,
+        "u": 10.301,
+        "mapProjectionError": 0.624
+      },
+      {
+        "number": "2",
+        "edge": 3,
+        "u": 29.912,
+        "mapProjectionError": 1.065
+      },
+      {
+        "number": "3",
+        "edge": 3,
+        "u": 58.203,
+        "mapProjectionError": 0.862
+      }
+    ],
+    "additional": [],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "blenderLocalOrigin": "native centroid X,-Z; rootY=0",
+    "fbxSHA256": "d845882edf6fa85476e583a626859174b3736570d1469d5eb24843f024fdb834"
+  },
+  {
+    "key": "21",
+    "id": "326907309056",
+    "address": "Кемерово, улица Серебряный Бор 21",
+    "pivot": [
+      1665.8458251953125,
+      247.92916870117188,
+      2417.157958984375
+    ],
+    "tile": [
+      1,
+      2
+    ],
+    "footprintArea": 1418.39,
+    "height": 50.54,
+    "modelPath": "models/SBor21.fbx",
+    "blendPath": "models/SBor21.blend",
+    "assetPath": "Assets/City/Models/District1213/SilverNorth/SBor21.fbx",
+    "texture": "textures/SBor_Facades.png",
+    "material": "SBor_Facades",
+    "near": "SBor21_LOD0",
+    "far": "SBor21_LOD1",
+    "colliders": [
+      "COL_SBor21_Shell",
+      "COL_SBor21_Entrances"
+    ],
+    "triangles": [
+      13024,
+      2298,
+      44,
+      108
+    ],
+    "entrances": [
+      {
+        "number": "1",
+        "edge": 1,
+        "u": 4.265,
+        "mapProjectionError": 2.873
+      },
+      {
+        "number": "2",
+        "edge": 0,
+        "u": 72.055,
+        "mapProjectionError": 3.205
+      },
+      {
+        "number": "2",
+        "edge": 4,
+        "u": 30.36,
+        "mapProjectionError": 1.595
+      },
+      {
+        "number": "3",
+        "edge": 0,
+        "u": 52.465,
+        "mapProjectionError": 2.808
+      },
+      {
+        "number": "3",
+        "edge": 4,
+        "u": 49.18,
+        "mapProjectionError": 1.428
+      },
+      {
+        "number": "4",
+        "edge": 0,
+        "u": 32.645,
+        "mapProjectionError": 3.181
+      },
+      {
+        "number": "4",
+        "edge": 4,
+        "u": 69.27,
+        "mapProjectionError": 1.302
+      },
+      {
+        "number": "5",
+        "edge": 0,
+        "u": 13.055,
+        "mapProjectionError": 2.783
+      },
+      {
+        "number": "5",
+        "edge": 4,
+        "u": 88.09,
+        "mapProjectionError": 1.135
+      }
+    ],
+    "additional": [],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "blenderLocalOrigin": "native centroid X,-Z; rootY=0",
+    "fbxSHA256": "8c372c6b153f9f6d8c084b94bd4ba4c8d4981652fe4ad8790bcd3c8b1ce48be8"
+  },
+  {
+    "key": "11B",
+    "id": "-4540438528",
+    "address": "Кемерово, улица Серебряный Бор 11Б",
+    "pivot": [
+      1366.4241943359375,
+      250.01504516601562,
+      1943.5303344726562
+    ],
+    "tile": [
+      1,
+      1
+    ],
+    "footprintArea": 8488.67,
+    "height": 12.24,
+    "modelPath": "models/SBor11B.fbx",
+    "blendPath": "models/SBor11B.blend",
+    "assetPath": "Assets/City/Models/District1213/SilverNorth/SBor11B.fbx",
+    "texture": "textures/SBor_Facades.png",
+    "material": "SBor_Facades",
+    "near": "SBor11B_LOD0",
+    "far": "SBor11B_LOD1",
+    "colliders": [
+      "COL_SBor11B_Shell",
+      "COL_SBor11B_Entrances"
+    ],
+    "triangles": [
+      12688,
+      2732,
+      454,
+      48
+    ],
+    "entrances": [
+      {
+        "number": "1",
+        "edge": 59,
+        "u": 14.047,
+        "mapProjectionError": 2.49
+      },
+      {
+        "number": "2",
+        "edge": 63,
+        "u": 32.263,
+        "mapProjectionError": 3.087
+      }
+    ],
+    "additional": [
+      {
+        "type": "Бассейн",
+        "edge": 70,
+        "u": 1.5647292972072966,
+        "error": 10.49
+      }
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "blenderLocalOrigin": "native centroid X,-Z; rootY=0",
+    "fbxSHA256": "6bbc8c5e9d54b050845b1b0aec51dddcd5ea1b826c709e09ad3f023bdc9b0397"
+  },
+  {
+    "key": "19A",
+    "id": "326907304960",
+    "address": "Кемерово, улица Серебряный Бор 19А",
+    "pivot": [
+      1605.9862060546875,
+      249.17333984375,
+      2382.9493103027344
+    ],
+    "tile": [
+      1,
+      2
+    ],
+    "footprintArea": 1175.08,
+    "height": 31.62,
+    "modelPath": "models/SBor19A.fbx",
+    "blendPath": "models/SBor19A.blend",
+    "assetPath": "Assets/City/Models/District1213/SilverNorth/SBor19A.fbx",
+    "texture": "textures/SBor_Facades.png",
+    "material": "SBor_Facades",
+    "near": "SBor19A_LOD0",
+    "far": "SBor19A_LOD1",
+    "colliders": [
+      "COL_SBor19A_Shell",
+      "COL_SBor19A_Entrances"
+    ],
+    "triangles": [
+      7710,
+      1262,
+      12,
+      36
+    ],
+    "entrances": [
+      {
+        "number": "1",
+        "edge": 3,
+        "u": 17.204,
+        "mapProjectionError": 1.153
+      },
+      {
+        "number": "2",
+        "edge": 3,
+        "u": 36.114,
+        "mapProjectionError": 1.287
+      },
+      {
+        "number": "3",
+        "edge": 3,
+        "u": 65.105,
+        "mapProjectionError": 1.373
+      }
+    ],
+    "additional": [],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "blenderLocalOrigin": "native centroid X,-Z; rootY=0",
+    "fbxSHA256": "2ff6fa1bd03eab0ca14b4b27150b0de90dc2c5c0f8f8942c12005051d1eeabd9"
+  }
+]
