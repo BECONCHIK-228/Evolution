@@ -1,0 +1,657 @@
+[
+  {
+    "id": "157899694080",
+    "address": "проспект Шахтёров 80",
+    "name": "North_Shakhterov80",
+    "pivot": {
+      "x": 1348.6430358886719,
+      "z": 2524.609588623047
+    },
+    "modelHeight": 0,
+    "expectedHeight": 31.05,
+    "blenderModel": true,
+    "modelScale": [
+      1,
+      1
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "kind": "residential",
+    "fbx": "Assets/City/Buildings/QuarterNorth/North_Shakhterov80.fbx",
+    "prefab": "Assets/City/Buildings/QuarterNorth/North_Shakhterov80.prefab",
+    "blend": "blend/North_Shakhterov80.blend",
+    "renderNodes": [
+      "LOD0",
+      "LOD1"
+    ],
+    "colliders": [
+      "COL_Body"
+    ],
+    "materials": {
+      "NorthPanels": "Assets/City/Buildings/QuarterNorth/Textures/NorthPanels.png"
+    },
+    "triangles": [
+      24590,
+      4336,
+      156
+    ],
+    "footprintXZ": [
+      [
+        -13.639391899108887,
+        -40.55944061279297
+      ],
+      [
+        26.684391021728516,
+        33.45722579956055
+      ],
+      [
+        13.639391899108887,
+        40.55944061279297
+      ],
+      [
+        -26.684391021728516,
+        -33.46835708618164
+      ]
+    ],
+    "entranceFacades": [
+      {
+        "edge": 0,
+        "fraction": 0.2,
+        "entrance": 1
+      },
+      {
+        "edge": 0,
+        "fraction": 0.5048,
+        "entrance": 2
+      },
+      {
+        "edge": 0,
+        "fraction": 0.8069,
+        "entrance": 3
+      }
+    ]
+  },
+  {
+    "id": "157900721152",
+    "address": "проспект Шахтёров 82",
+    "name": "North_Shakhterov82",
+    "pivot": {
+      "x": 1385.1222534179688,
+      "z": 2464.3464965820312
+    },
+    "modelHeight": 0,
+    "expectedHeight": 31.05,
+    "blenderModel": true,
+    "modelScale": [
+      1,
+      1
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "kind": "residential",
+    "fbx": "Assets/City/Buildings/QuarterNorth/North_Shakhterov82.fbx",
+    "prefab": "Assets/City/Buildings/QuarterNorth/North_Shakhterov82.prefab",
+    "blend": "blend/North_Shakhterov82.blend",
+    "renderNodes": [
+      "LOD0",
+      "LOD1"
+    ],
+    "colliders": [
+      "COL_Body"
+    ],
+    "materials": {
+      "NorthPanels": "Assets/City/Buildings/QuarterNorth/Textures/NorthPanels.png"
+    },
+    "triangles": [
+      16570,
+      3024,
+      156
+    ],
+    "footprintXZ": [
+      [
+        21.587799072265625,
+        -19.91514778137207
+      ],
+      [
+        28.442272186279297,
+        -7.3471198081970215
+      ],
+      [
+        -21.587799072265625,
+        19.91514778137207
+      ],
+      [
+        -28.442272186279297,
+        7.3471198081970215
+      ]
+    ],
+    "entranceFacades": [
+      {
+        "edge": 1,
+        "fraction": 0.1901,
+        "entrance": 1
+      },
+      {
+        "edge": 1,
+        "fraction": 0.538,
+        "entrance": 2
+      },
+      {
+        "edge": 1,
+        "fraction": 0.8595,
+        "entrance": 3
+      }
+    ]
+  },
+  {
+    "id": "157423711232",
+    "address": "проспект Шахтёров 82А",
+    "name": "North_Shakhterov82A",
+    "pivot": {
+      "x": 1453.3065490722656,
+      "z": 2466.0218811035156
+    },
+    "modelHeight": 0,
+    "expectedHeight": 31.05,
+    "blenderModel": true,
+    "modelScale": [
+      1,
+      1
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "kind": "residential",
+    "fbx": "Assets/City/Buildings/QuarterNorth/North_Shakhterov82A.fbx",
+    "prefab": "Assets/City/Buildings/QuarterNorth/North_Shakhterov82A.prefab",
+    "blend": "blend/North_Shakhterov82A.blend",
+    "renderNodes": [
+      "LOD0",
+      "LOD1"
+    ],
+    "colliders": [
+      "COL_Body"
+    ],
+    "materials": {
+      "NorthPanels": "Assets/City/Buildings/QuarterNorth/Textures/NorthPanels.png"
+    },
+    "triangles": [
+      19868,
+      4776,
+      204
+    ],
+    "footprintXZ": [
+      [
+        -13.095586776733398,
+        -38.622474670410156
+      ],
+      [
+        25.603103637695312,
+        31.754030227661133
+      ],
+      [
+        13.095586776733398,
+        38.622474670410156
+      ],
+      [
+        -25.603103637695312,
+        -31.754030227661133
+      ]
+    ],
+    "entranceFacades": [
+      {
+        "edge": 2,
+        "fraction": 0.1315,
+        "entrance": 1
+      },
+      {
+        "edge": 2,
+        "fraction": 0.3977,
+        "entrance": 2
+      },
+      {
+        "edge": 2,
+        "fraction": 0.6447,
+        "entrance": 3
+      },
+      {
+        "edge": 2,
+        "fraction": 0.8854,
+        "entrance": 4
+      }
+    ]
+  },
+  {
+    "id": "247203751936",
+    "address": "проспект Шахтёров 82Б",
+    "name": "North_Shakhterov82B",
+    "pivot": {
+      "x": 1524.386962890625,
+      "z": 2410.8294067382812
+    },
+    "modelHeight": 0,
+    "expectedHeight": 31.05,
+    "blenderModel": true,
+    "modelScale": [
+      1,
+      1
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "kind": "residential",
+    "fbx": "Assets/City/Buildings/QuarterNorth/North_Shakhterov82B.fbx",
+    "prefab": "Assets/City/Buildings/QuarterNorth/North_Shakhterov82B.prefab",
+    "blend": "blend/North_Shakhterov82B.blend",
+    "renderNodes": [
+      "LOD0",
+      "LOD1"
+    ],
+    "colliders": [
+      "COL_Body"
+    ],
+    "materials": {
+      "NorthPanels": "Assets/City/Buildings/QuarterNorth/Textures/NorthPanels.png"
+    },
+    "triangles": [
+      33032,
+      5354,
+      260
+    ],
+    "footprintXZ": [
+      [
+        -39.893798828125,
+        -6.584578037261963
+      ],
+      [
+        9.092927932739258,
+        -32.499874114990234
+      ],
+      [
+        39.893798828125,
+        25.642562866210938
+      ],
+      [
+        26.949970245361328,
+        32.499874114990234
+      ],
+      [
+        3.047837972640991,
+        -12.629254341125488
+      ],
+      [
+        -32.995059967041016,
+        6.43986177444458
+      ]
+    ],
+    "entranceFacades": [
+      {
+        "edge": 3,
+        "fraction": 0.1913,
+        "entrance": 1
+      },
+      {
+        "edge": 3,
+        "fraction": 0.5502,
+        "entrance": 2
+      },
+      {
+        "edge": 4,
+        "fraction": 0.04,
+        "entrance": 3
+      },
+      {
+        "edge": 4,
+        "fraction": 0.3525,
+        "entrance": 4
+      },
+      {
+        "edge": 4,
+        "fraction": 0.814,
+        "entrance": 5
+      }
+    ]
+  },
+  {
+    "id": "157900722176",
+    "address": "проспект Шахтёров 84",
+    "name": "North_Shakhterov84",
+    "pivot": {
+      "x": 1441.3049011230469,
+      "z": 2544.7752075195312
+    },
+    "modelHeight": 0,
+    "expectedHeight": 31.05,
+    "blenderModel": true,
+    "modelScale": [
+      1,
+      1
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "kind": "residential",
+    "fbx": "Assets/City/Buildings/QuarterNorth/North_Shakhterov84.fbx",
+    "prefab": "Assets/City/Buildings/QuarterNorth/North_Shakhterov84.prefab",
+    "blend": "blend/North_Shakhterov84.blend",
+    "renderNodes": [
+      "LOD0",
+      "LOD1"
+    ],
+    "colliders": [
+      "COL_Body"
+    ],
+    "materials": {
+      "NorthPanels": "Assets/City/Buildings/QuarterNorth/Textures/NorthPanels.png"
+    },
+    "triangles": [
+      18744,
+      3150,
+      300
+    ],
+    "footprintXZ": [
+      [
+        21.701618194580078,
+        -20.805707931518555
+      ],
+      [
+        29.16945457458496,
+        -7.302591800689697
+      ],
+      [
+        -21.701618194580078,
+        20.805707931518555
+      ],
+      [
+        -29.16945457458496,
+        7.302591800689697
+      ]
+    ],
+    "entranceFacades": [
+      {
+        "edge": 3,
+        "fraction": 0.8081,
+        "entrance": 1
+      },
+      {
+        "edge": 1,
+        "fraction": 0.1755,
+        "entrance": 1
+      },
+      {
+        "edge": 3,
+        "fraction": 0.4757,
+        "entrance": 2
+      },
+      {
+        "edge": 1,
+        "fraction": 0.4994,
+        "entrance": 2
+      },
+      {
+        "edge": 3,
+        "fraction": 0.1518,
+        "entrance": 3
+      },
+      {
+        "edge": 1,
+        "fraction": 0.8365,
+        "entrance": 3
+      }
+    ]
+  },
+  {
+    "id": "247203753984",
+    "address": "проспект Шахтёров 84А",
+    "name": "North_Shakhterov84A",
+    "pivot": {
+      "x": 1546.32568359375,
+      "z": 2489.5883178710938
+    },
+    "modelHeight": 0,
+    "expectedHeight": 31.05,
+    "blenderModel": true,
+    "modelScale": [
+      1,
+      1
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "kind": "residential",
+    "fbx": "Assets/City/Buildings/QuarterNorth/North_Shakhterov84A.fbx",
+    "prefab": "Assets/City/Buildings/QuarterNorth/North_Shakhterov84A.prefab",
+    "blend": "blend/North_Shakhterov84A.blend",
+    "renderNodes": [
+      "LOD0",
+      "LOD1"
+    ],
+    "colliders": [
+      "COL_Body"
+    ],
+    "materials": {
+      "NorthPanels": "Assets/City/Buildings/QuarterNorth/Textures/NorthPanels.png"
+    },
+    "triangles": [
+      26826,
+      4438,
+      396
+    ],
+    "footprintXZ": [
+      [
+        -33.92774963378906,
+        26.477462768554688
+      ],
+      [
+        -40.782222747802734,
+        13.764718055725098
+      ],
+      [
+        33.92774963378906,
+        -26.477462768554688
+      ],
+      [
+        40.782222747802734,
+        -13.775850296020508
+      ]
+    ],
+    "entranceFacades": [
+      {
+        "edge": 1,
+        "fraction": 0.81,
+        "entrance": 1
+      },
+      {
+        "edge": 3,
+        "fraction": 0.1862,
+        "entrance": 1
+      },
+      {
+        "edge": 1,
+        "fraction": 0.5823,
+        "entrance": 2
+      },
+      {
+        "edge": 3,
+        "fraction": 0.4139,
+        "entrance": 2
+      },
+      {
+        "edge": 1,
+        "fraction": 0.3605,
+        "entrance": 3
+      },
+      {
+        "edge": 3,
+        "fraction": 0.6415,
+        "entrance": 3
+      },
+      {
+        "edge": 1,
+        "fraction": 0.1269,
+        "entrance": 4
+      },
+      {
+        "edge": 3,
+        "fraction": 0.8692,
+        "entrance": 4
+      }
+    ]
+  },
+  {
+    "id": "247203755008",
+    "address": "проспект Шахтёров 86",
+    "name": "North_Shakhterov86",
+    "pivot": {
+      "x": 1395.8086547851562,
+      "z": 2612.0514526367188
+    },
+    "modelHeight": 0,
+    "expectedHeight": 31.05,
+    "blenderModel": true,
+    "modelScale": [
+      1,
+      1
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "kind": "residential",
+    "fbx": "Assets/City/Buildings/QuarterNorth/North_Shakhterov86.fbx",
+    "prefab": "Assets/City/Buildings/QuarterNorth/North_Shakhterov86.prefab",
+    "blend": "blend/North_Shakhterov86.blend",
+    "renderNodes": [
+      "LOD0",
+      "LOD1"
+    ],
+    "colliders": [
+      "COL_Body"
+    ],
+    "materials": {
+      "NorthPanels": "Assets/City/Buildings/QuarterNorth/Textures/NorthPanels.png"
+    },
+    "triangles": [
+      23654,
+      4176,
+      156
+    ],
+    "footprintXZ": [
+      [
+        -27.00055694580078,
+        -33.04534149169922
+      ],
+      [
+        -13.437045097351074,
+        -40.503780364990234
+      ],
+      [
+        27.00055694580078,
+        33.05647277832031
+      ],
+      [
+        13.4307222366333,
+        40.503780364990234
+      ]
+    ],
+    "entranceFacades": [
+      {
+        "edge": 1,
+        "fraction": 0.2088,
+        "entrance": 1
+      },
+      {
+        "edge": 1,
+        "fraction": 0.503,
+        "entrance": 2
+      },
+      {
+        "edge": 1,
+        "fraction": 0.8149,
+        "entrance": 3
+      }
+    ]
+  },
+  {
+    "id": "505042349056",
+    "address": "проспект Шахтёров 86А",
+    "name": "North_Shakhterov86A",
+    "pivot": {
+      "x": 1524.1371765136719,
+      "z": 2585.573974609375
+    },
+    "modelHeight": 0,
+    "expectedHeight": 12.16,
+    "blenderModel": true,
+    "modelScale": [
+      1,
+      1
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "kind": "public building",
+    "fbx": "Assets/City/Buildings/QuarterNorth/North_Shakhterov86A.fbx",
+    "prefab": "Assets/City/Buildings/QuarterNorth/North_Shakhterov86A.prefab",
+    "blend": "blend/North_Shakhterov86A.blend",
+    "renderNodes": [
+      "LOD0",
+      "LOD1"
+    ],
+    "colliders": [
+      "COL_Body"
+    ],
+    "materials": {
+      "NorthPanels": "Assets/City/Buildings/QuarterNorth/Textures/NorthPanels.png"
+    },
+    "triangles": [
+      7188,
+      2436,
+      12
+    ],
+    "footprintXZ": [
+      [
+        -2.519841194152832,
+        -32.98411560058594
+      ],
+      [
+        20.93333625793457,
+        -25.61473274230957
+      ],
+      [
+        2.519841194152832,
+        32.98411560058594
+      ],
+      [
+        -20.93333625793457,
+        25.61473274230957
+      ]
+    ],
+    "entranceFacades": []
+  }
+]
